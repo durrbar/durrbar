@@ -1,0 +1,110 @@
+type PostComment @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  name: String
+  message: String
+}
+
+type FavoritePersonJSON {
+  name: String
+  avatarUrl: String
+}
+
+type Post @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  title: String
+  tags: [String]!
+  publish: String
+  content: String
+  coverUrl: String
+  metaTitle: String
+  totalViews: Int
+  totalShares: Int
+  description: String
+  totalComments: Int
+  totalFavorites: Int
+  metaKeywords: [String]
+  metaDescription: String
+  createdAt: AWSTimestamp
+  favoritePerson: FavoritePersonJSON
+}
+
+type ProductReview @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  rating: Float
+  comment: String
+  helpful: Int
+  isPurchased: Boolean
+  attachments: [String]
+  postedAt: AWSTimestamp
+  productID: ID! @index(name: "byProduct")
+  ReviewUser: User @hasOne
+}
+
+type SaleLabelJSON {
+  enabled: Boolean
+  content: String
+}
+
+type NewLabelJSON {
+  enabled: Boolean
+  content: String
+}
+
+type RetingsJSON {
+  name: String
+  starCount: String
+  reviewCount: String
+}
+
+type Product @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  sku: String
+  name: String
+  code: String
+  price: String
+  taxes: String
+  tags: [String]
+  gender: String
+  sizes: [String]
+  publish: String
+  coverUrl: String
+  images: [String]!
+  colors: [String!]!
+  quantity: Int
+  category: String
+  available: Int
+  totalSold: Int
+  description: String
+  totalRatings: Int
+  totalReviews: Int
+  inventoryType: String
+  subDescription: String
+  priceSale: Int
+  createdAt: AWSTimestamp
+  ratings: [RetingsJSON]
+  saleLabel: SaleLabelJSON
+  newLabel: NewLabelJSON
+  ProductReviews: [ProductReview] @hasMany(indexName: "byProduct", fields: ["id"])
+}
+
+type FullName {
+  given_name: String
+  family_name: String
+}
+
+type User @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  name: FullName
+  city: String
+  role: String
+  email: AWSEmail
+  state: String
+  status: String
+  address: String
+  country: String
+  zipCode: String
+  company: String
+  avatarUrl: String
+  phoneNumber: String
+  isVerified: String
+}

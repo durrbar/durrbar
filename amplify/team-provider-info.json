@@ -1,0 +1,15 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-durrbar-dev-132351-authRole",
+      "UnauthRoleArn": "arn:aws:iam::002041528093:role/amplify-durrbar-dev-132351-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::002041528093:role/amplify-durrbar-dev-132351-authRole",
+      "Region": "ap-southeast-1",
+      "DeploymentBucketName": "amplify-durrbar-dev-132351-deployment",
+      "UnauthRoleName": "amplify-durrbar-dev-132351-unauthRole",
+      "StackName": "amplify-durrbar-dev-132351",
+      "StackId": "arn:aws:cloudformation:ap-southeast-1:002041528093:stack/amplify-durrbar-dev-132351/c35041f0-14bf-11ee-8ad1-06a74e85bcc4",
+      "AmplifyAppId": "d3eq8x98iwyxjt"
+    }
+  }
+}
