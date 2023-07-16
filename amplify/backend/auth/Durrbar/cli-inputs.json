@@ -2,28 +2,24 @@
   "version": "1",
   "cognitoConfig": {
     "identityPoolName": "testAuthIdentityPool",
-    "allowUnauthenticatedIdentities": true,
-    "resourceNameTruncated": "durrba679365a7",
+    "allowUnauthenticatedIdentities": false,
+    "resourceNameTruncated": "durrbafe3109c5",
     "userPoolName": "Durrbar",
     "autoVerifiedAttributes": [
       "email"
     ],
-    "mfaConfiguration": "OFF",
+    "mfaConfiguration": "OPTIONAL",
     "mfaTypes": [
-      "SMS Text Message"
+      "SMS Text Message",
+      "TOTP"
     ],
     "smsAuthenticationMessage": "Your authentication code is {####}",
     "smsVerificationMessage": "Your verification code is {####}",
-    "emailVerificationSubject": "Verification code: {####}",
-    "emailVerificationMessage": "Verification code: {####}",
+    "emailVerificationSubject": "Your verification code",
+    "emailVerificationMessage": "Your verification code is {####}",
     "defaultPasswordPolicy": false,
     "passwordPolicyMinLength": 8,
-    "passwordPolicyCharacters": [
-      "Requires Lowercase",
-      "Requires Numbers",
-      "Requires Symbols",
-      "Requires Uppercase"
-    ],
+    "passwordPolicyCharacters": [],
     "requiredAttributes": [
       "family_name",
       "given_name",
@@ -34,9 +30,9 @@
     "userpoolClientRefreshTokenValidity": 30,
     "userpoolClientWriteAttributes": [],
     "userpoolClientReadAttributes": [],
-    "userpoolClientLambdaRole": "Durrba679365a7_userpoolclient_lambda_role",
+    "userpoolClientLambdaRole": "Durrbafe3109c5_userpoolclient_lambda_role",
     "userpoolClientSetAttributes": false,
-    "sharedId": "679365a7",
+    "sharedId": "fe3109c5",
     "resourceName": "Durrbar",
     "authSelections": "identityPoolAndUserPool",
     "serviceName": "Cognito",
@@ -45,18 +41,11 @@
     ],
     "useDefault": "manual",
     "userPoolGroups": false,
-    "userPoolGroupList": [],
-    "adminQueries": false,
-    "thirdPartyAuth": false,
-    "authProviders": [],
-    "hostedUI": true,
-    "hostedUIDomainName": "bfv39ugok943",
-    "authProvidersUserPool": [
-      "Facebook",
-      "Google"
+    "userPoolGroupList": [
+      "SuperAdmin"
     ],
-    "hostedUIProviderMeta": "[{\"ProviderName\":\"Facebook\",\"authorize_scopes\":\"public_profile,email\",\"AttributeMapping\":{\"family_name\":\"last_name\",\"given_name\":\"first_name\",\"email\":\"email\",\"username\":\"id\"}},{\"ProviderName\":\"Google\",\"authorize_scopes\":\"openid profile email\",\"AttributeMapping\":{\"family_name\":\"family_name\",\"given_name\":\"given_name\",\"email\":\"email\",\"username\":\"sub\"}}]",
-    "oAuthMetadata": "{\"AllowedOAuthFlows\":[\"code\"],\"AllowedOAuthScopes\":[\"phone\",\"email\",\"openid\",\"profile\",\"aws.cognito.signin.user.admin\"],\"CallbackURLs\":[\"http://localhost:8081/\",\"https://www.durrbar.com/\"],\"LogoutURLs\":[\"http://localhost:8081/\",\"https://www.durrbar.com/\"]}",
+    "adminQueries": false,
+    "hostedUI": false,
     "usernameCaseSensitive": false,
     "useEnabledMfas": true,
     "authRoleArn": {
@@ -72,6 +61,13 @@
       ]
     },
     "breakCircularDependency": true,
-    "dependsOn": []
+    "dependsOn": [],
+    "triggers": {},
+    "parentStack": {
+      "Ref": "AWS::StackId"
+    },
+    "permissions": [],
+    "authProviders": [],
+    "thirdPartyAuth": true
   }
 }

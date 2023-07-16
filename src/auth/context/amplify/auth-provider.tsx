@@ -65,22 +65,15 @@ const reducer = (state: AuthStateType, action: Action) => {
 //     )
 // );
 
-const hostName = window.location.origin + '/';
+let hostName;
 
-const isRedirectSignInExist = Boolean(awsConfig.oauth.redirectSignIn.split(",").includes(hostName));
+if (typeof window !== "undefined") {
+  hostName = window.location.origin + '/';
+}
 
-const isRedirectSignOutExist = Boolean(awsConfig.oauth.redirectSignOut.split(",").includes(hostName));
+const isRedirectSignInExist = Boolean(awsConfig.oauth.redirectSignIn.split(",").includes(hostName as string));
 
-// Assuming you have two redirect URIs, and the first is for localhost and second is for production
-// const [
-//   localRedirectSignIn,
-//   productionRedirectSignIn,
-// ] = awsConfig.oauth.redirectSignIn.split(",");
-
-// const [
-//   localRedirectSignOut,
-//   productionRedirectSignOut,
-// ] = awsConfig.oauth.redirectSignOut.split(",");
+const isRedirectSignOutExist = Boolean(awsConfig.oauth.redirectSignOut.split(",").includes(hostName as string));
 
 const updatedAwsConfig = {
   ...awsConfig,

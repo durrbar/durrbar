@@ -1,20 +1,39 @@
 {
+  "api": {
+    "Durrbar": {
+      "dependsOn": [],
+      "output": {
+        "authConfig": {
+          "additionalAuthenticationProviders": [
+            {
+              "authenticationType": "AWS_IAM"
+            }
+          ],
+          "defaultAuthentication": {
+            "apiKeyConfig": {
+              "apiKeyExpirationDays": 30,
+              "description": "api key description"
+            },
+            "authenticationType": "API_KEY"
+          }
+        }
+      },
+      "providerPlugin": "awscloudformation",
+      "service": "AppSync"
+    }
+  },
   "auth": {
     "Durrbar": {
       "customAuth": false,
       "dependsOn": [],
       "frontendAuthConfig": {
-        "mfaConfiguration": "OFF",
+        "mfaConfiguration": "OPTIONAL",
         "mfaTypes": [
-          "SMS"
+          "SMS",
+          "TOTP"
         ],
         "passwordProtectionSettings": {
-          "passwordPolicyCharacters": [
-            "REQUIRES_LOWERCASE",
-            "REQUIRES_NUMBERS",
-            "REQUIRES_SYMBOLS",
-            "REQUIRES_UPPERCASE"
-          ],
+          "passwordPolicyCharacters": [],
           "passwordPolicyMinLength": 8
         },
         "signupAttributes": [
@@ -22,10 +41,7 @@
           "GIVEN_NAME",
           "EMAIL"
         ],
-        "socialProviders": [
-          "FACEBOOK",
-          "GOOGLE"
-        ],
+        "socialProviders": [],
         "usernameAttributes": [
           "EMAIL"
         ],
@@ -35,29 +51,70 @@
       },
       "providerPlugin": "awscloudformation",
       "service": "Cognito"
+    },
+    "userPoolGroups": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "UserPoolId",
+            "AppClientIDWeb",
+            "AppClientID",
+            "IdentityPoolId"
+          ],
+          "category": "auth",
+          "resourceName": "Durrbar"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Cognito-UserPool-Groups"
+    }
+  },
+  "function": {
+    "S3Trigger6dfb0ffb": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
     }
   },
   "parameters": {
-    "AMPLIFY_storage_durrbare786c9e9_bucketName": {
+    "AMPLIFY_function_DurrbarPostConfirmation_GROUP": {
       "usedBy": [
         {
-          "category": "storage",
-          "resourceName": "durrbare786c9e9"
+          "category": "function",
+          "resourceName": "DurrbarPostConfirmation"
         }
       ]
     },
-    "AMPLIFY_storage_durrbare786c9e9_region": {
+    "AMPLIFY_function_S3Trigger6dfb0ffb_deploymentBucketName": {
       "usedBy": [
         {
-          "category": "storage",
-          "resourceName": "durrbare786c9e9"
+          "category": "function",
+          "resourceName": "S3Trigger6dfb0ffb"
+        }
+      ]
+    },
+    "AMPLIFY_function_S3Trigger6dfb0ffb_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "S3Trigger6dfb0ffb"
         }
       ]
     }
   },
   "storage": {
-    "s3durrbarstorage93560729": {
-      "dependsOn": [],
+    "s3durrbarstoragee4f9647b": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn",
+            "LambdaExecutionRole"
+          ],
+          "category": "function",
+          "resourceName": "S3Trigger6dfb0ffb"
+        }
+      ],
       "providerPlugin": "awscloudformation",
       "service": "S3"
     }

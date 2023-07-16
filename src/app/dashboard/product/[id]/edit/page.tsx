@@ -8,5 +8,5 @@ export const metadata = {
 };
 
 export default function ProductEditPage() {
-  return <ProductEditView />;
+  return <ProductEditView id={''} />;
 }
