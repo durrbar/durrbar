@@ -85,7 +85,7 @@ const updatedAwsConfig = {
   }
 }
 
-Amplify.configure({ ...updatedAwsConfig,  ssr: true });
+Amplify.configure({ ...updatedAwsConfig,  ssr: false });
 
 // ----------------------------------------------------------------------
 
