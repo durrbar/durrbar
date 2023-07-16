@@ -7,6 +7,6 @@ export const metadata = {
   title: 'Dashboard: Product Details',
 };
 
-export default function ProductDetailsPage() {
-  return <ProductDetailsView id={''} />;
+export default function ProductDetailsPage({ params }: { params: { id: string } }) {
+  return <ProductDetailsView id={params.id} />;
 }

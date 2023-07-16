@@ -7,6 +7,6 @@ export const metadata = {
   title: 'Dashboard: Product Edit',
 };
 
-export default function ProductEditPage() {
-  return <ProductEditView id={''} />;
+export default function ProductEditPage({ params }: { params: { id: string } }) {
+  return <ProductEditView id={params.id} />;
 }
