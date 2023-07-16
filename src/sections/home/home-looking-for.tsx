@@ -1,5 +1,6 @@
 import { m } from 'framer-motion';
 // @mui
+import { alpha } from '@mui/material/styles';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
@@ -13,6 +14,8 @@ import { paths } from 'src/routes/paths';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import { MotionViewport, varFade } from 'src/components/animate';
+import { Box } from '@mui/material';
+import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -65,29 +68,35 @@ export default function HomeLookingFor() {
   );
 
   return (
-    <Container
-      component={MotionViewport}
+    <Box
       sx={{
-        py: { xs: 10, md: 15 },
+        bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
       }}
     >
-      <Grid container alignItems="center" justifyContent="space-between" spacing={{ xs: 5, md: 0 }}>
-        <Grid xs={12} md={4}>
-          {renderDescription}
-        </Grid>
-
-        <Grid xs={12} md={7}>
-          <m.div variants={varFade().inUp}>
-            <Image disabledEffect alt="rocket" src="/assets/images/home/zone_landing.webp" />
-          </m.div>
-        </Grid>
-
-        {!mdUp && (
+      <Container
+        component={MotionViewport}
+        sx={{
+          py: { xs: 10, md: 15 },
+        }}
+      >
+        <Grid container alignItems="center" justifyContent="space-between" spacing={{ xs: 5, md: 0 }}>
+          <Grid xs={12} md={4}>
+            {renderDescription}
+          </Grid>
+          
+          <Grid xs={12} md={7}>
+            <m.div variants={varFade().inUp}>
+              <Image disabledEffect alt="rocket" src={`${assetsUrl}/assets/images/home/zone_landing.webp`} />
+            </m.div>
+          </Grid>
+          
+          {!mdUp && (
           <Grid xs={12} sx={{ textAlign: 'center' }}>
             {renderBtn}
           </Grid>
-        )}
-      </Grid>
-    </Container>
+          )}
+        </Grid>
+      </Container>
+    </Box>
   );
 }

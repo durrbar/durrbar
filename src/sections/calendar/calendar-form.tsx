@@ -163,7 +163,7 @@ export default function CalendarForm({ currentEvent, colorOptions, onClose }: Pr
           render={({ field }) => (
             <ColorPicker
               selected={field.value as string}
-              onSelectColor={(color) => field.onChange(color as string)}
+              onSelectColor={field.onChange as (color: string | string[]) => void}
               colors={colorOptions}
             />
           )}

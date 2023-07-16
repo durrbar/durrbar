@@ -18,9 +18,16 @@ export const FIREBASE_API = {
 };
 
 export const AMPLIFY_API = {
-  userPoolId: process.env.NEXT_PUBLIC_AWS_AMPLIFY_USER_POOL_ID,
-  userPoolWebClientId: process.env.NEXT_PUBLIC_AWS_AMPLIFY_USER_POOL_WEB_CLIENT_ID,
-  region: process.env.NEXT_PUBLIC_AWS_AMPLIFY_REGION,
+  Auth_API: {
+    identityPoolId: process.env.NEXT_PUBLIC_AWS_AMPLIFY_IDENTITY_POOL_ID,
+    userPoolId: process.env.NEXT_PUBLIC_AWS_AMPLIFY_USER_POOL_ID,
+    userPoolWebClientId: process.env.NEXT_PUBLIC_AWS_AMPLIFY_USER_POOL_WEB_CLIENT_ID,
+    region: process.env.NEXT_PUBLIC_AWS_AMPLIFY_REGION,
+  },
+  Storage_API: {
+    bucket: process.env.NEXT_PUBLIC_AWS_AMPLIFY_STORAGE_BUCKET,
+    region: process.env.NEXT_PUBLIC_AWS_AMPLIFY_REGION,
+  }
 };
 
 export const AUTH0_API = {
@@ -33,3 +40,6 @@ export const MAPBOX_API = process.env.NEXT_PUBLIC_MAPBOX_API;
 
 // ROOT PATH AFTER LOGIN SUCCESSFUL
 export const PATH_AFTER_LOGIN = paths.dashboard.root; // as '/dashboard'
+
+// PUBLIC ASSETS URL
+export const assetsUrl = process.env.NEXT_PUBLIC_ASSETS_URL;

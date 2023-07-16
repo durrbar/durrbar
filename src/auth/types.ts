@@ -1,7 +1,3 @@
-import { LogoutOptions, RedirectLoginOptions, PopupLoginOptions } from '@auth0/auth0-react';
-
-// ----------------------------------------------------------------------
-
 export type ActionMapType<M extends { [index: string]: any }> = {
   [Key in keyof M]: M[Key] extends undefined
     ? {
@@ -36,13 +32,36 @@ type CanRemove = {
   loginWithGithub?: () => Promise<void>;
   loginWithTwitter?: () => Promise<void>;
   //
-  loginWithPopup?: (options?: PopupLoginOptions) => Promise<void>;
-  loginWithRedirect?: (options?: RedirectLoginOptions) => Promise<void>;
+  confirmRegister?: (email: string, code: string) => Promise<void>;
+  forgotPassword?: (email: string) => Promise<void>;
+  resendCodeRegister?: (email: string) => Promise<void>;
+  newPassword?: (email: string, code: string, password: string) => Promise<void>;
+};
+
+export type NextAuthContextType = CanRemove & {
+  user: AuthUserType;
+  method: string;
+  loading: boolean;
+  authenticated: boolean;
+  unauthenticated: boolean;
+  login?: (email: string, password: string) => Promise<void>;
+  register?: (
+    email: string,
+    password: string,
+    firstName: string,
+    lastName: string
+  ) => Promise<void>;
+  //
+  loginWithFacebook?: () => Promise<void>;
+  loginWithGoogle?: () => Promise<void>;
+  loginWithGithub?: () => Promise<void>;
+  loginWithTwitter?: () => Promise<void>;
   //
   confirmRegister?: (email: string, code: string) => Promise<void>;
   forgotPassword?: (email: string) => Promise<void>;
   resendCodeRegister?: (email: string) => Promise<void>;
   newPassword?: (email: string, code: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
 };
 
 export type JWTContextType = CanRemove & {
@@ -84,6 +103,9 @@ export type AmplifyContextType = CanRemove & {
     firstName: string,
     lastName: string
   ) => Promise<unknown>;
+  //
+  loginWithFacebook?: () => Promise<void>;
+  loginWithGoogle?: () => Promise<void>;
   logout: () => Promise<unknown>;
   confirmRegister: (email: string, code: string) => Promise<void>;
   forgotPassword: (email: string) => Promise<void>;
@@ -92,14 +114,3 @@ export type AmplifyContextType = CanRemove & {
 };
 
 // ----------------------------------------------------------------------
-
-export type Auth0ContextType = CanRemove & {
-  user: AuthUserType;
-  method: string;
-  loading: boolean;
-  authenticated: boolean;
-  unauthenticated: boolean;
-  loginWithPopup: (options?: PopupLoginOptions) => Promise<void>;
-  loginWithRedirect: (options?: RedirectLoginOptions) => Promise<void>;
-  logout: (options?: LogoutOptions) => Promise<void>;
-};

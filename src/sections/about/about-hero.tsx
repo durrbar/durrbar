@@ -6,6 +6,7 @@ import Box, { BoxProps } from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 // components
 import { MotionContainer, varFade } from 'src/components/animate';
+import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -20,7 +21,7 @@ export default function AboutHero() {
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundImage:
-          'url(/assets/background/overlay_1.svg), url(/assets/images/about/hero.jpg)',
+          `url(${assetsUrl}/assets/background/overlay_1.svg), url(${assetsUrl}/assets/images/about/hero.jpg)`,
       }}
     >
       <Container component={MotionContainer}>

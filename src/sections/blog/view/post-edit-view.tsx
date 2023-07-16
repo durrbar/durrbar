@@ -4,6 +4,8 @@
 import Container from '@mui/material/Container';
 // routes
 import { paths } from 'src/routes/paths';
+// utils
+import { useParams } from 'src/routes/hook';
 // api
 import { useGetPost } from 'src/api/blog';
 // components
@@ -14,14 +16,14 @@ import PostNewEditForm from '../post-new-edit-form';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  title: string;
-};
-
-export default function PostEditView({ title }: Props) {
+export default function PostEditView() {
   const settings = useSettingsContext();
 
-  const { post: currentPost } = useGetPost(title);
+  const params = useParams();
+
+  const { title } = params;
+
+  const { post: currentPost } = useGetPost(`${title}`);
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>

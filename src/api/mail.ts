@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 // utils
 import { fetcher, endpoints } from 'src/utils/axios';
 // types
-import { IMail, IMails, IMailLabel } from 'src/types/mail';
+import type { IMail, IMails, IMailLabel } from 'src/types/mail';
 
 // ----------------------------------------------------------------------
 

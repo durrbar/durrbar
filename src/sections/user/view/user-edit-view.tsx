@@ -4,6 +4,7 @@
 import Container from '@mui/material/Container';
 // routes
 import { paths } from 'src/routes/paths';
+import { useParams } from 'src/routes/hook';
 // _mock
 import { _userList } from 'src/_mock';
 // components
@@ -14,12 +15,12 @@ import UserNewEditForm from '../user-new-edit-form';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  id: string;
-};
-
-export default function UserEditView({ id }: Props) {
+export default function UserEditView() {
   const settings = useSettingsContext();
+
+  const params = useParams();
+
+  const { id } = params;
 
   const currentUser = _userList.find((user) => user.id === id);
 

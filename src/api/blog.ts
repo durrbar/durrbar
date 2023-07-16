@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 // utils
 import { fetcher, endpoints } from 'src/utils/axios';
 // types
-import { IPostItem } from 'src/types/blog';
+import type { IPostItem } from 'src/types/blog';
 
 // ----------------------------------------------------------------------
 

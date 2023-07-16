@@ -23,6 +23,8 @@ import { HEADER } from 'src/layouts/config-layout';
 import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 import { MotionContainer, varFade } from 'src/components/animate';
+import { assetsUrl } from 'src/config-global';
+import { Divider } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -52,7 +54,7 @@ const StyledWrapper = styled('div')(({ theme }) => ({
 
 const StyledTextGradient = styled(m.h1)(({ theme }) => ({
   ...textGradient(
-    `300deg, ${theme.palette.primary.main} 0%, ${theme.palette.warning.main} 25%, ${theme.palette.primary.main} 50%, ${theme.palette.warning.main} 75%, ${theme.palette.primary.main} 100%`
+    `300deg, #0061FC 0%, #EC1C24 25%, #0061FC 50%, #EC1C24 75%, #0061FC 100%`
   ),
   padding: 0,
   marginTop: 8,
@@ -185,7 +187,7 @@ export default function HomeHero() {
           }}
         >
           Start a <br />
-          New Project with
+          New Lifestyle with
         </Typography>
       </m.div>
 
@@ -199,18 +201,34 @@ export default function HomeHero() {
             repeat: Infinity,
           }}
         >
-          Minimal
+          Durrbar
         </StyledTextGradient>
       </m.div>
+      <Stack spacing={3} sx={{ textAlign: 'center' }}>
 
-      <m.div variants={varFade().in}>
-        <Typography variant="body2" sx={{ textAlign: 'center' }}>
-          The starting point for your next project is based on MUI.Easy customization Helps you
-          build apps faster and better.
-        </Typography>
-      </m.div>
+        <Stack spacing={2} direction="row" justifyContent="center">
+          {['users', 'bag', 'buy', 'message'].map((image) => (
+            <m.div key={image} variants={varFade().in}>
+              <Box
+                component="img"
+                src={`${assetsUrl}/assets/icons/glass/ic_glass_${image}.png`}
+                sx={{ width: 30, height: 30 }}
+              />
+            </m.div>
+          ))}
+        </Stack>
+        <Divider />
+        <Stack spacing={2} direction="column" justifyContent="center">
+          <m.div variants={varFade().in}>
+            <Typography variant="body2" sx={{ textAlign: 'center' }}>
+              The Company of Solution. To provide you the best experiance in life.<br />
+              The best home delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.
+            </Typography>
+          </m.div>
+        </Stack>
+      </Stack>
 
-      <m.div variants={varFade().in}>
+      {/* <m.div variants={varFade().in}>
         <Stack
           spacing={0.75}
           direction="row"
@@ -226,10 +244,10 @@ export default function HomeHero() {
             (99+ reviews)
           </Typography>
         </Stack>
-      </m.div>
+      </m.div> */}
 
-      <m.div variants={varFade().in}>
-        <Stack spacing={1.5} direction={{ xs: 'column-reverse', sm: 'row' }} sx={{ mb: 5 }}>
+      {/* <m.div variants={varFade().in}>
+        <Stack spacing={1.5} direction={{ xs: 'column-reverse', sm: 'row' }} sx={{ my: 5 }}>
           <Stack alignItems="center" spacing={2}>
             <Button
               component={RouterLink}
@@ -241,18 +259,6 @@ export default function HomeHero() {
             >
               Live Preview
             </Button>
-
-            <Link
-              color="inherit"
-              variant="caption"
-              target="_blank"
-              rel="noopener"
-              href={paths.freeUI}
-              sx={{ textDecoration: 'underline', display: 'inline-flex', alignItems: 'center' }}
-            >
-              <Iconify icon="eva:external-link-fill" width={16} sx={{ mr: 0.5 }} />
-              Get Free Version
-            </Link>
           </Stack>
 
           <Button
@@ -268,27 +274,9 @@ export default function HomeHero() {
             Design Preview
           </Button>
         </Stack>
-      </m.div>
+      </m.div> */}
 
-      <Stack spacing={3} sx={{ textAlign: 'center' }}>
-        <m.div variants={varFade().in}>
-          <Typography variant="overline" sx={{ opacity: 0.4 }}>
-            Available For
-          </Typography>
-        </m.div>
 
-        <Stack spacing={2} direction="row" justifyContent="center">
-          {['figma', 'js', 'ts', 'nextjs', 'vite'].map((platform) => (
-            <m.div key={platform} variants={varFade().in}>
-              <Box
-                component="img"
-                src={`/assets/icons/platforms/ic_${platform}.svg`}
-                sx={{ width: 24, height: 24 }}
-              />
-            </m.div>
-          ))}
-        </Stack>
-      </Stack>
     </Stack>
   );
 
@@ -328,11 +316,7 @@ export default function HomeHero() {
           animate={{ y: ['-100%', '0%'] }}
           transition={transition}
           alt={isLight ? 'light_1' : 'dark_1'}
-          src={
-            isLight
-              ? `/assets/images/home/hero/light_1.webp`
-              : `/assets/images/home/hero/dark_1.webp`
-          }
+          src={assetsUrl+`logo/durrbar-icon.svg`}
           sx={{ position: 'absolute' }}
         />
       </Stack>
@@ -370,6 +354,16 @@ export default function HomeHero() {
     </Stack>
   );
 
+  const renderImage = (
+    <Box
+          component={m.img}
+          // animate={{ y: ['0%', '100%'] }}
+          alt="Logo"
+          src={assetsUrl+`/logo/durrbar-icon.svg`}
+          // sx={{ position: 'relative', my: 'auto' }}
+        />
+  );
+
   const renderPolygons = (
     <>
       <StyledPolygon />
@@ -403,7 +397,7 @@ export default function HomeHero() {
                 {renderDescription}
               </Grid>
 
-              {mdUp && <Grid md={6}>{renderSlides}</Grid>}
+              {mdUp && <Grid md={6}>{renderImage}</Grid>}
             </Grid>
           </Container>
 

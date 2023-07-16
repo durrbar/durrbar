@@ -11,7 +11,7 @@ import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 // hooks
-import { useMockedUser } from 'src/hooks/use-mocked-user';
+import { useAuthContext } from 'src/auth/hooks';
 // utils
 import { fData } from 'src/utils/format-number';
 // assets
@@ -25,13 +25,15 @@ import FormProvider, {
   RHFUploadAvatar,
   RHFAutocomplete,
 } from 'src/components/hook-form';
+import { Storage } from 'aws-amplify';
 
 // ----------------------------------------------------------------------
+
 
 export default function AccountGeneral() {
   const { enqueueSnackbar } = useSnackbar();
 
-  const { user } = useMockedUser();
+  const { user } = useAuthContext();
 
   const UpdateUserSchema = Yup.object().shape({
     displayName: Yup.string().required('Name is required'),
@@ -50,11 +52,11 @@ export default function AccountGeneral() {
 
   const defaultValues = {
     displayName: user?.displayName || '',
-    email: user?.email || '',
+    email: user?.attributes?.email || '',
     photoURL: user?.photoURL || null,
-    phoneNumber: user?.phoneNumber || '',
+    phoneNumber: user?.attributes?.phone_number || '',
     country: user?.country || '',
-    address: user?.address || '',
+    address: user?.attributes?.address || '',
     state: user?.state || '',
     city: user?.city || '',
     zipCode: user?.zipCode || '',
@@ -75,6 +77,23 @@ export default function AccountGeneral() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
+      if (data?.photoURL) {
+        console.log('data.photoURL', data.photoURL)
+        const url = await Storage.put('user/'+data.photoURL.name, data.photoURL, {
+          level: "public",
+          contentType: data.photoURL.type,
+          completeCallback: (event) => {
+              console.log(`Successfully uploaded ${event.key}`);
+          },
+          progressCallback: (progress) => {
+              console.log(`Upload: ${(progress.loaded/progress.total)*100}%`);
+          },
+          errorCallback: (err) => {
+              console.error('Unexpected error while uploading', err);
+          }
+        })
+      console.log('url', url)
+      }
       await new Promise((resolve) => setTimeout(resolve, 500));
       enqueueSnackbar('Update success!');
       console.info('DATA', data);

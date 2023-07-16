@@ -1,0 +1,14 @@
+{
+  "resourceName": "s3durrbarstorage93560729",
+  "bucketName": "durrbar-storage-93560729",
+  "policyUUID": "7bc7da78",
+  "storageAccess": "authAndGuest",
+  "guestAccess": [
+    "READ"
+  ],
+  "authAccess": [
+    "CREATE_AND_UPDATE",
+    "READ",
+    "DELETE"
+  ]
+}

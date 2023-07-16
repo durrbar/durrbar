@@ -1,4 +1,4 @@
-import axios, { AxiosRequestConfig } from 'axios';
+import axios, { type AxiosRequestConfig } from 'axios';
 // config
 import { HOST_API } from 'src/config-global';
 
@@ -34,6 +34,9 @@ export const endpoints = {
     login: '/api/auth/login',
     register: '/api/auth/register',
   },
+  cloudinary: {
+    upload: '/api/cloudinary/upload'
+  },
   mail: {
     list: '/api/mail/list',
     details: '/api/mail/details',
@@ -46,6 +49,7 @@ export const endpoints = {
     search: '/api/post/search',
   },
   product: {
+    create: '/api/product',
     list: '/api/product/list',
     details: '/api/product/details',
     search: '/api/product/search',

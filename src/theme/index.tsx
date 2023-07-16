@@ -3,7 +3,7 @@
 import merge from 'lodash/merge';
 import { useMemo } from 'react';
 // @mui
-import CssBaseline from '@mui/material/CssBaseline';
+import { CssBaseline, darkScrollbar, GlobalStyles } from '@mui/material';
 import { createTheme, ThemeProvider as MuiThemeProvider, ThemeOptions } from '@mui/material/styles';
 // locales
 import { useLocales } from 'src/locales';
@@ -20,8 +20,6 @@ import { presets } from './options/presets';
 import { darkMode } from './options/dark-mode';
 import { contrast } from './options/contrast';
 import RTL, { direction } from './options/right-to-left';
-//
-import { NextAppDirEmotionCacheProvider } from './next-emotion-cache';
 
 // ----------------------------------------------------------------------
 
@@ -80,13 +78,28 @@ export default function ThemeProvider({ children }: Props) {
   );
 
   return (
-    <NextAppDirEmotionCacheProvider options={{ key: 'css' }}>
-      <MuiThemeProvider theme={themeWithLocale}>
-        <RTL themeDirection={settings.themeDirection}>
-          <CssBaseline />
-          {children}
-        </RTL>
-      </MuiThemeProvider>
-    </NextAppDirEmotionCacheProvider>
+    <MuiThemeProvider theme={themeWithLocale}>
+      <RTL themeDirection={settings.themeDirection}>
+        <CssBaseline />
+        <GlobalStyles
+        styles={{
+          ...darkScrollbar(
+            settings.themeMode === "light"
+            ? {
+              track: palette('light').background.paper,
+              thumb: palette('light').primary.main,
+              active: palette('light').primary.dark
+              }
+            : {
+              track: palette('dark').grey[900],
+              thumb: palette('dark').primary.dark,
+              active: palette('dark').primary.main
+            }
+          ),
+          scrollbarWidth: "thin",
+        }} />
+        {children}
+      </RTL>
+    </MuiThemeProvider>
   );
 }

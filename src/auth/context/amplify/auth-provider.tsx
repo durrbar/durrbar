@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useReducer, useCallback, useMemo } from 'react';
-import { Auth } from '@aws-amplify/auth';
+import { Amplify, Auth } from 'aws-amplify';
+import { CognitoHostedUIIdentityProvider } from '@aws-amplify/auth';
 // config
-import { AMPLIFY_API } from 'src/config-global';
+// import { AMPLIFY_API } from 'src/config-global';
+import awsConfig from 'src/aws-exports';
 //
 import { AuthContext } from './auth-context';
 import { ActionMapType, AuthStateType, AuthUserType } from '../../types';
@@ -53,7 +55,46 @@ const reducer = (state: AuthStateType, action: Action) => {
 
 // ----------------------------------------------------------------------
 
-Auth.configure(AMPLIFY_API);
+// const isLocalhost = Boolean(
+//   window.location.hostname === "localhost" ||
+//     // [::1] is the IPv6 localhost address.
+//     window.location.hostname === "[::1]" ||
+//     // 127.0.0.1/8 is considered localhost for IPv4.
+//     window.location.hostname.match(
+//       /^127(?:\.(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3}$/
+//     )
+// );
+
+const hostName = window.location.origin + '/';
+
+const isRedirectSignInExist = Boolean(awsConfig.oauth.redirectSignIn.split(",").includes(hostName));
+
+const isRedirectSignOutExist = Boolean(awsConfig.oauth.redirectSignOut.split(",").includes(hostName));
+
+// Assuming you have two redirect URIs, and the first is for localhost and second is for production
+// const [
+//   localRedirectSignIn,
+//   productionRedirectSignIn,
+// ] = awsConfig.oauth.redirectSignIn.split(",");
+
+// const [
+//   localRedirectSignOut,
+//   productionRedirectSignOut,
+// ] = awsConfig.oauth.redirectSignOut.split(",");
+
+const updatedAwsConfig = {
+  ...awsConfig,
+  oauth: {
+    ...awsConfig.oauth,
+    domain: 'auth.durrbar.com',
+    redirectSignIn: isRedirectSignInExist ? hostName : '',
+    redirectSignOut: isRedirectSignOutExist ? hostName : '',
+  }
+}
+
+Amplify.configure({ ...updatedAwsConfig,  ssr: true });
+
+// ----------------------------------------------------------------------
 
 type Props = {
   children: React.ReactNode;
@@ -74,6 +115,7 @@ export function AuthProvider({ children }: Props) {
               ...currentUser,
               id: currentUser.attributes.sub,
               displayName: `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
+              photoURL: currentUser.attributes.picture,
               role: 'admin',
             },
           },
@@ -112,10 +154,19 @@ export function AuthProvider({ children }: Props) {
           ...currentUser,
           id: currentUser.attributes.sub,
           displayName: `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
+          photoURL: currentUser.attributes.picture,
           role: 'admin',
         },
       },
     });
+  }, []);
+
+  const loginWithFacebook  = useCallback(async () => {
+    await Auth.federatedSignIn({provider: CognitoHostedUIIdentityProvider.Facebook })
+  }, []);
+
+  const loginWithGoogle  = useCallback(async () => {
+    await Auth.federatedSignIn({provider: CognitoHostedUIIdentityProvider.Google })
   }, []);
 
   // REGISTER
@@ -171,7 +222,7 @@ export function AuthProvider({ children }: Props) {
   const memoizedValue = useMemo(
     () => ({
       user: state.user,
-      method: 'amplify',
+      method: 'nextauth',
       loading: status === 'loading',
       authenticated: status === 'authenticated',
       unauthenticated: status === 'unauthenticated',
@@ -181,7 +232,9 @@ export function AuthProvider({ children }: Props) {
       register,
       newPassword,
       forgotPassword,
+      loginWithGoogle,
       confirmRegister,
+      loginWithFacebook,
       resendCodeRegister,
     }),
     [
@@ -193,7 +246,9 @@ export function AuthProvider({ children }: Props) {
       register,
       newPassword,
       forgotPassword,
+      loginWithGoogle,
       confirmRegister,
+      loginWithFacebook,
       resendCodeRegister,
     ]
   );

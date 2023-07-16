@@ -4,6 +4,7 @@
 import Container from '@mui/material/Container';
 // routes
 import { paths } from 'src/routes/paths';
+import { useParams } from 'src/routes/hook';
 // _mock
 import { _invoices } from 'src/_mock';
 // components
@@ -14,12 +15,12 @@ import InvoiceNewEditForm from '../invoice-new-edit-form';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  id: string;
-};
-
-export default function InvoiceEditView({ id }: Props) {
+export default function InvoiceEditView() {
   const settings = useSettingsContext();
+
+  const params = useParams();
+
+  const { id } = params;
 
   const currentInvoice = _invoices.find((invoice) => invoice.id === id);
 

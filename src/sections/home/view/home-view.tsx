@@ -16,7 +16,7 @@ import HomeDarkMode from '../home-dark-mode';
 import HomeLookingFor from '../home-looking-for';
 import HomeForDesigner from '../home-for-designer';
 import HomeColorPresets from '../home-color-presets';
-import HomeAdvertisement from '../home-advertisement';
+// import HomeAdvertisement from '../home-advertisement';
 import HomeCleanInterfaces from '../home-clean-interfaces';
 import HomeHugePackElements from '../home-hugepack-elements';
 
@@ -65,26 +65,25 @@ export default function HomeView() {
         }}
       >
         <HomeMinimal />
-
-        <HomeHugePackElements />
-
-        <Box sx={{ position: 'relative' }}>
-          <StyledPolygon />
-          <HomeForDesigner />
-          <StyledPolygon anchor="bottom" />
-        </Box>
+        
+        <HomeLookingFor />
 
         <HomeDarkMode />
 
+        {/* <HomeHugePackElements /> */}
+
+        {/* <Box sx={{ position: 'relative' }}>
+          <StyledPolygon />
+          <HomeForDesigner />
+          <StyledPolygon anchor="bottom" />
+        </Box> */}
         <HomeColorPresets />
 
-        <HomeCleanInterfaces />
+        {/* <HomeCleanInterfaces /> */}
 
         <HomePricing />
 
-        <HomeLookingFor />
-
-        <HomeAdvertisement />
+        {/* <HomeAdvertisement /> */}
       </Box>
     </MainLayout>
   );

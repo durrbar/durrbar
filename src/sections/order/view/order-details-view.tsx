@@ -10,6 +10,7 @@ import { paths } from 'src/routes/paths';
 // _mock
 import { _orders, ORDER_STATUS_OPTIONS } from 'src/_mock';
 // components
+import { useParams } from 'src/routes/hook';
 import { useSettingsContext } from 'src/components/settings';
 //
 import OrderDetailsInfo from '../order-details-info';
@@ -19,12 +20,12 @@ import OrderDetailsHistory from '../order-details-history';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  id: string;
-};
-
-export default function OrderDetailsView({ id }: Props) {
+export default function OrderDetailsView() {
   const settings = useSettingsContext();
+
+  const params = useParams();
+
+  const { id } = params;
 
   const currentOrder = _orders.filter((order) => order.id === id)[0];
 

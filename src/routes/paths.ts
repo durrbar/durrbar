@@ -53,11 +53,11 @@ export const paths = {
   // AUTH
   auth: {
     amplify: {
-      login: `${ROOTS.AUTH}/amplify/login`,
-      verify: `${ROOTS.AUTH}/amplify/verify`,
-      register: `${ROOTS.AUTH}/amplify/register`,
-      newPassword: `${ROOTS.AUTH}/amplify/new-password`,
-      forgotPassword: `${ROOTS.AUTH}/amplify/forgot-password`,
+      login: `${ROOTS.AUTH}/login`,
+      verify: `${ROOTS.AUTH}/verify`,
+      register: `${ROOTS.AUTH}/register`,
+      newPassword: `${ROOTS.AUTH}/new-password`,
+      forgotPassword: `${ROOTS.AUTH}/forgot-password`,
     },
     jwt: {
       login: `${ROOTS.AUTH}/jwt/login`,
@@ -72,6 +72,11 @@ export const paths = {
     auth0: {
       login: `${ROOTS.AUTH}/auth0/login`,
     },
+    login: `${ROOTS.AUTH}/login`,
+    verify: `${ROOTS.AUTH}/verify`,
+    register: `${ROOTS.AUTH}/register`,
+    newPassword: `${ROOTS.AUTH}/new-password`,
+    forgotPassword: `${ROOTS.AUTH}/forgot-password`,
   },
   authDemo: {
     classic: {
@@ -88,6 +93,25 @@ export const paths = {
       newPassword: `${ROOTS.AUTH_DEMO}/modern/new-password`,
       verify: `${ROOTS.AUTH_DEMO}/modern/verify`,
     },
+  },
+  // E-COMMERCE
+  eCommerce: {
+    root: `/e-commerce`,
+    products: `/e-commerce/products`,
+    details: (id: string) => `/e-commerce/${id}`,
+    cart: `/e-commerce/cart`,
+    checkout: `/e-commerce/checkout`,
+    orderCompleted: `/e-commerce/order-completed`,
+    wishlist: `/e-commerce/wishlist`,
+    compare: `/e-commerce/compare/`
+  },
+  // ACCOUNT
+  account: {
+    root: `/account`,
+    wishlist: `/account/wishlist`,
+    vouchers: `/account/vouchers`,
+    orders: `/account/orders`,
+    payment: `/account/payment`,
   },
   // DASHBOARD
   dashboard: {

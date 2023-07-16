@@ -1,9 +1,10 @@
 import useSWR from 'swr';
 import { useMemo } from 'react';
 // utils
-import { fetcher, endpoints } from 'src/utils/axios';
+import axiosInstance, { fetcher, endpoints } from 'src/utils/axios';
 // types
-import { IProductItem } from 'src/types/product';
+import type { IProductItem } from 'src/types/product';
+import axios from 'axios';
 
 // ----------------------------------------------------------------------
 
@@ -67,4 +68,16 @@ export function useSearchProducts(query: string) {
   );
 
   return memoizedValue;
+}
+
+// ----------------------------------------------------------------------
+
+export function useCreateProduct(postData: IProductItem) {
+  const URL = endpoints.product.create; 
+  const returnData = axios.post(URL, postData, {
+    headers: {
+    "Content-type": "application/json",
+  }});
+
+  return returnData;
 }

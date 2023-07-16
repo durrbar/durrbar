@@ -14,6 +14,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
 // routes
 import { paths } from 'src/routes/paths';
+import { useParams } from 'src/routes/hook';
 import { RouterLink } from 'src/routes/components';
 // utils
 import { fShortenNumber } from 'src/utils/format-number';
@@ -34,14 +35,14 @@ import PostDetailsToolbar from '../post-details-toolbar';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  title: string;
-};
+export default function PostDetailsView() {
+  const params = useParams();
 
-export default function PostDetailsView({ title }: Props) {
+  const { title } = params;
+
   const [publish, setPublish] = useState('');
 
-  const { post, postLoading, postError } = useGetPost(title);
+  const { post, postLoading, postError } = useGetPost(`${title}`);
 
   const handleChangePublish = useCallback((newValue: string) => {
     setPublish(newValue);

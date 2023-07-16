@@ -1,3 +1,4 @@
+/* eslint-disable react/display-name */
 import { forwardRef, useCallback } from 'react';
 // @mui
 import { alpha } from '@mui/material/styles';

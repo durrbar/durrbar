@@ -1,15 +1,27 @@
 {
-  "dev": {
+  "staging": {
     "awscloudformation": {
-      "AuthRoleName": "amplify-durrbar-dev-132351-authRole",
-      "UnauthRoleArn": "arn:aws:iam::002041528093:role/amplify-durrbar-dev-132351-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::002041528093:role/amplify-durrbar-dev-132351-authRole",
+      "AuthRoleName": "amplify-durrbar-staging-31625-authRole",
+      "UnauthRoleArn": "arn:aws:iam::002041528093:role/amplify-durrbar-staging-31625-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::002041528093:role/amplify-durrbar-staging-31625-authRole",
       "Region": "ap-southeast-1",
-      "DeploymentBucketName": "amplify-durrbar-dev-132351-deployment",
-      "UnauthRoleName": "amplify-durrbar-dev-132351-unauthRole",
-      "StackName": "amplify-durrbar-dev-132351",
-      "StackId": "arn:aws:cloudformation:ap-southeast-1:002041528093:stack/amplify-durrbar-dev-132351/c35041f0-14bf-11ee-8ad1-06a74e85bcc4",
-      "AmplifyAppId": "d3eq8x98iwyxjt"
+      "DeploymentBucketName": "amplify-durrbar-staging-31625-deployment",
+      "UnauthRoleName": "amplify-durrbar-staging-31625-unauthRole",
+      "StackName": "amplify-durrbar-staging-31625",
+      "StackId": "arn:aws:cloudformation:ap-southeast-1:002041528093:stack/amplify-durrbar-staging-31625/25bcc770-2387-11ee-b05a-0288e98b54b2",
+      "AmplifyAppId": "d2mhca1vuygjdp"
+    },
+    "categories": {
+      "auth": {
+        "Durrbar": {}
+      },
+      "storage": {
+        "durrbare786c9e9": {
+          "bucketName": "durrbar-storage-e4f9647b132351-dev",
+          "region": "ap-southeast-1"
+        },
+        "s3durrbarstorage93560729": {}
+      }
     }
   }
 }

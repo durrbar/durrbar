@@ -19,6 +19,8 @@ import { PasswordIcon } from 'src/assets/icons';
 // components
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { Alert } from '@mui/material';
+import { useState } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -26,6 +28,8 @@ export default function AmplifyForgotPasswordView() {
   const { forgotPassword } = useAuthContext();
 
   const router = useRouter();
+
+  const [errorMsg, setErrorMsg] = useState('');
 
   const ForgotPasswordSchema = Yup.object().shape({
     email: Yup.string().required('Email is required').email('Email must be a valid email address'),
@@ -55,11 +59,13 @@ export default function AmplifyForgotPasswordView() {
       router.push(href);
     } catch (error) {
       console.error(error);
+      setErrorMsg(typeof error === 'string' ? error : error.message);
     }
   });
 
   const renderForm = (
     <Stack spacing={3} alignItems="center">
+      {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
       <RHFTextField name="email" label="Email address" />
 
       <LoadingButton

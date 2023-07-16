@@ -3,7 +3,7 @@ import useSWR, { mutate } from 'swr';
 // utils
 import { fetcher, endpoints } from 'src/utils/axios';
 // types
-import { ICalendarEvent } from 'src/types/calendar';
+import type { ICalendarEvent } from 'src/types/calendar';
 
 // ----------------------------------------------------------------------
 

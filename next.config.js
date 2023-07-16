@@ -1,3 +1,5 @@
+const webpack = require("webpack");
+
 module.exports = {
   trailingSlash: true,
   modularizeImports: {
@@ -8,11 +10,24 @@ module.exports = {
       transform: '@mui/lab/{{member}}',
     },
   },
-  webpack(config) {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**.durrbar.com',
+      },
+    ],
+  },
+  webpack(config, { isServer, nextRuntime }) {
     config.module.rules.push({
       test: /\.svg$/,
       use: ['@svgr/webpack'],
     });
+    // Avoid AWS SDK Node.js require issue
+    if (isServer && nextRuntime === "nodejs")
+    config.plugins.push(
+      new webpack.IgnorePlugin({ resourceRegExp: /^aws-crt$/ })
+    );
     return config;
   },
 };

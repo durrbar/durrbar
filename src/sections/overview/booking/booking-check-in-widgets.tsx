@@ -82,7 +82,7 @@ export default function BookingCheckInWidgets({ chart, ...other }: Props) {
     ...options,
   });
 
-  const chartOptionsCheckout = {
+  const chartOptionsCheckOut = {
     ...chartOptionsCheckIn,
     fill: {
       type: 'gradient',
@@ -119,7 +119,7 @@ export default function BookingCheckInWidgets({ chart, ...other }: Props) {
             <Chart
               type="radialBar"
               series={[item.percent]}
-              options={index === 1 ? chartOptionsCheckout : chartOptionsCheckIn}
+              options={index === 1 ? chartOptionsCheckOut : chartOptionsCheckIn}
               {...CHART_SIZE}
             />
 

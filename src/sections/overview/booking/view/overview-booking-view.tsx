@@ -10,7 +10,7 @@ import { _bookings, _bookingNew, _bookingsOverview, _bookingReview } from 'src/_
 import {
   BookingIllustration,
   CheckInIllustration,
-  CheckoutIllustration,
+  CheckOutIllustration,
 } from 'src/assets/illustrations';
 // components
 import { useSettingsContext } from 'src/components/settings';
@@ -50,7 +50,7 @@ export default function OverviewBookingView() {
         </Grid>
 
         <Grid xs={12} md={4}>
-          <BookingWidgetSummary title="Canceled" total={124000} icon={<CheckoutIllustration />} />
+          <BookingWidgetSummary title="Canceled" total={124000} icon={<CheckOutIllustration />} />
         </Grid>
 
         <Grid container xs={12}>

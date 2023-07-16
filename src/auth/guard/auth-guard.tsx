@@ -8,6 +8,7 @@ import { useAuthContext } from '../hooks';
 // ----------------------------------------------------------------------
 
 const loginPaths: Record<string, string> = {
+  nextauth: paths.auth.login,
   jwt: paths.auth.jwt.login,
   auth0: paths.auth.auth0.login,
   amplify: paths.auth.amplify.login,

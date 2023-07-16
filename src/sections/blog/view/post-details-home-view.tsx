@@ -13,6 +13,7 @@ import AvatarGroup from '@mui/material/AvatarGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 // routes
 import { paths } from 'src/routes/paths';
+import { useParams } from 'src/routes/hook';
 import { RouterLink } from 'src/routes/components';
 // utils
 import { fShortenNumber } from 'src/utils/format-number';
@@ -23,7 +24,6 @@ import Iconify from 'src/components/iconify';
 import Markdown from 'src/components/markdown';
 import EmptyContent from 'src/components/empty-content';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-//
 import PostList from '../post-list';
 import PostCommentList from '../post-comment-list';
 import PostCommentForm from '../post-comment-form';
@@ -32,14 +32,14 @@ import { PostDetailsSkeleton } from '../post-skeleton';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  title: string;
-};
+export default function PostDetailsHomeView() {
+  const params = useParams();
 
-export default function PostDetailsHomeView({ title }: Props) {
-  const { post, postError, postLoading } = useGetPost(title);
+  const { title } = params;
 
-  const { latestPosts, latestPostsLoading } = useGetLatestPosts(title);
+  const { post, postError, postLoading } = useGetPost(`${title}`);
+
+  const { latestPosts, latestPostsLoading } = useGetLatestPosts(`${title}`);
 
   const renderSkeleton = <PostDetailsSkeleton />;
 

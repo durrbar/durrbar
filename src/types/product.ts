@@ -1,3 +1,5 @@
+import type { IAddressItem } from './address';
+
 // ----------------------------------------------------------------------
 
 export type IProductFilterValue = string | string[] | number | number[];
@@ -78,4 +80,46 @@ export type IProductTableFilters = {
   name: string;
   stock: string[];
   publish: string[];
+};
+
+// ----------------------------------------------------------------------
+
+export type ICheckoutCartItem = {
+  id: string;
+  name: string;
+  coverUrl: string;
+  available: number;
+  price: number;
+  colors: string[];
+  size: string;
+  quantity: number;
+  subTotal: number;
+};
+
+export type ICheckoutDeliveryOption = {
+  value: number;
+  label: string;
+  description: string;
+};
+
+export type ICheckoutPaymentOption = {
+  value: string;
+  label: string;
+  description: string;
+};
+
+export type ICheckoutCardOption = {
+  value: string;
+  label: string;
+};
+
+export type ICheckout = {
+  total: number;
+  subTotal: number;
+  discount: number;
+  shipping: number;
+  activeStep: number;
+  totalItems: number;
+  cart: ICheckoutCartItem[];
+  billing: IAddressItem | null;
 };
