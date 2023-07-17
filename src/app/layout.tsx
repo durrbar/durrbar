@@ -38,10 +38,12 @@ import { SettingsProvider, SettingsDrawer } from 'src/components/settings';
 // sections
 import { CheckoutProvider } from 'src/sections/checkout/context';
 // auth
-// import { AuthProvider, AuthConsumer } from 'src/auth/context/nextauth';
-// import { AuthProvider, AuthConsumer } from 'src/auth/context/auth0';
 import { AuthProvider, AuthConsumer } from 'src/auth/context/amplify';
-// import { AuthProvider, AuthConsumer } from 'src/auth/context/firebase'
+import Amplify from 'src/utils/amplify'
+
+// ----------------------------------------------------------------------
+
+Amplify;
 
 // ----------------------------------------------------------------------
 
