@@ -9,6 +9,7 @@ import { localStorageGetItem } from 'src/utils/storage-available';
 //
 import { SettingsValueProps } from '../types';
 import { SettingsContext } from './settings-context';
+import { useMediaQuery } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -24,12 +25,26 @@ export function SettingsProvider({ children, defaultSettings }: SettingsProvider
 
   const isArabic = localStorageGetItem('i18nextLng') === 'ar';
 
+  const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
+
+  const prefersLightMode = useMediaQuery('(prefers-color-scheme: light)');
+
   useEffect(() => {
     if (isArabic) {
       onChangeDirectionByLang('ar');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isArabic]);
+
+  useEffect(() => {
+    if (settings.themeModeType === 'system') {
+      const mode = prefersDarkMode ? 'dark' : 'light';
+      onChangeMode(mode);
+    } else {
+      onChangeMode(settings.themeModeType)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settings.themeModeType, prefersDarkMode, prefersLightMode]);
 
   const onUpdate = useCallback(
     (name: string, value: string | boolean) => {
@@ -48,6 +63,14 @@ export function SettingsProvider({ children, defaultSettings }: SettingsProvider
     },
     [onUpdate]
   );
+
+    // Direction by lang
+    const onChangeMode = useCallback(
+      (mode: string) => {
+        onUpdate('themeMode', mode);
+      },
+      [onUpdate]
+    );
 
   // Reset
   const onReset = useCallback(() => {

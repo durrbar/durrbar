@@ -10,7 +10,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import { IJobItem } from 'src/types/job';
 // components
 import Iconify from 'src/components/iconify';
-import { useRouter } from 'src/routes/hook';
+import { useRouter } from 'src/routes/hooks';
 import SearchNotFound from 'src/components/search-not-found';
 
 // ----------------------------------------------------------------------

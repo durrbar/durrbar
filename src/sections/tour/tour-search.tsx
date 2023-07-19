@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 // routes
-import { useRouter } from 'src/routes/hook';
+import { useRouter } from 'src/routes/hooks';
 // types
 import { ITourItem } from 'src/types/tour';
 // components

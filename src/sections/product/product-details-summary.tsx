@@ -12,7 +12,7 @@ import Typography from '@mui/material/Typography';
 import { formHelperTextClasses } from '@mui/material/FormHelperText';
 // routes
 import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hook';
+import { useRouter } from 'src/routes/hooks';
 // utils
 import { fShortenNumber, fCurrency } from 'src/utils/format-number';
 // components

@@ -7,7 +7,7 @@ import { paths } from 'src/routes/paths';
 // types
 import { ITourItem } from 'src/types/tour';
 // components
-import { useRouter } from 'src/routes/hook';
+import { useRouter } from 'src/routes/hooks';
 //
 import TourItem from './tour-item';
 

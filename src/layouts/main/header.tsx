@@ -60,7 +60,7 @@ export default function Header() {
       >
         <Container sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
           
-          <Logo />
+        <Logo />
 
           <Box sx={{ flexGrow: 1 }} />
 

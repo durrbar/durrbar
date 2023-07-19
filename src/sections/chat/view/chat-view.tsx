@@ -8,7 +8,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 // routes
 import { paths } from 'src/routes/paths';
-import { useRouter, useSearchParams } from 'src/routes/hook';
+import { useRouter, useSearchParams } from 'src/routes/hooks';
 // hooks
 import { useMockedUser } from 'src/hooks/use-mocked-user';
 // api

@@ -1,7 +1,7 @@
 import { useEffect, useCallback, useState } from 'react';
 // routes
 import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hook';
+import { useRouter } from 'src/routes/hooks';
 //
 import { useAuthContext } from '../hooks';
 

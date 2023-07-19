@@ -4,7 +4,7 @@
 import Container from '@mui/material/Container';
 // routes
 import { paths } from 'src/routes/paths';
-import { useParams } from 'src/routes/hook';
+import { useParams } from 'src/routes/hooks';
 // _mock
 import { _invoices } from 'src/_mock';
 // components

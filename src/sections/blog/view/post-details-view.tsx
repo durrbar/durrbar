@@ -14,7 +14,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
 // routes
 import { paths } from 'src/routes/paths';
-import { useParams } from 'src/routes/hook';
+import { useParams } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 // utils
 import { fShortenNumber } from 'src/utils/format-number';

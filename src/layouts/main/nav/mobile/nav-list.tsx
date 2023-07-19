@@ -7,7 +7,7 @@ import { listItemButtonClasses } from '@mui/material/ListItemButton';
 import { useBoolean } from 'src/hooks/use-boolean';
 // components
 import { NavSectionVertical } from 'src/components/nav-section';
-import { usePathname } from 'src/routes/hook';
+import { usePathname } from 'src/routes/hooks';
 //
 import { NavItemProps } from '../types';
 import NavItem from './nav-item';

@@ -8,25 +8,25 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 // components
 import { MotionViewport, varFade } from 'src/components/animate';
+import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
 const CARDS = [
   {
-    icon: ' /assets/icons/home/ic_make_brand.svg',
-    title: 'Branding',
-    description: 'Consistent design makes it easy to brand your own.',
+    icon: `${assetsUrl}/assets/icons/faqs/ic_account.svg`,
+    title: 'Account',
+    description: `Create a personal account to get Durrbar's services by using web or mobile app.`,
   },
   {
-    icon: ' /assets/icons/home/ic_design.svg',
-    title: 'UI & UX Design',
-    description:
-      'The kit is built on the principles of the atomic design system. It helps you to create projects fastest and easily customized packages for your projects.',
+    icon: `${assetsUrl}/assets/icons/faqs/ic_assurances.svg`,
+    title: 'Order',
+    description: `Select your needs from Durrbar's services and make order by using your personal account.`,
   },
   {
-    icon: ' /assets/icons/home/ic_development.svg',
-    title: 'Development',
-    description: 'Easy to customize and extend, saving you time and money.',
+    icon: `${assetsUrl}/assets/icons/faqs/ic_delivery.svg`,
+    title: 'Delivery',
+    description: `Durrbar's representative will be at your door as soon as possible to provide services you order.`,
   },
 ];
 
@@ -49,13 +49,13 @@ export default function HomeMinimal() {
       >
         <m.div variants={varFade().inUp}>
           <Typography component="div" variant="overline" sx={{ color: 'text.disabled' }}>
-            Minimal UI
+            Durrbar
           </Typography>
         </m.div>
 
         <m.div variants={varFade().inDown}>
           <Typography variant="h2">
-            What Minimal <br /> helps you?
+            How Durrbar <br /> helps you?
           </Typography>
         </m.div>
       </Stack>
@@ -92,7 +92,7 @@ export default function HomeMinimal() {
                 component="img"
                 src={card.icon}
                 alt={card.title}
-                sx={{ mx: 'auto', width: 48, height: 48 }}
+                sx={{ mx: 'auto', width: 100, height: 100 }}
               />
 
               <Typography variant="h5" sx={{ mt: 8, mb: 2 }}>

@@ -91,6 +91,7 @@ export default function RootLayout({ children }: Props) {
             <LocalizationProvider>
               <SettingsProvider
                 defaultSettings={{
+                  themeModeType: 'system', // 'system' | 'light' | 'dark'
                   themeMode: 'light', // 'light' | 'dark'
                   themeDirection: 'ltr', //  'rtl' | 'ltr'
                   themeContrast: 'default', // 'default' | 'bold'

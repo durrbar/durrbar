@@ -7,7 +7,7 @@ import { paths } from 'src/routes/paths';
 // _mock
 import { _tours } from 'src/_mock';
 // components
-import { useParams } from 'src/routes/hook';
+import { useParams } from 'src/routes/hooks';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 //

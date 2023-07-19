@@ -8,8 +8,8 @@ import Portal from '@mui/material/Portal';
 // hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 // routes
-import { usePathname } from 'src/routes/hook';
-import { useActiveLink } from 'src/routes/hook/use-active-link';
+import { usePathname } from 'src/routes/hooks';
+import { useActiveLink } from 'src/routes/hooks/use-active-link';
 //
 import { NavItemProps } from '../types';
 import { NavItem, NavItemDashboard } from './nav-item';

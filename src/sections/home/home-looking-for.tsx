@@ -29,10 +29,10 @@ export default function HomeLookingFor() {
       variant="outlined"
       target="_blank"
       rel="noopener"
-      href={paths.zoneUI}
+      href={paths.about}
       endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
     >
-      Visit Zone Landing Page
+      More about Durrbar
     </Button>
   );
 
@@ -47,7 +47,7 @@ export default function HomeLookingFor() {
     >
       <m.div variants={varFade().inDown}>
         <Typography variant="overline" component="div" sx={{ color: 'text.disabled' }}>
-          Looking For a
+          Looking For
         </Typography>
       </m.div>
 
@@ -59,7 +59,7 @@ export default function HomeLookingFor() {
             mb: { md: 5 },
           }}
         >
-          Landing Page Template?
+          Home Delivery Services?
         </Typography>
       </m.div>
 
@@ -79,14 +79,14 @@ export default function HomeLookingFor() {
           py: { xs: 10, md: 15 },
         }}
       >
-        <Grid container alignItems="center" justifyContent="space-between" spacing={{ xs: 5, md: 0 }}>
+        <Grid container alignItems="center" justifyContent="space-between" spacing={{ xs: 5, md: 1 }}>
           <Grid xs={12} md={4}>
             {renderDescription}
           </Grid>
           
-          <Grid xs={12} md={7}>
+          <Grid xs={12} md={6} sx={{ mx: 'auto' }}>
             <m.div variants={varFade().inUp}>
-              <Image disabledEffect alt="rocket" src={`${assetsUrl}/assets/images/home/zone_landing.webp`} />
+              <Image disabledEffect alt="rocket" src={`${assetsUrl}/assets/images/home/man-computer-low.png`} />
             </m.div>
           </Grid>
           

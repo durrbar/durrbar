@@ -14,7 +14,7 @@ export default function AboutHero() {
   return (
     <Box
       sx={{
-        height: { md: 560 },
+        height: { md: 560, lg: '90vh' },
         py: { xs: 10, md: 0 },
         overflow: 'hidden',
         position: 'relative',

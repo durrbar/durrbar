@@ -10,7 +10,7 @@ import { paths } from 'src/routes/paths';
 // _mock
 import { _orders, ORDER_STATUS_OPTIONS } from 'src/_mock';
 // components
-import { useParams } from 'src/routes/hook';
+import { useParams } from 'src/routes/hooks';
 import { useSettingsContext } from 'src/components/settings';
 //
 import OrderDetailsInfo from '../order-details-info';

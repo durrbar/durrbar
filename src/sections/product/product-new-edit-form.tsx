@@ -29,7 +29,7 @@ import {
 } from 'src/_mock';
 // components
 import { useSnackbar } from 'src/components/snackbar';
-import { useRouter } from 'src/routes/hook';
+import { useRouter } from 'src/routes/hooks';
 import FormProvider, {
   RHFSelect,
   RHFEditor,

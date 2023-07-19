@@ -108,6 +108,7 @@ export const paths = {
   // ACCOUNT
   account: {
     root: `/account`,
+    personal : `/account/personal`,
     wishlist: `/account/wishlist`,
     vouchers: `/account/vouchers`,
     orders: `/account/orders`,

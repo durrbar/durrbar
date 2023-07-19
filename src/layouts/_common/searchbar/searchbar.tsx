@@ -20,7 +20,7 @@ import { useEventListener } from 'src/hooks/use-event-listener';
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
-import { useRouter } from 'src/routes/hook';
+import { useRouter } from 'src/routes/hooks';
 import SearchNotFound from 'src/components/search-not-found';
 //
 import ResultItem from './result-item';

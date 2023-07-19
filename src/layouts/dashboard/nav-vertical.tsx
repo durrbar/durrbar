@@ -12,7 +12,7 @@ import { useAuthContext } from 'src/auth/hooks';
 // components
 import Logo from 'src/components/logo';
 import Scrollbar from 'src/components/scrollbar';
-import { usePathname } from 'src/routes/hook';
+import { usePathname } from 'src/routes/hooks';
 import { NavSectionVertical } from 'src/components/nav-section';
 //
 import { NAV } from '../config-layout';

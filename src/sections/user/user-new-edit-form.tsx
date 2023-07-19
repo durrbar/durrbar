@@ -16,7 +16,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import { fData } from 'src/utils/format-number';
 // routes
 import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hook';
+import { useRouter } from 'src/routes/hooks';
 // types
 import { IUserItem } from 'src/types/user';
 // assets

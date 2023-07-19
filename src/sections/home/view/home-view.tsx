@@ -11,14 +11,10 @@ import ScrollProgress from 'src/components/scroll-progress';
 //
 import HomeHero from '../home-hero';
 import HomeMinimal from '../home-minimal';
-import HomePricing from '../home-pricing';
-import HomeDarkMode from '../home-dark-mode';
 import HomeLookingFor from '../home-looking-for';
-import HomeForDesigner from '../home-for-designer';
-import HomeColorPresets from '../home-color-presets';
-// import HomeAdvertisement from '../home-advertisement';
-import HomeCleanInterfaces from '../home-clean-interfaces';
-import HomeHugePackElements from '../home-hugepack-elements';
+import HomeVideo from '../home-video';
+import HomeSubscribe from '../home-subscribe';
+import AboutTestimonials from 'src/sections/about/about-testimonials';
 
 // ----------------------------------------------------------------------
 
@@ -68,22 +64,11 @@ export default function HomeView() {
         
         <HomeLookingFor />
 
-        <HomeDarkMode />
+        <HomeVideo />
 
-        {/* <HomeHugePackElements /> */}
+        <AboutTestimonials />
 
-        {/* <Box sx={{ position: 'relative' }}>
-          <StyledPolygon />
-          <HomeForDesigner />
-          <StyledPolygon anchor="bottom" />
-        </Box> */}
-        <HomeColorPresets />
-
-        {/* <HomeCleanInterfaces /> */}
-
-        <HomePricing />
-
-        {/* <HomeAdvertisement /> */}
+        <HomeSubscribe />
       </Box>
     </MainLayout>
   );

@@ -15,7 +15,7 @@ import { MotionContainer, varBounce } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
-export default function Page500() {
+export default function View500() {
   return (
     <CompactLayout>
       <MotionContainer>

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useCallback } from 'react';
 import { useLocalStorage } from 'src/hooks/use-local-storage';
 // routes
 import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hook';
+import { useRouter } from 'src/routes/hooks';
 // _mock
 import { PRODUCT_CHECKOUT_STEPS } from 'src/_mock/_product';
 // types

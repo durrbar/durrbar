@@ -3,6 +3,7 @@
 export type SettingsValueProps = {
   themeStretch: boolean;
   themeMode: 'light' | 'dark';
+  themeModeType: 'system' | SettingsValueProps["themeMode"];
   themeDirection: 'rtl' | 'ltr';
   themeContrast: 'default' | 'bold';
   themeLayout: 'vertical' | 'horizontal' | 'mini';

@@ -5,7 +5,7 @@ import Container from '@mui/material/Container';
 // routes
 import { paths } from 'src/routes/paths';
 // utils
-import { useParams } from 'src/routes/hook';
+import { useParams } from 'src/routes/hooks';
 // api
 import { useGetPost } from 'src/api/blog';
 // components

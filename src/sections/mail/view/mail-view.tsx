@@ -10,7 +10,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 // routes
 import { paths } from 'src/routes/paths';
-import { useRouter, useSearchParams } from 'src/routes/hook';
+import { useRouter, useSearchParams } from 'src/routes/hooks';
 // api
 import { useGetLabels, useGetMails, useGetMail } from 'src/api/mail';
 // components

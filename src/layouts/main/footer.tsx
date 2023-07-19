@@ -12,17 +12,18 @@ import Typography from '@mui/material/Typography';
 import { paths } from 'src/routes/paths';
 // import { usePathname } from 'src/routes/hook';
 import { RouterLink } from 'src/routes/components';
-// _mock
-import { _socials } from 'src/_mock';
 // components
 import Logo from 'src/components/logo';
 import Iconify from 'src/components/iconify';
+import { Button, ButtonGroup } from '@mui/material';
+import ModeBaseOptions from './mode-change';
+import { useSettingsContext } from 'src/components/settings';
 
 // ----------------------------------------------------------------------
 
 const LINKS = [
   {
-    headline: 'Minimal',
+    headline: 'Durrbar',
     children: [
       { name: 'About us', href: paths.about },
       { name: 'Contact us', href: paths.contact },
@@ -38,13 +39,47 @@ const LINKS = [
   },
   {
     headline: 'Contact',
-    children: [{ name: 'support@minimals.cc', href: '#' }],
+    children: [{ name: 'contact@durrbar.com', href: 'mailto:contact@durrbar.com' }],
+  },
+];
+
+export const _socials = [
+  {
+    value: 'facebook',
+    name: 'FaceBook',
+    icon: 'eva:facebook-fill',
+    color: '#1877F2',
+    path: 'https://www.facebook.com/Durrbar',
+  },
+  {
+    value: 'instagram',
+    name: 'Instagram',
+    icon: 'ant-design:instagram-filled',
+    color: '#E02D69',
+    path: 'https://www.instagram.com/officialdurrbar',
+  },
+  {
+    value: 'linkedin',
+    name: 'Linkedin',
+    icon: 'eva:linkedin-fill',
+    color: '#007EBB',
+    path: 'https://www.linkedin.com/company/officialdurrbar',
+  },
+  {
+    value: 'twitter',
+    name: 'Twitter',
+    icon: 'eva:twitter-fill',
+    color: '#00AAEC',
+    path: 'https://www.twitter.com/OfficialDurrbar',
   },
 ];
 
 // ----------------------------------------------------------------------
 
 export default function Footer() {
+
+  const settings = useSettingsContext();
+
   // const pathname = usePathname();
 
   // const isHome = pathname === '/';
@@ -105,8 +140,9 @@ export default function Footer() {
                 mx: { xs: 'auto', md: 'unset' },
               }}
             >
-              The starting point for your next project with Minimal UI Kit, built on the newest
-              version of Material-UI ©, ready to be customized to your style.
+              The Company of Solution. To provide you the best experiance in life.<br />
+              The best home delivery service in town. We provide delivery service for Clothes,
+               Grocery, Cosmetics, Foods, Pastry Cake etc.
             </Typography>
 
             <Stack
@@ -125,6 +161,7 @@ export default function Footer() {
                       bgcolor: alpha(social.color, 0.08),
                     },
                   }}
+                  href={social.path}
                 >
                   <Iconify color={social.color} icon={social.icon} />
                 </IconButton>
@@ -162,9 +199,30 @@ export default function Footer() {
           </Grid>
         </Grid>
 
-        <Typography variant="body2" sx={{ mt: 10 }}>
-          © 2021. All rights reserved
-        </Typography>
+        <Grid
+          container
+          justifyContent={{
+            xs: 'center',
+            md: 'space-between',
+          }}
+        >
+          <Grid xs={8} md={3}>
+            <Typography variant="body2" sx={{ mt: { xs: 5, lg: 10 } }}>
+              © 2020 - {new Date().getFullYear()} All rights reserved
+            </Typography>
+          </Grid>
+
+          <Grid xs={12} md={1}>
+            <ButtonGroup variant="outlined" color="warning" sx={{ mt: { xs: 5, lg: 10 } }}>
+              <ModeBaseOptions
+                value={settings.themeModeType}
+                onChange={(newValue: string) => settings.onUpdate('themeModeType', newValue)}
+                options={['light', 'system', 'dark']}
+                icons={['line-md:sun-rising-filled-loop', 'iconoir:pc-check', 'line-md:moon-loop']}
+              />
+            </ButtonGroup>
+          </Grid>
+        </Grid>
       </Container>
     </Box>
   );
