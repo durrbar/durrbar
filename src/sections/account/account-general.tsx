@@ -26,6 +26,8 @@ import FormProvider, {
   RHFAutocomplete,
 } from 'src/components/hook-form';
 import { Storage } from 'aws-amplify';
+import React from 'react';
+import { LinearProgress } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -34,6 +36,8 @@ export default function AccountGeneral() {
   const { enqueueSnackbar } = useSnackbar();
 
   const { user } = useAuthContext();
+
+  const [progress, setProgress] = React.useState(0);
 
   const UpdateUserSchema = Yup.object().shape({
     displayName: Yup.string().required('Name is required'),
@@ -87,6 +91,8 @@ export default function AccountGeneral() {
           },
           progressCallback: (progress) => {
               console.log(`Upload: ${(progress.loaded/progress.total)*100}%`);
+              setProgress((progress.loaded/progress.total)*100);
+              console.log('progress', progress)
           },
           errorCallback: (err) => {
               console.error('Unexpected error while uploading', err);
@@ -126,6 +132,7 @@ export default function AccountGeneral() {
               name="photoURL"
               maxSize={3145728}
               onDrop={handleDrop}
+              onUpload={onSubmit}
               helperText={
                 <Typography
                   variant="caption"
@@ -150,8 +157,10 @@ export default function AccountGeneral() {
               sx={{ mt: 5 }}
             />
 
-            <Button variant="soft" color="error" sx={{ mt: 3 }}>
-              Delete User
+            {!!progress && progress !== 100 && <LinearProgress variant="determinate" value={progress} />}
+
+            <Button variant="soft" color="primary" sx={{ mt: 3 }}>
+              Upload
             </Button>
           </Card>
         </Grid>
