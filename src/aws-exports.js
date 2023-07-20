@@ -3,16 +3,12 @@
 
 const awsmobile = {
     "aws_project_region": "ap-southeast-1",
-    "aws_appsync_graphqlEndpoint": "https://xxjnz636krazbm5zgpwi3vh75u.appsync-api.ap-southeast-1.amazonaws.com/graphql",
-    "aws_appsync_region": "ap-southeast-1",
-    "aws_appsync_authenticationType": "API_KEY",
-    "aws_appsync_apiKey": "da2-qgtznlgsffdplj7lkgn2ipalmi",
-    "aws_cognito_identity_pool_id": "ap-southeast-1:9101ba3c-a7dc-48b5-bba2-be0723cb9293",
+    "aws_cognito_identity_pool_id": "ap-southeast-1:946e174c-afe4-4adf-a005-1bb5a58696c7",
     "aws_cognito_region": "ap-southeast-1",
-    "aws_user_pools_id": "ap-southeast-1_Oa23H8M5r",
-    "aws_user_pools_web_client_id": "3tag8rm8vnnr4vikknp0dmjsm3",
+    "aws_user_pools_id": "ap-southeast-1_1NAJqc51x",
+    "aws_user_pools_web_client_id": "62bn20gojfcdlvoslhu38or5hk",
     "oauth": {
-        "domain": "durrbar-dev.auth.ap-southeast-1.amazoncognito.com",
+        "domain": "ly9ig5fzpgn7-staging.auth.ap-southeast-1.amazoncognito.com",
         "scope": [
             "phone",
             "email",
@@ -28,25 +24,32 @@ const awsmobile = {
     "aws_cognito_username_attributes": [
         "EMAIL"
     ],
-    "aws_cognito_social_providers": [],
+    "aws_cognito_social_providers": [
+        "FACEBOOK",
+        "GOOGLE"
+    ],
     "aws_cognito_signup_attributes": [
         "FAMILY_NAME",
         "GIVEN_NAME",
         "EMAIL"
     ],
-    "aws_cognito_mfa_configuration": "OPTIONAL",
+    "aws_cognito_mfa_configuration": "OFF",
     "aws_cognito_mfa_types": [
-        "SMS",
-        "TOTP"
+        "SMS"
     ],
     "aws_cognito_password_protection_settings": {
         "passwordPolicyMinLength": 8,
-        "passwordPolicyCharacters": []
+        "passwordPolicyCharacters": [
+            "REQUIRES_LOWERCASE",
+            "REQUIRES_NUMBERS",
+            "REQUIRES_SYMBOLS",
+            "REQUIRES_UPPERCASE"
+        ]
     },
     "aws_cognito_verification_mechanisms": [
         "EMAIL"
     ],
-    "aws_user_files_s3_bucket": "durrbar-storage-e4f9647b132351-dev",
+    "aws_user_files_s3_bucket": "aws-durrbar-github-storage-af005287201324-staging",
     "aws_user_files_s3_bucket_region": "ap-southeast-1"
 };
 

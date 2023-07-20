@@ -1,10 +1,6 @@
 const webpack = require("webpack");
 
-const withPWA = require('next-pwa')({
-  dest: 'public'
-})
-
-module.exports = withPWA({
+module.exports = {
   trailingSlash: true,
   modularizeImports: {
     '@mui/material': {
@@ -34,4 +30,4 @@ module.exports = withPWA({
     );
     return config;
   },
-});
+};

@@ -1,35 +1,26 @@
 {
-  "dev": {
+  "staging": {
     "awscloudformation": {
-      "AuthRoleName": "amplify-durrbar-dev-132351-authRole",
-      "UnauthRoleArn": "arn:aws:iam::002041528093:role/amplify-durrbar-dev-132351-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::002041528093:role/amplify-durrbar-dev-132351-authRole",
+      "AuthRoleName": "amplify-awsdurrbargithub-staging-201324-authRole",
+      "UnauthRoleArn": "arn:aws:iam::002041528093:role/amplify-awsdurrbargithub-staging-201324-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::002041528093:role/amplify-awsdurrbargithub-staging-201324-authRole",
       "Region": "ap-southeast-1",
-      "DeploymentBucketName": "amplify-durrbar-dev-132351-deployment",
-      "UnauthRoleName": "amplify-durrbar-dev-132351-unauthRole",
-      "StackName": "amplify-durrbar-dev-132351",
-      "StackId": "arn:aws:cloudformation:ap-southeast-1:002041528093:stack/amplify-durrbar-dev-132351/c35041f0-14bf-11ee-8ad1-06a74e85bcc4",
-      "AmplifyAppId": "d3eq8x98iwyxjt"
+      "DeploymentBucketName": "amplify-awsdurrbargithub-staging-201324-deployment",
+      "UnauthRoleName": "amplify-awsdurrbargithub-staging-201324-unauthRole",
+      "StackName": "amplify-awsdurrbargithub-staging-201324",
+      "StackId": "arn:aws:cloudformation:ap-southeast-1:002041528093:stack/amplify-awsdurrbargithub-staging-201324/b72e6dd0-2670-11ee-9835-06c9c9c0bb60",
+      "AmplifyAppId": "d2jhplpee0pk9v"
     },
     "categories": {
-      "function": {
-        "DurrbarPostConfirmation": {
-          "GROUP": "user"
-        },
-        "S3Trigger6dfb0ffb": {
-          "deploymentBucketName": "amplify-durrbar-dev-132351-deployment",
-          "s3Key": "amplify-builds/S3Trigger6dfb0ffb-30703447745a74494e6b-build.zip"
-        }
-      },
       "auth": {
-        "Durrbar": {},
-        "userPoolGroups": {}
+        "awsdurrbargithub": {}
       },
       "storage": {
-        "s3durrbarstoragee4f9647b": {}
-      },
-      "api": {
-        "Durrbar": {}
+        "awsdurrbargithubd43f4ecf": {
+          "bucketName": "durrbar-storage-e4f9647b132351-dev",
+          "region": "ap-southeast-1"
+        },
+        "s3awsdurrbargithubstorageaf005287": {}
       }
     }
   }

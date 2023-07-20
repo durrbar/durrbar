@@ -79,7 +79,7 @@ export default function AccountGeneral() {
     try {
       if (data?.photoURL) {
         console.log('data.photoURL', data.photoURL)
-        const url = await Storage.put('user/'+data.photoURL.name, data.photoURL, {
+        const url = await Storage.put('user/'+Date.now()+data.photoURL.name, data.photoURL, {
           level: "public",
           contentType: data.photoURL.type,
           completeCallback: (event) => {

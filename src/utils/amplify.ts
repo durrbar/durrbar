@@ -28,8 +28,8 @@ export const updatedAwsConfig = {
   oauth: {
     ...awsConfig.oauth,
     domain: 'auth.durrbar.com',
-    redirectSignIn: isRedirectSignInExist ? hostName as string : '',
-    redirectSignOut: isRedirectSignOutExist ? hostName as string : '',
+    redirectSignIn: isRedirectSignInExist ? hostName : '',
+    redirectSignOut: isRedirectSignOutExist ? hostName : '',
   }
 }
 

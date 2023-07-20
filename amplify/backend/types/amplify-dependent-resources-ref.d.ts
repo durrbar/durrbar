@@ -1,37 +1,19 @@
 export type AmplifyDependentResourcesAttributes = {
-  "api": {
-    "Durrbar": {
-      "GraphQLAPIEndpointOutput": "string",
-      "GraphQLAPIIdOutput": "string",
-      "GraphQLAPIKeyOutput": "string"
-    }
-  },
   "auth": {
-    "Durrbar": {
+    "awsdurrbargithub": {
       "AppClientID": "string",
       "AppClientIDWeb": "string",
-      "CreatedSNSRole": "string",
+      "HostedUIDomain": "string",
       "IdentityPoolId": "string",
       "IdentityPoolName": "string",
+      "OAuthMetadata": "string",
       "UserPoolArn": "string",
       "UserPoolId": "string",
       "UserPoolName": "string"
-    },
-    "userPoolGroups": {
-      "SuperAdminGroupRole": "string"
-    }
-  },
-  "function": {
-    "S3Trigger6dfb0ffb": {
-      "Arn": "string",
-      "LambdaExecutionRole": "string",
-      "LambdaExecutionRoleArn": "string",
-      "Name": "string",
-      "Region": "string"
     }
   },
   "storage": {
-    "s3durrbarstoragee4f9647b": {
+    "s3awsdurrbargithubstorageaf005287": {
       "BucketName": "string",
       "Region": "string"
     }

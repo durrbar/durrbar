@@ -4,7 +4,6 @@ import { Box } from "@mui/material";
 import NavDocs from "./navigation";
 import { HEADER, NAV } from "../config-layout";
 import { useResponsive } from "src/hooks/use-responsive";
-import Scrollbar from "src/components/scrollbar/scrollbar";
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +23,6 @@ export default function DocsLayout({ children }: Props) {
 
   return (
     <>
-    <Scrollbar>
       <Header onOpenNav={nav.onTrue} />
 
       <Box
@@ -58,7 +56,6 @@ export default function DocsLayout({ children }: Props) {
           {children}
         </Box>
       </Box>
-    </Scrollbar>
     </>
   );
 }

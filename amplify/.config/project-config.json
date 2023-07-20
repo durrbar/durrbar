@@ -2,7 +2,7 @@
   "providers": [
     "awscloudformation"
   ],
-  "projectName": "Durrbar",
+  "projectName": "awsdurrbargithub",
   "version": "3.1",
   "frontend": "javascript",
   "javascript": {
