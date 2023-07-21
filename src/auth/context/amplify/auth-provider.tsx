@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useReducer, useCallback, useMemo } from 'react';
-import { Auth } from 'aws-amplify';
+import { Auth, Storage } from 'aws-amplify';
 import { CognitoHostedUIIdentityProvider } from '@aws-amplify/auth';
 // config
 import Amplify from '../../../utils/amplify';
@@ -77,8 +77,8 @@ export function AuthProvider({ children }: Props) {
             user: {
               ...currentUser,
               id: currentUser.attributes.sub,
-              displayName: `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
-              photoURL: currentUser.attributes.picture,
+              displayName: (currentUser.attributes.name) ? `${currentUser.attributes.name}` : `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
+              photoURL: (currentUser.attributes.picture) ? await Storage.get(currentUser.attributes.picture) : '',
               role: 'admin',
             },
           },
@@ -116,8 +116,8 @@ export function AuthProvider({ children }: Props) {
         user: {
           ...currentUser,
           id: currentUser.attributes.sub,
-          displayName: `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
-          photoURL: currentUser.attributes.picture,
+          displayName: (currentUser.attributes.name) ? `${currentUser.attributes.name}` : `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
+          photoURL: (currentUser.attributes.picture) ? await Storage.get(currentUser.attributes.picture) : '',
           role: 'admin',
         },
       },
