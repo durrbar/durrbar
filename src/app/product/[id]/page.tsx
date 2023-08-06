@@ -1,4 +1,4 @@
-"use client"
+// "use client"
 
 // utils
 import axios, { endpoints } from 'src/utils/axios';
