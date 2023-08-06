@@ -18,7 +18,7 @@ import AccountGeneral from '../account-general';
 import AccountBilling from '../account-billing';
 import AccountSocialLinks from '../account-social-links';
 import AccountNotifications from '../account-notifications';
-import AccountChangePassword from '../account-change-password';
+import AccountSecurity from '../account-security';
 
 // ----------------------------------------------------------------------
 
@@ -102,7 +102,7 @@ export default function AccountView() {
 
       {currentTab === 'social' && <AccountSocialLinks socialLinks={_userAbout.socialLinks} />}
 
-      {currentTab === 'security' && <AccountChangePassword />}
+      {currentTab === 'security' && <AccountSecurity />}
     </Container>
   );
 }

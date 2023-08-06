@@ -1,4 +1,7 @@
+import { IAuthDevice } from '@aws-amplify/auth/lib-esm/types';
 import { CustomFile } from 'src/components/upload';
+import { IErrorType } from './error';
+import { CognitoUser } from '@aws-amplify/auth';
 
 // ----------------------------------------------------------------------
 
@@ -135,3 +138,23 @@ export type IUserAccountChangePassword = {
   newPassword: string;
   confirmNewPassword: string;
 };
+
+
+export type IUserAccountSecurityDevice = {
+  id: string;
+  name: string;
+}
+
+export type IUserAccountData = {
+  devices: IAuthDevice[];
+  devicesStatus: {
+    loading: boolean;
+    empty: boolean;
+    error: IErrorType;
+  };
+  user: {};
+  userStatus: {
+    loading: boolean;
+    error: IErrorType;
+  };
+}

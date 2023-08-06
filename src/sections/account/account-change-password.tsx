@@ -4,6 +4,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 // @mui
 import LoadingButton from '@mui/lab/LoadingButton';
 import Card from '@mui/material/Card';
+import { CardHeader } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -13,6 +14,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+// auth
+import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -21,11 +24,13 @@ export default function AccountChangePassword() {
 
   const password = useBoolean();
 
+  const { changePassword } = useAuthContext();
+
   const ChangePassWordSchema = Yup.object().shape({
     oldPassword: Yup.string().required('Old Password is required'),
     newPassword: Yup.string()
       .required('New Password is required')
-      .min(6, 'Password must be at least 6 characters')
+      .min(8, 'Password must be at least 8 characters')
       .test(
         'no-match',
         'New password must be different than old password',
@@ -53,16 +58,20 @@ export default function AccountChangePassword() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      await changePassword(data.oldPassword, data.newPassword);
       reset();
       enqueueSnackbar('Update success!');
-      console.info('DATA', data);
     } catch (error) {
-      console.error(error);
+      console.error('console log', error);
+      enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: "error" });
     }
   });
 
   return (
+    <Card sx={{ my: 3 }}>
+      <CardHeader
+          title="Change Password"
+        />
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Stack component={Card} spacing={3} sx={{ p: 3 }}>
         <RHFTextField
@@ -96,7 +105,7 @@ export default function AccountChangePassword() {
           helperText={
             <Stack component="span" direction="row" alignItems="center">
               <Iconify icon="eva:info-fill" width={16} sx={{ mr: 0.5 }} /> Password must be minimum
-              6+
+              8+
             </Stack>
           }
         />
@@ -121,5 +130,6 @@ export default function AccountChangePassword() {
         </LoadingButton>
       </Stack>
     </FormProvider>
+    </Card>
   );
 }

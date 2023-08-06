@@ -9,6 +9,7 @@ import { bgGradient } from 'src/theme/css';
 // components
 import Logo from 'src/components/logo';
 import { Grid } from '@mui/material';
+import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -60,7 +61,7 @@ export default function AuthClassicLayout({ children, image, title }: Props) {
             theme.palette.background.default,
             theme.palette.mode === 'light' ? 0.88 : 0.94
           ),
-          imgUrl: '/assets/background/overlay_2.jpg',
+          imgUrl: `${assetsUrl}/assets/background/overlay_2.jpg`,
         }),
       }}
     >
@@ -68,10 +69,11 @@ export default function AuthClassicLayout({ children, image, title }: Props) {
         sx={{
           ...bgGradient({
             color: alpha(theme.palette.grey[900], 0.8),
-            imgUrl: image || '/assets/illustrations/illustration_dashboard.png',
+            imgUrl: image || `${assetsUrl}/assets/illustrations/illustration_dashboard.png`,
           }),
           height: '100%',
           width: '100%',
+          m: 6
         }}
       >
         <Grid

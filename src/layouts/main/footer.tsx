@@ -10,14 +10,11 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 // routes
 import { paths } from 'src/routes/paths';
-// import { usePathname } from 'src/routes/hook';
 import { RouterLink } from 'src/routes/components';
 // components
 import Logo from 'src/components/logo';
 import Iconify from 'src/components/iconify';
-import { Button, ButtonGroup } from '@mui/material';
-import ModeBaseOptions from './mode-change';
-import { useSettingsContext } from 'src/components/settings';
+import { ThemeMode } from '../_common';
 
 // ----------------------------------------------------------------------
 
@@ -77,34 +74,6 @@ export const _socials = [
 // ----------------------------------------------------------------------
 
 export default function Footer() {
-
-  const settings = useSettingsContext();
-
-  // const pathname = usePathname();
-
-  // const isHome = pathname === '/';
-
-  // const simpleFooter = (
-  //   <Box
-  //     component="footer"
-  //     sx={{
-  //       py: 5,
-  //       textAlign: 'center',
-  //       position: 'relative',
-  //       bgcolor: 'background.default',
-  //     }}
-  //   >
-  //     <Container>
-  //       <Logo sx={{ mb: 1, mx: 'auto' }} />
-
-  //       <Typography variant="caption" component="div">
-  //         © All rights reserved
-  //         <br /> made by
-  //         <Link href="https://minimals.cc/"> minimals.cc </Link>
-  //       </Typography>
-  //     </Container>
-  //   </Box>
-  // );
 
   const mainFooter = (
     <Box
@@ -213,21 +182,12 @@ export default function Footer() {
           </Grid>
 
           <Grid xs={12} md={1}>
-            <ButtonGroup variant="outlined" color="warning" sx={{ mt: { xs: 5, lg: 10 } }}>
-              <ModeBaseOptions
-                value={settings.themeModeType}
-                onChange={(newValue: string) => settings.onUpdate('themeModeType', newValue)}
-                options={['light', 'system', 'dark']}
-                icons={['line-md:sun-rising-filled-loop', 'iconoir:pc-check', 'line-md:moon-loop']}
-              />
-            </ButtonGroup>
+            <ThemeMode />
           </Grid>
         </Grid>
       </Container>
     </Box>
   );
-
-  // return isHome ? simpleFooter : mainFooter;
 
   return mainFooter;
 }

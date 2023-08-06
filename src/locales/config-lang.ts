@@ -1,5 +1,5 @@
 // @mui
-import { enUS, frFR, zhCN, viVN, arSA } from '@mui/material/locale';
+import { enUS, frFR, zhCN, viVN, arSA, bnBD } from '@mui/material/locale';
 
 // PLEASE REMOVE `LOCAL STORAGE` WHEN YOU CHANGE SETTINGS.
 // ----------------------------------------------------------------------
@@ -9,7 +9,13 @@ export const allLangs = [
     label: 'English',
     value: 'en',
     systemValue: enUS,
-    icon: 'flagpack:gb-nir',
+    icon: 'flagpack:us',
+  },
+  {
+    label: 'Bangla',
+    value: 'bn',
+    systemValue: bnBD,
+    icon: 'flagpack:bd',
   },
   {
     label: 'French',

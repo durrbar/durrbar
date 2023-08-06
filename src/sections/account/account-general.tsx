@@ -10,7 +10,9 @@ import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { LinearProgress, MenuItem } from '@mui/material';
+import { InputAdornment, LinearProgress, MenuItem } from '@mui/material';
+// locales
+import { useLocales } from 'src/locales';
 // hooks
 import { useAuthContext } from 'src/auth/hooks';
 // utils
@@ -25,6 +27,8 @@ import FormProvider, {
 //
 import { Auth, Storage } from 'aws-amplify';
 import imageCompression from 'browser-image-compression';
+import md5 from 'md5';
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -34,6 +38,8 @@ export default function AccountGeneral() {
 
   const { user } = useAuthContext();
 
+  const locales = useLocales();
+
   const [progress, setProgress] = useState<number>();
 
   const UpdateUserSchema = Yup.object().shape({
@@ -41,9 +47,11 @@ export default function AccountGeneral() {
     firstName: Yup.string().required('First Name is required'),
     lastName: Yup.string().required('Last Name is required'),
     displayName: Yup.string().required('Display Name is required'),
+    userName: Yup.string(),
     birthdate: Yup.mixed<any>().nullable().required('Birth Date date is required'),
     gender: Yup.string().required('Gender is required'),
     website: Yup.string(),
+    locale: Yup.string(),
     email: Yup.string().required('Email is required').email('Email must be a valid email address'),
     phoneNumber: Yup.string().required('Phone number is required'),
     address: Yup.string().required('Address is required'),
@@ -56,9 +64,11 @@ export default function AccountGeneral() {
     firstName: user?.attributes?.given_name || '',
     lastName: user?.attributes?.family_name || '',
     displayName: user?.displayName || '',
+    userName: user?.attributes?.preferred_username || '',
     birthdate: convertDateFull(user?.attributes?.birthdate) as any || '',
     gender: user?.attributes?.gender || '',
     website: user?.attributes?.website || '',
+    locale: user?.attributes?.locale || '',
     email: user?.attributes?.email || '',
     phoneNumber: user?.attributes?.phone_number || '',
     address: user?.attributes?.address || '',
@@ -80,6 +90,8 @@ export default function AccountGeneral() {
     try {
       const user = await Auth.currentAuthenticatedUser();
 
+      const isUserLocale = Boolean(data?.locale);
+
       await Auth.updateUserAttributes(user, {
         'address': data.address,
         'birthdate': convertDateSort(data.birthdate),
@@ -87,10 +99,14 @@ export default function AccountGeneral() {
         'family_name': data.lastName,
         'gender': data.gender,
         'given_name': data.firstName,
+        'locale': data.locale,
         'name': data.displayName,
         'phone_number': data.phoneNumber,
+        'preferred_username': data.userName,
         'website': data.website,
       });
+
+      if (isUserLocale)  {locales.onChangeLang(data.locale);}
 
       enqueueSnackbar('Update success!');
     } catch (error) {
@@ -112,9 +128,11 @@ export default function AccountGeneral() {
         try {
             const compressedFile = await imageCompression(file, options);
             
-            const photoUpload = await Storage.put('user/'+Date.now()+compressedFile.name, compressedFile, {
+            const photoUpload = await Storage.put(
+              'user/'+ Date.now() + '-' + md5(compressedFile.name) + '-' + compressedFile.name,
+              compressedFile,{
               level: "public",
-              contentType: file.type,
+              contentType: compressedFile.type,
               completeCallback: (event) => {
                   console.log(`Successfully uploaded ${event.key}`);
               },
@@ -202,6 +220,13 @@ export default function AccountGeneral() {
               <RHFTextField name="firstName" label="First Name" />
               <RHFTextField name="lastName" label="Last Name" />
               <RHFTextField name="displayName" label="Display Name" />
+              <RHFTextField name="userName" label="Username" InputProps={{endAdornment:(
+                <InputAdornment position="end">
+                  <Iconify
+                    icon="fontisto:at"
+                  />
+              </InputAdornment>
+              )}}/>
               <Controller
                 name="birthdate"
                 control={control}
@@ -225,9 +250,19 @@ export default function AccountGeneral() {
                 <MenuItem value="female">Female</MenuItem>
                 <MenuItem value="other">Other</MenuItem>
               </RHFSelect>
-              <RHFTextField name="website" label="Website" />
               <RHFTextField name="email" label="Email Address" />
               <RHFTextField name="phoneNumber" label="Phone Number" />
+              <RHFTextField name="website" label="Website" />
+              <RHFSelect name="locale" label="Language" >
+                {locales.allLangs.map((option) => (
+                  <MenuItem
+                    key={option.value}
+                    value={option.value}
+                  >
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </RHFSelect>
             </Box>
 
             <Stack spacing={3} alignItems="flex-end" sx={{ mt: 3 }}>

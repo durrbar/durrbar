@@ -24,7 +24,8 @@ import 'react-lazy-load-image-component/src/effects/blur.css';
 
 // ----------------------------------------------------------------------
 
-
+// redux
+import ReduxProvider from 'src/redux/redux-provider';
 // locales
 import { LocalizationProvider } from 'src/locales';
 // theme
@@ -38,7 +39,7 @@ import { SettingsProvider, SettingsDrawer } from 'src/components/settings';
 // sections
 import { CheckoutProvider } from 'src/sections/checkout/context';
 // auth
-import { AuthProvider, AuthConsumer } from 'src/auth/context/amplify';
+import { AuthProvider, AuthConsumer } from 'src/auth/context';
 import Amplify from 'src/utils/amplify'
 
 // ----------------------------------------------------------------------
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: Props) {
     <html lang="en" className={primaryFont.className}>
       <body>
         <AuthProvider>
+          <ReduxProvider>
             <LocalizationProvider>
               <SettingsProvider
                 defaultSettings={{
@@ -113,6 +115,7 @@ export default function RootLayout({ children }: Props) {
                 </ThemeProvider>
               </SettingsProvider>
             </LocalizationProvider>
+          </ReduxProvider>
         </AuthProvider>
       </body>
     </html>

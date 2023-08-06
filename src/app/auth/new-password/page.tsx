@@ -1,5 +1,5 @@
 // sections
-import { AmplifyNewPasswordView } from 'src/sections/auth/amplify';
+import { NewPasswordView } from 'src/sections/auth';
 
 // ----------------------------------------------------------------------
 
@@ -8,5 +8,5 @@ export const metadata = {
 };
 
 export default function NewPasswordPage() {
-  return <AmplifyNewPasswordView />;
+  return <NewPasswordView />;
 }

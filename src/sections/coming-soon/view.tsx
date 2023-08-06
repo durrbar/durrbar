@@ -22,7 +22,7 @@ import Iconify from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 export default function ComingSoonView() {
-  const { days, hours, minutes, seconds } = useCountdownDate(new Date('07/07/2024 21:30'));
+  const { days, hours, minutes, seconds } = useCountdownDate(new Date('10/01/2023 21:30'));
 
   return (
     <>
@@ -89,6 +89,7 @@ export default function ComingSoonView() {
                 bgcolor: alpha(social.color, 0.08),
               },
             }}
+            href={social.path}
           >
             <Iconify icon={social.icon} />
           </IconButton>

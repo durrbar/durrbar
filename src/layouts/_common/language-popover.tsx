@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { m } from 'framer-motion';
 // @mui
 import MenuItem from '@mui/material/MenuItem';
@@ -9,6 +9,7 @@ import { useLocales } from 'src/locales';
 import Iconify from 'src/components/iconify';
 import { varHover } from 'src/components/animate';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
+// import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -17,6 +18,10 @@ export default function LanguagePopover() {
 
   const popover = usePopover();
 
+  // const { user } = useAuthContext();
+
+  // const isUserLocale = Boolean(user?.attributes?.locale);
+
   const handleChangeLang = useCallback(
     (newLang: string) => {
       locales.onChangeLang(newLang);
@@ -24,6 +29,14 @@ export default function LanguagePopover() {
     },
     [locales, popover]
   );
+
+  // console.log('lou', user?.attributes?.locale, )
+
+  // useEffect(() => {
+  //   if (isUserLocale) {
+  //     handleChangeLang(user?.attributes?.locale)}
+  // // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [user?.attributes?.locale])
 
   return (
     <>

@@ -1,5 +1,5 @@
 // sections
-import { AmplifyForgotPasswordView } from 'src/sections/auth/amplify';
+import { ForgotPasswordView } from 'src/sections/auth';
 
 // ----------------------------------------------------------------------
 
@@ -8,5 +8,5 @@ export const metadata = {
 };
 
 export default function ForgotPasswordPage() {
-  return <AmplifyForgotPasswordView />;
+  return <ForgotPasswordView />;
 }

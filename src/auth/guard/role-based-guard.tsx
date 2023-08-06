@@ -9,6 +9,7 @@ import { useAuthContext } from '../hooks';
 import { ForbiddenIllustration } from 'src/assets/illustrations';
 // components
 import { MotionContainer, varBounce } from 'src/components/animate';
+import { Box } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -27,27 +28,29 @@ export default function RoleBasedGuard({ hasContent, roles, children, sx }: Role
 
   if (typeof roles !== 'undefined' && !roles.includes(currentRole)) {
     return hasContent ? (
-      <Container component={MotionContainer} sx={{ textAlign: 'center', ...sx }}>
-        <m.div variants={varBounce().in}>
-          <Typography variant="h3" paragraph>
-            Permission Denied
-          </Typography>
-        </m.div>
-
-        <m.div variants={varBounce().in}>
-          <Typography sx={{ color: 'text.secondary' }}>
-            You do not have permission to access this page
-          </Typography>
-        </m.div>
-
-        <m.div variants={varBounce().in}>
-          <ForbiddenIllustration
-            sx={{
-              height: 260,
-              my: { xs: 5, sm: 10 },
-            }}
-          />
-        </m.div>
+      <Container sx={{ display: 'flex', height: '100vh', justifyContent: 'center',  textAlign: 'center', ...sx }}>
+        <Box sx={{ my: 'auto'}}>
+          <m.div variants={varBounce().in}>
+            <Typography variant="h3" paragraph>
+              Permission Denied
+            </Typography>
+          </m.div>
+          
+          <m.div variants={varBounce().in}>
+            <Typography sx={{ color: 'text.secondary' }}>
+              You do not have permission to access this page
+            </Typography>
+          </m.div>
+          
+          <m.div variants={varBounce().in}>
+            <ForbiddenIllustration
+              sx={{
+                height: 260,
+                my: { xs: 5, sm: 10 },
+              }}
+            />
+          </m.div>
+        </Box>
       </Container>
     ) : null;
   }

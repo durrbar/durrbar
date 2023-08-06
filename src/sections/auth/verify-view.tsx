@@ -140,7 +140,7 @@ export default function VerifyView() {
         <Typography variant="h3">Please check your email!</Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          We have emailed a 6-digit confirmation code to acb@domain, please enter the code in below
+          We have emailed a 6-digit confirmation code to {email}, please enter the code in below
           box to verify your email.
         </Typography>
       </Stack>

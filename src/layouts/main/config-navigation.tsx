@@ -27,10 +27,9 @@ export const navConfig = [
         subheader: 'Concepts',
         items: [
           { title: 'Shop', path: paths.product.root },
-          { title: 'Product', path: paths.product.demo.details },
+          { title: 'Products', path: paths.product.root },
           { title: 'Checkout', path: paths.product.checkout },
           { title: 'Posts', path: paths.post.root },
-          { title: 'Post', path: paths.post.demo.details },
         ],
       },
       {
@@ -69,9 +68,9 @@ export const navConfig = [
       },
     ],
   },
-  {
-    title: 'Docs',
-    icon: <Iconify icon="solar:notebook-bold-duotone" />,
-    path: paths.docs,
-  },
+  // {
+  //   title: 'Docs',
+  //   icon: <Iconify icon="solar:notebook-bold-duotone" />,
+  //   path: paths.docs,
+  // },
 ];

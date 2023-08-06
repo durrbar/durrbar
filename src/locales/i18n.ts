@@ -9,6 +9,7 @@ import { localStorageGetItem } from 'src/utils/storage-available';
 import { defaultLang } from './config-lang';
 //
 import translationEn from './langs/en.json';
+import translationBn from './langs/bn.json'
 import translationFr from './langs/fr.json';
 import translationVi from './langs/vi.json';
 import translationCn from './langs/cn.json';
@@ -24,6 +25,7 @@ i18n
   .init({
     resources: {
       en: { translations: translationEn },
+      bn: { translations: translationBn },
       fr: { translations: translationFr },
       vi: { translations: translationVi },
       cn: { translations: translationCn },

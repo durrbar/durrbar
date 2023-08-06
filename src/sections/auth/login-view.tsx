@@ -2,7 +2,7 @@
 
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
-import { useState } from 'react';
+import {  useState } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 // @mui
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -12,6 +12,8 @@ import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
+import { Button, Divider } from '@mui/material';
+import Grid from '@mui/system/Unstable_Grid/Grid';
 // routes
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -25,13 +27,11 @@ import { useAuthContext } from 'src/auth/hooks';
 // components
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { Button, Divider } from '@mui/material';
-import Grid from '@mui/system/Unstable_Grid/Grid';
 
 // ----------------------------------------------------------------------
 
 export default function LoginView() {
-  const { login, loginWithFacebook, loginWithGoogle } = useAuthContext();
+  const { login, loginWithFacebook, loginWithGoogle, isUserMFA } = useAuthContext();
 
   const router = useRouter();
 
@@ -68,7 +68,7 @@ export default function LoginView() {
     try {
       await login?.(data.email, data.password);
 
-      router.push(returnTo || PATH_AFTER_LOGIN);
+      // router.push(returnTo || PATH_AFTER_LOGIN);
     } catch (error) {
       console.error(error);
       reset();
@@ -185,6 +185,7 @@ export default function LoginView() {
   );
 
   return (
+    <>
     <FormProvider methods={methods} onSubmit={onSubmit}>
       {renderHead}
 
@@ -192,5 +193,6 @@ export default function LoginView() {
 
       {renderLoginOption}
     </FormProvider>
+    </>
   );
 }
