@@ -244,7 +244,7 @@ export default function AccountSecurityDevices() {
       <ConfirmDialog
         open={confirmAll.value}
         onClose={confirmAll.onFalse}
-        title="Delete"
+        title="Delete All"
         content={
           <>
             Are you sure want to delete all items?

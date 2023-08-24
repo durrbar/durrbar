@@ -34,7 +34,6 @@ export default function Header() {
   return (
     <AppBar>
       <Toolbar
-        disableGutters
         sx={{
           height: {
             xs: HEADER.H_MOBILE,
@@ -54,7 +53,7 @@ export default function Header() {
           }),
         }}
       >
-        <Container sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
+        <Container disableGutters sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
           
         <Logo />
 

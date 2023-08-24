@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 // @mui
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
@@ -19,8 +19,27 @@ import AccountBilling from '../account-billing';
 import AccountSocialLinks from '../account-social-links';
 import AccountNotifications from '../account-notifications';
 import AccountSecurity from '../account-security';
+// redux
+import { useDispatch } from 'src/redux/store';
+import { getUserAddressBooks } from 'src/redux/slices/user';
+//
+import { useUser } from '../hooks';
 
 // ----------------------------------------------------------------------
+
+function useInitial() {
+  const dispatch = useDispatch();
+
+  const getUserAddressBooksCallback = useCallback(() => {
+    dispatch(getUserAddressBooks());
+  }, [dispatch]);
+
+  useEffect(() => {
+    getUserAddressBooksCallback();
+  }, [getUserAddressBooksCallback]);
+
+  return null;
+}
 
 const TABS = [
   {
@@ -53,6 +72,11 @@ const TABS = [
 // ----------------------------------------------------------------------
 
 export default function AccountView() {
+
+  useInitial();
+
+  const { userAddressBooks } = useUser();
+
   const settings = useSettingsContext();
 
   const [currentTab, setCurrentTab] = useState('general');
@@ -94,7 +118,7 @@ export default function AccountView() {
           plans={_userPlans}
           cards={_userPayment}
           invoices={_userInvoices}
-          addressBook={_userAddressBook}
+          addressBook={userAddressBooks}
         />
       )}
 

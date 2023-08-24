@@ -104,7 +104,7 @@ export default function Button(theme: Theme) {
 
     const size = {
       ...(smallSize && {
-        height: 30,
+        height: 33,
         fontSize: 13,
         paddingLeft: 8,
         paddingRight: 8,

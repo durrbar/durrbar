@@ -75,7 +75,7 @@ const Logo = forwardRef<HTMLDivElement, LogoProps>(
           <Box
             component="img"
             src={`${assetsUrl}/logo/durrbar-full-logo.svg`}
-            sx={{ width: 160, height: 30, cursor: 'pointer', ...sx }}
+            sx={{ width: 134, height: 25, cursor: 'pointer', ...sx }}
           />
         );
       break;

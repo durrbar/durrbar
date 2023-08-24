@@ -13,11 +13,11 @@ import Label from 'src/components/label';
 type Props = PaperProps &
   StackProps & {
     action?: React.ReactNode;
-    address: IAddressItem;
+    addressData: IAddressItem;
   };
 
-export default function AddressItem({ address, action, sx, ...other }: Props) {
-  const { name, fullAddress, addressType, phoneNumber, primary } = address;
+export default function AddressItem({ addressData, action, sx, ...other }: Props) {
+  const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = addressData;
 
   return (
     <Stack
@@ -48,7 +48,7 @@ export default function AddressItem({ address, action, sx, ...other }: Props) {
         </Stack>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {fullAddress}
+          {address}, {city}, {state}, {country}&nbsp;-&nbsp;{zipCode}
         </Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>

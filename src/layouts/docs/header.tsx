@@ -24,9 +24,10 @@ import { navConfig } from '../main/config-navigation';
 import NavMobile from '../main/nav/mobile';
 import NavDesktop from '../main/nav/desktop';
 //
-import { SettingsButton, HeaderShadow, LoginButton } from '../_common';
+import { SettingsButton, HeaderShadow, LoginButton, AccountPopover } from '../_common';
 import { IconButton } from '@mui/material';
 import SvgColor from 'src/components/svg-color';
+import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -46,7 +47,6 @@ export default function Header({ onOpenNav }: Props) {
   return (
     <AppBar>
       <Toolbar
-        disableGutters
         sx={{
           height: {
             xs: HEADER.H_MOBILE,
@@ -64,41 +64,27 @@ export default function Header({ onOpenNav }: Props) {
               md: HEADER.H_DESKTOP_OFFSET,
             },
           }),
-          mx: 3
         }}
       >
-        {/* <Container sx={{ height: 1, display: 'flex', alignItems: 'center' }}> */}
-          
-        {mdUp && <Logo />}
-        
-        {!lgUp && (
-        <IconButton onClick={onOpenNav}>
-          <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" />
-        </IconButton>
-      )}
+        <Container disableGutters sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
+          <Logo />
 
           <Box sx={{ flexGrow: 1 }} />
 
-          <Stack alignItems="center" 
-          direction={{ xs: 'row', md: 'row' }}>
-
-           <SettingsButton
-              sx={{
-                ml: { xs: 1, md: 0 },
-                mr: { md: 2 },
-              }}
-            />
-
+          <Stack alignItems="center" direction="row">
             <Button variant="contained" sx={{ mr: 1, }} color="primary" rel="noopener" href={paths.product.root}>
               Shop
             </Button>
-            
-            {mdUp && <LoginButton />}
 
-            
+            {!lgUp && (
+              <IconButton onClick={onOpenNav}>
+                <SvgColor src={`${assetsUrl}/assets/icons/navbar/ic_menu_item.svg`} />
+              </IconButton>
+            )}
 
+            <AccountPopover />  
           </Stack>
-        {/* </Container> */}
+        </Container>
       </Toolbar>
 
       {offsetTop && <HeaderShadow />}

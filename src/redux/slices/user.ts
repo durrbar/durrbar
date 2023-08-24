@@ -1,8 +1,16 @@
 import { createSlice, Dispatch } from '@reduxjs/toolkit';
-import { CognitoUser } from '@aws-amplify/auth';
-import { Auth } from 'aws-amplify';
+import { CognitoUser, GRAPHQL_AUTH_MODE } from '@aws-amplify/auth';
+import { API, Auth } from 'aws-amplify';
 // types
 import { IUserAccountData, IUserAccountSecurityDevice } from 'src/types/user';
+//
+import { listAddressBooks, getAddressBook } from 'src/graphql/queries';
+import { IAddressItem } from 'src/types/address';
+// AWS
+import { createAddressBook, deleteAddressBook, updateAddressBook } from 'src/graphql/mutations';
+import { CreateAddressBookInput, CreateAddressBookMutation, 
+         DeleteAddressBookInput, UpdateAddressBookMutation, 
+         UpdateAddressBookInput, DeleteAddressBookMutation } from 'src/api/API';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +25,25 @@ const initialState: IUserAccountData = {
     userStatus: {
       loading: false,
       error: null
-    }
+    },
+    userAddressBook: {
+      name: '',
+      address: '',
+      city: '',
+      state: '',
+      zipCode: '',
+      country: ''
+    },
+    userAddressBookStatus: {
+      loading: false,
+      error: null
+    },
+    userAddressBooks: [],
+    userAddressBooksStatus: {
+      loading: false,
+      empty: false,
+      error: null
+    },
 };
 
 const slice = createSlice({
@@ -44,6 +70,7 @@ const slice = createSlice({
     deleteUserLoggedInDeviceAllSuccess(state, action) {
       state.devices = action.payload;
     },
+    //
     getAuthenticatedUserStart(state) {
         state.userStatus.loading = true;
         state.userStatus.error = null;
@@ -53,8 +80,44 @@ const slice = createSlice({
         state.userStatus.error = action.payload;
     },
     getAuthenticatedUserSuccess(state, action) {
+      state.userStatus.loading = false;
         const user: IUserAccountSecurityDevice[] = action.payload;
         state.user = user;
+    },
+
+    // userAddressBook
+    getUserAddressBookStart(state) {
+      state.userAddressBookStatus.loading = true;
+      state.userAddressBookStatus.error = null;
+    },
+    getUserAddressBookFailure(state, action) {
+      state.userAddressBookStatus.loading = false;
+      state.userAddressBookStatus.error = action.payload;
+    },
+    getUserAddressBookSuccess(state, action) {
+      state.userAddressBookStatus.loading = false;
+      const userAddressBook: IAddressItem = action.payload.data.getAddressBook;
+      state.userAddressBook = userAddressBook;
+    },
+    getUserAddressBooksStart(state) {
+      state.userAddressBooksStatus.loading = true;
+      state.userAddressBooksStatus.error = null;
+    },
+    getUserAddressBooksFailure(state, action) {
+      state.userAddressBooksStatus.loading = false;
+      state.userAddressBooksStatus.error = action.payload;
+    },
+    getUserAddressBooksSuccess(state, action) {
+      state.userAddressBooksStatus.loading = false;
+      const userAddressBooks: IAddressItem[] = action.payload.data.listAddressBooks.items;
+      state.userAddressBooks = userAddressBooks;
+    },    
+    deleteUserAddressBookSuccess(state, action) {
+      state.userAddressBooks = state.userAddressBooks.filter((address) => address.id !== action.payload.data.deleteAddressBook.id);
+    },   
+    createUserAddressBookSuccess(state, action) {
+      state.userAddressBooks.push(action.payload.data.createAddressBook) as unknown as IAddressItem[];
+      state.userAddressBooks.sort();
     },
   },
 });
@@ -65,6 +128,8 @@ export default slice.reducer;
 // Actions
 export const {
   getUserLoggedInDevicesSuccess,
+  getUserAddressBookSuccess,
+  getUserAddressBooksSuccess,
 } = slice.actions;
 
 
@@ -129,3 +194,89 @@ export function getAuthenticatedUser() {
       }
     };
 };
+
+export function getUserAddressBook(addressId: string) {
+  return async (dispatch: Dispatch) => {
+    dispatch(slice.actions.getUserAddressBookStart());
+    try {
+      const response = await API.graphql({
+        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
+        query: getAddressBook,
+        variables: {
+          id: addressId
+        }
+      });
+      dispatch(slice.actions.getUserAddressBookSuccess(response));
+    } catch (error) {
+      dispatch(slice.actions.getUserAddressBookFailure(error));
+    }
+  };
+};
+
+export function getUserAddressBooks() {
+  return async (dispatch: Dispatch) => {
+    dispatch(slice.actions.getUserAddressBooksStart());
+    try {
+      const response = await API.graphql({
+        query: listAddressBooks,
+        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS
+      });
+      dispatch(slice.actions.getUserAddressBooksSuccess(response));
+    } catch (error) {
+      dispatch(slice.actions.getUserAddressBooksFailure(error));
+    }
+  };
+};
+
+export function deleteUserAddressBook(addressId: string) {
+  return async (dispatch: Dispatch) => {
+    try {
+      
+      const deleteInput: DeleteAddressBookInput = {
+        id: addressId
+      }
+      const response = (await API.graphql({
+        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
+        query: deleteAddressBook,
+        variables: {
+          input: deleteInput
+        }
+      })) as { data: DeleteAddressBookMutation; error: any[] };
+      dispatch(slice.actions.deleteUserAddressBookSuccess(response));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+}
+
+export function createUserAddressBook(addressData: IAddressItem) {
+  const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = addressData;
+  return async (dispatch: Dispatch) => {
+    try {
+      
+      const createInput: CreateAddressBookInput = {
+        name,
+        city,
+        state,
+        address,
+        country,
+        zipCode,
+        phoneNumber,
+        primary,
+        addressType,
+      }
+
+      const response = (await API.graphql({
+        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
+        query: createAddressBook,
+        variables: {
+          input: createInput
+        }
+      })) as { data: CreateAddressBookMutation; error: any[] };
+
+      dispatch(slice.actions.createUserAddressBookSuccess(response));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+}

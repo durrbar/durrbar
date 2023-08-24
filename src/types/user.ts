@@ -1,7 +1,7 @@
 import { IAuthDevice } from '@aws-amplify/auth/lib-esm/types';
 import { CustomFile } from 'src/components/upload';
 import { IErrorType } from './error';
-import { CognitoUser } from '@aws-amplify/auth';
+import { IAddressItem } from './address';
 
 // ----------------------------------------------------------------------
 
@@ -155,6 +155,17 @@ export type IUserAccountData = {
   user: {};
   userStatus: {
     loading: boolean;
+    error: IErrorType;
+  };
+  userAddressBook: IAddressItem;
+  userAddressBookStatus: {
+    loading: boolean;
+    error: IErrorType;
+  };
+  userAddressBooks: IAddressItem[];
+  userAddressBooksStatus: {
+    loading: boolean;
+    empty: boolean;
     error: IErrorType;
   };
 }

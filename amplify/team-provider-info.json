@@ -21,6 +21,9 @@
           "region": "ap-southeast-1"
         },
         "s3awsdurrbargithubstorageaf005287": {}
+      },
+      "api": {
+        "awsdurrbargithub": {}
       }
     }
   }

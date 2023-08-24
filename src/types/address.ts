@@ -3,7 +3,11 @@ export type IAddressItem = {
   name: string;
   company?: string;
   primary?: boolean;
-  fullAddress: string;
+  address: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  country: string;
   phoneNumber?: string;
   addressType?: string;
 };

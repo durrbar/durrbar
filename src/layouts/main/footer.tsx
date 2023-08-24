@@ -86,6 +86,7 @@ export default function Footer() {
       <Divider />
 
       <Container
+        disableGutters
         sx={{
           pt: 10,
           pb: 5,

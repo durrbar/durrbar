@@ -22,6 +22,7 @@ import FormProvider, {
   RHFRadioGroup,
   RHFAutocomplete,
 } from 'src/components/hook-form';
+import { AddressBook } from 'src/api/API';
 
 // ----------------------------------------------------------------------
 
@@ -68,13 +69,18 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
+    const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = data;
     try {
       onCreate({
-        name: data.name,
-        phoneNumber: data.phoneNumber,
-        fullAddress: `${data.address}, ${data.city}, ${data.state}, ${data.country}, ${data.zipCode}`,
-        addressType: data.addressType,
-        primary: data.primary,
+        name,
+        address,
+        city,
+        state,
+        country,
+        zipCode,
+        addressType,
+        phoneNumber,
+        primary,
       });
       onClose();
     } catch (error) {
