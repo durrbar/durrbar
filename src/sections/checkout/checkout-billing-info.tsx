@@ -35,7 +35,10 @@ export default function CheckoutBillingInfo({ billing, onBackStep }: Props) {
           </Box>
         </Box>
 
-        <Box sx={{ color: 'text.secondary', typography: 'body2' }}>{billing?.fullAddress}</Box>
+        <Box sx={{ color: 'text.secondary', typography: 'body2' }}>
+          {billing?.address}, {billing?.city}{billing?.state && `, ${billing?.state}`}&nbsp;-&nbsp;{billing?.zipCode}
+          <br />{billing?.country}
+        </Box>
 
         <Box sx={{ color: 'text.secondary', typography: 'body2' }}>{billing?.phoneNumber}</Box>
       </Stack>

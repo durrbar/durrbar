@@ -48,7 +48,8 @@ export default function AddressItem({ addressData, action, sx, ...other }: Props
         </Stack>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {address}, {city}, {state}, {country}&nbsp;-&nbsp;{zipCode}
+              {address}, {city}{state && `, ${state}`}&nbsp;-&nbsp;{zipCode}
+              <br />{country}
         </Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>

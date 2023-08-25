@@ -10,7 +10,7 @@ import { IAddressItem } from 'src/types/address';
 import { createAddressBook, deleteAddressBook, updateAddressBook } from 'src/graphql/mutations';
 import { CreateAddressBookInput, CreateAddressBookMutation, 
          DeleteAddressBookInput, UpdateAddressBookMutation, 
-         UpdateAddressBookInput, DeleteAddressBookMutation } from 'src/api/API';
+         UpdateAddressBookInput, DeleteAddressBookMutation } from 'src/API';
 
 // ----------------------------------------------------------------------
 
@@ -195,6 +195,38 @@ export function getAuthenticatedUser() {
     };
 };
 
+export function createUserAddressBook(addressData: IAddressItem) {
+  const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = addressData;
+  return async (dispatch: Dispatch) => {
+    try {
+      
+      const createInput: CreateAddressBookInput = {
+        name,
+        city,
+        state,
+        address,
+        country,
+        zipCode,
+        phoneNumber,
+        primary,
+        addressType,
+      }
+
+      const response = (await API.graphql({
+        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
+        query: createAddressBook,
+        variables: {
+          input: createInput
+        }
+      })) as { data: CreateAddressBookMutation; error: any[] };
+
+      dispatch(slice.actions.createUserAddressBookSuccess(response));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+}
+
 export function getUserAddressBook(addressId: string) {
   return async (dispatch: Dispatch) => {
     dispatch(slice.actions.getUserAddressBookStart());
@@ -243,38 +275,6 @@ export function deleteUserAddressBook(addressId: string) {
         }
       })) as { data: DeleteAddressBookMutation; error: any[] };
       dispatch(slice.actions.deleteUserAddressBookSuccess(response));
-    } catch (error) {
-      console.error(error);
-    }
-  };
-}
-
-export function createUserAddressBook(addressData: IAddressItem) {
-  const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = addressData;
-  return async (dispatch: Dispatch) => {
-    try {
-      
-      const createInput: CreateAddressBookInput = {
-        name,
-        city,
-        state,
-        address,
-        country,
-        zipCode,
-        phoneNumber,
-        primary,
-        addressType,
-      }
-
-      const response = (await API.graphql({
-        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
-        query: createAddressBook,
-        variables: {
-          input: createInput
-        }
-      })) as { data: CreateAddressBookMutation; error: any[] };
-
-      dispatch(slice.actions.createUserAddressBookSuccess(response));
     } catch (error) {
       console.error(error);
     }

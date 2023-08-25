@@ -12,6 +12,7 @@ import Iconify from 'src/components/iconify';
 import { useCheckoutContext } from './context';
 import CheckoutSummary from './checkout-summary';
 import { AddressNewForm, AddressItem } from '../address';
+import { useUser } from '../account/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -20,14 +21,16 @@ export default function CheckoutBillingAddress() {
 
   const addressForm = useBoolean();
 
+  const { userAddressBooks } = useUser();
+
   return (
     <>
       <Grid container spacing={3}>
         <Grid xs={12} md={8}>
-          {_addressBooks.slice(0, 4).map((address) => (
+          {userAddressBooks.map((address) => (
             <AddressItem
               key={address.id}
-              address={address}
+              addressData={address}
               action={
                 <Stack flexDirection="row" flexWrap="wrap" flexShrink={0}>
                   {!address.primary && (

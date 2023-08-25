@@ -25,6 +25,7 @@ import Label from 'src/components/label';
 import Scrollbar from 'src/components/scrollbar';
 //
 import InvoiceToolbar from './invoice-toolbar';
+import Logo from 'src/components/logo/logo';
 
 // ----------------------------------------------------------------------
 
@@ -109,7 +110,7 @@ export default function InvoiceDetails({ invoice }: Props) {
       <Grid xs={12} md={3} sx={{ py: 3, textAlign: 'right' }}>
         <Typography variant="subtitle2">Have a Question?</Typography>
 
-        <Typography variant="body2">support@minimals.cc</Typography>
+        <Typography variant="body2">support@durrbar.com</Typography>
       </Grid>
     </Grid>
   );
@@ -181,12 +182,7 @@ export default function InvoiceDetails({ invoice }: Props) {
             sm: 'repeat(2, 1fr)',
           }}
         >
-          <Box
-            component="img"
-            alt="logo"
-            src="/logo/logo_single.svg"
-            sx={{ width: 48, height: 48 }}
-          />
+          <Logo />
 
           <Stack spacing={1} alignItems={{ xs: 'flex-start', md: 'flex-end' }}>
             <Label
@@ -210,7 +206,8 @@ export default function InvoiceDetails({ invoice }: Props) {
             </Typography>
             {invoice.invoiceFrom.name}
             <br />
-            {invoice.invoiceFrom.fullAddress}
+            {invoice.invoiceFrom?.address}, {invoice.invoiceFrom?.city}{invoice.invoiceFrom?.state && `, ${invoice.invoiceFrom?.state}`}&nbsp;-&nbsp;{invoice.invoiceFrom?.zipCode}
+            <br />{invoice.invoiceFrom?.country}
             <br />
             Phone: {invoice.invoiceFrom.phoneNumber}
             <br />
@@ -222,7 +219,8 @@ export default function InvoiceDetails({ invoice }: Props) {
             </Typography>
             {invoice.invoiceTo.name}
             <br />
-            {invoice.invoiceTo.fullAddress}
+            {invoice.invoiceFrom?.address}, {invoice.invoiceFrom?.city}{invoice.invoiceFrom?.state && `, ${invoice.invoiceFrom?.state}`}&nbsp;-&nbsp;{invoice.invoiceFrom?.zipCode}
+            <br />{invoice.invoiceFrom?.country}
             <br />
             Phone: {invoice.invoiceTo.phoneNumber}
             <br />

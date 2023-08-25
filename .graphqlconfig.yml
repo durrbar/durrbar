@@ -8,7 +8,7 @@ projects:
     extensions:
       amplify:
         codeGenTarget: typescript
-        generatedFileName: src/api/API.ts
+        generatedFileName: src/API.ts
         docsFilePath: src/graphql
 extensions:
   amplify:

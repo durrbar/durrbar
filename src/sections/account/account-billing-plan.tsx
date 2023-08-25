@@ -158,7 +158,8 @@ export default function AccountBillingPlan({ cardList, addressBook, plans }: Pro
               Billing address
             </Grid>
             <Grid xs={12} md={8} sx={{ color: 'text.secondary' }}>
-              {selectedAddress?.fullAddress}
+              {selectedAddress?.address}, {selectedAddress?.city}{selectedAddress?.state && `, ${selectedAddress?.state}`}&nbsp;-&nbsp;{selectedAddress?.zipCode}
+              <br />{selectedAddress?.country}
             </Grid>
           </Grid>
 

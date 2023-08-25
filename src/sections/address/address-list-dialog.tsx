@@ -102,7 +102,8 @@ export default function AddressListDialog({
           )}
 
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {address.fullAddress}
+              {address?.address}, {address?.city}{address?.state && `, ${address?.state}`}&nbsp;-&nbsp;{address?.zipCode}
+              <br />{address?.country}
           </Typography>
 
           {address.phoneNumber && (
@@ -159,10 +160,15 @@ function applyFilter({ inputData, query }: { inputData: IAddressItem[]; query: s
     return inputData.filter(
       (address) =>
         address.name.toLowerCase().indexOf(query.toLowerCase()) !== -1 ||
-        address.fullAddress.toLowerCase().indexOf(query.toLowerCase()) !== -1 ||
+        getFullAddress(address).toLowerCase().indexOf(query.toLowerCase()) !== -1 ||
         `${address.company}`.toLowerCase().indexOf(query.toLowerCase()) !== -1
     );
   }
 
   return inputData;
+}
+
+function getFullAddress(address: IAddressItem) {
+  return `${address?.address}, ${address?.city}${address?.state && `, ${address?.state}`} - ${address?.zipCode}
+  <br />${address?.country}`
 }

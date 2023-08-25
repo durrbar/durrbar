@@ -21,7 +21,7 @@ import { AddressNewForm, AddressItem, AddressEditForm } from '../address';
 import { createAddressBook, deleteAddressBook, updateAddressBook } from 'src/graphql/mutations';
 import { CreateAddressBookInput, CreateAddressBookMutation, 
          DeleteAddressBookInput, UpdateAddressBookMutation, 
-         UpdateAddressBookInput, DeleteAddressBookMutation } from 'src/api/API';
+         UpdateAddressBookInput, DeleteAddressBookMutation } from 'src/API';
 import { API } from 'aws-amplify';
 import { GRAPHQL_AUTH_MODE } from '@aws-amplify/auth';
 //

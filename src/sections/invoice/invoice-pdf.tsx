@@ -125,14 +125,20 @@ export default function InvoicePDF({ invoice, currentStatus }: Props) {
           <View style={styles.col6}>
             <Text style={[styles.subtitle2, styles.mb4]}>Invoice from</Text>
             <Text style={styles.body2}>{invoiceFrom.name}</Text>
-            <Text style={styles.body2}>{invoiceFrom.fullAddress}</Text>
+            <Text style={styles.body2}>
+              {invoiceFrom?.address}, {invoiceFrom?.city}{invoiceFrom?.state && `, ${invoiceFrom?.state}`}&nbsp;-&nbsp;{invoiceFrom?.zipCode}
+              <br />{invoiceFrom?.country}
+            </Text>
             <Text style={styles.body2}>{invoiceFrom.phoneNumber}</Text>
           </View>
 
           <View style={styles.col6}>
             <Text style={[styles.subtitle2, styles.mb4]}>Invoice to</Text>
             <Text style={styles.body2}>{invoiceTo.name}</Text>
-            <Text style={styles.body2}>{invoiceTo.fullAddress}</Text>
+            <Text style={styles.body2}>
+              {invoiceTo?.address}, {invoiceTo?.city}{invoiceTo?.state && `, ${invoiceTo?.state}`}&nbsp;-&nbsp;{invoiceTo?.zipCode}
+              <br />{invoiceTo?.country}
+            </Text>
             <Text style={styles.body2}>{invoiceTo.phoneNumber}</Text>
           </View>
         </View>
@@ -272,7 +278,7 @@ export default function InvoicePDF({ invoice, currentStatus }: Props) {
           </View>
           <View style={[styles.col4, styles.alignRight]}>
             <Text style={styles.subtitle2}>Have a Question?</Text>
-            <Text>support@abcapp.com</Text>
+            <Text>support@durrbar.com</Text>
           </View>
         </View>
       </Page>

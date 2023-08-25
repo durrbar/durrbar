@@ -14,6 +14,7 @@ import { _addressBooks } from 'src/_mock';
 import Iconify from 'src/components/iconify';
 //
 import { AddressListDialog } from '../address';
+import { useUser } from '../account/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -33,6 +34,8 @@ export default function InvoiceNewEditAddress() {
   const from = useBoolean();
 
   const to = useBoolean();
+
+  const { userAddressBooks } = useUser();
 
   return (
     <>
@@ -97,7 +100,7 @@ export default function InvoiceNewEditAddress() {
         onClose={from.onFalse}
         selected={(selectedId: string) => invoiceFrom?.id === selectedId}
         onSelect={(address) => setValue('invoiceFrom', address)}
-        list={_addressBooks}
+        list={userAddressBooks}
         action={
           <Button
             size="small"
@@ -115,7 +118,7 @@ export default function InvoiceNewEditAddress() {
         onClose={to.onFalse}
         selected={(selectedId: string) => invoiceTo?.id === selectedId}
         onSelect={(address) => setValue('invoiceTo', address)}
-        list={_addressBooks}
+        list={userAddressBooks}
         action={
           <Button
             size="small"
