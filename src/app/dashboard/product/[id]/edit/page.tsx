@@ -1,4 +1,5 @@
 // sections
+import { useParams } from 'src/routes/hooks';
 import { ProductEditView } from 'src/sections/product/view';
 
 // ----------------------------------------------------------------------
@@ -8,5 +9,7 @@ export const metadata = {
 };
 
 export default function ProductEditPage() {
-  return <ProductEditView id={'e99f09a7-dd88-49d5-b1c8-1daf80c2d7b2'} />;
+  const params = useParams()
+  const { id } = params;
+  return <ProductEditView id={id as string} />;
 }

@@ -1,4 +1,3 @@
-'use client'
 // sections
 import { useParams } from 'src/routes/hooks';
 import { ProductDetailsView } from 'src/sections/product/view';
