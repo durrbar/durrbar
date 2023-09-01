@@ -14,7 +14,7 @@ import { bgBlur } from 'src/theme/css';
 import Logo from 'src/components/logo';
 //
 import { HEADER } from '../config-layout';
-import { navConfig } from './config-navigation';
+import { navConfig } from './zone-config-navigation';
 import NavMobile from './nav/mobile';
 import NavDesktop from './nav/desktop';
 //
@@ -56,17 +56,20 @@ export default function Header() {
         <Container disableGutters sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
           
         <Logo />
-
+ 
           <Box sx={{ flexGrow: 1 }} />
 
-          {mdUp && <NavDesktop offsetTop={offsetTop} data={navConfig} />}
+          {mdUp && <NavDesktop data={navConfig} sx={{ mr: 2.5 }} />}
 
-          <Stack alignItems="center" direction="row">
-            <Button sx={{ mr: { md: 2 }}} variant="contained" color="primary" rel="noopener" href={paths.docs}>
-              Docs
-            </Button>
+          <Stack alignItems="center" direction="row" spacing={ { xs: 0.5, md: 1 }}>
+
+            {mdUp && (
+              <Button sx={{ mr: { md: 2 }}} variant="contained" color="primary" rel="noopener" href={paths.docs}>
+                Docs
+              </Button>
+            )}
             
-            {!mdUp && <NavMobile offsetTop={offsetTop} data={navConfig} />}
+            {!mdUp && <NavMobile data={navConfig} />}
             
             <AccountPopover />
           </Stack>

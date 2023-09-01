@@ -22,6 +22,8 @@ import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // types
 import { IProductItem } from 'src/types/product';
+import { Storage } from 'aws-amplify';
+import { useImage } from 'src/api/product';
 
 // ----------------------------------------------------------------------
 
@@ -54,6 +56,9 @@ export default function ProductTableRow({
     inventoryType,
   } = row;
 
+  const  img  = useImage(coverUrl);
+
+
   const confirm = useBoolean();
 
   const popover = usePopover();
@@ -68,7 +73,7 @@ export default function ProductTableRow({
         <TableCell sx={{ display: 'flex', alignItems: 'center' }}>
           <Avatar
             alt={name}
-            src={coverUrl}
+            src={img}
             variant="rounded"
             sx={{ width: 64, height: 64, mr: 2 }}
           />

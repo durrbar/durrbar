@@ -1,37 +1,32 @@
+import { Theme, SxProps } from '@mui/material/styles';
 import { ListItemButtonProps } from '@mui/material/ListItemButton';
 
 // ----------------------------------------------------------------------
 
-export type NavItemProps = {
+export type NavItemBaseProps = {
   title: string;
   path: string;
   icon?: React.ReactElement;
-  children?: {
-    subheader: string;
-    items: {
-      title: string;
-      path: string;
-    }[];
-  }[];
+  children?: NavListProps[];
 };
 
-export interface NavItemDesktopProps extends ListItemButtonProps {
-  item: NavItemProps;
-  offsetTop?: boolean;
+export type NavListProps = {
+  subheader: string;
+  isNew?: boolean;
+  cover?: string;
+  coverPath?: string;
+  items: { title: string; path: string }[];
+};
+
+export type NavItemProps = ListItemButtonProps & {
+  item: NavItemBaseProps;
   active?: boolean;
   open?: boolean;
   subItem?: boolean;
   externalLink?: boolean;
-}
-
-export interface NavItemMobileProps extends ListItemButtonProps {
-  item: NavItemProps;
-  active?: boolean;
-  open?: boolean;
-  externalLink?: boolean;
-}
+};
 
 export type NavProps = {
-  offsetTop: boolean;
-  data: NavItemProps[];
+  data: NavItemBaseProps[];
+  sx?: SxProps<Theme>;
 };

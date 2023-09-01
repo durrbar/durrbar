@@ -1,3 +1,4 @@
+import { IErrorType } from './error';
 import type { IAddressItem } from './address';
 
 // ----------------------------------------------------------------------
@@ -57,7 +58,9 @@ export type IProductItem = {
   inventoryType: string;
   subDescription: string;
   priceSale: number | null;
-  reviews: IProductReview[];
+  ProductReviews:{ 
+    items: IProductReview[]
+  };
   createdAt: Date;
   ratings: {
     name: string;
@@ -113,6 +116,17 @@ export type ICheckoutCardOption = {
   label: string;
 };
 
+export type IProductCheckoutState = {
+  activeStep: number;
+  cart: ICheckoutCartItem[];
+  subTotal: number;
+  total: number;
+  discount: number;
+  shipping: number;
+  billing: IAddressItem | null;
+  totalItems: number;
+};
+
 export type ICheckout = {
   total: number;
   subTotal: number;
@@ -123,3 +137,18 @@ export type ICheckout = {
   cart: ICheckoutCartItem[];
   billing: IAddressItem | null;
 };
+
+export type IProductState = {
+  products: IProductItem[];
+  product: IProductItem | null;
+  checkout: IProductCheckoutState;
+  productsStatus: {
+    loading: boolean;
+    empty: boolean;
+    error: IErrorType;
+  };
+  productStatus: {
+    loading: boolean;
+    error: IErrorType;
+  };
+}

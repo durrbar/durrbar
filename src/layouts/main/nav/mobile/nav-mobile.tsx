@@ -1,57 +1,50 @@
-'use client';
-
 import { useEffect } from 'react';
-// @mui
+
 import List from '@mui/material/List';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
-// hooks
-import { useBoolean } from 'src/hooks/use-boolean';
-// routes
-import { usePathname } from 'src/routes/hooks';
-// components
+
 import Logo from 'src/components/logo';
 import SvgColor from 'src/components/svg-color';
+import { usePathname } from 'src/routes/hooks';
 import Scrollbar from 'src/components/scrollbar';
-//
+import { useBoolean } from 'src/hooks/use-boolean';
+
 import { NavProps } from '../types';
+import { NAV } from '../../../config-layout';
+
 import NavList from './nav-list';
+import { paths } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------
 
-export default function NavMobile({ offsetTop, data }: NavProps) {
+export default function NavMobile({ data }: NavProps) {
   const pathname = usePathname();
 
-  const nav = useBoolean();
+  const mobileOpen = useBoolean();
 
   useEffect(() => {
-    if (nav.value) {
-      nav.onFalse();
+    if (mobileOpen.value) {
+      mobileOpen.onFalse();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   return (
     <>
-      <IconButton
-        onClick={nav.onTrue}
-        sx={{
-          ml: 1,
-          ...(offsetTop && {
-            color: 'text.primary',
-          }),
-        }}
-      >
-        <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" />
+      <IconButton onClick={mobileOpen.onTrue} sx={{ ml: 1, color: 'text.primary' }}>
+        <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" /> 
       </IconButton>
 
       <Drawer
-        open={nav.value}
-        onClose={nav.onFalse}
+        open={mobileOpen.value}
+        onClose={mobileOpen.onFalse}
         PaperProps={{
           sx: {
             pb: 5,
-            width: 260,
+            width: NAV.W_VERTICAL,
           },
         }}
       >
@@ -63,6 +56,12 @@ export default function NavMobile({ offsetTop, data }: NavProps) {
               <NavList key={link.title} item={link} />
             ))}
           </List>
+
+          <Stack spacing={1.5} sx={{ p: 3 }}>
+            <Button fullWidth variant="contained" color="primary" href={paths.docs}>
+              Documentation
+            </Button>
+          </Stack>
         </Scrollbar>
       </Drawer>
     </>

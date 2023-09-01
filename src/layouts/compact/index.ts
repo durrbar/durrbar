@@ -1,1 +1,1 @@
-export { default } from './layout';
+export { default } from 'src/layouts/compact/layout';

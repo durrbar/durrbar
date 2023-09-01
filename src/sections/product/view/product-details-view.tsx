@@ -160,7 +160,7 @@ export default function ProductDetailsView({ id }: Props) {
             },
             {
               value: 'reviews',
-              label: `Reviews (${product.reviews.length})`,
+              label: `Reviews (${product?.ProductReviews?.items?.length ? product?.ProductReviews?.items?.length : 0 })`,
             },
           ].map((tab) => (
             <Tab key={tab.value} value={tab.value} label={tab.label} />
@@ -174,7 +174,7 @@ export default function ProductDetailsView({ id }: Props) {
         {currentTab === 'reviews' && (
           <ProductDetailsReview
             ratings={product.ratings}
-            reviews={product.reviews}
+            reviews={product.ProductReviews.items}
             totalRatings={product.totalRatings}
             totalReviews={product.totalReviews}
           />

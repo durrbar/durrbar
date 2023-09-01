@@ -38,7 +38,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
     phoneNumber: Yup.string().required('Phone number is required'),
     address: Yup.string().required('Address is required'),
     city: Yup.string().required('City is required'),
-    state: Yup.string().required('State is required'),
+    state: Yup.string(),
     country: Yup.string().required('Country is required'),
     zipCode: Yup.string().required('Zip code is required'),
     // not required

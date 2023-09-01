@@ -38,6 +38,8 @@ export const AUTH0_API = {
 
 export const MAPBOX_API = process.env.NEXT_PUBLIC_MAPBOX_API;
 
+export const GOOGLE_MAP_API = process.env.NEXT_PUBLIC_MAP_API;
+
 // ROOT PATH AFTER LOGIN SUCCESSFUL
 export const PATH_AFTER_LOGIN = paths.dashboard.root; // as '/dashboard'
 

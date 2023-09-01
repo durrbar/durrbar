@@ -119,6 +119,11 @@ const slice = createSlice({
       state.userAddressBooks.push(action.payload.data.createAddressBook) as unknown as IAddressItem[];
       state.userAddressBooks.sort();
     },
+    updateUserAddressBookSuccess(state, action) {
+      state.userAddressBooksStatus.loading = false;
+      state.userAddressBooks = state.userAddressBooks.filter((address) => address.id !== action.payload.data.updateAddressBook.id);
+      state.userAddressBooks.push(action.payload.data.updateAddressBook) as unknown as IAddressItem[];
+    }
   },
 });
 
@@ -275,6 +280,40 @@ export function deleteUserAddressBook(addressId: string) {
         }
       })) as { data: DeleteAddressBookMutation; error: any[] };
       dispatch(slice.actions.deleteUserAddressBookSuccess(response));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+}
+
+export function updateUserAddressBook(addressData: IAddressItem) {
+  const { id, name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = addressData;
+  
+  return async (dispatch: Dispatch) => {
+    try {
+      
+      const updateInput: UpdateAddressBookInput = {
+        id: id as string,
+        name,
+        city,
+        state,
+        address,
+        country,
+        zipCode,
+        phoneNumber,
+        primary,
+        addressType,
+      }
+
+      const response = (await API.graphql({
+        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
+        query: updateAddressBook,
+        variables: {
+          input: updateInput
+        }
+      })) as { data: UpdateAddressBookMutation; error: any[] };
+
+      dispatch(slice.actions.updateUserAddressBookSuccess(response));
     } catch (error) {
       console.error(error);
     }

@@ -40,18 +40,20 @@ export default function ProductDetailsReview({
 }: Props) {
   const review = useBoolean();
 
+  console.log('reviews', reviews)
+
   const total = sumBy(ratings, (star) => star.starCount);
 
   const renderSummary = (
     <Stack spacing={1} alignItems="center" justifyContent="center">
       <Typography variant="subtitle2">Average rating</Typography>
 
-      <Typography variant="h2">{totalRatings}/5</Typography>
+      <Typography variant="h2">{totalRatings ? totalRatings : 0}/5</Typography>
 
-      <Rating readOnly value={totalRatings} precision={0.1} />
+      <Rating readOnly value={totalRatings ? totalRatings : 0} precision={0.1} />
 
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-        ({fShortenNumber(totalReviews)} reviews)
+        ({fShortenNumber(totalReviews ? totalReviews : 0)} reviews)
       </Typography>
     </Stack>
   );
@@ -70,7 +72,7 @@ export default function ProductDetailsReview({
         }),
       }}
     >
-      {ratings
+      {!!ratings && ratings
         .slice(0)
         .reverse()
         .map((rating) => (

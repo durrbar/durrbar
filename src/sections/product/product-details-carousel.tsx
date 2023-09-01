@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 // @mui
 import { alpha, useTheme, styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
@@ -11,6 +11,8 @@ import Lightbox, { useLightBox } from 'src/components/lightbox';
 import Carousel, { CarouselArrowIndex, useCarousel } from 'src/components/carousel';
 // types
 import { IProductItem } from 'src/types/product';
+import { Storage } from 'aws-amplify';
+import { useImage } from 'src/api/product';
 
 // ----------------------------------------------------------------------
 
@@ -69,8 +71,11 @@ type Props = {
 export default function ProductDetailsCarousel({ product }: Props) {
   const theme = useTheme();
 
-  const slides = product.images.map((img) => ({
-    src: img,
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const  img  = product.images.map((image) => useImage(image)) as unknown as string[]
+
+  const slides = img.map((image) => ({
+    src: image,
   }));
 
   const lightbox = useLightBox(slides);

@@ -14,7 +14,8 @@ type Props = {
 export default function ProductReviewList({ reviews }: Props) {
   return (
     <>
-      {reviews.map((review) => (
+    {!reviews && "No review found"}
+      {!!reviews && reviews.map((review) => (
         <ProductReviewItem key={review.id} review={review} />
       ))}
 

@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { useDispatch, useSelector } from 'src/redux/store';
 // types
 import { IAddressItem } from 'src/types/address';
-import { deleteUserLoggedInDevice, deleteUserLoggedInDeviceAll, deleteUserAddressBook, createUserAddressBook } from 'src/redux/slices/user';
+import { deleteUserLoggedInDevice, deleteUserLoggedInDeviceAll, deleteUserAddressBook, createUserAddressBook, updateUserAddressBook } from 'src/redux/slices/user';
 
 // ----------------------------------------------------------------------
 
@@ -43,6 +43,13 @@ export default function useUser() {
     [dispatch]
   );
 
+  const onUpdateAddressBook = useCallback(
+    (addressData: IAddressItem) => {
+      dispatch(updateUserAddressBook(addressData))
+    },
+    [dispatch]
+  );
+
   return {
     devices,
     devicesStatus,
@@ -53,6 +60,7 @@ export default function useUser() {
     userAddressBooks,
     userAddressBooksStatus,
     //
+    onUpdateAddressBook,
     onCreateAddressBook,
     onDeleteUserAddressBook,
     onDeleteUserLoggedInDevice,

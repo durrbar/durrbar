@@ -1,12 +1,4 @@
-# This "input" configures a global authorization rule to enable public access to
-# all models in this schema. Learn more about authorization rules here: https://docs.amplify.aws/cli/graphql/authorization-rules
-input AMPLIFY { globalAuthRule: AuthRule = { allow: public } } # FOR TESTING ONLY!
-
-type AddressBook @model  @auth(
-    rules: [
-      { allow: owner, ownerField: "user" } # Allow the creator of a AddressBook to perform Create, Update, Delete operations.
-    ]
-  ) {
+type AddressBook @model @auth(rules: [{allow: owner, ownerField: "user"}]) {
   id: ID!
   name: String!
   address: String
@@ -17,5 +9,86 @@ type AddressBook @model  @auth(
   phoneNumber: String
   user: String
   primary: Boolean
-  addressType: String @default(value: "Home")
+  addressType: String
 }
+
+type FullName {
+  given_name: String
+  family_name: String
+}
+
+type User @model @auth(rules: [{allow: owner, ownerField: "id"}]) {
+  id: ID!
+  name: FullName
+  city: String
+  role: String
+  email: AWSEmail
+  state: String
+  status: String
+  address: String
+  country: String
+  zipCode: String
+  company: String
+  avatarUrl: String
+  phoneNumber: String
+  isVerified: String
+}
+
+type ProductReview @model @auth(rules: [{allow: owner}, {allow: public, operations: [read]}]) {
+  id: ID!
+  rating: Float
+  comment: String
+  helpful: Int
+  isPurchased: Boolean
+  attachments: [String]
+  postedAt: AWSTimestamp
+  productID: ID! @index(name: "byProduct")
+  ReviewUser: User @hasOne
+}
+
+type SaleLabelJSON {
+  enabled: Boolean
+  content: String
+}
+
+type NewLabelJSON {
+  enabled: Boolean
+  content: String
+}
+
+type RetingsJSON {
+  name: String
+  starCount: String
+  reviewCount: String
+}
+
+type Product @model @auth(rules: [{allow: owner}, {allow: groups, groups: ["ap-southeast-1_1NAJqc51x_ProductManager"], operations: [read, create, update, delete]}, {allow: public, operations: [read]}]) {
+  id: ID!
+  sku: String
+  name: String
+  code: String
+  price: String
+  taxes: String
+  tags: [String]
+  gender: String
+  sizes: [String]
+  publish: String
+  coverUrl: String
+  images: [String]!
+  colors: [String!]!
+  quantity: Int
+  category: String
+  available: Int
+  totalSold: Int
+  description: String
+  totalRatings: Int
+  totalReviews: Int
+  inventoryType: String
+  subDescription: String
+  priceSale: Int
+  ratings: [RetingsJSON]
+  saleLabel: SaleLabelJSON
+  newLabel: NewLabelJSON
+  ProductReviews: [ProductReview] @hasMany(indexName: "byProduct", fields: ["id"])
+}
+ 

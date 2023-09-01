@@ -1,19 +1,18 @@
-// @mui
-import { styled, alpha } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 import ListItemButton from '@mui/material/ListItemButton';
-//
-import { NavItemMobileProps } from '../types';
+
+import { NavItemProps } from '../types';
 
 // ----------------------------------------------------------------------
 
-type ListItemProps = Omit<NavItemMobileProps, 'item'>;
+type StyledNavItemProps = Omit<NavItemProps, 'item'>;
 
-export const ListItem = styled(ListItemButton, {
+export const StyledNavItem = styled(ListItemButton, {
   shouldForwardProp: (prop) => prop !== 'active',
-})<ListItemProps>(({ active, theme }) => ({
+})<StyledNavItemProps>(({ active, theme }) => ({
   ...theme.typography.body2,
   color: theme.palette.text.secondary,
-  height: 48,
+  height: 40,
   // Active
   ...(active && {
     color: theme.palette.primary.main,

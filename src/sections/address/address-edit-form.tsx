@@ -59,7 +59,7 @@ export default function AddressEditForm({ open, onClose, onUpdate, addressId }: 
     phoneNumber: Yup.string().required('Phone number is required'),
     address: Yup.string().required('Address is required'),
     city: Yup.string().required('City is required'),
-    state: Yup.string().required('State is required'),
+    state: Yup.string(),
     country: Yup.string().required('Country is required'),
     zipCode: Yup.string().required('Zip code is required'),
     // not required
@@ -81,8 +81,8 @@ export default function AddressEditForm({ open, onClose, onUpdate, addressId }: 
     primary: userAddressBook?.primary || true,
     phoneNumber: userAddressBook?.phoneNumber || '',
     addressType: userAddressBook?.addressType || 'Home',
-    country: userAddressBook?.city || '',
-  }), [userAddressBook?.address, userAddressBook?.addressType, userAddressBook?.city, userAddressBook?.name, userAddressBook?.phoneNumber, userAddressBook?.primary, userAddressBook?.state, userAddressBook?.zipCode])
+    country: userAddressBook?.country || '',
+  }), [userAddressBook])
 
   const methods = useForm({
     resolver: yupResolver(NewAddressSchema),
@@ -98,6 +98,7 @@ export default function AddressEditForm({ open, onClose, onUpdate, addressId }: 
     const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = data;
     try {
       onUpdate({
+        id: userAddressBook.id,
         name,
         address,
         city,

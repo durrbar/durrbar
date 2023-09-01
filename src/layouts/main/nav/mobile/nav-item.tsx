@@ -1,59 +1,50 @@
-// @mui
 import Link from '@mui/material/Link';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
-// routes
+
+import Iconify from 'src/components/zone/iconify';
 import { RouterLink } from 'src/routes/components';
-// components
-import Iconify from 'src/components/iconify';
-//
-import { NavItemMobileProps } from '../types';
-import { ListItem } from './styles';
+
+import { NavItemProps } from '../types';
+
+import { StyledNavItem } from './styles';
 
 // ----------------------------------------------------------------------
 
-export default function NavItem({
-  item,
-  open,
-  active,
-  externalLink,
-  ...other
-}: NavItemMobileProps) {
-  const { title, path, icon, children } = item;
-
+export default function NavItem({ item, open, active, externalLink, ...other }: NavItemProps) {
   const renderContent = (
-    <ListItem active={active} {...other}>
-      <ListItemIcon> {icon} </ListItemIcon>
+    <StyledNavItem active={active} {...other}>
+      <ListItemIcon> {item.icon} </ListItemIcon>
 
-      <ListItemText disableTypography primary={title} />
+      <ListItemText disableTypography primary={item.title} />
 
-      {!!children && (
+      {!!item.children && (
         <Iconify
           width={16}
-          icon={open ? 'eva:arrow-ios-downward-fill' : 'eva:arrow-ios-forward-fill'}
+          icon={open ? 'carbon:chevron-down' : 'carbon:chevron-right'}
           sx={{ ml: 1 }}
         />
       )}
-    </ListItem>
+    </StyledNavItem>
   );
 
-  // External link
+  // ExternalLink
   if (externalLink) {
     return (
-      <Link href={path} target="_blank" rel="noopener" underline="none">
+      <Link href={item.path} target="_blank" rel="noopener" underline="none">
         {renderContent}
       </Link>
     );
   }
 
   // Has child
-  if (children) {
+  if (item.children) {
     return renderContent;
   }
 
   // Default
   return (
-    <Link component={RouterLink} href={path} underline="none">
+    <Link component={RouterLink} href={item.path} underline="none">
       {renderContent}
     </Link>
   );

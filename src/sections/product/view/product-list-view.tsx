@@ -82,6 +82,8 @@ export default function ProductListView() {
 
   const { products, productsLoading, productsEmpty } = useGetProducts();
 
+  console.log('products', products)
+
   const confirm = useBoolean();
 
   useEffect(() => {

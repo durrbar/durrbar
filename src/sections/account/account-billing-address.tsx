@@ -18,10 +18,8 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 //
 import { AddressNewForm, AddressItem, AddressEditForm } from '../address';
 // AWS
-import { createAddressBook, deleteAddressBook, updateAddressBook } from 'src/graphql/mutations';
-import { CreateAddressBookInput, CreateAddressBookMutation, 
-         DeleteAddressBookInput, UpdateAddressBookMutation, 
-         UpdateAddressBookInput, DeleteAddressBookMutation } from 'src/API';
+import { updateAddressBook } from 'src/graphql/mutations';
+import { UpdateAddressBookMutation, UpdateAddressBookInput } from 'src/API';
 import { API } from 'aws-amplify';
 import { GRAPHQL_AUTH_MODE } from '@aws-amplify/auth';
 //
@@ -47,42 +45,15 @@ export default function AccountBillingAddress({ addressBook }: Props) {
 
   const confirm = useBoolean();
 
-  const { onDeleteUserAddressBook, onCreateAddressBook } = useUser();
+  const { onDeleteUserAddressBook, onCreateAddressBook, onUpdateAddressBook } = useUser();
 
   const handleAddNewAddress = useCallback(async (addressData: IAddressItem) => {
     onCreateAddressBook(addressData);
   }, [onCreateAddressBook]);
 
   const handleUpdateAddress = useCallback(async (addressData: IAddressItem) => {
-    console.info('ADDRESS UPDATE', addressData);
-    const { id, name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = addressData;
-    try {
-      const updateInput: UpdateAddressBookInput = {
-        id: id as string,
-        name,
-        city,
-        state,
-        address,
-        country,
-        zipCode,
-        phoneNumber,
-        primary,
-        addressType,
-      }
-
-      const request = (await API.graphql({
-        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
-        query: updateAddressBook,
-        variables: {
-          input: updateInput
-        }
-      })) as { data: UpdateAddressBookMutation; error: any[] };
-
-      console.log('req', request)
-    } catch (error) {
-      console.error(error)
-    }
-  }, []);
+    onUpdateAddressBook(addressData);
+  }, [onUpdateAddressBook]);
 
   const handleDeleteAddress = useCallback(async (id: string) => {
     onDeleteUserAddressBook(id);
@@ -160,7 +131,6 @@ export default function AccountBillingAddress({ addressBook }: Props) {
         <MenuItem
           onClick={() => {
             addressUpdateForm.onTrue();
-            console.info('EDIT', addressId);
             popover.onClose();
           }}
         >
@@ -171,7 +141,6 @@ export default function AccountBillingAddress({ addressBook }: Props) {
         <MenuItem
           onClick={() => {
             confirm.onTrue();
-            console.info('DELETE', addressId);
             popover.onClose();
           }}
           sx={{ color: 'error.main' }}
@@ -190,7 +159,7 @@ export default function AccountBillingAddress({ addressBook }: Props) {
       <AddressEditForm
         open={addressUpdateForm.value}
         onClose={() => {
-          addressUpdateForm.onFalse;
+          addressUpdateForm.onFalse();
           setAddressId('')
         }}
         onUpdate={handleUpdateAddress}

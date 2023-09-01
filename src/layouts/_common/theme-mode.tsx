@@ -9,7 +9,7 @@ export default function ThemeMode() {
 
     return(
       <>
-      <ButtonGroup variant="outlined" color="warning" sx={{ mt: { xs: 5, lg: 10 } }}>
+      <ButtonGroup variant="outlined" color="warning">
         <ModeBaseOptions
           value={settings.themeModeType}
           onChange={(newValue: string) => settings.onUpdate('themeModeType', newValue)}

@@ -4,6 +4,7 @@ import createWebStorage from 'redux-persist/lib/storage/createWebStorage';
 // slices
 import checkoutReducer from './slices/checkout';
 import userReducer from './slices/user';
+import productReducer from './slices/product';
 
 // ----------------------------------------------------------------------
 
@@ -34,7 +35,14 @@ const userPersistConfig = {
   keyPrefix: 'redux-',
 }
 
+const productPersistConfig = {
+  key: 'product',
+  storage,
+  keyPrefix: 'redux-',
+}
+
 export const rootReducer = combineReducers({
   checkout: persistReducer(checkoutPersistConfig, checkoutReducer),
   user: persistReducer(userPersistConfig, userReducer),
+  product: persistReducer(productPersistConfig, productReducer),
 });

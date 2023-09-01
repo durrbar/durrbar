@@ -1,72 +1,66 @@
-// @mui
-import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
+import { styled } from '@mui/material/styles';
 import ListSubheader from '@mui/material/ListSubheader';
 import ListItemButton from '@mui/material/ListItemButton';
-// theme
-import { paper } from 'src/theme/css';
-//
-import { HEADER } from '../../../config-layout';
-import { NavItemDesktopProps } from '../types';
+
+import { NavItemProps } from '../types';
+import { HEADER } from 'src/layouts/config-layout';
 
 // ----------------------------------------------------------------------
 
-type ListItemProps = Omit<NavItemDesktopProps, 'item'>;
+type StyledNavItemProps = Omit<NavItemProps, 'item'>;
 
-export const ListItem = styled(ListItemButton, {
-  shouldForwardProp: (prop) =>
-    prop !== 'active' && prop !== 'open' && prop !== 'offsetTop' && prop !== 'subItem',
-})<ListItemProps>(({ active, open, offsetTop, subItem, theme }) => {
-  const dotActive = {
+export const StyledNavItem = styled(ListItemButton, {
+  shouldForwardProp: (prop) => prop !== 'active' && prop !== 'open' && prop !== 'subItem',
+})<StyledNavItemProps>(({ active, open, subItem, theme }) => {
+  const dotActiveStyle = {
     content: '""',
     borderRadius: '50%',
     position: 'absolute',
     width: 6,
     height: 6,
-    left: -14,
-    opacity: 0.48,
-    backgroundColor: 'currentColor',
+    left: -12,
+    backgroundColor: theme.palette.primary.main,
   };
 
   return {
-    ...theme.typography.subtitle2,
+    ...theme.typography.body2,
+    fontWeight: theme.typography.fontWeightMedium,
     padding: 0,
     height: '100%',
-    color: theme.palette.text.primary,
-    transition: theme.transitions.create(['opacity'], {
+    transition: theme.transitions.create('opacity', {
       duration: theme.transitions.duration.shorter,
     }),
     '&:hover': {
-      opacity: 0.48,
+      opacity: 0.8,
       backgroundColor: 'transparent',
+      '&::before': dotActiveStyle,
     },
     // Sub item
     ...(subItem && {
-      ...theme.typography.body2,
+      fontWeight: theme.typography.fontWeightRegular,
       color: theme.palette.text.secondary,
-    }),
-    // offsetTop
-    ...(offsetTop && {
-      color: theme.palette.text.primary,
     }),
     // Active
     ...(active && {
-      color: theme.palette.primary.main,
-      '&::before': dotActive,
+      color: theme.palette.text.primary,
+      fontWeight: theme.typography.fontWeightBold,
+      '&::before': dotActiveStyle,
     }),
     // Active sub item
     ...(active &&
       subItem && {
-        ...theme.typography.subtitle2,
         color: theme.palette.text.primary,
+        fontWeight: theme.typography.fontWeightSemiBold,
         '&::before': {
-          ...dotActive,
+          ...dotActiveStyle,
           color: theme.palette.primary.main,
         },
       }),
     // Open
     ...(open && {
       opacity: 0.48,
+      '&::before': dotActiveStyle,
     }),
   };
 });
@@ -74,7 +68,6 @@ export const ListItem = styled(ListItemButton, {
 // ----------------------------------------------------------------------
 
 export const StyledMenu = styled(Paper)(({ theme }) => ({
-  ...paper({ theme }),
   left: 0,
   right: 0,
   margin: 'auto',
@@ -90,8 +83,8 @@ export const StyledMenu = styled(Paper)(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 export const StyledSubheader = styled(ListSubheader)(({ theme }) => ({
-  ...theme.typography.overline,
+  ...theme.typography.h6,
   padding: 0,
-  fontSize: 11,
   color: theme.palette.text.primary,
+  backgroundColor: 'transparent',
 }));

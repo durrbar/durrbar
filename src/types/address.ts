@@ -5,7 +5,7 @@ export type IAddressItem = {
   primary?: boolean;
   address: string;
   city: string;
-  state: string;
+  state?: string;
   zipCode: string;
   country: string;
   phoneNumber?: string;
