@@ -5,9 +5,9 @@ import { m } from 'framer-motion';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
+import Image from 'src/components/image';
 import { RouterLink } from 'src/routes/components';
-import { varBounce, MotionContainer } from 'src/components/zone/animate';
+import { varBounce, MotionContainer } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 

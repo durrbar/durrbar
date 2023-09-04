@@ -5,9 +5,9 @@ import { useTheme } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
+import Image from 'src/components/image';
 import { IBrandProps } from 'src/types/zone/brand';
-import Carousel, { useCarousel } from 'src/components/zone/carousel';
+import Carousel, { useCarousel } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 

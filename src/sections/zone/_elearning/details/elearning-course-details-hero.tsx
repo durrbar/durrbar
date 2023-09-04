@@ -10,16 +10,16 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { _mock } from 'src/_mock/zone';
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
-import Label from 'src/components/zone/label';
-import Iconify from 'src/components/zone/iconify';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
+import Label from 'src/components/label';
+import Iconify from 'src/components/iconify';
 import { ICourseProps } from 'src/types/zone/course';
 import { useBoolean } from 'src/hooks/use-boolean';
-import { PlayerDialog } from 'src/components/zone/player';
+import { PlayerDialog } from 'src/components/player';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { fShortenNumber } from 'src/utils/format-number';
-import CustomBreadcrumbs from 'src/components/zone/custom-breadcrumbs';
+import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 // ----------------------------------------------------------------------
 

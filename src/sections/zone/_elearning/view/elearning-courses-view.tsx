@@ -9,7 +9,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { _courses } from 'src/_mock/zone';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import ElearningNewsletter from '../elearning-newsletter';

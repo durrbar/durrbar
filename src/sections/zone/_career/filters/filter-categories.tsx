@@ -3,7 +3,7 @@ import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { _tags } from 'src/_mock/zone';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

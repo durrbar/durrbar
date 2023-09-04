@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
 
-import Image from 'src/components/zone/image';
+import Image from 'src/components/image';
 
 // ----------------------------------------------------------------------
 

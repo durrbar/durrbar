@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 import Box, { BoxProps } from '@mui/material/Box';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import Image from 'src/components/zone/image';
+import Image from 'src/components/image';
 
 import { AdvertisementProps } from './types';
 

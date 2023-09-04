@@ -11,9 +11,9 @@ import Typography from '@mui/material/Typography';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary, { accordionSummaryClasses } from '@mui/material/AccordionSummary';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { varFade, MotionViewport } from 'src/components/zone/animate';
+import { varFade, MotionViewport } from 'src/components/animate';
 import Pattern01 from 'src/assets/zone/illustrations/pattern/pattern-01';
 
 // ----------------------------------------------------------------------

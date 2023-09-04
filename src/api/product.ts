@@ -45,7 +45,7 @@ export const allProduct = async () => {
 export const oneProduct = async (productId: string) => {
   // const [url, config] = Array.isArray(args) ? args : [args];
 
-  console.log('productId', productId)
+  // console.log('productId', productId)
 
   const res: any = await API.graphql({
     query: getProduct,

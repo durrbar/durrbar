@@ -5,8 +5,8 @@ import Typography from '@mui/material/Typography';
 import Box, { BoxProps } from '@mui/material/Box';
 import LoadingButton from '@mui/lab/LoadingButton';
 
-import Label from 'src/components/zone/label';
-import Iconify from 'src/components/zone/iconify';
+import Label from 'src/components/label';
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

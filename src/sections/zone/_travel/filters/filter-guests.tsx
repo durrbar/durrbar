@@ -8,7 +8,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import InputBase, { InputBaseProps } from '@mui/material/InputBase';
 import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

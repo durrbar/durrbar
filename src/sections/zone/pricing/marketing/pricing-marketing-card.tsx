@@ -3,9 +3,9 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
-import Label from 'src/components/zone/label';
-import Iconify from 'src/components/zone/iconify';
+import Image from 'src/components/image';
+import Label from 'src/components/label';
+import Iconify from 'src/components/iconify';
 import { IPricingMarketingProps } from 'src/types/zone/pricing';
 
 // ----------------------------------------------------------------------

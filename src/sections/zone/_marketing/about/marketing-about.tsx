@@ -5,10 +5,10 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
 
-import Image from 'src/components/zone/image';
+import Image from 'src/components/image';
 import { ColorSchema } from 'src/theme/palette';
-import Iconify from 'src/components/zone/iconify';
-import CountUp from 'src/components/zone/count-up';
+import Iconify from 'src/components/iconify';
+import CountUp from 'src/components/count-up';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { fShortenNumber } from 'src/utils/format-number';
 

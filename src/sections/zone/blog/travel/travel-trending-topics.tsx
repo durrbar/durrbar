@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 
 import { _mock } from 'src/_mock/zone';
 import { useResponsive } from 'src/hooks/use-responsive';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/zone/carousel';
+import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 import TopicItem from './travel-trending-topic-item';
 

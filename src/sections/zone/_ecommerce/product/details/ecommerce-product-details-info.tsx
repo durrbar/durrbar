@@ -7,9 +7,9 @@ import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
-import Label from 'src/components/zone/label';
-import Iconify from 'src/components/zone/iconify';
+import { paths } from 'src/routes/paths';
+import Label from 'src/components/label';
+import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 import { useResponsive } from 'src/hooks/use-responsive';
 

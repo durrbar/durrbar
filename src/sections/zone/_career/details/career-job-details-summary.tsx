@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 
 import { IJobProps } from 'src/types/zone/job';
 import ContactMap from 'src/components/zone/map';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import Markdown from 'src/components/zone/markdown';
 
 // ----------------------------------------------------------------------

@@ -5,7 +5,7 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { ICourseTeacherProp } from 'src/types/zone/course';
 import { fShortenNumber } from 'src/utils/format-number';
 

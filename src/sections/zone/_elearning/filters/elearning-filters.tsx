@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import { SelectChangeEvent } from '@mui/material/Select';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { ICountriesProps } from 'src/types/zone/contact';
 import { ICourseFiltersProps } from 'src/types/zone/course';
 import { useResponsive } from 'src/hooks/use-responsive';

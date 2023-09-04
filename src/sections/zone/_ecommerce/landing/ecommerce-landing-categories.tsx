@@ -4,8 +4,8 @@ import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import Image from 'src/components/image';
+import TextMaxLine from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 

@@ -6,8 +6,8 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { _tours } from 'src/_mock/zone';
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 import { useResponsive } from 'src/hooks/use-responsive';
 

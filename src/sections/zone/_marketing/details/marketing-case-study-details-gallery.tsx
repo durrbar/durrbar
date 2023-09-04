@@ -6,10 +6,10 @@ import Stack from '@mui/material/Stack';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
-import { varHover, varTranHover } from 'src/components/zone/animate';
-import Lightbox, { useLightbox } from 'src/components/zone/lightbox';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/zone/carousel';
+import Image from 'src/components/image';
+import { varHover, varTranHover } from 'src/components/animate';
+import Lightbox, { useLightBox } from 'src/components/lightbox';
+import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ export default function MarketingCaseStudyDetailsGallery({ images }: Props) {
     src: slide,
   }));
 
-  const lightbox = useLightbox(slides);
+  const lightbox = useLightBox(slides);
 
   const carousel = useCarousel({
     slidesToShow: 3,

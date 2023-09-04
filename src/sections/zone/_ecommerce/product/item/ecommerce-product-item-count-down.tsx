@@ -5,13 +5,13 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { Theme, alpha, SxProps, useTheme } from '@mui/material/styles';
 
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
 import { ColorSchema } from 'src/theme/palette';
 import { RouterLink } from 'src/routes/components';
 import { fCurrency } from 'src/utils/format-number';
 import { IProductItemProps } from 'src/types/zone/product';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import TextMaxLine from 'src/components/text-max-line';
 
 import ProductCountdownBlock from '../../common/product-countdown-block';
 

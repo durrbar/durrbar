@@ -3,7 +3,7 @@ import Stack from '@mui/material/Stack';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 import { IJobProps } from 'src/types/zone/job';
 import { fDate } from 'src/utils/format-time';
 import { RouterLink } from 'src/routes/components';

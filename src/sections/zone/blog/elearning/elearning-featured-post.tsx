@@ -5,8 +5,8 @@ import Avatar from '@mui/material/Avatar';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
-import { paths } from 'src/routes/zone-paths';
+import Image from 'src/components/image';
+import { paths } from 'src/routes/paths';
 import { fDate } from 'src/utils/format-time';
 import { IBlogPostProps } from 'src/types/zone/blog';
 import { RouterLink } from 'src/routes/components';

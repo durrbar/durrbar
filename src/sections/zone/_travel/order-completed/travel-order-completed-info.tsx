@@ -5,7 +5,7 @@ import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 
 import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { fShortenNumber } from 'src/utils/format-number';
 
 // ----------------------------------------------------------------------

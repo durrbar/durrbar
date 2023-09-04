@@ -7,7 +7,7 @@ import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { fDate } from 'src/utils/format-time';
 import { IReviewItemProp } from 'src/types/zone/review';
 import { useBoolean } from 'src/hooks/use-boolean';

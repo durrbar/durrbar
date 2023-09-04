@@ -12,8 +12,8 @@ import { alpha, useTheme } from '@mui/material/styles';
 
 import { _brands } from 'src/_mock/zone';
 import { bgGradient } from 'src/theme/css';
-import Iconify from 'src/components/zone/iconify';
-import SvgColor from 'src/components/zone/svg-color';
+import Iconify from 'src/components/iconify';
+import SvgColor from 'src/components/svg-color';
 import { IJobFiltersProps } from 'src/types/zone/job';
 import { ICountriesProps } from 'src/types/zone/contact';
 import { fShortenNumber } from 'src/utils/format-number';

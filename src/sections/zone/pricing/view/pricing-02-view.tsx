@@ -7,7 +7,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
 import { _pricing02 } from 'src/_mock/zone';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import PlanHeader from '../02/pricing-02-header';

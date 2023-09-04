@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 
 import { _products } from 'src/_mock/zone';
 import { useResponsive } from 'src/hooks/use-responsive';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/zone/carousel';
+import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
 import ProductCountdownBlock from '../common/product-countdown-block';
 import EcommerceProductItemHot from '../product/item/ecommerce-product-item-hot';

@@ -10,7 +10,7 @@ import Typography from '@mui/material/Typography';
 import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormControlLabel';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import PaymentNewCardForm from './payment-new-card-form';

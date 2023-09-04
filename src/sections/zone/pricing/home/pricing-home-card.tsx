@@ -5,10 +5,10 @@ import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
-import Label from 'src/components/zone/label';
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
+import { paths } from 'src/routes/paths';
+import Label from 'src/components/label';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 import { IPricingHomeProps } from 'src/types/zone/pricing';
 
 // ----------------------------------------------------------------------

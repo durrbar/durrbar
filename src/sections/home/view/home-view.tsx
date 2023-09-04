@@ -15,6 +15,7 @@ import HomeLookingFor from '../home-looking-for';
 import HomeVideo from '../home-video';
 import HomeSubscribe from '../home-subscribe';
 import AboutTestimonials from 'src/sections/about/about-testimonials';
+import HomeNewStart from 'src/sections/zone/_home/home-new-start';
 
 // ----------------------------------------------------------------------
 
@@ -63,6 +64,8 @@ export default function HomeView() {
         <HomeMinimal />
         
         <HomeLookingFor />
+
+        <HomeNewStart />
 
         <HomeVideo />
 

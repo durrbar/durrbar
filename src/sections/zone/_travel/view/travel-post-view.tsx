@@ -5,9 +5,9 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 import Markdown from 'src/components/zone/markdown';
-import CustomBreadcrumbs from 'src/components/zone/custom-breadcrumbs';
+import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import { _tags, _mock, _categories, _travelPosts } from 'src/_mock/zone';
 
 import PostTags from '../../blog/common/post-tags';

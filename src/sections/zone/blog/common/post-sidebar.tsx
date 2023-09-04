@@ -9,7 +9,7 @@ import Stack, { StackProps } from '@mui/material/Stack';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { _socials } from 'src/_mock/zone';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { IAuthorProps } from 'src/types/zone/author';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { IBlogPostProps, IBlogCategoryProps } from 'src/types/zone/blog';

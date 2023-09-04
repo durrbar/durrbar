@@ -4,8 +4,8 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { IBrandProps } from 'src/types/zone/brand';
-import SvgColor from 'src/components/zone/svg-color';
-import Carousel, { useCarousel } from 'src/components/zone/carousel';
+import SvgColor from 'src/components/svg-color';
+import Carousel, { useCarousel } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 

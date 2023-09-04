@@ -3,8 +3,8 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Rating, { ratingClasses } from '@mui/material/Rating';
 
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
 import { RouterLink } from 'src/routes/components';
 import { fCurrency } from 'src/utils/format-number';
 import { IProductItemCompareProps } from 'src/types/zone/product';

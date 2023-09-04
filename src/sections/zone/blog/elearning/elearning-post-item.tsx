@@ -5,12 +5,12 @@ import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
 import { fDate } from 'src/utils/format-time';
 import { IBlogPostProps } from 'src/types/zone/blog';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import TextMaxLine from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 

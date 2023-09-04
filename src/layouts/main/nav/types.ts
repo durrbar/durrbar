@@ -14,7 +14,6 @@ export type NavListProps = {
   subheader: string;
   isNew?: boolean;
   cover?: string;
-  coverPath?: string;
   items: { title: string; path: string }[];
 };
 

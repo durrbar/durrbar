@@ -3,8 +3,8 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 import { fCurrency } from 'src/utils/format-number';
 import { IProductItemProps } from 'src/types/zone/product';
 

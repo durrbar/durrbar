@@ -10,14 +10,14 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import Image from 'src/components/zone/image';
-import { paths } from 'src/routes/zone-paths';
-import Iconify from 'src/components/zone/iconify';
+import Image from 'src/components/image';
+import { paths } from 'src/routes/paths';
+import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 import { ICaseStudyProps } from 'src/types/zone/case-study';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import TextMaxLine from 'src/components/text-max-line';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { varHover, varTranHover } from 'src/components/zone/animate';
+import { varHover, varTranHover } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 

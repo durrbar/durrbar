@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import SvgColor from 'src/components/zone/svg-color';
+import SvgColor from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 

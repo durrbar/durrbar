@@ -43,7 +43,7 @@ export const _socials = [
     name: 'FaceBook',
     icon: 'eva:facebook-fill',
     color: '#1877F2',
-    path: 'https://www.facebook.com/Durrbar',
+    path: 'https://www.facebook.com/OfficialDurrbar',
   },
   {
     value: 'instagram',
@@ -91,12 +91,10 @@ export default function Footer() {
       <Divider />
 
       <Container
-        disableGutters
         sx={{
           overflow: 'hidden',
           py: { xs: 8, md: 10 },
-          px: { xs: 2, md: 0 }
-        }} 
+        }}
       >
         <Grid container spacing={3} justifyContent={{ md: 'space-between' }}>
           <Grid xs={12} md={4}>
@@ -126,7 +124,7 @@ export default function Footer() {
                   InputProps={{
                     endAdornment: (
                       <InputAdornment position="end">
-                        <Button variant="contained" color="inherit" size="large" sx={{ mr: -1.25 }}>
+                        <Button variant="contained" color="primary" size="large" sx={{ mr: -1.25 }}>
                           Subscribe
                         </Button>
                       </InputAdornment>
@@ -137,21 +135,28 @@ export default function Footer() {
 
               <Stack spacing={2}>
                 <Typography variant="h6">Social</Typography>
-                <Stack direction="row" alignItems="center">
-              {_socials.map((social) => (
-                <IconButton
-                  key={social.name}
-                  sx={{
-                    '&:hover': {
-                      bgcolor: alpha(social.color, 0.08),
-                    },
-                  }}
-                  href={social.path}
-                >
-                  <Iconify color={social.color} icon={social.icon} />
-                </IconButton>
-              ))}
+                <Stack direction="row" alignItems="center" spacing={1}>
+                  {_socials.map((social) => (
+                    <IconButton
+                      key={social.name}
+                      sx={{
+                        bgcolor: alpha(social.color, 0.05),
+                        '&:hover': {
+                          bgcolor: alpha(social.color, 0.08),
+                        },
+                      }}
+                      target="_blank"
+                      href={social.path}
+                    >
+                      <Iconify color={social.color} icon={social.icon} />
+                    </IconButton>
+                  ))}
                 </Stack>
+              </Stack>
+
+              <Stack spacing={2}>
+                <Typography variant="h6">Theme Mode</Typography>
+                <ThemeMode />
               </Stack>
 
               <Stack spacing={2}>
@@ -188,11 +193,7 @@ export default function Footer() {
           justifyContent="space-between"
           sx={{ py: 3, textAlign: 'center' }}
         >
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            © 2020&nbsp;-&nbsp;{new Date().getFullYear()} All rights reserved
-          </Typography>
-
-          <Stack direction="row" spacing={3} justifyContent="center">
+          <Stack direction="row" spacing={3} justifyContent="center" >
             <Link variant="caption" sx={{ color: 'text.secondary' }}>
               Help Center
             </Link>
@@ -201,10 +202,10 @@ export default function Footer() {
               Terms of Service
             </Link>
           </Stack>
-
-          <Stack direction="row" spacing={3} justifyContent="center">
-            <ThemeMode />
-          </Stack>
+          
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+            © 2020&nbsp;-&nbsp;{new Date().getFullYear()} All rights reserved
+          </Typography>
         </Stack>
       </Container>
     </Box>

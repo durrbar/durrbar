@@ -5,11 +5,11 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { varFade, MotionViewport } from 'src/components/zone/animate';
+import { varFade, MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ export default function HomeCombination() {
         variant="outlined"
         target="_blank"
         rel="noopener"
-        href={paths.minimalStore}
+        href={paths.minimalUI}
         endIcon={<Iconify icon="carbon:chevron-right" width={16} />}
         sx={{ ...(mdUp && { mt: 5 }) }}
       >

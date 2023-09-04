@@ -3,7 +3,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import { IJobProps } from 'src/types/zone/job';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { fDate } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 

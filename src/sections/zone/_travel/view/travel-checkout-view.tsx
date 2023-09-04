@@ -13,10 +13,10 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
 import { _tours } from 'src/_mock/zone';
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
-import FormProvider from 'src/components/zone/hook-form';
+import FormProvider from 'src/components/hook-form';
 
 import TravelCheckOutSummary from '../checkout/travel-check-out-summary';
 import TravelCheckOutPaymentForm from '../checkout/travel-check-out-payment-form';

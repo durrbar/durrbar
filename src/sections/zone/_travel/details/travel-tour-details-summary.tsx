@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 import { ITourProps } from 'src/types/zone/tour';
 import { fDate } from 'src/utils/format-time';
 import { TOUR_SERVICE_OPTIONS } from 'src/_mock/zone';
-import Iconify, { IconifyProps } from 'src/components/zone/iconify';
+import Iconify, { IconifyProps } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

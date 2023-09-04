@@ -6,8 +6,8 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { bgGradient } from 'src/theme/css';
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 // ----------------------------------------------------------------------

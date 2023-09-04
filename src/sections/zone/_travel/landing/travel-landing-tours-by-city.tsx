@@ -7,11 +7,11 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import TextMaxLine from 'src/components/text-max-line';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 // ----------------------------------------------------------------------

@@ -4,7 +4,7 @@ import { TextFieldProps } from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
 import { MobileDatePicker } from '@mui/x-date-pickers/MobileDatePicker';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

@@ -11,7 +11,7 @@ import { bgGradient } from 'src/theme/css';
 import { ITeamMemberProps } from 'src/types/zone/team';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { useBoundingClientRect } from 'src/hooks/use-bounding-client-rect';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/zone/carousel';
+import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
 import MarketingTeamItem from './marketing-team-item';
 

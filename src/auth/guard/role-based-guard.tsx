@@ -10,6 +10,7 @@ import { ForbiddenIllustration } from 'src/assets/illustrations';
 // components
 import { MotionContainer, varBounce } from 'src/components/animate';
 import { Box } from '@mui/material';
+import { useRouter } from 'src/routes/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -23,6 +24,8 @@ type RoleBasedGuardProp = {
 export default function RoleBasedGuard({ hasContent, roles, children, sx }: RoleBasedGuardProp) {
   // Logic here to get current user role
   const { user } = useAuthContext();
+
+  const router = useRouter();
 
   const currentRole = user?.role; // admin;
 

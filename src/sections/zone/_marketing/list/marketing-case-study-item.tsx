@@ -2,11 +2,11 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
 import { RouterLink } from 'src/routes/components';
 import { ICaseStudyProps } from 'src/types/zone/case-study';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import TextMaxLine from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 

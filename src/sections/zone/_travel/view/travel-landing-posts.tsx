@@ -3,12 +3,12 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
-import Iconify from 'src/components/zone/iconify';
+import { paths } from 'src/routes/paths';
+import Iconify from 'src/components/iconify';
 import { IBlogPostProps } from 'src/types/zone/blog';
 import { RouterLink } from 'src/routes/components';
 import { useResponsive } from 'src/hooks/use-responsive';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/zone/carousel';
+import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
 import PostItem from '../../blog/travel/travel-landing-post-item';
 import PostItemCarousel from '../../blog/travel/travel-landing-post-item-carousel';

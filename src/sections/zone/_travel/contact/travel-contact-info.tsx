@@ -8,10 +8,10 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { _offices } from 'src/_mock/zone';
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 import { MapOfficeProps } from 'src/components/zone/map';
-import { varHover, varTranHover } from 'src/components/zone/animate';
+import { varHover, varTranHover } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 

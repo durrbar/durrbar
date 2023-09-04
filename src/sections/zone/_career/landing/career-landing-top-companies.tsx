@@ -4,12 +4,12 @@ import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
-import { paths } from 'src/routes/zone-paths';
+import Image from 'src/components/image';
+import { paths } from 'src/routes/paths';
 import { IJobByCompanyProps } from 'src/types/zone/job';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/zone/text-max-line';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/zone/carousel';
+import TextMaxLine from 'src/components/text-max-line';
+import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 

@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 
 import { _faqsSupport } from 'src/_mock/zone';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import SupportNav from '../support-nav';

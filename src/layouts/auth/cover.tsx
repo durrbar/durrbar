@@ -2,9 +2,9 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import Image from 'src/components/zone/image';
+import Image from 'src/components/image';
 import { useResponsive } from 'src/hooks/use-responsive';
-import Carousel, { useCarousel, CarouselDots } from 'src/components/zone/carousel';
+import Carousel, { useCarousel, CarouselDots } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 

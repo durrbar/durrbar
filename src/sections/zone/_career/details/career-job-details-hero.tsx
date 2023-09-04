@@ -10,11 +10,11 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { bgGradient } from 'src/theme/css';
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 import { IJobProps } from 'src/types/zone/job';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { fDate } from 'src/utils/format-time';
-import CustomBreadcrumbs from 'src/components/zone/custom-breadcrumbs';
+import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 // ----------------------------------------------------------------------
 

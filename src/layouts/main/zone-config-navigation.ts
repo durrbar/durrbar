@@ -1,4 +1,4 @@
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------
 
@@ -7,8 +7,8 @@ export const pageLinks = [
     order: '1',
     subheader: 'Marketing',
     cover: '/assets/images/menu/menu_marketing.jpg',
-    coverPath: paths.marketing.root,
     items: [
+      { title: 'Landing', path: paths.marketing.root },
       { title: 'Services', path: paths.marketing.services },
       { title: 'Case Studies', path: paths.marketing.caseStudies },
       { title: 'Case Study', path: paths.marketing.caseStudy },
@@ -22,8 +22,8 @@ export const pageLinks = [
     order: '2',
     subheader: 'Travel',
     cover: '/assets/images/menu/menu_travel.jpg',
-    coverPath: paths.travel.root,
     items: [
+      { title: 'Landing', path: paths.travel.root },
       { title: 'Tours', path: paths.travel.tours },
       { title: 'Tour', path: paths.travel.tour },
       { title: 'Checkout', path: paths.travel.checkout },
@@ -35,11 +35,11 @@ export const pageLinks = [
     ],
   },
   {
-    order: '3',
+    order: '6',
     subheader: 'Career',
     cover: '/assets/images/menu/menu_career.jpg',
-    coverPath: paths.career.root,
     items: [
+      { title: 'Landing', path: paths.career.root },
       { title: 'Jobs', path: paths.career.jobs },
       { title: 'Job', path: paths.career.job },
       { title: 'Blog Posts', path: paths.career.posts },
@@ -49,11 +49,11 @@ export const pageLinks = [
     ],
   },
   {
-    order: '5',
+    order: '3',
     subheader: 'E-learning',
     cover: '/assets/images/menu/menu_elearning.jpg',
-    coverPath: paths.eLearning.root,
     items: [
+      { title: 'Landing', path: paths.eLearning.root },
       { title: 'Courses', path: paths.eLearning.courses },
       { title: 'Course', path: paths.eLearning.course },
       { title: 'Blog Posts', path: paths.eLearning.posts },
@@ -63,12 +63,12 @@ export const pageLinks = [
     ],
   },
   {
-    isNew: true,
-    order: '4',
+    // isNew: true,
+    order: '5',
     subheader: 'E-commerce',
     cover: '/assets/images/menu/menu_ecommerce.jpg',
-    coverPath: paths.eCommerce.root,
     items: [
+      { title: 'Landing', path: paths.eCommerce.root },
       { title: 'Products', path: paths.eCommerce.products },
       { title: 'Product', path: paths.eCommerce.product },
       { title: 'Cart', path: paths.eCommerce.cart },
@@ -76,11 +76,20 @@ export const pageLinks = [
       { title: 'Order Completed', path: paths.eCommerce.orderCompleted },
       { title: 'Wishlist', path: paths.eCommerce.wishlist },
       { title: 'Compare', path: paths.eCommerce.compare },
-      { title: 'Account Personal', path: paths.eCommerce.account.personal },
-      { title: 'Account Wishlist', path: paths.eCommerce.account.wishlist },
-      { title: 'Account Vouchers', path: paths.eCommerce.account.vouchers },
-      { title: 'Account Orders', path: paths.eCommerce.account.orders },
-      { title: 'Account Payment', path: paths.eCommerce.account.payment },
+    ],
+  },
+  {
+    order: '4',
+    subheader: 'Other',
+    cover: '/assets/images/menu/menu_ecommerce.jpg',
+    items: [
+      { title: 'About us', path: paths.about },
+      { title: 'Contact us', path: paths.contact },
+      { title: 'FAQs', path: paths.faqs },
+      { title: 'Pricing', path: paths.pricing },
+      { title: 'Payment', path: paths.payment },
+      { title: 'Maintenance', path: paths.maintenance },
+      { title: 'Coming Soon', path: paths.comingSoon },
     ],
   },
 ];
@@ -90,6 +99,6 @@ export const navConfig = [
   {
     title: 'Pages',
     path: paths.pages,
-    children: [pageLinks[0], pageLinks[1], pageLinks[2], pageLinks[3], pageLinks[4]],
+    children: [pageLinks[0], pageLinks[1], pageLinks[2], pageLinks[3], pageLinks[4], pageLinks[5]],
   },
 ];

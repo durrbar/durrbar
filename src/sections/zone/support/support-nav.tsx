@@ -7,9 +7,9 @@ import Tab, { tabClasses } from '@mui/material/Tab';
 import Stack, { StackProps } from '@mui/material/Stack';
 import CardActionArea from '@mui/material/CardActionArea';
 
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
-import Scrollbar from 'src/components/zone/scrollbar';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
+import Scrollbar from 'src/components/scrollbar';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 // ----------------------------------------------------------------------

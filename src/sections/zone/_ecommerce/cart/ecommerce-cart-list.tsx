@@ -1,6 +1,6 @@
 import Stack from '@mui/material/Stack';
 
-import Scrollbar from 'src/components/zone/scrollbar';
+import Scrollbar from 'src/components/scrollbar';
 import { IProductItemProps } from 'src/types/zone/product';
 
 import EcommerceCartItem from './ecommerce-cart-item';

@@ -13,12 +13,12 @@ import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import Logo from 'src/components/zone/logo';
-import { paths } from 'src/routes/zone-paths';
-import Iconify from 'src/components/zone/iconify';
+import Logo from 'src/components/logo';
+import { paths } from 'src/routes/paths';
+import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { RouterLink } from 'src/routes/components';
-import FormProvider, { RHFTextField } from 'src/components/zone/hook-form';
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 

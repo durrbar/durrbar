@@ -4,8 +4,8 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import { alpha, styled, useTheme } from '@mui/material/styles';
 
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

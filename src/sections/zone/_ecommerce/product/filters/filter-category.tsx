@@ -1,6 +1,6 @@
 import Stack, { StackProps } from '@mui/material/Stack';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

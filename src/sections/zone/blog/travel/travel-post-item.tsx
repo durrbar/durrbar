@@ -2,12 +2,12 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
 import { fDate } from 'src/utils/format-time';
 import { IBlogPostProps } from 'src/types/zone/blog';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import TextMaxLine from 'src/components/text-max-line';
 
 import PostTimeBlock from '../common/post-time-block';
 

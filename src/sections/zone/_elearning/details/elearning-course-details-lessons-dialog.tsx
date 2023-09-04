@@ -4,8 +4,8 @@ import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
 
-import Player from 'src/components/zone/player';
-import Iconify from 'src/components/zone/iconify';
+import Player from 'src/components/player';
+import Iconify from 'src/components/iconify';
 import { ICourseLessonProp } from 'src/types/zone/course';
 
 // ----------------------------------------------------------------------

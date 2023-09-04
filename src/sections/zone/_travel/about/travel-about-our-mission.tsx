@@ -4,7 +4,7 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
+import Image from 'src/components/image';
 
 // ----------------------------------------------------------------------
 

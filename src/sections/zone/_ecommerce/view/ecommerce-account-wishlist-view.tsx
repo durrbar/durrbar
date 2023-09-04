@@ -6,8 +6,8 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
 import { _products } from 'src/_mock/zone';
-import { paths } from 'src/routes/zone-paths';
-import Iconify from 'src/components/zone/iconify';
+import { paths } from 'src/routes/paths';
+import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 
 import EcommerceCartList from '../cart/ecommerce-cart-list';

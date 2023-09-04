@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 import { ITestimonialProps } from 'src/types/zone/testimonial';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/zone/carousel';
+import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
 import TestimonialItem from './career-testimonial-item';
 

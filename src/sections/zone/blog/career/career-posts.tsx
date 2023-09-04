@@ -2,7 +2,7 @@ import Masonry from '@mui/lab/Masonry';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { IBlogPostProps } from 'src/types/zone/blog';
 
 import CareerPostItem from './career-post-item';

@@ -4,9 +4,9 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 import { IJobProps } from 'src/types/zone/job';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 import { useResponsive } from 'src/hooks/use-responsive';
 

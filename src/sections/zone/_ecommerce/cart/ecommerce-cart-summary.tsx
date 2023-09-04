@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import Stack, { StackProps } from '@mui/material/Stack';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 import { fPercent, fCurrency } from 'src/utils/format-number';
 

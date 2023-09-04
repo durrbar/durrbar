@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { bgGradient } from 'src/theme/css';
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------
 
@@ -48,7 +48,7 @@ export default function HomeAdvertisement() {
           target="_blank"
           rel="noopener"
           color="primary"
-          href={paths.zoneStore}
+          href={paths.zoneUI}
         >
           Purchase Now
         </Button>

@@ -6,8 +6,8 @@ import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
 
 import { bgGradient } from 'src/theme/css';
-import Image from 'src/components/zone/image';
-import CountUp from 'src/components/zone/count-up';
+import Image from 'src/components/image';
+import CountUp from 'src/components/count-up';
 import { fShortenNumber } from 'src/utils/format-number';
 
 // ----------------------------------------------------------------------

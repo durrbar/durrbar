@@ -7,7 +7,7 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
 import ContactMap from 'src/components/zone/map';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { _socials, _offices } from 'src/_mock/zone';
 
 // ----------------------------------------------------------------------

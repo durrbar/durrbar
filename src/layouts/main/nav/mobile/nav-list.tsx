@@ -2,7 +2,7 @@ import Collapse from '@mui/material/Collapse';
 
 import { usePathname } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
-import { NavSectionVertical } from 'src/components/zone/nav-section';
+import { NavSectionVertical } from 'src/components/nav-section';
 
 import { NavItemBaseProps } from '../types';
 

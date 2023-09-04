@@ -5,11 +5,11 @@ import Container from '@mui/material/Container';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
-import Iconify from 'src/components/zone/iconify';
-import SvgColor from 'src/components/zone/svg-color';
+import { paths } from 'src/routes/paths';
+import Iconify from 'src/components/iconify';
+import SvgColor from 'src/components/svg-color';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import TextMaxLine from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 

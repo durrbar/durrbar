@@ -22,9 +22,13 @@ import { HeaderShadow, AccountPopover } from '../_common';
 import { Button } from '@mui/material';
 import { paths } from 'src/routes/paths';
 
+type Props = {
+  headerOnDark: boolean;
+};
+
 // ----------------------------------------------------------------------
 
-export default function Header() {
+export default function Header({ headerOnDark }: Props) {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
@@ -43,6 +47,9 @@ export default function Header() {
             easing: theme.transitions.easing.easeInOut,
             duration: theme.transitions.duration.shorter,
           }),
+          ...(headerOnDark && {
+            color: 'common.white',
+          }),
           ...(offsetTop && {
             ...bgBlur({
               color: theme.palette.background.default,
@@ -53,7 +60,7 @@ export default function Header() {
           }),
         }}
       >
-        <Container disableGutters sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
+        <Container sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
           
         <Logo />
  

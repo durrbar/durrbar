@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import Stack, { StackProps } from '@mui/material/Stack';
 
 import { _products } from 'src/_mock/zone';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 
 import EcommerceProductItemFeaturedByBrand from '../product/item/ecommerce-product-item-featured-by-brand';

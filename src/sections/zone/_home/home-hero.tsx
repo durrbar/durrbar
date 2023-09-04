@@ -9,10 +9,10 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { bgGradient } from 'src/theme/css';
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
-import SvgColor from 'src/components/zone/svg-color';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
+import SvgColor from 'src/components/svg-color';
 import { HEADER } from 'src/layouts/config-layout';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { useBoundingClientRect } from 'src/hooks/use-bounding-client-rect';

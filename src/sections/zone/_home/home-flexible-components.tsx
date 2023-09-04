@@ -29,10 +29,10 @@ import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
 import { _mock } from 'src/_mock/zone';
-import { paths } from 'src/routes/zone-paths';
-import Iconify from 'src/components/zone/iconify';
+import { paths } from 'src/routes/paths';
+import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
-import { varFade, MotionViewport } from 'src/components/zone/animate';
+import { varFade, MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 

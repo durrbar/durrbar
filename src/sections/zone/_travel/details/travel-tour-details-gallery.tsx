@@ -2,9 +2,9 @@ import { m } from 'framer-motion';
 
 import Box from '@mui/material/Box';
 
-import Image from 'src/components/zone/image';
-import { varTranHover } from 'src/components/zone/animate';
-import Lightbox, { useLightbox } from 'src/components/zone/lightbox';
+import Image from 'src/components/image';
+import { varTranHover } from 'src/components/animate';
+import Lightbox, { useLightBox } from 'src/components/lightbox';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ export default function TravelTourDetailsGallery({ images }: Props) {
     src: slide,
   }));
 
-  const lightbox = useLightbox(slides);
+  const lightbox = useLightBox(slides);
 
   return (
     <>

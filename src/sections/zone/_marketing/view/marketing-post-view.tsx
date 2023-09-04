@@ -13,13 +13,13 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 import { fDate } from 'src/utils/format-time';
 import Markdown from 'src/components/zone/markdown';
 import { _socials, _marketingPosts } from 'src/_mock/zone';
-import CustomBreadcrumbs from 'src/components/zone/custom-breadcrumbs';
+import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 import PostTags from '../../blog/common/post-tags';
 import PostAuthor from '../../blog/common/post-author';

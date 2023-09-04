@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 
 import { ICourseProps } from 'src/types/zone/course';
 import { useResponsive } from 'src/hooks/use-responsive';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/zone/carousel';
+import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 import ElearningCourseItem from '../list/elearning-course-item';
 

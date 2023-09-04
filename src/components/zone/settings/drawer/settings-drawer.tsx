@@ -9,8 +9,8 @@ import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-import Iconify from '../../iconify';
-import Scrollbar from '../../scrollbar';
+import Iconify from '../../../iconify';
+import Scrollbar from '../../../scrollbar';
 import { useSettingsContext } from '../context';
 
 import BaseOptions from './base-options';

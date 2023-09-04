@@ -7,12 +7,12 @@ import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { bgGradient } from 'src/theme/css';
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { MegaMenuMobile, MegaMenuDesktopHorizon } from 'src/components/zone/mega-menu';
+import { MegaMenuMobile, MegaMenuDesktopHorizon } from 'src/components/mega-menu';
 
 import { data } from './config-navigation';
 
@@ -101,7 +101,7 @@ export default function Header() {
 
           <IconButton
             component={RouterLink}
-            href={paths.eCommerce.account.personal}
+            href={paths.account.personal}
             size="small"
             color="inherit"
             sx={{ p: 0 }}

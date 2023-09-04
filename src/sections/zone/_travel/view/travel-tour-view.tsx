@@ -10,12 +10,12 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
-import Iconify from 'src/components/zone/iconify';
+import { paths } from 'src/routes/paths';
+import Iconify from 'src/components/iconify';
 import { _tours, _socials } from 'src/_mock/zone';
 import { useBoolean } from 'src/hooks/use-boolean';
-import { SplashScreen } from 'src/components/zone/loading-screen';
-import CustomBreadcrumbs from 'src/components/zone/custom-breadcrumbs';
+import { SplashScreen } from 'src/components/loading-screen';
+import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 import TravelNewsletter from '../travel-newsletter';
 import ReviewTravel from '../../review/travel/review-travel';

@@ -10,11 +10,11 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { _jobs, _mock, _socials } from 'src/_mock/zone';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { SplashScreen } from 'src/components/zone/loading-screen';
+import { SplashScreen } from 'src/components/loading-screen';
 
 import Advertisement from '../../advertisement';
 import CareerNewsletter from '../career-newsletter';

@@ -1,8 +1,8 @@
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
-import Label from 'src/components/zone/label';
+import Image from 'src/components/image';
+import Label from 'src/components/label';
 import { IPricing02Props } from 'src/types/zone/pricing';
 
 // ----------------------------------------------------------------------

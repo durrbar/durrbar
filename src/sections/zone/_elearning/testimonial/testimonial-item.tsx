@@ -2,7 +2,7 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { ITestimonialProps } from 'src/types/zone/testimonial';
 
 // ----------------------------------------------------------------------

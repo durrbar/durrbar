@@ -14,7 +14,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { _products } from 'src/_mock/zone';
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';

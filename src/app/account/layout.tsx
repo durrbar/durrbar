@@ -1,9 +1,8 @@
 'use client';
 
-// auth
+import MainLayout from 'src/layouts/main';
+import EcommerceLayout from 'src/layouts/ecommerce';
 import { AuthGuard } from 'src/auth/guard';
-// components
-import DashboardLayout from 'src/layouts/dashboard';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +13,9 @@ type Props = {
 export default function Layout({ children }: Props) {
   return (
     <AuthGuard>
-        <DashboardLayout>{children}</DashboardLayout>
+      <MainLayout>
+        <EcommerceLayout>{children}</EcommerceLayout>
+      </MainLayout>
     </AuthGuard>
   );
 }

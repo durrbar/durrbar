@@ -5,8 +5,8 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
 import { _mock } from 'src/_mock/zone';
-import Image from 'src/components/zone/image';
-import CountUp from 'src/components/zone/count-up';
+import Image from 'src/components/image';
+import CountUp from 'src/components/count-up';
 import { fShortenNumber } from 'src/utils/format-number';
 import { useResponsive } from 'src/hooks/use-responsive';
 

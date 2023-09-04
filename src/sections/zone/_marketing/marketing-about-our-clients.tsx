@@ -3,7 +3,7 @@ import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
+import Image from 'src/components/image';
 import { IBrandProps } from 'src/types/zone/brand';
 
 // ----------------------------------------------------------------------

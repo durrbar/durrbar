@@ -6,7 +6,7 @@ import Drawer from '@mui/material/Drawer';
 import Button from '@mui/material/Button';
 import { SelectChangeEvent } from '@mui/material/Select';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { IJobFiltersProps } from 'src/types/zone/job';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { ICountriesProps } from 'src/types/zone/contact';

@@ -8,10 +8,10 @@ import Stack, { StackProps } from '@mui/material/Stack';
 
 import { _socials } from 'src/_mock/zone';
 import { bgGradient } from 'src/theme/css';
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 import { ITeamMemberProps } from 'src/types/zone/team';
-import { varHover, varTranHover } from 'src/components/zone/animate';
+import { varHover, varTranHover } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 

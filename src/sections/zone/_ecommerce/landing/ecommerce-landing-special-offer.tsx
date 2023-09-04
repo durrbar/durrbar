@@ -10,7 +10,7 @@ import Typography from '@mui/material/Typography';
 import Stack, { StackProps } from '@mui/material/Stack';
 
 import { _mock } from 'src/_mock/zone';
-import Image from 'src/components/zone/image';
+import Image from 'src/components/image';
 
 import ProductColorPicker from '../common/product-color-picker';
 import ProductOptionPicker from '../common/product-option-picker';

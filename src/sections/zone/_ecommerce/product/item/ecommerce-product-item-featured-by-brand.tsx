@@ -2,11 +2,11 @@ import Button from '@mui/material/Button';
 import { alpha } from '@mui/material/styles';
 import Stack, { StackProps } from '@mui/material/Stack';
 
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
 import { RouterLink } from 'src/routes/components';
 import { IProductItemProps } from 'src/types/zone/product';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import TextMaxLine from 'src/components/text-max-line';
 
 import ProductPrice from '../../common/product-price';
 

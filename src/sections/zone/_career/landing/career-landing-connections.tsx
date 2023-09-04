@@ -11,16 +11,16 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
-import SvgColor from 'src/components/zone/svg-color';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
+import SvgColor from 'src/components/svg-color';
 import { RouterLink } from 'src/routes/components';
 import { IJobByCountryProps } from 'src/types/zone/job';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { varHover, varTranHover } from 'src/components/zone/animate';
+import { varHover, varTranHover } from 'src/components/animate';
 import { useBoundingClientRect } from 'src/hooks/use-bounding-client-rect';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/zone/carousel';
+import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 

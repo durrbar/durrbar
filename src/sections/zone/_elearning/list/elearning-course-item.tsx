@@ -6,13 +6,13 @@ import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
-import { paths } from 'src/routes/zone-paths';
-import Label from 'src/components/zone/label';
-import Iconify from 'src/components/zone/iconify';
+import Image from 'src/components/image';
+import { paths } from 'src/routes/paths';
+import Label from 'src/components/label';
+import Iconify from 'src/components/iconify';
 import { ICourseProps } from 'src/types/zone/course';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import TextMaxLine from 'src/components/text-max-line';
 import { fCurrency, fShortenNumber } from 'src/utils/format-number';
 
 // ----------------------------------------------------------------------

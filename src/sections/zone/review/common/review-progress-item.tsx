@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 import LinearProgress from '@mui/material/LinearProgress';
 import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormControlLabel';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { fShortenNumber } from 'src/utils/format-number';
 
 // ----------------------------------------------------------------------

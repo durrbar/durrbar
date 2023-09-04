@@ -7,8 +7,8 @@ import Stack from '@mui/material/Stack';
 import Portal from '@mui/material/Portal';
 import Grid from '@mui/material/Unstable_Grid2';
 
-import Image from 'src/components/image';
 import Label from 'src/components/label';
+import Image from 'src/components/image';
 import { usePathname } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { RouterLink } from 'src/routes/components';
@@ -30,10 +30,10 @@ export default function NavList({ item }: { item: NavItemBaseProps }) {
 
   const externalLink = item.path.includes('http');
 
-  const mainList = item.children ? item.children.filter((list) => list.subheader !== 'Common') : [];
+  const mainList = item.children ? item.children.filter((list) => list.subheader !== 'Other') : [];
 
   const commonList = item.children
-    ? item.children.find((list) => list.subheader === 'Common')
+    ? item.children.find((list) => list.subheader === 'Other')
     : null;
 
   useEffect(() => {
@@ -63,18 +63,18 @@ export default function NavList({ item }: { item: NavItemBaseProps }) {
       {!!item.children && menuOpen.value && (
         <Portal>
           <Fade in={menuOpen.value}>
-            <StyledMenu onMouseEnter={handleOpenMenu} onMouseLeave={menuOpen.onFalse}> 
-              {/* <Grid container columns={12}>
-                <Grid xs={12}> */}
+            <StyledMenu onMouseEnter={handleOpenMenu} onMouseLeave={menuOpen.onFalse}>
+              <Grid container columns={15}>
+                <Grid xs={12}>
                   <Box
                     gap={5}
                     display="grid"
                     gridTemplateColumns="repeat(5, 1fr)"
                     sx={{
-                      px: 2,
+                      p: 5,
                       height: 1,
                       position: 'relative',
-                      // bgcolor: 'background.neutral',
+                      bgcolor: 'background.neutral',
                     }}
                   >
                     {mainList.map((list) => (
@@ -82,22 +82,21 @@ export default function NavList({ item }: { item: NavItemBaseProps }) {
                         key={list.subheader}
                         subheader={list.subheader}
                         cover={list.cover}
-                        coverPath={list.coverPath}
                         items={list.items}
                         isNew={list.isNew}
                       />
                     ))}
                   </Box>
-                {/* </Grid>
+                </Grid>
 
-                {!!commonList && (
+                {commonList && (
                   <Grid xs={3}>
                     <Box sx={{ bgcolor: 'background.default', p: 5 }}>
                       <NavSubList subheader={commonList.subheader} items={commonList.items} />
                     </Box>
                   </Grid>
                 )}
-              </Grid> */}
+              </Grid>
             </StyledMenu>
           </Fade>
         </Portal>
@@ -108,12 +107,12 @@ export default function NavList({ item }: { item: NavItemBaseProps }) {
 
 // ----------------------------------------------------------------------
 
-function NavSubList({ subheader, isNew, cover, coverPath, items }: NavListProps) {
+function NavSubList({ subheader, isNew, cover, items }: NavListProps) {
   const pathname = usePathname();
 
-  // const coverPath = items.length ? items[0].path : '';
+  const coverPath = items.length ? items[0].path : '';
 
-  const commonList = subheader === 'Common';
+  const commonList = subheader === 'Other';
 
   return (
     <Stack spacing={2}>
@@ -126,8 +125,8 @@ function NavSubList({ subheader, isNew, cover, coverPath, items }: NavListProps)
         )}
       </StyledSubheader>
 
-      {!commonList && (
-        <Link component={RouterLink} href={coverPath || ''}>
+      {!commonList && coverPath && (
+        <Link component={RouterLink} href={coverPath}>
           <Image
             disabledEffect
             alt={cover}

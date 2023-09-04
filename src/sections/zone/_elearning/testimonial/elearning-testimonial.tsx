@@ -8,7 +8,7 @@ import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { ITestimonialProps } from 'src/types/zone/testimonial';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/zone/carousel';
+import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 import { TestimonialItemContent, TestimonialItemThumbnail } from './testimonial-item';
 

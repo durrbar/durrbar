@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 
 import { fDate } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
-import Iconify, { IconifyProps } from 'src/components/zone/iconify';
+import Iconify, { IconifyProps } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

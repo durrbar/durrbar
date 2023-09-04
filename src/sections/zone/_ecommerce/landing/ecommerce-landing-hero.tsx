@@ -4,7 +4,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 
 import { bgGradient } from 'src/theme/css';
 import { _productsCarousel } from 'src/_mock/zone';
-import Carousel, { useCarousel, CarouselDots } from 'src/components/zone/carousel';
+import Carousel, { useCarousel, CarouselDots } from 'src/components/carousel';
 
 import EcommerceProductItemHero from '../product/item/ecommerce-product-item-hero';
 

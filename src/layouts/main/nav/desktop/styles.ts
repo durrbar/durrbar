@@ -4,7 +4,6 @@ import ListSubheader from '@mui/material/ListSubheader';
 import ListItemButton from '@mui/material/ListItemButton';
 
 import { NavItemProps } from '../types';
-import { HEADER } from 'src/layouts/config-layout';
 
 // ----------------------------------------------------------------------
 
@@ -68,16 +67,13 @@ export const StyledNavItem = styled(ListItemButton, {
 // ----------------------------------------------------------------------
 
 export const StyledMenu = styled(Paper)(({ theme }) => ({
-  left: 0,
-  right: 0,
-  margin: 'auto',
+  top: 62,
+  width: '100%',
+  borderRadius: 0,
   position: 'fixed',
   zIndex: theme.zIndex.modal,
-  padding: theme.spacing(5, 1, 1, 3),
-  maxWidth: theme.breakpoints.values.lg,
-  top: HEADER.H_DESKTOP_OFFSET,
-  boxShadow: theme.customShadows.dropdown,
-  borderRadius: theme.shape.borderRadius * 2,
+  boxShadow: theme.customShadows.dialog,
+  backgroundColor: theme.palette.background.default,
 }));
 
 // ----------------------------------------------------------------------

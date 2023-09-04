@@ -3,7 +3,7 @@
 import { useScroll } from 'framer-motion';
 
 import { _pricingHome } from 'src/_mock/zone';
-import ScrollProgress from 'src/components/zone/scroll-progress';
+import ScrollProgress from 'src/components/scroll-progress';
 
 import HomeFAQs from '../home-faqs';
 import HomeHero from '../home-hero';

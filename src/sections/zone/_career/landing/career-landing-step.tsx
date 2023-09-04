@@ -3,8 +3,8 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/zone/iconify';
-import SvgColor from 'src/components/zone/svg-color';
+import Iconify from 'src/components/iconify';
+import SvgColor from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 

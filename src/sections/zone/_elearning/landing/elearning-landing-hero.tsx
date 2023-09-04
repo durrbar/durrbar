@@ -10,9 +10,9 @@ import { alpha, useTheme } from '@mui/material/styles';
 
 import { _mock } from 'src/_mock/zone';
 import { bgGradient } from 'src/theme/css';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
-import { PlayerDialog } from 'src/components/zone/player';
+import { PlayerDialog } from 'src/components/player';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { fShortenNumber } from 'src/utils/format-number';
 import ElearningHeroIllustration from 'src/assets/zone/illustrations/elearning-hero-illustration';

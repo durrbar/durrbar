@@ -29,7 +29,11 @@ import { applyFilter, groupedData, getAllItems } from './utils';
 
 // ----------------------------------------------------------------------
 
-function Searchbar() {
+type Props = {
+  single?: boolean;
+}
+
+function Searchbar({ single = false } : Props) {
   const theme = useTheme();
 
   const router = useRouter();
@@ -113,7 +117,7 @@ function Searchbar() {
         <Iconify icon="eva:search-fill" />
       </IconButton>
 
-      {mdUp && <Label sx={{ px: 0.75, fontSize: 12, color: 'text.secondary' }}>⌘K</Label>}
+      {!single && mdUp && <Label sx={{ px: 0.75, fontSize: 12, color: 'text.secondary' }}>⌘K</Label>}
     </Stack>
   );
 

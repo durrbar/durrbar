@@ -11,7 +11,7 @@ import { alpha, styled, useTheme } from '@mui/material/styles';
 import TextField, { TextFieldProps } from '@mui/material/TextField';
 
 import { bgGradient } from 'src/theme/css';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

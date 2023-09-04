@@ -8,15 +8,15 @@ import Checkbox from '@mui/material/Checkbox';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/zone-paths';
-import Label from 'src/components/zone/label';
-import Image from 'src/components/zone/image';
+import { paths } from 'src/routes/paths';
+import Label from 'src/components/label';
+import Image from 'src/components/image';
 import { IJobProps } from 'src/types/zone/job';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { fDate } from 'src/utils/format-time';
 import { RouterLink } from 'src/routes/components';
 import { fCurrency } from 'src/utils/format-number';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import TextMaxLine from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 

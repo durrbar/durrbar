@@ -3,7 +3,7 @@ import RadioGroup from '@mui/material/RadioGroup';
 import Stack, { StackProps } from '@mui/material/Stack';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

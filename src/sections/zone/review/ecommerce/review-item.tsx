@@ -4,7 +4,7 @@ import Button from '@mui/material/Button';
 import Rating from '@mui/material/Rating';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { fDate } from 'src/utils/format-time';
 import { IReviewItemProp } from 'src/types/zone/review';
 

@@ -9,39 +9,42 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemButton from '@mui/material/ListItemButton';
 
 import { _mock } from 'src/_mock/zone';
-import { paths } from 'src/routes/zone-paths';
+import { paths } from 'src/routes/paths';
 import Iconify from 'src/components/iconify';
-import { useActiveLink } from 'src/routes/hooks';
+import { useActiveLink, useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 import TextMaxLine from 'src/components/text-max-line';
 import { useResponsive } from 'src/hooks/use-responsive';
+// auth
+import { useAuthContext } from 'src/auth/hooks';
+import { useSnackbar } from 'src/components/snackbar';
 
 // ----------------------------------------------------------------------
 
 const navigations = [
   {
     title: 'Personal Info',
-    path: paths.eCommerce.account.personal,
+    path: paths.account.personal,
     icon: <Iconify icon="carbon:user" />,
   },
   {
     title: 'Wishlist',
-    path: paths.eCommerce.account.wishlist,
+    path: paths.account.wishlist,
     icon: <Iconify icon="carbon:favorite" />,
   },
   {
     title: 'Vouchers',
-    path: paths.eCommerce.account.vouchers,
+    path: paths.account.vouchers,
     icon: <Iconify icon="carbon:cut-out" />,
   },
   {
     title: 'Orders',
-    path: paths.eCommerce.account.orders,
+    path: paths.account.orders,
     icon: <Iconify icon="carbon:document" />,
   },
   {
     title: 'Payment',
-    path: paths.eCommerce.account.payment,
+    path: paths.account.payment,
     icon: <Iconify icon="carbon:purchase" />,
   },
 ];
@@ -55,6 +58,22 @@ type Props = {
 
 export default function Nav({ open, onClose }: Props) {
   const mdUp = useResponsive('up', 'md');
+
+  const router = useRouter();
+
+  const { user, logout } = useAuthContext();
+
+  const { enqueueSnackbar } = useSnackbar();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      router.replace('/');
+    } catch (error) {
+      console.error(error);
+      enqueueSnackbar('Unable to logout!', { variant: 'error' });
+    }
+  };
 
   const renderContent = (
     <Stack
@@ -70,7 +89,7 @@ export default function Nav({ open, onClose }: Props) {
     >
       <Stack spacing={2} sx={{ p: 3, pb: 2 }}>
         <Stack spacing={2} direction="row" alignItems="center">
-          <Avatar src={_mock.image.avatar(0)} sx={{ width: 64, height: 64 }} />
+          <Avatar src={user?.photoURL} alt={user?.displayName} sx={{ width: 64, height: 64 }} />
           <Stack
             direction="row"
             alignItems="center"
@@ -87,10 +106,10 @@ export default function Nav({ open, onClose }: Props) {
 
         <Stack spacing={0.5}>
           <TextMaxLine variant="subtitle1" line={1}>
-            Jayvion Simon
+            {user?.displayName}
           </TextMaxLine>
           <TextMaxLine variant="body2" line={1} sx={{ color: 'text.secondary' }}>
-            nannie_abernathy70@yahoo.com
+            {user?.email}
           </TextMaxLine>
         </Stack>
       </Stack>
@@ -105,13 +124,14 @@ export default function Nav({ open, onClose }: Props) {
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <Stack sx={{ my: 1, px: 2 }}>
+      <Stack sx={{ my: 1, px: 2, color: "error.main" }}>
         <ListItemButton
           sx={{
             px: 1,
             height: 44,
             borderRadius: 1,
           }}
+          onClick={handleLogout}
         >
           <ListItemIcon>
             <Iconify icon="carbon:logout" />

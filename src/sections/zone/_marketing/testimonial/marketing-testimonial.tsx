@@ -5,7 +5,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { ITestimonialProps } from 'src/types/zone/testimonial';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/zone/carousel';
+import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
 import TestimonialItem from './marketing-testimonial-item';
 

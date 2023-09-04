@@ -30,8 +30,8 @@ const OPTIONS = [
     linkTo: paths.dashboard.user.profile,
   },
   {
-    label: 'Settings',
-    linkTo: paths.account.root,
+    label: 'Account',
+    linkTo: paths.account.personal,
   },
 ];
 
@@ -40,9 +40,7 @@ const OPTIONS = [
 export default function AccountPopover() {
   const router = useRouter();
 
-  const { user, authenticated } = useAuthContext();
-
-  const { logout } = useAuthContext();
+  const { user, authenticated, logout } = useAuthContext();
 
   const { enqueueSnackbar } = useSnackbar();
 
@@ -50,7 +48,7 @@ export default function AccountPopover() {
 
   const searchParams = new URLSearchParams({ returnTo: window.location.pathname }).toString();
 
-  const {auth: { login, register} } = paths;
+  const { auth: { login, register} } = paths;
 
   const handleLogout = async () => {
     try {
@@ -88,6 +86,11 @@ export default function AccountPopover() {
           {option.label}
         </MenuItem>
       ))}
+      {(user?.role === "admin") && (
+        <MenuItem onClick={() => handleClickItem(paths.dashboard.root)} >
+          Dashboard
+        </MenuItem>
+      )}
     </Stack>
 
     <Divider sx={{ borderStyle: 'dashed' }} />

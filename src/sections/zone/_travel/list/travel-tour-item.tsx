@@ -8,13 +8,13 @@ import Divider from '@mui/material/Divider';
 import Checkbox from '@mui/material/Checkbox';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/zone/image';
-import { paths } from 'src/routes/zone-paths';
+import Image from 'src/components/image';
+import { paths } from 'src/routes/paths';
 import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 import { fCurrency } from 'src/utils/format-number';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import TextMaxLine from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 

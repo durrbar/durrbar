@@ -5,7 +5,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { IPricingHomeProps } from 'src/types/zone/pricing';
-import { varFade, MotionViewport } from 'src/components/zone/animate';
+import { varFade, MotionViewport } from 'src/components/animate';
 
 import PlanCard from './pricing-home-card';
 

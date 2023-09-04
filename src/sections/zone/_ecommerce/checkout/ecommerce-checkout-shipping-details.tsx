@@ -1,8 +1,8 @@
 import Box from '@mui/material/Box';
 
 import { countries } from 'src/assets/zone/data';
-import Iconify from 'src/components/zone/iconify';
-import { RHFTextField, RHFAutocomplete } from 'src/components/zone/hook-form';
+import Iconify from 'src/components/iconify';
+import { RHFTextField, RHFAutocomplete } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 

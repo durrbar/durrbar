@@ -5,9 +5,9 @@ import Avatar from '@mui/material/Avatar';
 import { alpha, styled, useTheme } from '@mui/material/styles';
 
 import { bgGradient } from 'src/theme/css';
-import Image from 'src/components/zone/image';
-import Lightbox, { useLightbox } from 'src/components/zone/lightbox';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/zone/carousel';
+import Image from 'src/components/image';
+import Lightbox, { useLightBox } from 'src/components/lightbox';
+import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
@@ -70,7 +70,7 @@ export default function EcommerceProductDetailsCarousel({ images }: Props) {
     src: slide,
   }));
 
-  const lightbox = useLightbox(slides);
+  const lightbox = useLightBox(slides);
 
   const carouselLarge = useCarousel({
     rtl: false,

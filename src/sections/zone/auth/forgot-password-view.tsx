@@ -8,11 +8,11 @@ import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 
-import { paths } from 'src/routes/zone-paths';
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
+import { paths } from 'src/routes/paths';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
-import FormProvider, { RHFTextField } from 'src/components/zone/hook-form';
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 

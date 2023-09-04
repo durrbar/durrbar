@@ -6,9 +6,9 @@ import { alpha, styled } from '@mui/material/styles';
 import Stack, { StackProps } from '@mui/material/Stack';
 import Button, { buttonClasses } from '@mui/material/Button';
 
-import Image from 'src/components/zone/image';
-import Iconify from 'src/components/zone/iconify';
-import SvgColor from 'src/components/zone/svg-color';
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
+import SvgColor from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 

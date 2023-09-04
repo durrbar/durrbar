@@ -8,7 +8,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 
 import { _socials } from 'src/_mock/zone';
 import { bgGradient } from 'src/theme/css';
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 import { fDate } from 'src/utils/format-time';
 import { IBlogPostProps } from 'src/types/zone/blog';
 

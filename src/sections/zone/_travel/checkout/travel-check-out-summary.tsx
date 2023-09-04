@@ -8,10 +8,10 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { inputAdornmentClasses } from '@mui/material/InputAdornment';
 
-import Image from 'src/components/zone/image';
+import Image from 'src/components/image';
 import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/zone/iconify';
-import TextMaxLine from 'src/components/zone/text-max-line';
+import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { fCurrency, fShortenNumber } from 'src/utils/format-number';
 

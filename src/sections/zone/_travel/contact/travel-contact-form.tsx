@@ -8,9 +8,9 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 
-import Image from 'src/components/zone/image';
+import Image from 'src/components/image';
 import { useResponsive } from 'src/hooks/use-responsive';
-import FormProvider, { RHFTextField } from 'src/components/zone/hook-form';
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 

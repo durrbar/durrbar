@@ -4,7 +4,7 @@ import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Stack, { StackProps } from '@mui/material/Stack';
 
-import Iconify from 'src/components/zone/iconify';
+import Iconify from 'src/components/iconify';
 
 import FilterTime from './filter-time';
 import FilterGuests from './filter-guests';
@@ -70,7 +70,7 @@ export default function TravelFilters({ sx, ...other }: StackProps) {
 
       <Button
         size="large"
-        color="secondary"
+        color="primary"
         variant="contained"
         sx={{
           px: 0,

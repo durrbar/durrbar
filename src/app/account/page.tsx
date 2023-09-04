@@ -1,12 +1,13 @@
-// sections
-import { AccountView } from 'src/sections/account/view';
+'use client'
+ 
+import { useRouter } from 'next/navigation';
+// router
+import { paths } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Account: Settings',
-};
-
 export default function AccountPage() {
-  return <AccountView />;
+  const router = useRouter();
+
+  router.push(paths.account.personal)
 }

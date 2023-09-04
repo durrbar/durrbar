@@ -16,9 +16,11 @@ export default function GuestGuard({ children }: Props) {
 
   const searchParams = useSearchParams();
 
-  const returnTo = searchParams.get('returnTo') || paths.dashboard.root;
+  const { user, authenticated } = useAuthContext();
 
-  const { authenticated } = useAuthContext();
+  const isAdmin = user?.role === "admin";
+
+  const returnTo = searchParams.get('returnTo') || (!isAdmin) ? paths.account.root : paths.dashboard.root;
 
   const check = useCallback(() => {
     if (authenticated) {
