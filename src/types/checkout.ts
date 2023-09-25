@@ -6,6 +6,7 @@ export type ICheckoutItem = {
   id: string;
   name: string;
   coverUrl: string;
+  s3CoverUrl: string;
   available: number;
   price: number;
   colors: string[];

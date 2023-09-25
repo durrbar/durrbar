@@ -14,10 +14,12 @@ import { useBoolean } from 'src/hooks/use-boolean';
 // components
 import Iconify from 'src/components/iconify';
 // types
-import { IProductReview } from 'src/types/product';
+import { IReviewItem } from 'src/types/review';
 //
 import ProductReviewList from './product-review-list';
-import ProductReviewNewForm from './product-review-new-form';
+import ProductReviewNewEditForm from './product-review-new-edit-form';
+import { useAuthContext } from 'src/auth/hooks';
+import { useEffect, useState } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -29,7 +31,8 @@ type Props = {
     starCount: number;
     reviewCount: number;
   }[];
-  reviews: IProductReview[];
+  reviews: IReviewItem[];
+  productID: string;
 };
 
 export default function ProductDetailsReview({
@@ -37,12 +40,25 @@ export default function ProductDetailsReview({
   totalReviews,
   ratings,
   reviews,
+  productID,
 }: Props) {
   const review = useBoolean();
 
-  console.log('reviews', reviews)
-
   const total = sumBy(ratings, (star) => star.starCount);
+
+  const { user } = useAuthContext();
+
+  const [userHasReview, setUserHasReview] = useState<boolean>(false)
+
+  useEffect(() => {
+    if (user) {
+      const userHasReview = reviews.some(review => review.userID === user.id)
+
+      if (userHasReview) {
+        setUserHasReview(true);
+      }
+    }
+  }, [reviews, user])
 
   const renderSummary = (
     <Stack spacing={1} alignItems="center" justifyContent="center">
@@ -53,7 +69,7 @@ export default function ProductDetailsReview({
       <Rating readOnly value={totalRatings ? totalRatings : 0} precision={0.1} />
 
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-        ({fShortenNumber(totalReviews ? totalReviews : 0)} reviews)
+        ({totalReviews ? fShortenNumber(totalReviews) : 0} reviews)
       </Typography>
     </Stack>
   );
@@ -136,14 +152,14 @@ export default function ProductDetailsReview({
 
         {renderProgress}
 
-        {renderReviewButton}
+        {(!userHasReview) ? renderReviewButton : ''}
       </Box>
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
       <ProductReviewList reviews={reviews} />
 
-      <ProductReviewNewForm open={review.value} onClose={review.onFalse} />
+      <ProductReviewNewEditForm productID={productID} open={review.value} onClose={review.onFalse} />
     </>
   );
 }

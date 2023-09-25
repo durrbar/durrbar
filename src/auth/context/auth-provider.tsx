@@ -119,8 +119,6 @@ export function AuthProvider({ children }: Props) {
     let currentUser;
     currentUser = await Auth.signIn(email, password);
 
-    console.log("currentUser", currentUser)
-
     if (currentUser?.challengeName === 'SMS_MFA' || currentUser?.challengeName === 'SOFTWARE_TOKEN_MFA' || currentUser?.challengeName === 'SELECT_MFA_TYPE') {
       // You need to get the code from the UI inputs
       setIsUserMFA(currentUser);

@@ -35,7 +35,6 @@ export declare type ProductCreateFormInputValues = {
     inventoryType?: string;
     subDescription?: string;
     priceSale?: number;
-    createdAt?: number;
 };
 export declare type ProductCreateFormValidationValues = {
     sku?: ValidationFunction<string>;
@@ -60,7 +59,6 @@ export declare type ProductCreateFormValidationValues = {
     inventoryType?: ValidationFunction<string>;
     subDescription?: ValidationFunction<string>;
     priceSale?: ValidationFunction<number>;
-    createdAt?: ValidationFunction<number>;
 };
 export declare type PrimitiveOverrideProps<T> = Partial<T> & React.DOMAttributes<HTMLDivElement>;
 export declare type ProductCreateFormOverridesProps = {
@@ -87,7 +85,6 @@ export declare type ProductCreateFormOverridesProps = {
     inventoryType?: PrimitiveOverrideProps<TextFieldProps>;
     subDescription?: PrimitiveOverrideProps<TextFieldProps>;
     priceSale?: PrimitiveOverrideProps<TextFieldProps>;
-    createdAt?: PrimitiveOverrideProps<TextFieldProps>;
 } & EscapeHatchProps;
 export declare type ProductCreateFormProps = React.PropsWithChildren<{
     overrides?: ProductCreateFormOverridesProps | undefined | null;

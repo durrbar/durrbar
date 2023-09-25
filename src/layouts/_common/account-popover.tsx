@@ -133,8 +133,8 @@ export default function AccountPopover() {
         variants={varHover(1.05)}
         onClick={popover.onOpen}
         sx={{
-          width: 40,
-          height: 40,
+          width: 34,
+          height: 34,
           background: (theme) => alpha(theme.palette.grey[500], 0.08),
           ...(popover.open && {
             background: (theme) =>
@@ -146,8 +146,8 @@ export default function AccountPopover() {
           src={user?.photoURL}
           alt={user?.displayName}
           sx={{
-            width: 36,
-            height: 36,
+            width: 30,
+            height: 30,
             border: (theme) => `solid 2px ${theme.palette.background.default}`,
           }}
         />

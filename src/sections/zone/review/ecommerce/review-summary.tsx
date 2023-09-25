@@ -10,16 +10,20 @@ import Iconify from 'src/components/iconify';
 import { fShortenNumber } from 'src/utils/format-number';
 
 import ReviewProgress from '../common/review-progress';
+import product from 'src/redux/slices/product';
+import { IRatingItem } from 'src/types/product';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   reviewNumber: number;
   ratingNumber: number;
+  ratings: IRatingItem[];
+  userHasReview: boolean;
   onOpenForm: VoidFunction;
 };
 
-export default function ReviewSummary({ reviewNumber, ratingNumber, onOpenForm }: Props) {
+export default function ReviewSummary({ reviewNumber, ratingNumber, ratings, userHasReview, onOpenForm }: Props) {
   return (
     <Box
       sx={{
@@ -41,16 +45,19 @@ export default function ReviewSummary({ reviewNumber, ratingNumber, onOpenForm }
                   value={ratingNumber}
                   readOnly
                   precision={0.1}
-                  sx={{
-                    '& svg': {
-                      color: 'text.primary',
-                    },
-                  }}
+                  // sx={{
+                  //   '& svg': {
+                  //     color: 'text.primary',
+                  //   },
+                  // }}
                 />
                 <Typography variant="body2">{fShortenNumber(reviewNumber)} reviews</Typography>
               </Stack>
             </Stack>
 
+
+
+            {!userHasReview && (
             <Button
               size="large"
               color="inherit"
@@ -60,10 +67,11 @@ export default function ReviewSummary({ reviewNumber, ratingNumber, onOpenForm }
             >
               Write a Review
             </Button>
+            )}
           </Grid>
 
           <Grid xs={12} md={4}>
-            <ReviewProgress />
+            <ReviewProgress ratings={ratings} />
           </Grid>
         </Grid>
       </Container>

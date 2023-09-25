@@ -23,7 +23,6 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // types
 import { IProductItem } from 'src/types/product';
 import { Storage } from 'aws-amplify';
-import { useImage } from 'src/api/product';
 
 // ----------------------------------------------------------------------
 
@@ -48,16 +47,13 @@ export default function ProductTableRow({
     name,
     price,
     publish,
-    coverUrl,
+    s3CoverUrl,
     category,
     quantity,
     createdAt,
     available,
     inventoryType,
   } = row;
-
-  const  img  = useImage(coverUrl);
-
 
   const confirm = useBoolean();
 
@@ -73,7 +69,7 @@ export default function ProductTableRow({
         <TableCell sx={{ display: 'flex', alignItems: 'center' }}>
           <Avatar
             alt={name}
-            src={img}
+            src={s3CoverUrl}
             variant="rounded"
             sx={{ width: 64, height: 64, mr: 2 }}
           />

@@ -29,7 +29,7 @@ type Props = {
 export default function ProductItem({ product }: Props) {
   const { onAddToCart } = useCheckoutContext();
 
-  const { id, name, coverUrl, price, colors, available, sizes, priceSale, newLabel, saleLabel } =
+  const { id, name, coverUrl, s3CoverUrl, price, colors, available, sizes, priceSale, newLabel, saleLabel } =
     product;
 
   const linkTo = paths.product.details(id);
@@ -39,6 +39,7 @@ export default function ProductItem({ product }: Props) {
       id,
       name,
       coverUrl,
+      s3CoverUrl,
       available,
       price,
       colors: [colors[0]],
@@ -100,7 +101,7 @@ export default function ProductItem({ product }: Props) {
       <Tooltip title={!available && 'Out of stock'} placement="bottom-end">
         <Image
           alt={name}
-          src={coverUrl}
+          src={s3CoverUrl}
           ratio="1/1"
           sx={{
             borderRadius: 1.5,

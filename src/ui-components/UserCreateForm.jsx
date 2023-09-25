@@ -8,9 +8,9 @@
 import * as React from "react";
 import { Button, Flex, Grid, TextField } from "@aws-amplify/ui-react";
 import { getOverrideProps } from "@aws-amplify/ui-react/internal";
-import { User } from "../models";
 import { fetchByPath, validateField } from "./utils";
-import { DataStore } from "aws-amplify";
+import { API } from "aws-amplify";
+import { createUser } from "../graphql/mutations";
 export default function UserCreateForm(props) {
   const {
     clearOnSuccess = true,
@@ -23,6 +23,8 @@ export default function UserCreateForm(props) {
     ...rest
   } = props;
   const initialValues = {
+    given_name: "",
+    family_name: "",
     city: "",
     role: "",
     email: "",
@@ -36,6 +38,10 @@ export default function UserCreateForm(props) {
     phoneNumber: "",
     isVerified: "",
   };
+  const [given_name, setGiven_name] = React.useState(initialValues.given_name);
+  const [family_name, setFamily_name] = React.useState(
+    initialValues.family_name
+  );
   const [city, setCity] = React.useState(initialValues.city);
   const [role, setRole] = React.useState(initialValues.role);
   const [email, setEmail] = React.useState(initialValues.email);
@@ -52,6 +58,8 @@ export default function UserCreateForm(props) {
   const [isVerified, setIsVerified] = React.useState(initialValues.isVerified);
   const [errors, setErrors] = React.useState({});
   const resetStateValues = () => {
+    setGiven_name(initialValues.given_name);
+    setFamily_name(initialValues.family_name);
     setCity(initialValues.city);
     setRole(initialValues.role);
     setEmail(initialValues.email);
@@ -67,6 +75,8 @@ export default function UserCreateForm(props) {
     setErrors({});
   };
   const validations = {
+    given_name: [],
+    family_name: [],
     city: [],
     role: [],
     email: [{ type: "Email" }],
@@ -106,6 +116,8 @@ export default function UserCreateForm(props) {
       onSubmit={async (event) => {
         event.preventDefault();
         let modelFields = {
+          given_name,
+          family_name,
           city,
           role,
           email,
@@ -143,11 +155,18 @@ export default function UserCreateForm(props) {
         }
         try {
           Object.entries(modelFields).forEach(([key, value]) => {
-            if (typeof value === "string" && value.trim() === "") {
-              modelFields[key] = undefined;
+            if (typeof value === "string" && value === "") {
+              modelFields[key] = null;
             }
           });
-          await DataStore.save(new User(modelFields));
+          await API.graphql({
+            query: createUser,
+            variables: {
+              input: {
+                ...modelFields,
+              },
+            },
+          });
           if (onSuccess) {
             onSuccess(modelFields);
           }
@@ -156,13 +175,88 @@ export default function UserCreateForm(props) {
           }
         } catch (err) {
           if (onError) {
-            onError(modelFields, err.message);
+            const messages = err.errors.map((e) => e.message).join("\n");
+            onError(modelFields, messages);
           }
         }
       }}
       {...getOverrideProps(overrides, "UserCreateForm")}
       {...rest}
     >
+      <TextField
+        label="Given name"
+        isRequired={false}
+        isReadOnly={false}
+        value={given_name}
+        onChange={(e) => {
+          let { value } = e.target;
+          if (onChange) {
+            const modelFields = {
+              given_name: value,
+              family_name,
+              city,
+              role,
+              email,
+              state,
+              status,
+              address,
+              country,
+              zipCode,
+              company,
+              avatarUrl,
+              phoneNumber,
+              isVerified,
+            };
+            const result = onChange(modelFields);
+            value = result?.given_name ?? value;
+          }
+          if (errors.given_name?.hasError) {
+            runValidationTasks("given_name", value);
+          }
+          setGiven_name(value);
+        }}
+        onBlur={() => runValidationTasks("given_name", given_name)}
+        errorMessage={errors.given_name?.errorMessage}
+        hasError={errors.given_name?.hasError}
+        {...getOverrideProps(overrides, "given_name")}
+      ></TextField>
+      <TextField
+        label="Family name"
+        isRequired={false}
+        isReadOnly={false}
+        value={family_name}
+        onChange={(e) => {
+          let { value } = e.target;
+          if (onChange) {
+            const modelFields = {
+              given_name,
+              family_name: value,
+              city,
+              role,
+              email,
+              state,
+              status,
+              address,
+              country,
+              zipCode,
+              company,
+              avatarUrl,
+              phoneNumber,
+              isVerified,
+            };
+            const result = onChange(modelFields);
+            value = result?.family_name ?? value;
+          }
+          if (errors.family_name?.hasError) {
+            runValidationTasks("family_name", value);
+          }
+          setFamily_name(value);
+        }}
+        onBlur={() => runValidationTasks("family_name", family_name)}
+        errorMessage={errors.family_name?.errorMessage}
+        hasError={errors.family_name?.hasError}
+        {...getOverrideProps(overrides, "family_name")}
+      ></TextField>
       <TextField
         label="City"
         isRequired={false}
@@ -172,6 +266,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city: value,
               role,
               email,
@@ -207,6 +303,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role: value,
               email,
@@ -242,6 +340,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email: value,
@@ -277,6 +377,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -312,6 +414,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -347,6 +451,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -382,6 +488,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -417,6 +525,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -452,6 +562,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -487,6 +599,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -522,6 +636,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -557,6 +673,8 @@ export default function UserCreateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,

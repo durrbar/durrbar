@@ -4,7 +4,7 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import { SelectChangeEvent } from '@mui/material/Select';
 
-import { _tours, _reviews } from 'src/_mock/zone';
+import { _tours, _reviews2 } from 'src/_mock/zone';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import ReviewNewForm from '../common/review-new-form';
@@ -37,12 +37,12 @@ export default function ReviewTravel() {
           <Grid xs={12} md={7} lg={8}>
             <ReviewToolbar
               sort={sort}
-              totalReviews={_reviews.length}
+              totalReviews={_reviews2.length}
               onChangeSort={handleChangeSort}
               onOpenReview={formOpen.onToggle}
             />
 
-            <ReviewList reviews={_reviews} />
+            <ReviewList reviews={_reviews2} />
           </Grid>
         </Grid>
       </Container>

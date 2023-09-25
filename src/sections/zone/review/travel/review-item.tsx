@@ -8,7 +8,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
 import { fDate } from 'src/utils/format-time';
-import { IReviewItemProp } from 'src/types/zone/review';
+import { IReviewItemProp } from 'src/types/review';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 // ----------------------------------------------------------------------
@@ -25,7 +25,7 @@ type Props = Partial<IReviewItemProp> & {
 export default function ReviewItem({
   name,
   rating,
-  message,
+  comment,
   tagUser,
   createdAt,
   hasReply,
@@ -80,7 +80,7 @@ export default function ReviewItem({
 
           <Typography variant="body2">
             {tagUser && <strong>{`@${tagUser} `}</strong>}
-            {message}
+            {comment}
           </Typography>
 
           {!hasReply && (

@@ -1,24 +1,26 @@
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import { IReviewItemProp } from 'src/types/zone/review';
+import { IReviewItem } from 'src/types/review';
 
 import ReviewItem from './review-item';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  reviews: IReviewItemProp[];
+  reviews: IReviewItem[];
 };
 
 export default function Reviews({ reviews }: Props) {
   return (
     <>
       {reviews.map((review) => {
-        const { id, name, rating, helpful, message, createdAt, avatarUrl, replyComment, users } =
-          review;
+        const { id, rating, helpful, comment, createdAt, replyComments,
+           user: { avatarUrl, family_name, given_name } } = review;
 
-        const hasReply = !!replyComment.length;
+        const name = `${given_name} ${family_name}`;
+
+        const hasReply = !!replyComments && !!replyComments.items.length;
 
         return (
           <Box key={id}>
@@ -26,22 +28,27 @@ export default function Reviews({ reviews }: Props) {
               name={name}
               avatarUrl={avatarUrl}
               createdAt={createdAt}
-              message={message}
+              comment={comment}
               rating={rating}
               helpful={helpful}
             />
             {hasReply &&
-              replyComment.map((reply) => {
-                const userReply = users.filter((user) => user.id === reply.userId)[0];
+            
+              replyComments.items.map((reply) => {
+
+                const { id, tagUser, createdAt, comment,
+                  user : { family_name, given_name, avatarUrl } } = reply;
+
+                const name = `${given_name} ${family_name}`;
 
                 return (
                   <ReviewItem
-                    key={reply.id}
-                    tagUser={reply.tagUser}
-                    createdAt={reply.createdAt}
-                    message={reply.message}
-                    name={userReply.name}
-                    avatarUrl={userReply.avatarUrl}
+                    key={id}
+                    tagUser={tagUser}
+                    createdAt={createdAt}
+                    comment={comment}
+                    name={name}
+                    avatarUrl={avatarUrl}
                     hasReply
                   />
                 );

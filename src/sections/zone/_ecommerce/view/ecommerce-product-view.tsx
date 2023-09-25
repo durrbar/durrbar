@@ -14,24 +14,60 @@ import ReviewEcommerce from '../../review/ecommerce/review-ecommerce';
 import EcommerceProductDetailsInfo from '../product/details/ecommerce-product-details-info';
 import EcommerceProductDetailsCarousel from '../product/details/ecommerce-product-details-carousel';
 import EcommerceProductDetailsDescription from '../product/details/ecommerce-product-details-description';
+import { useGetProduct } from 'src/api/product';
+import ProductDetailsCarousel from 'src/sections/product/product-details-carousel';
+import ProductDetailsSummary from 'src/sections/product/product-details-summary';
+import { useCheckoutContext } from 'src/sections/checkout/context';
+import EmptyContent from 'src/components/empty-content';
+import { Button } from '@mui/material';
+import Iconify from 'src/components/iconify';
+import { RouterLink } from 'src/routes/components';
+import { paths } from 'src/routes/paths';
+import EcommerceProductDetailsSummary from '../product/details/ecommerce-product-details-summary';
 
 // ----------------------------------------------------------------------
 
-const _mockProduct = _products[0];
-
-export default function EcommerceProductView() {
+export default function EcommerceProductView({ id } : { id: string }) {
   const loading = useBoolean(true);
+
+  const checkout = useCheckoutContext();
+
+  const { product, productLoading, productError } = useGetProduct(id);
+
+  console.log('product', product)
 
   useEffect(() => {
     const fakeLoading = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      await new Promise((resolve) => setTimeout(resolve, 5000));
       loading.onFalse();
     };
     fakeLoading();
   }, [loading]);
 
-  if (loading.value) {
+  if (productLoading) {
     return <SplashScreen />;
+  }
+
+  const renderError = (
+    <EmptyContent
+      filled
+      title={`${productError?.message}`}
+      action={
+        <Button
+          component={RouterLink}
+          href={paths.product.root}
+          startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
+          sx={{ mt: 3 }}
+        >
+          Back to List
+        </Button>
+      }
+      sx={{ py: 10 }}
+    />
+  );
+
+  if (productError) {
+    return renderError;
   }
 
   return (
@@ -54,17 +90,15 @@ export default function EcommerceProductView() {
 
         <Grid container spacing={{ xs: 5, md: 8 }}>
           <Grid xs={12} md={6} lg={7}>
-            <EcommerceProductDetailsCarousel images={_mockProduct.images} />
+            <EcommerceProductDetailsCarousel images={product.s3Images} />
           </Grid>
 
           <Grid xs={12} md={6} lg={5}>
-            <EcommerceProductDetailsInfo
-              name={_mockProduct.name}
-              price={_mockProduct.price}
-              caption={_mockProduct.caption}
-              priceSale={_mockProduct.priceSale}
-              ratingNumber={_mockProduct.ratingNumber}
-              totalReviews={_mockProduct.totalReviews}
+            <EcommerceProductDetailsSummary
+              product={product}
+              items={checkout.items}
+              onAddCart={checkout.onAddToCart}
+              onGotoStep={checkout.onGotoStep}
             />
           </Grid>
         </Grid>
@@ -72,7 +106,7 @@ export default function EcommerceProductView() {
         <Grid container columnSpacing={{ md: 8 }}>
           <Grid xs={12} md={6} lg={7}>
             <EcommerceProductDetailsDescription
-              description={_mockProduct.description}
+              description={product.description}
               specifications={[
                 { label: 'Category', value: 'Mobile' },
                 { label: 'Manufacturer', value: 'Apple' },
@@ -85,7 +119,7 @@ export default function EcommerceProductView() {
         </Grid>
       </Container>
 
-      <ReviewEcommerce />
+      <ReviewEcommerce ratingNumber={product.totalRatings} reviewNumber={product.totalReviews} reviews={product.reviews.items} ratings={product.ratings} productID={product.id} />
     </>
   );
 }

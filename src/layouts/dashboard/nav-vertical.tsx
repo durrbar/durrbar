@@ -18,6 +18,7 @@ import { NavSectionVertical } from 'src/components/nav-section';
 import { NAV } from '../config-layout';
 import { useNavData } from './config-navigation';
 import { NavToggleButton, NavUpgrade, ThemeMode } from '../_common';
+import { Divider } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -58,15 +59,19 @@ export default function NavVertical({ openNav, onCloseNav }: Props) {
       <NavSectionVertical
         data={navData}
         config={{
-          currentRole: user?.role || 'admin',
+          currentRole: user?.role,
         }}
       />
 
-      <Box sx={{ flexGrow: 1 }} />
-
-      <ThemeMode />
+      <Box sx={{ flexGrow: 1 }} />      
 
       <NavUpgrade />
+      
+      <Divider variant="middle" />
+
+      <Stack alignItems="center" sx={{ py: 3 }}>
+        <ThemeMode />
+      </Stack>
     </Scrollbar>
   );
 

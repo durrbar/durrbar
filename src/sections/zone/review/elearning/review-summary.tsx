@@ -18,6 +18,34 @@ type Props = {
   onOpenForm: VoidFunction;
 };
 
+const RATINGS = [
+  {
+    name: "1 Star",
+    starCount: 80,
+    reviewCount: 0,
+  },
+  {
+    name: "2 Star",
+    starCount: 423,
+    reviewCount: 0,
+  },
+  {
+    name: "3 Star",
+    starCount: 523,
+    reviewCount: 0,
+  },
+  {
+    name: "4 Star",
+    starCount: 2442,
+    reviewCount: 0,
+  },
+  {
+    name: "5 Star",
+    starCount: 5212,
+    reviewCount: 0,
+  },
+]
+
 export default function ReviewSummary({ reviewNumber, ratingNumber, onOpenForm }: Props) {
   return (
     <Paper variant="outlined" sx={{ p: 4, pr: 3, borderRadius: 2 }}>
@@ -34,7 +62,7 @@ export default function ReviewSummary({ reviewNumber, ratingNumber, onOpenForm }
         </Stack>
 
         <RadioGroup>
-          <ReviewProgress />
+          <ReviewProgress ratings={RATINGS} />
         </RadioGroup>
 
         <Button

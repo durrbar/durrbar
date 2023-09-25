@@ -43,7 +43,6 @@ export default function CheckoutView() {
         />
       ) : (
         <>
-        {console.log(checkout)}
           {checkout.activeStep === 0 && <CheckoutCart />}
 
           {checkout.activeStep === 1 && <CheckoutBillingAddress />}

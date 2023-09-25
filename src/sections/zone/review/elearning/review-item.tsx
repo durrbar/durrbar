@@ -9,7 +9,7 @@ import Typography from '@mui/material/Typography';
 
 import Iconify from 'src/components/iconify';
 import { fDate } from 'src/utils/format-time';
-import { IReviewItemProp } from 'src/types/zone/review';
+import { IReviewItemProp } from 'src/types/review';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 // ----------------------------------------------------------------------
@@ -28,12 +28,14 @@ interface Props extends IProps {
 export default function ReviewItem({
   name,
   rating,
-  message,
+  comment,
   tagUser,
   createdAt,
   hasReply,
   avatarUrl,
   helpful = 0,
+  attachments = [],
+  isPurchased = false,
 }: Props) {
   const openReply = useBoolean();
 
@@ -65,7 +67,22 @@ export default function ReviewItem({
             direction={{ xs: 'column', sm: 'row' }}
             justifyContent={{ sm: 'space-between' }}
           >
-            <Typography variant="subtitle2">{name}</Typography>
+            <Stack direction="row" spacing={0.5} >
+              <Typography variant="subtitle2">{name}</Typography>
+              {isPurchased && (
+              <Stack
+                direction="row"
+                alignItems="center"
+                sx={{
+                  color: 'primary.main',
+                  typography: 'caption',
+                }}
+              >
+                <Iconify icon="ic:round-verified" width={16} />
+              </Stack>
+            )}
+            </Stack>
+            
             {!hasReply && <Rating size="small" value={rating} precision={0.5} readOnly />}
           </Stack>
 
@@ -84,7 +101,7 @@ export default function ReviewItem({
 
           <Typography variant="body2">
             {tagUser && <strong>{`@${tagUser} `}</strong>}
-            {message}
+            {comment}
           </Typography>
 
           {!hasReply && (

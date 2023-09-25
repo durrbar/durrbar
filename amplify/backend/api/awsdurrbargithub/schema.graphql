@@ -1,5 +1,6 @@
-type AddressBook @model @auth(rules: [{allow: owner, ownerField: "user"}]) {
+type AddressBook @model @auth(rules: [{allow: owner, ownerField: "userID"}]) {
   id: ID!
+  userID: ID
   name: String!
   address: String
   city: String
@@ -7,19 +8,14 @@ type AddressBook @model @auth(rules: [{allow: owner, ownerField: "user"}]) {
   country: String
   zipCode: String
   phoneNumber: String
-  user: String
   primary: Boolean
   addressType: String
 }
 
-type FullName {
+type User @model @auth(rules: [{allow: owner, ownerField: "id"}, {allow: public, operations: [read]}]) {
+  id: ID!
   given_name: String
   family_name: String
-}
-
-type User @model @auth(rules: [{allow: owner, ownerField: "id"}]) {
-  id: ID!
-  name: FullName
   city: String
   role: String
   email: AWSEmail
@@ -34,32 +30,82 @@ type User @model @auth(rules: [{allow: owner, ownerField: "id"}]) {
   isVerified: String
 }
 
-type ProductReview @model @auth(rules: [{allow: owner}, {allow: public, operations: [read]}]) {
+type Review @model @auth(rules: [{allow: public, operations: [read]}, {allow: owner}]) {
   id: ID!
+  userID: ID
+  user: User @hasOne
   rating: Float
   comment: String
   helpful: Int
   isPurchased: Boolean
   attachments: [String]
-  postedAt: AWSTimestamp
   productID: ID! @index(name: "byProduct")
-  ReviewUser: User @hasOne
+  courseID: ID! @index(name: "byCourse")
+  replyComments: [ReviewReplyComment] @hasMany(indexName: "byReview", fields: ["id"])
 }
 
-type SaleLabelJSON {
-  enabled: Boolean
-  content: String
+type ReviewReplyComment @model @auth(rules: [{allow: owner, ownerField: "reviewReplyCommentUserId"}, {allow: public, operations: [read]}]) {
+  id: ID!
+  comment: String
+  tagUser: String
+  reviewID: ID! @index(name: "byReview")
+  user: User @hasOne
 }
 
-type NewLabelJSON {
-  enabled: Boolean
-  content: String
+type Course @model @auth(rules: [{allow: owner, ownerField: "userID"}, {allow: public, operations: [read]}]) {
+  id: ID!
+  userID: ID
+  slug: String
+  price: String
+  level: String
+  coverUrl: String
+  category: String
+  skills: [String]
+  priceSale: Int
+  resources: Int
+  totalHours: Int
+  description: String
+  bestSeller: Boolean
+  languages: [String]
+  learnList: [String]
+  ratingNumber: Int
+  totalQuizzes: Int
+  totalReviews: Int
+  totalStudents: Int
+  shareLinks: ShareLinksJSON
+  lessons: [Review] @hasMany(indexName: "byCourse", fields: ["id"])
+  teachers: [Review] @hasMany(indexName: "byCourse", fields: ["id"])
+  reviews: [Review] @hasMany(indexName: "byCourse", fields: ["id"])
 }
 
-type RetingsJSON {
-  name: String
-  starCount: String
-  reviewCount: String
+type ShareLinksJSON {
+  facebook: String
+  instagram: String
+  linkedin: String
+  x: String
+}
+
+type CourseLesson @model @auth(rules: [{allow: owner, ownerField: "userID"}, {allow: public, operations: [read]}]) {
+  id: ID!
+  userID: ID
+  title: String
+  duration: Int
+  videoPath: String
+  unLocked: Boolean
+  description: String
+  courseID: ID! @index(name: "byCourse")
+}
+
+type CourseTeacher @model @auth(rules: [{allow: owner, ownerField: "userID"}, {allow: public, operations: [read]}]) {
+  id: ID!
+  userID: ID
+  role: String
+  user: User @hasOne
+  ratingNumber: Int
+  totalCourses: Int
+  totalReviews: Int
+  totalStudents: Int
+  courseID: ID! @index(name: "byCourse")
 }
 
 type Product @model @auth(rules: [{allow: owner}, {allow: groups, groups: ["ap-southeast-1_1NAJqc51x_ProductManager"], operations: [read, create, update, delete]}, {allow: public, operations: [read]}]) {
@@ -89,6 +135,22 @@ type Product @model @auth(rules: [{allow: owner}, {allow: groups, groups: ["ap-s
   ratings: [RetingsJSON]
   saleLabel: SaleLabelJSON
   newLabel: NewLabelJSON
-  ProductReviews: [ProductReview] @hasMany(indexName: "byProduct", fields: ["id"])
+  reviews: [Review] @hasMany(indexName: "byProduct", fields: ["id"])
+}
+
+type SaleLabelJSON {
+  enabled: Boolean
+  content: String
+}
+
+type NewLabelJSON {
+  enabled: Boolean
+  content: String
+}
+
+type RetingsJSON {
+  name: String
+  starCount: String
+  reviewCount: String
 }
  

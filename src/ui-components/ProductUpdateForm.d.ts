@@ -7,7 +7,7 @@
 import * as React from "react";
 import { GridProps, TextFieldProps } from "@aws-amplify/ui-react";
 import { EscapeHatchProps } from "@aws-amplify/ui-react/internal";
-import { Product } from "../models";
+import { Product } from "../API.ts";
 export declare type ValidationResponse = {
     hasError: boolean;
     errorMessage?: string;
@@ -36,7 +36,6 @@ export declare type ProductUpdateFormInputValues = {
     inventoryType?: string;
     subDescription?: string;
     priceSale?: number;
-    createdAt?: number;
 };
 export declare type ProductUpdateFormValidationValues = {
     sku?: ValidationFunction<string>;
@@ -61,7 +60,6 @@ export declare type ProductUpdateFormValidationValues = {
     inventoryType?: ValidationFunction<string>;
     subDescription?: ValidationFunction<string>;
     priceSale?: ValidationFunction<number>;
-    createdAt?: ValidationFunction<number>;
 };
 export declare type PrimitiveOverrideProps<T> = Partial<T> & React.DOMAttributes<HTMLDivElement>;
 export declare type ProductUpdateFormOverridesProps = {
@@ -88,7 +86,6 @@ export declare type ProductUpdateFormOverridesProps = {
     inventoryType?: PrimitiveOverrideProps<TextFieldProps>;
     subDescription?: PrimitiveOverrideProps<TextFieldProps>;
     priceSale?: PrimitiveOverrideProps<TextFieldProps>;
-    createdAt?: PrimitiveOverrideProps<TextFieldProps>;
 } & EscapeHatchProps;
 export declare type ProductUpdateFormProps = React.PropsWithChildren<{
     overrides?: ProductUpdateFormOverridesProps | undefined | null;
