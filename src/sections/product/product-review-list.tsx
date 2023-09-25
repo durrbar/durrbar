@@ -1,14 +1,14 @@
 // @mui
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 // types
-import { IProductReview } from 'src/types/product';
+import { IReviewItem } from 'src/types/review';
 //
 import ProductReviewItem from './product-review-item';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  reviews: IProductReview[];
+  reviews: IReviewItem[];
 };
 
 export default function ProductReviewList({ reviews }: Props) {

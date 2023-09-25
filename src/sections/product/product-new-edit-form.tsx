@@ -190,7 +190,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      createProduct ? await onCreate(data as IProductItem) : await onUpdate(data as IProductItem);
+      currentProduct ? await onUpdate(data as IProductItem) : await onCreate(data as IProductItem);
       reset();
       enqueueSnackbar(currentProduct ? 'Update success!' : 'Create success!');
       router.push(paths.dashboard.product.root);

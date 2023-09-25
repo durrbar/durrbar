@@ -28,12 +28,12 @@ type Props = {
 };
 
 export default function CheckoutCartProduct({ row, onDelete, onDecrease, onIncrease }: Props) {
-  const { name, size, price, colors, coverUrl, quantity, available } = row;
+  const { name, size, price, colors, s3CoverUrl, quantity, available } = row;
 
   return (
     <TableRow>
       <TableCell sx={{ display: 'flex', alignItems: 'center' }}>
-        <Avatar variant="rounded" alt={name} src={coverUrl} sx={{ width: 64, height: 64, mr: 2 }} />
+        <Avatar variant="rounded" alt={name} src={s3CoverUrl} sx={{ width: 64, height: 64, mr: 2 }} />
 
         <Stack spacing={0.5}>
           <Typography noWrap variant="subtitle2" sx={{ maxWidth: 240 }}>

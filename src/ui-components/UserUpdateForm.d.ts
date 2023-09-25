@@ -7,13 +7,15 @@
 import * as React from "react";
 import { GridProps, TextFieldProps } from "@aws-amplify/ui-react";
 import { EscapeHatchProps } from "@aws-amplify/ui-react/internal";
-import { User } from "../models";
+import { User } from "../API.ts";
 export declare type ValidationResponse = {
     hasError: boolean;
     errorMessage?: string;
 };
 export declare type ValidationFunction<T> = (value: T, validationResponse: ValidationResponse) => ValidationResponse | Promise<ValidationResponse>;
 export declare type UserUpdateFormInputValues = {
+    given_name?: string;
+    family_name?: string;
     city?: string;
     role?: string;
     email?: string;
@@ -28,6 +30,8 @@ export declare type UserUpdateFormInputValues = {
     isVerified?: string;
 };
 export declare type UserUpdateFormValidationValues = {
+    given_name?: ValidationFunction<string>;
+    family_name?: ValidationFunction<string>;
     city?: ValidationFunction<string>;
     role?: ValidationFunction<string>;
     email?: ValidationFunction<string>;
@@ -44,6 +48,8 @@ export declare type UserUpdateFormValidationValues = {
 export declare type PrimitiveOverrideProps<T> = Partial<T> & React.DOMAttributes<HTMLDivElement>;
 export declare type UserUpdateFormOverridesProps = {
     UserUpdateFormGrid?: PrimitiveOverrideProps<GridProps>;
+    given_name?: PrimitiveOverrideProps<TextFieldProps>;
+    family_name?: PrimitiveOverrideProps<TextFieldProps>;
     city?: PrimitiveOverrideProps<TextFieldProps>;
     role?: PrimitiveOverrideProps<TextFieldProps>;
     email?: PrimitiveOverrideProps<TextFieldProps>;

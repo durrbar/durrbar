@@ -31,7 +31,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 // ----------------------------------------------------------------------
 
 export default function LoginView() {
-  const { login, loginWithFacebook, loginWithGoogle, isUserMFA } = useAuthContext();
+  const { login, loginWithFacebook, loginWithGoogle } = useAuthContext();
 
   const router = useRouter();
 

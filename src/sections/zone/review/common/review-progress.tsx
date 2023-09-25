@@ -2,31 +2,34 @@ import RadioGroup from '@mui/material/RadioGroup';
 import Stack, { StackProps } from '@mui/material/Stack';
 
 import ReviewProgressItem from './review-progress-item';
+import { IRatingItem } from 'src/types/product';
+import { forwardRef } from 'react';
 
 // ----------------------------------------------------------------------
 
-const RATINGS = [
-  { value: '5start', number: 5212 },
-  { value: '4start', number: 2442 },
-  { value: '3start', number: 523 },
-  { value: '2start', number: 423 },
-  { value: '1start', number: 80 },
-];
+interface ReviewProgressProps extends StackProps {
+  ratings: IRatingItem[];
+};
 
 // ----------------------------------------------------------------------
 
-export default function ReviewProgress({ ...other }: StackProps) {
-  const totals = RATINGS.map((rating) => rating.number).reduce(
+const ReviewProgress = forwardRef<HTMLDivElement, ReviewProgressProps>(({ ratings, ...other }, ref) => {
+  const totals = ratings.map((rating) => rating.starCount).reduce(
     (accumulator: number, curr: number) => accumulator + curr
   );
 
   return (
     <RadioGroup>
       <Stack spacing={2} {...other}>
-        {RATINGS.map((rating, index) => (
-          <ReviewProgressItem key={rating.value} rating={rating} index={index} totals={totals} />
+        {ratings.reverse().map((rating, index) => (
+          <ReviewProgressItem key={rating.name} index={index} totals={totals} rating={{
+            value: rating.name,
+            number: rating.starCount
+          }} />
         ))}
       </Stack>
     </RadioGroup>
   );
-}
+})
+
+export default ReviewProgress;

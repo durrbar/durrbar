@@ -1,5 +1,7 @@
 import { IErrorType } from './error';
 import type { IAddressItem } from './address';
+import { IUserItem } from './user';
+import { IReviewItem } from './review';
 
 // ----------------------------------------------------------------------
 
@@ -24,14 +26,21 @@ export type IProductReviewNewForm = {
 
 export type IProductReview = {
   id: string;
-  name: string;
+  userID: string;
+  user: IUserItem;
   rating: number;
   comment: string;
   helpful: number;
-  avatarUrl: string;
   isPurchased: boolean;
   attachments?: string[];
-  postedAt: Date;
+  productID: string;
+  createdAt: Date;
+};
+
+export type IRatingItem = {
+  name: string;
+  starCount: number;
+  reviewCount: number;
 };
 
 export type IProductItem = {
@@ -46,8 +55,11 @@ export type IProductItem = {
   sizes: string[];
   publish: string;
   coverUrl: string;
+  s3CoverUrl: string;
   images: string[];
+  s3Images: string[];
   colors: string[];
+  memories?: string[];
   quantity: number;
   category: string;
   available: number;
@@ -58,15 +70,11 @@ export type IProductItem = {
   inventoryType: string;
   subDescription: string;
   priceSale: number | null;
-  ProductReviews:{ 
-    items: IProductReview[]
+  reviews:{ 
+    items: IReviewItem[]
   };
   createdAt: Date;
-  ratings: {
-    name: string;
-    starCount: number;
-    reviewCount: number;
-  }[];
+  ratings: IRatingItem[];
   saleLabel: {
     enabled: boolean;
     content: string;

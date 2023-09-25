@@ -1,5 +1,7 @@
 // ----------------------------------------------------------------------
 
+import { IUserItem } from "../user";
+
 type IReviewUsers = {
   id: string;
   name: string;
@@ -24,4 +26,17 @@ export type IReviewItemProp = {
   avatarUrl: string;
   users: IReviewUsers[];
   replyComment: IReviewReplyComment[];
+};
+
+export type IProductReview = {
+  id: string;
+  userID: string;
+  user: IUserItem;
+  rating: number;
+  comment: string;
+  helpful: number;
+  isPurchased: boolean;
+  attachments?: string[];
+  productID: string;
+  createdAt: Date;
 };

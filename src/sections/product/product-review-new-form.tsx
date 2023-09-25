@@ -18,29 +18,26 @@ import Dialog, { DialogProps } from '@mui/material/Dialog';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 //
 import { API } from "aws-amplify";
-import { createProductReview } from 'src/graphql/mutations';
+import { createReview } from 'src/graphql/mutations';
 import { GRAPHQL_AUTH_MODE } from '@aws-amplify/auth';
-import { CreateProductReviewInput } from 'src/API';
+import { CreateReviewInput } from 'src/API';
 
 // ----------------------------------------------------------------------
 
 interface Props extends DialogProps {
   onClose: VoidFunction;
+  productID: string;
 }
 
-export default function ProductReviewNewForm({ onClose, ...other }: Props) {
+export default function ProductReviewNewForm({ onClose, productID, ...other }: Props) {
   const ReviewSchema = Yup.object().shape({
     rating: Yup.number().min(1, 'Rating must be greater than or equal to 1'),
     review: Yup.string().required('Review is required'),
-    name: Yup.string().required('Name is required'),
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
   });
 
   const defaultValues = {
     rating: 0,
     review: '',
-    name: '',
-    email: '',
   };
 
   const methods = useForm({
@@ -57,29 +54,23 @@ export default function ProductReviewNewForm({ onClose, ...other }: Props) {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      const createInput: CreateProductReviewInput = {
-        "rating": 5,
-        "comment": "Lorem ipsum dolor sit amet",
-        "helpful": 1020,
-        "isPurchased": true,
-        "attachments": [],
-        "postedAt": 1023123,
-        "productID": "c391f566-71a1-4677-9143-6331540e0587",
-        "productReviewReviewUserId": "8230006c-2e79-440c-b5a7-bb86c7041a7c::8230006c-2e79-440c-b5a7-bb86c7041a7c"
+      const createInput: CreateReviewInput = {
+        rating: data.rating,
+        comment: data.review,
+        isPurchased: false,
+        attachments: [],
+        productID,
 
       }
-      const newProductReview = await API.graphql({
+      await API.graphql({
         authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
-        query: createProductReview,
+        query: createReview,
         variables: {
             input: createInput
         }
     });
-    console.log('newProductReview', newProductReview);
-      await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
       onClose();
-      console.info('DATA', data);
     } catch (error) {
       console.error(error);
     }
@@ -118,10 +109,6 @@ export default function ProductReviewNewForm({ onClose, ...other }: Props) {
           {!!errors.rating && <FormHelperText error> {errors.rating?.message}</FormHelperText>}
 
           <RHFTextField name="review" label="Review *" multiline rows={3} sx={{ mt: 3 }} />
-
-          <RHFTextField name="name" label="Name *" sx={{ mt: 3 }} />
-
-          <RHFTextField name="email" label="Email *" sx={{ mt: 3 }} />
         </DialogContent>
 
         <DialogActions>

@@ -16,9 +16,60 @@ export const createAddressBook = /* GraphQL */ `
       country
       zipCode
       phoneNumber
-      user
       primary
       addressType
+      userID
+      User {
+        id
+        given_name
+        family_name
+        city
+        role
+        email
+        state
+        status
+        address
+        country
+        zipCode
+        company
+        avatarUrl
+        phoneNumber
+        isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        userReviewReplyCommentId
+        userReviewId
+        __typename
+      }
       createdAt
       updatedAt
       __typename
@@ -39,9 +90,60 @@ export const updateAddressBook = /* GraphQL */ `
       country
       zipCode
       phoneNumber
-      user
       primary
       addressType
+      userID
+      User {
+        id
+        given_name
+        family_name
+        city
+        role
+        email
+        state
+        status
+        address
+        country
+        zipCode
+        company
+        avatarUrl
+        phoneNumber
+        isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        userReviewReplyCommentId
+        userReviewId
+        __typename
+      }
       createdAt
       updatedAt
       __typename
@@ -62,9 +164,60 @@ export const deleteAddressBook = /* GraphQL */ `
       country
       zipCode
       phoneNumber
-      user
       primary
       addressType
+      userID
+      User {
+        id
+        given_name
+        family_name
+        city
+        role
+        email
+        state
+        status
+        address
+        country
+        zipCode
+        company
+        avatarUrl
+        phoneNumber
+        isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        userReviewReplyCommentId
+        userReviewId
+        __typename
+      }
       createdAt
       updatedAt
       __typename
@@ -78,11 +231,8 @@ export const createUser = /* GraphQL */ `
   ) {
     createUser(input: $input, condition: $condition) {
       id
-      name {
-        given_name
-        family_name
-        __typename
-      }
+      given_name
+      family_name
       city
       role
       email
@@ -95,8 +245,103 @@ export const createUser = /* GraphQL */ `
       avatarUrl
       phoneNumber
       isVerified
+      ReviewReplyComment {
+        id
+        reviewReplyCommentUserId
+        comment
+        tagUser
+        reviewID
+        user {
+          id
+          given_name
+          family_name
+          city
+          role
+          email
+          state
+          status
+          address
+          country
+          zipCode
+          company
+          avatarUrl
+          phoneNumber
+          isVerified
+          createdAt
+          updatedAt
+          userReviewReplyCommentId
+          userReviewId
+          __typename
+        }
+        createdAt
+        updatedAt
+        __typename
+      }
+      Review {
+        id
+        userID
+        user {
+          id
+          given_name
+          family_name
+          city
+          role
+          email
+          state
+          status
+          address
+          country
+          zipCode
+          company
+          avatarUrl
+          phoneNumber
+          isVerified
+          createdAt
+          updatedAt
+          userReviewReplyCommentId
+          userReviewId
+          __typename
+        }
+        rating
+        comment
+        helpful
+        isPurchased
+        attachments
+        productID
+        courseID
+        replyComments {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        reviewUserId
+        __typename
+      }
+      AddressBooks {
+        items {
+          id
+          name
+          address
+          city
+          state
+          country
+          zipCode
+          phoneNumber
+          primary
+          addressType
+          userID
+          createdAt
+          updatedAt
+          __typename
+        }
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
+      userReviewReplyCommentId
+      userReviewId
       __typename
     }
   }
@@ -108,11 +353,8 @@ export const updateUser = /* GraphQL */ `
   ) {
     updateUser(input: $input, condition: $condition) {
       id
-      name {
-        given_name
-        family_name
-        __typename
-      }
+      given_name
+      family_name
       city
       role
       email
@@ -125,8 +367,103 @@ export const updateUser = /* GraphQL */ `
       avatarUrl
       phoneNumber
       isVerified
+      ReviewReplyComment {
+        id
+        reviewReplyCommentUserId
+        comment
+        tagUser
+        reviewID
+        user {
+          id
+          given_name
+          family_name
+          city
+          role
+          email
+          state
+          status
+          address
+          country
+          zipCode
+          company
+          avatarUrl
+          phoneNumber
+          isVerified
+          createdAt
+          updatedAt
+          userReviewReplyCommentId
+          userReviewId
+          __typename
+        }
+        createdAt
+        updatedAt
+        __typename
+      }
+      Review {
+        id
+        userID
+        user {
+          id
+          given_name
+          family_name
+          city
+          role
+          email
+          state
+          status
+          address
+          country
+          zipCode
+          company
+          avatarUrl
+          phoneNumber
+          isVerified
+          createdAt
+          updatedAt
+          userReviewReplyCommentId
+          userReviewId
+          __typename
+        }
+        rating
+        comment
+        helpful
+        isPurchased
+        attachments
+        productID
+        courseID
+        replyComments {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        reviewUserId
+        __typename
+      }
+      AddressBooks {
+        items {
+          id
+          name
+          address
+          city
+          state
+          country
+          zipCode
+          phoneNumber
+          primary
+          addressType
+          userID
+          createdAt
+          updatedAt
+          __typename
+        }
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
+      userReviewReplyCommentId
+      userReviewId
       __typename
     }
   }
@@ -138,11 +475,8 @@ export const deleteUser = /* GraphQL */ `
   ) {
     deleteUser(input: $input, condition: $condition) {
       id
-      name {
-        given_name
-        family_name
-        __typename
-      }
+      given_name
+      family_name
       city
       role
       email
@@ -155,33 +489,119 @@ export const deleteUser = /* GraphQL */ `
       avatarUrl
       phoneNumber
       isVerified
+      ReviewReplyComment {
+        id
+        reviewReplyCommentUserId
+        comment
+        tagUser
+        reviewID
+        user {
+          id
+          given_name
+          family_name
+          city
+          role
+          email
+          state
+          status
+          address
+          country
+          zipCode
+          company
+          avatarUrl
+          phoneNumber
+          isVerified
+          createdAt
+          updatedAt
+          userReviewReplyCommentId
+          userReviewId
+          __typename
+        }
+        createdAt
+        updatedAt
+        __typename
+      }
+      Review {
+        id
+        userID
+        user {
+          id
+          given_name
+          family_name
+          city
+          role
+          email
+          state
+          status
+          address
+          country
+          zipCode
+          company
+          avatarUrl
+          phoneNumber
+          isVerified
+          createdAt
+          updatedAt
+          userReviewReplyCommentId
+          userReviewId
+          __typename
+        }
+        rating
+        comment
+        helpful
+        isPurchased
+        attachments
+        productID
+        courseID
+        replyComments {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        reviewUserId
+        __typename
+      }
+      AddressBooks {
+        items {
+          id
+          name
+          address
+          city
+          state
+          country
+          zipCode
+          phoneNumber
+          primary
+          addressType
+          userID
+          createdAt
+          updatedAt
+          __typename
+        }
+        nextToken
+        __typename
+      }
       createdAt
       updatedAt
+      userReviewReplyCommentId
+      userReviewId
       __typename
     }
   }
 `;
-export const createProductReview = /* GraphQL */ `
-  mutation CreateProductReview(
-    $input: CreateProductReviewInput!
-    $condition: ModelProductReviewConditionInput
+export const createReview = /* GraphQL */ `
+  mutation CreateReview(
+    $input: CreateReviewInput!
+    $condition: ModelReviewConditionInput
   ) {
-    createProductReview(input: $input, condition: $condition) {
+    createReview(input: $input, condition: $condition) {
       id
-      rating
-      comment
-      helpful
-      isPurchased
-      attachments
-      postedAt
-      productID
-      ReviewUser {
+      userID
+      user {
         id
-        name {
-          given_name
-          family_name
-          __typename
-        }
+        given_name
+        family_name
         city
         role
         email
@@ -194,39 +614,81 @@ export const createProductReview = /* GraphQL */ `
         avatarUrl
         phoneNumber
         isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
         createdAt
         updatedAt
+        userReviewReplyCommentId
+        userReviewId
         __typename
       }
-      createdAt
-      updatedAt
-      productReviewReviewUserId
-      owner
-      __typename
-    }
-  }
-`;
-export const updateProductReview = /* GraphQL */ `
-  mutation UpdateProductReview(
-    $input: UpdateProductReviewInput!
-    $condition: ModelProductReviewConditionInput
-  ) {
-    updateProductReview(input: $input, condition: $condition) {
-      id
       rating
       comment
       helpful
       isPurchased
       attachments
-      postedAt
       productID
-      ReviewUser {
-        id
-        name {
-          given_name
-          family_name
+      courseID
+      replyComments {
+        items {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
           __typename
         }
+        nextToken
+        __typename
+      }
+      createdAt
+      updatedAt
+      reviewUserId
+      __typename
+    }
+  }
+`;
+export const updateReview = /* GraphQL */ `
+  mutation UpdateReview(
+    $input: UpdateReviewInput!
+    $condition: ModelReviewConditionInput
+  ) {
+    updateReview(input: $input, condition: $condition) {
+      id
+      userID
+      user {
+        id
+        given_name
+        family_name
         city
         role
         email
@@ -239,39 +701,81 @@ export const updateProductReview = /* GraphQL */ `
         avatarUrl
         phoneNumber
         isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
         createdAt
         updatedAt
+        userReviewReplyCommentId
+        userReviewId
         __typename
       }
-      createdAt
-      updatedAt
-      productReviewReviewUserId
-      owner
-      __typename
-    }
-  }
-`;
-export const deleteProductReview = /* GraphQL */ `
-  mutation DeleteProductReview(
-    $input: DeleteProductReviewInput!
-    $condition: ModelProductReviewConditionInput
-  ) {
-    deleteProductReview(input: $input, condition: $condition) {
-      id
       rating
       comment
       helpful
       isPurchased
       attachments
-      postedAt
       productID
-      ReviewUser {
-        id
-        name {
-          given_name
-          family_name
+      courseID
+      replyComments {
+        items {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
           __typename
         }
+        nextToken
+        __typename
+      }
+      createdAt
+      updatedAt
+      reviewUserId
+      __typename
+    }
+  }
+`;
+export const deleteReview = /* GraphQL */ `
+  mutation DeleteReview(
+    $input: DeleteReviewInput!
+    $condition: ModelReviewConditionInput
+  ) {
+    deleteReview(input: $input, condition: $condition) {
+      id
+      userID
+      user {
+        id
+        given_name
+        family_name
         city
         role
         email
@@ -284,14 +788,821 @@ export const deleteProductReview = /* GraphQL */ `
         avatarUrl
         phoneNumber
         isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
         createdAt
         updatedAt
+        userReviewReplyCommentId
+        userReviewId
+        __typename
+      }
+      rating
+      comment
+      helpful
+      isPurchased
+      attachments
+      productID
+      courseID
+      replyComments {
+        items {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        nextToken
         __typename
       }
       createdAt
       updatedAt
-      productReviewReviewUserId
-      owner
+      reviewUserId
+      __typename
+    }
+  }
+`;
+export const createReviewReplyComment = /* GraphQL */ `
+  mutation CreateReviewReplyComment(
+    $input: CreateReviewReplyCommentInput!
+    $condition: ModelReviewReplyCommentConditionInput
+  ) {
+    createReviewReplyComment(input: $input, condition: $condition) {
+      id
+      reviewReplyCommentUserId
+      comment
+      tagUser
+      reviewID
+      user {
+        id
+        given_name
+        family_name
+        city
+        role
+        email
+        state
+        status
+        address
+        country
+        zipCode
+        company
+        avatarUrl
+        phoneNumber
+        isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        userReviewReplyCommentId
+        userReviewId
+        __typename
+      }
+      createdAt
+      updatedAt
+      __typename
+    }
+  }
+`;
+export const updateReviewReplyComment = /* GraphQL */ `
+  mutation UpdateReviewReplyComment(
+    $input: UpdateReviewReplyCommentInput!
+    $condition: ModelReviewReplyCommentConditionInput
+  ) {
+    updateReviewReplyComment(input: $input, condition: $condition) {
+      id
+      reviewReplyCommentUserId
+      comment
+      tagUser
+      reviewID
+      user {
+        id
+        given_name
+        family_name
+        city
+        role
+        email
+        state
+        status
+        address
+        country
+        zipCode
+        company
+        avatarUrl
+        phoneNumber
+        isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        userReviewReplyCommentId
+        userReviewId
+        __typename
+      }
+      createdAt
+      updatedAt
+      __typename
+    }
+  }
+`;
+export const deleteReviewReplyComment = /* GraphQL */ `
+  mutation DeleteReviewReplyComment(
+    $input: DeleteReviewReplyCommentInput!
+    $condition: ModelReviewReplyCommentConditionInput
+  ) {
+    deleteReviewReplyComment(input: $input, condition: $condition) {
+      id
+      reviewReplyCommentUserId
+      comment
+      tagUser
+      reviewID
+      user {
+        id
+        given_name
+        family_name
+        city
+        role
+        email
+        state
+        status
+        address
+        country
+        zipCode
+        company
+        avatarUrl
+        phoneNumber
+        isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        userReviewReplyCommentId
+        userReviewId
+        __typename
+      }
+      createdAt
+      updatedAt
+      __typename
+    }
+  }
+`;
+export const createCourse = /* GraphQL */ `
+  mutation CreateCourse(
+    $input: CreateCourseInput!
+    $condition: ModelCourseConditionInput
+  ) {
+    createCourse(input: $input, condition: $condition) {
+      id
+      userID
+      slug
+      price
+      level
+      coverUrl
+      category
+      skills
+      priceSale
+      resources
+      totalHours
+      description
+      bestSeller
+      languages
+      learnList
+      ratingNumber
+      totalQuizzes
+      totalReviews
+      totalStudents
+      shareLinks {
+        facebook
+        instagram
+        linkedin
+        x
+        __typename
+      }
+      lessons {
+        items {
+          id
+          userID
+          title
+          duration
+          videoPath
+          unLocked
+          description
+          courseID
+          createdAt
+          updatedAt
+          __typename
+        }
+        nextToken
+        __typename
+      }
+      teachers {
+        items {
+          id
+          userID
+          role
+          ratingNumber
+          totalCourses
+          totalReviews
+          totalStudents
+          courseID
+          createdAt
+          updatedAt
+          courseTeacherUserId
+          __typename
+        }
+        nextToken
+        __typename
+      }
+      reviews {
+        items {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        nextToken
+        __typename
+      }
+      createdAt
+      updatedAt
+      __typename
+    }
+  }
+`;
+export const updateCourse = /* GraphQL */ `
+  mutation UpdateCourse(
+    $input: UpdateCourseInput!
+    $condition: ModelCourseConditionInput
+  ) {
+    updateCourse(input: $input, condition: $condition) {
+      id
+      userID
+      slug
+      price
+      level
+      coverUrl
+      category
+      skills
+      priceSale
+      resources
+      totalHours
+      description
+      bestSeller
+      languages
+      learnList
+      ratingNumber
+      totalQuizzes
+      totalReviews
+      totalStudents
+      shareLinks {
+        facebook
+        instagram
+        linkedin
+        x
+        __typename
+      }
+      lessons {
+        items {
+          id
+          userID
+          title
+          duration
+          videoPath
+          unLocked
+          description
+          courseID
+          createdAt
+          updatedAt
+          __typename
+        }
+        nextToken
+        __typename
+      }
+      teachers {
+        items {
+          id
+          userID
+          role
+          ratingNumber
+          totalCourses
+          totalReviews
+          totalStudents
+          courseID
+          createdAt
+          updatedAt
+          courseTeacherUserId
+          __typename
+        }
+        nextToken
+        __typename
+      }
+      reviews {
+        items {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        nextToken
+        __typename
+      }
+      createdAt
+      updatedAt
+      __typename
+    }
+  }
+`;
+export const deleteCourse = /* GraphQL */ `
+  mutation DeleteCourse(
+    $input: DeleteCourseInput!
+    $condition: ModelCourseConditionInput
+  ) {
+    deleteCourse(input: $input, condition: $condition) {
+      id
+      userID
+      slug
+      price
+      level
+      coverUrl
+      category
+      skills
+      priceSale
+      resources
+      totalHours
+      description
+      bestSeller
+      languages
+      learnList
+      ratingNumber
+      totalQuizzes
+      totalReviews
+      totalStudents
+      shareLinks {
+        facebook
+        instagram
+        linkedin
+        x
+        __typename
+      }
+      lessons {
+        items {
+          id
+          userID
+          title
+          duration
+          videoPath
+          unLocked
+          description
+          courseID
+          createdAt
+          updatedAt
+          __typename
+        }
+        nextToken
+        __typename
+      }
+      teachers {
+        items {
+          id
+          userID
+          role
+          ratingNumber
+          totalCourses
+          totalReviews
+          totalStudents
+          courseID
+          createdAt
+          updatedAt
+          courseTeacherUserId
+          __typename
+        }
+        nextToken
+        __typename
+      }
+      reviews {
+        items {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        nextToken
+        __typename
+      }
+      createdAt
+      updatedAt
+      __typename
+    }
+  }
+`;
+export const createCourseLesson = /* GraphQL */ `
+  mutation CreateCourseLesson(
+    $input: CreateCourseLessonInput!
+    $condition: ModelCourseLessonConditionInput
+  ) {
+    createCourseLesson(input: $input, condition: $condition) {
+      id
+      userID
+      title
+      duration
+      videoPath
+      unLocked
+      description
+      courseID
+      createdAt
+      updatedAt
+      __typename
+    }
+  }
+`;
+export const updateCourseLesson = /* GraphQL */ `
+  mutation UpdateCourseLesson(
+    $input: UpdateCourseLessonInput!
+    $condition: ModelCourseLessonConditionInput
+  ) {
+    updateCourseLesson(input: $input, condition: $condition) {
+      id
+      userID
+      title
+      duration
+      videoPath
+      unLocked
+      description
+      courseID
+      createdAt
+      updatedAt
+      __typename
+    }
+  }
+`;
+export const deleteCourseLesson = /* GraphQL */ `
+  mutation DeleteCourseLesson(
+    $input: DeleteCourseLessonInput!
+    $condition: ModelCourseLessonConditionInput
+  ) {
+    deleteCourseLesson(input: $input, condition: $condition) {
+      id
+      userID
+      title
+      duration
+      videoPath
+      unLocked
+      description
+      courseID
+      createdAt
+      updatedAt
+      __typename
+    }
+  }
+`;
+export const createCourseTeacher = /* GraphQL */ `
+  mutation CreateCourseTeacher(
+    $input: CreateCourseTeacherInput!
+    $condition: ModelCourseTeacherConditionInput
+  ) {
+    createCourseTeacher(input: $input, condition: $condition) {
+      id
+      userID
+      role
+      user {
+        id
+        given_name
+        family_name
+        city
+        role
+        email
+        state
+        status
+        address
+        country
+        zipCode
+        company
+        avatarUrl
+        phoneNumber
+        isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        userReviewReplyCommentId
+        userReviewId
+        __typename
+      }
+      ratingNumber
+      totalCourses
+      totalReviews
+      totalStudents
+      courseID
+      createdAt
+      updatedAt
+      courseTeacherUserId
+      __typename
+    }
+  }
+`;
+export const updateCourseTeacher = /* GraphQL */ `
+  mutation UpdateCourseTeacher(
+    $input: UpdateCourseTeacherInput!
+    $condition: ModelCourseTeacherConditionInput
+  ) {
+    updateCourseTeacher(input: $input, condition: $condition) {
+      id
+      userID
+      role
+      user {
+        id
+        given_name
+        family_name
+        city
+        role
+        email
+        state
+        status
+        address
+        country
+        zipCode
+        company
+        avatarUrl
+        phoneNumber
+        isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        userReviewReplyCommentId
+        userReviewId
+        __typename
+      }
+      ratingNumber
+      totalCourses
+      totalReviews
+      totalStudents
+      courseID
+      createdAt
+      updatedAt
+      courseTeacherUserId
+      __typename
+    }
+  }
+`;
+export const deleteCourseTeacher = /* GraphQL */ `
+  mutation DeleteCourseTeacher(
+    $input: DeleteCourseTeacherInput!
+    $condition: ModelCourseTeacherConditionInput
+  ) {
+    deleteCourseTeacher(input: $input, condition: $condition) {
+      id
+      userID
+      role
+      user {
+        id
+        given_name
+        family_name
+        city
+        role
+        email
+        state
+        status
+        address
+        country
+        zipCode
+        company
+        avatarUrl
+        phoneNumber
+        isVerified
+        ReviewReplyComment {
+          id
+          reviewReplyCommentUserId
+          comment
+          tagUser
+          reviewID
+          createdAt
+          updatedAt
+          __typename
+        }
+        Review {
+          id
+          userID
+          rating
+          comment
+          helpful
+          isPurchased
+          attachments
+          productID
+          courseID
+          createdAt
+          updatedAt
+          reviewUserId
+          __typename
+        }
+        AddressBooks {
+          nextToken
+          __typename
+        }
+        createdAt
+        updatedAt
+        userReviewReplyCommentId
+        userReviewId
+        __typename
+      }
+      ratingNumber
+      totalCourses
+      totalReviews
+      totalStudents
+      courseID
+      createdAt
+      updatedAt
+      courseTeacherUserId
       __typename
     }
   }
@@ -341,20 +1652,20 @@ export const createProduct = /* GraphQL */ `
         content
         __typename
       }
-      ProductReviews {
+      reviews {
         items {
           id
+          userID
           rating
           comment
           helpful
           isPurchased
           attachments
-          postedAt
           productID
+          courseID
           createdAt
           updatedAt
-          productReviewReviewUserId
-          owner
+          reviewUserId
           __typename
         }
         nextToken
@@ -412,20 +1723,20 @@ export const updateProduct = /* GraphQL */ `
         content
         __typename
       }
-      ProductReviews {
+      reviews {
         items {
           id
+          userID
           rating
           comment
           helpful
           isPurchased
           attachments
-          postedAt
           productID
+          courseID
           createdAt
           updatedAt
-          productReviewReviewUserId
-          owner
+          reviewUserId
           __typename
         }
         nextToken
@@ -483,20 +1794,20 @@ export const deleteProduct = /* GraphQL */ `
         content
         __typename
       }
-      ProductReviews {
+      reviews {
         items {
           id
+          userID
           rating
           comment
           helpful
           isPurchased
           attachments
-          postedAt
           productID
+          courseID
           createdAt
           updatedAt
-          productReviewReviewUserId
-          owner
+          reviewUserId
           __typename
         }
         nextToken

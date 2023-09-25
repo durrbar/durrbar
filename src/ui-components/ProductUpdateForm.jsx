@@ -19,9 +19,10 @@ import {
   useTheme,
 } from "@aws-amplify/ui-react";
 import { getOverrideProps } from "@aws-amplify/ui-react/internal";
-import { Product } from "../models";
 import { fetchByPath, validateField } from "./utils";
-import { DataStore } from "aws-amplify";
+import { API } from "aws-amplify";
+import { getProduct } from "../graphql/queries";
+import { updateProduct } from "../graphql/mutations";
 function ArrayField({
   items = [],
   onChange,
@@ -34,6 +35,7 @@ function ArrayField({
   defaultFieldValue,
   lengthLimit,
   getBadgeText,
+  runValidationTasks,
   errorMessage,
 }) {
   const labelElement = <Text>{label}</Text>;
@@ -57,6 +59,7 @@ function ArrayField({
     setSelectedBadgeIndex(undefined);
   };
   const addItem = async () => {
+    const { hasError } = runValidationTasks();
     if (
       currentFieldValue !== undefined &&
       currentFieldValue !== null &&
@@ -166,12 +169,7 @@ function ArrayField({
               }}
             ></Button>
           )}
-          <Button
-            size="small"
-            variation="link"
-            isDisabled={hasError}
-            onClick={addItem}
-          >
+          <Button size="small" variation="link" onClick={addItem}>
             {selectedBadgeIndex !== undefined ? "Save" : "Add"}
           </Button>
         </Flex>
@@ -215,7 +213,6 @@ export default function ProductUpdateForm(props) {
     inventoryType: "",
     subDescription: "",
     priceSale: "",
-    createdAt: "",
   };
   const [sku, setSku] = React.useState(initialValues.sku);
   const [name, setName] = React.useState(initialValues.name);
@@ -249,7 +246,6 @@ export default function ProductUpdateForm(props) {
     initialValues.subDescription
   );
   const [priceSale, setPriceSale] = React.useState(initialValues.priceSale);
-  const [createdAt, setCreatedAt] = React.useState(initialValues.createdAt);
   const [errors, setErrors] = React.useState({});
   const resetStateValues = () => {
     const cleanValues = productRecord
@@ -281,14 +277,18 @@ export default function ProductUpdateForm(props) {
     setInventoryType(cleanValues.inventoryType);
     setSubDescription(cleanValues.subDescription);
     setPriceSale(cleanValues.priceSale);
-    setCreatedAt(cleanValues.createdAt);
     setErrors({});
   };
   const [productRecord, setProductRecord] = React.useState(productModelProp);
   React.useEffect(() => {
     const queryData = async () => {
       const record = idProp
-        ? await DataStore.query(Product, idProp)
+        ? (
+            await API.graphql({
+              query: getProduct,
+              variables: { id: idProp },
+            })
+          )?.data?.getProduct
         : productModelProp;
       setProductRecord(record);
     };
@@ -326,7 +326,6 @@ export default function ProductUpdateForm(props) {
     inventoryType: [],
     subDescription: [],
     priceSale: [],
-    createdAt: [],
   };
   const runValidationTasks = async (
     fieldName,
@@ -345,29 +344,6 @@ export default function ProductUpdateForm(props) {
     setErrors((errors) => ({ ...errors, [fieldName]: validationResponse }));
     return validationResponse;
   };
-  const convertTimeStampToDate = (ts) => {
-    if (Math.abs(Date.now() - ts) < Math.abs(Date.now() - ts * 1000)) {
-      return new Date(ts);
-    }
-    return new Date(ts * 1000);
-  };
-  const convertToLocal = (date) => {
-    const df = new Intl.DateTimeFormat("default", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      calendar: "iso8601",
-      numberingSystem: "latn",
-      hourCycle: "h23",
-    });
-    const parts = df.formatToParts(date).reduce((acc, part) => {
-      acc[part.type] = part.value;
-      return acc;
-    }, {});
-    return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
-  };
   return (
     <Grid
       as="form"
@@ -377,29 +353,28 @@ export default function ProductUpdateForm(props) {
       onSubmit={async (event) => {
         event.preventDefault();
         let modelFields = {
-          sku,
-          name,
-          code,
-          price,
-          taxes,
-          tags,
-          gender,
-          sizes,
-          publish,
-          coverUrl,
-          images,
+          sku: sku ?? null,
+          name: name ?? null,
+          code: code ?? null,
+          price: price ?? null,
+          taxes: taxes ?? null,
+          tags: tags ?? null,
+          gender: gender ?? null,
+          sizes: sizes ?? null,
+          publish: publish ?? null,
+          coverUrl: coverUrl ?? null,
+          images: images ?? null,
           colors,
-          quantity,
-          category,
-          available,
-          totalSold,
-          description,
-          totalRatings,
-          totalReviews,
-          inventoryType,
-          subDescription,
-          priceSale,
-          createdAt,
+          quantity: quantity ?? null,
+          category: category ?? null,
+          available: available ?? null,
+          totalSold: totalSold ?? null,
+          description: description ?? null,
+          totalRatings: totalRatings ?? null,
+          totalReviews: totalReviews ?? null,
+          inventoryType: inventoryType ?? null,
+          subDescription: subDescription ?? null,
+          priceSale: priceSale ?? null,
         };
         const validationResponses = await Promise.all(
           Object.keys(validations).reduce((promises, fieldName) => {
@@ -425,21 +400,26 @@ export default function ProductUpdateForm(props) {
         }
         try {
           Object.entries(modelFields).forEach(([key, value]) => {
-            if (typeof value === "string" && value.trim() === "") {
-              modelFields[key] = undefined;
+            if (typeof value === "string" && value === "") {
+              modelFields[key] = null;
             }
           });
-          await DataStore.save(
-            Product.copyOf(productRecord, (updated) => {
-              Object.assign(updated, modelFields);
-            })
-          );
+          await API.graphql({
+            query: updateProduct,
+            variables: {
+              input: {
+                id: productRecord.id,
+                ...modelFields,
+              },
+            },
+          });
           if (onSuccess) {
             onSuccess(modelFields);
           }
         } catch (err) {
           if (onError) {
-            onError(modelFields, err.message);
+            const messages = err.errors.map((e) => e.message).join("\n");
+            onError(modelFields, messages);
           }
         }
       }}
@@ -477,7 +457,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.sku ?? value;
@@ -523,7 +502,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.name ?? value;
@@ -569,7 +547,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.code ?? value;
@@ -615,7 +592,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.price ?? value;
@@ -661,7 +637,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.taxes ?? value;
@@ -703,7 +678,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             values = result?.tags ?? values;
@@ -715,6 +689,9 @@ export default function ProductUpdateForm(props) {
         label={"Tags"}
         items={tags}
         hasError={errors?.tags?.hasError}
+        runValidationTasks={async () =>
+          await runValidationTasks("tags", currentTagsValue)
+        }
         errorMessage={errors?.tags?.errorMessage}
         setFieldValue={setCurrentTagsValue}
         inputFieldRef={tagsRef}
@@ -771,7 +748,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.gender ?? value;
@@ -813,7 +789,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             values = result?.sizes ?? values;
@@ -825,6 +800,9 @@ export default function ProductUpdateForm(props) {
         label={"Sizes"}
         items={sizes}
         hasError={errors?.sizes?.hasError}
+        runValidationTasks={async () =>
+          await runValidationTasks("sizes", currentSizesValue)
+        }
         errorMessage={errors?.sizes?.errorMessage}
         setFieldValue={setCurrentSizesValue}
         inputFieldRef={sizesRef}
@@ -881,7 +859,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.publish ?? value;
@@ -927,7 +904,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.coverUrl ?? value;
@@ -969,7 +945,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             values = result?.images ?? values;
@@ -981,6 +956,9 @@ export default function ProductUpdateForm(props) {
         label={"Images"}
         items={images}
         hasError={errors?.images?.hasError}
+        runValidationTasks={async () =>
+          await runValidationTasks("images", currentImagesValue)
+        }
         errorMessage={errors?.images?.errorMessage}
         setFieldValue={setCurrentImagesValue}
         inputFieldRef={imagesRef}
@@ -1033,7 +1011,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             values = result?.colors ?? values;
@@ -1045,6 +1022,9 @@ export default function ProductUpdateForm(props) {
         label={"Colors"}
         items={colors}
         hasError={errors?.colors?.hasError}
+        runValidationTasks={async () =>
+          await runValidationTasks("colors", currentColorsValue)
+        }
         errorMessage={errors?.colors?.errorMessage}
         setFieldValue={setCurrentColorsValue}
         inputFieldRef={colorsRef}
@@ -1105,7 +1085,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.quantity ?? value;
@@ -1151,7 +1130,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.category ?? value;
@@ -1201,7 +1179,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.available ?? value;
@@ -1251,7 +1228,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.totalSold ?? value;
@@ -1297,7 +1273,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.description ?? value;
@@ -1347,7 +1322,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.totalRatings ?? value;
@@ -1397,7 +1371,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.totalReviews ?? value;
@@ -1443,7 +1416,6 @@ export default function ProductUpdateForm(props) {
               inventoryType: value,
               subDescription,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.inventoryType ?? value;
@@ -1489,7 +1461,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription: value,
               priceSale,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.subDescription ?? value;
@@ -1539,7 +1510,6 @@ export default function ProductUpdateForm(props) {
               inventoryType,
               subDescription,
               priceSale: value,
-              createdAt,
             };
             const result = onChange(modelFields);
             value = result?.priceSale ?? value;
@@ -1553,54 +1523,6 @@ export default function ProductUpdateForm(props) {
         errorMessage={errors.priceSale?.errorMessage}
         hasError={errors.priceSale?.hasError}
         {...getOverrideProps(overrides, "priceSale")}
-      ></TextField>
-      <TextField
-        label="Created at"
-        isRequired={false}
-        isReadOnly={false}
-        type="datetime-local"
-        value={createdAt && convertToLocal(convertTimeStampToDate(createdAt))}
-        onChange={(e) => {
-          let value =
-            e.target.value === "" ? "" : Number(new Date(e.target.value));
-          if (onChange) {
-            const modelFields = {
-              sku,
-              name,
-              code,
-              price,
-              taxes,
-              tags,
-              gender,
-              sizes,
-              publish,
-              coverUrl,
-              images,
-              colors,
-              quantity,
-              category,
-              available,
-              totalSold,
-              description,
-              totalRatings,
-              totalReviews,
-              inventoryType,
-              subDescription,
-              priceSale,
-              createdAt: value,
-            };
-            const result = onChange(modelFields);
-            value = result?.createdAt ?? value;
-          }
-          if (errors.createdAt?.hasError) {
-            runValidationTasks("createdAt", value);
-          }
-          setCreatedAt(value);
-        }}
-        onBlur={() => runValidationTasks("createdAt", createdAt)}
-        errorMessage={errors.createdAt?.errorMessage}
-        hasError={errors.createdAt?.hasError}
-        {...getOverrideProps(overrides, "createdAt")}
       ></TextField>
       <Flex
         justifyContent="space-between"

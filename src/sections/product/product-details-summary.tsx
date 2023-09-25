@@ -52,6 +52,7 @@ export default function ProductDetailsSummary({
     sizes,
     price,
     coverUrl,
+    s3CoverUrl,
     colors,
     newLabel,
     available,
@@ -73,10 +74,11 @@ export default function ProductDetailsSummary({
     id,
     name,
     coverUrl,
+    s3CoverUrl,
     available,
     price,
     colors: colors[0],
-    size: sizes[4],
+    size: sizes[0],
     quantity: available < 1 ? 0 : 1,
   };
 
@@ -279,7 +281,7 @@ export default function ProductDetailsSummary({
       }}
     >
       <Rating size="small" value={totalRatings} precision={0.1} readOnly sx={{ mr: 1 }} />
-      {`(${fShortenNumber(totalReviews)} reviews)`}
+      {`(${totalReviews ? fShortenNumber(totalReviews) : 0} reviews)`}
     </Stack>
   );
 

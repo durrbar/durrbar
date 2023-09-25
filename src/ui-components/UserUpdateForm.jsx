@@ -8,9 +8,10 @@
 import * as React from "react";
 import { Button, Flex, Grid, TextField } from "@aws-amplify/ui-react";
 import { getOverrideProps } from "@aws-amplify/ui-react/internal";
-import { User } from "../models";
 import { fetchByPath, validateField } from "./utils";
-import { DataStore } from "aws-amplify";
+import { API } from "aws-amplify";
+import { getUser } from "../graphql/queries";
+import { updateUser } from "../graphql/mutations";
 export default function UserUpdateForm(props) {
   const {
     id: idProp,
@@ -24,6 +25,8 @@ export default function UserUpdateForm(props) {
     ...rest
   } = props;
   const initialValues = {
+    given_name: "",
+    family_name: "",
     city: "",
     role: "",
     email: "",
@@ -37,6 +40,10 @@ export default function UserUpdateForm(props) {
     phoneNumber: "",
     isVerified: "",
   };
+  const [given_name, setGiven_name] = React.useState(initialValues.given_name);
+  const [family_name, setFamily_name] = React.useState(
+    initialValues.family_name
+  );
   const [city, setCity] = React.useState(initialValues.city);
   const [role, setRole] = React.useState(initialValues.role);
   const [email, setEmail] = React.useState(initialValues.email);
@@ -56,6 +63,8 @@ export default function UserUpdateForm(props) {
     const cleanValues = userRecord
       ? { ...initialValues, ...userRecord }
       : initialValues;
+    setGiven_name(cleanValues.given_name);
+    setFamily_name(cleanValues.family_name);
     setCity(cleanValues.city);
     setRole(cleanValues.role);
     setEmail(cleanValues.email);
@@ -74,7 +83,12 @@ export default function UserUpdateForm(props) {
   React.useEffect(() => {
     const queryData = async () => {
       const record = idProp
-        ? await DataStore.query(User, idProp)
+        ? (
+            await API.graphql({
+              query: getUser,
+              variables: { id: idProp },
+            })
+          )?.data?.getUser
         : userModelProp;
       setUserRecord(record);
     };
@@ -82,6 +96,8 @@ export default function UserUpdateForm(props) {
   }, [idProp, userModelProp]);
   React.useEffect(resetStateValues, [userRecord]);
   const validations = {
+    given_name: [],
+    family_name: [],
     city: [],
     role: [],
     email: [{ type: "Email" }],
@@ -121,18 +137,20 @@ export default function UserUpdateForm(props) {
       onSubmit={async (event) => {
         event.preventDefault();
         let modelFields = {
-          city,
-          role,
-          email,
-          state,
-          status,
-          address,
-          country,
-          zipCode,
-          company,
-          avatarUrl,
-          phoneNumber,
-          isVerified,
+          given_name: given_name ?? null,
+          family_name: family_name ?? null,
+          city: city ?? null,
+          role: role ?? null,
+          email: email ?? null,
+          state: state ?? null,
+          status: status ?? null,
+          address: address ?? null,
+          country: country ?? null,
+          zipCode: zipCode ?? null,
+          company: company ?? null,
+          avatarUrl: avatarUrl ?? null,
+          phoneNumber: phoneNumber ?? null,
+          isVerified: isVerified ?? null,
         };
         const validationResponses = await Promise.all(
           Object.keys(validations).reduce((promises, fieldName) => {
@@ -158,27 +176,106 @@ export default function UserUpdateForm(props) {
         }
         try {
           Object.entries(modelFields).forEach(([key, value]) => {
-            if (typeof value === "string" && value.trim() === "") {
-              modelFields[key] = undefined;
+            if (typeof value === "string" && value === "") {
+              modelFields[key] = null;
             }
           });
-          await DataStore.save(
-            User.copyOf(userRecord, (updated) => {
-              Object.assign(updated, modelFields);
-            })
-          );
+          await API.graphql({
+            query: updateUser,
+            variables: {
+              input: {
+                id: userRecord.id,
+                ...modelFields,
+              },
+            },
+          });
           if (onSuccess) {
             onSuccess(modelFields);
           }
         } catch (err) {
           if (onError) {
-            onError(modelFields, err.message);
+            const messages = err.errors.map((e) => e.message).join("\n");
+            onError(modelFields, messages);
           }
         }
       }}
       {...getOverrideProps(overrides, "UserUpdateForm")}
       {...rest}
     >
+      <TextField
+        label="Given name"
+        isRequired={false}
+        isReadOnly={false}
+        value={given_name}
+        onChange={(e) => {
+          let { value } = e.target;
+          if (onChange) {
+            const modelFields = {
+              given_name: value,
+              family_name,
+              city,
+              role,
+              email,
+              state,
+              status,
+              address,
+              country,
+              zipCode,
+              company,
+              avatarUrl,
+              phoneNumber,
+              isVerified,
+            };
+            const result = onChange(modelFields);
+            value = result?.given_name ?? value;
+          }
+          if (errors.given_name?.hasError) {
+            runValidationTasks("given_name", value);
+          }
+          setGiven_name(value);
+        }}
+        onBlur={() => runValidationTasks("given_name", given_name)}
+        errorMessage={errors.given_name?.errorMessage}
+        hasError={errors.given_name?.hasError}
+        {...getOverrideProps(overrides, "given_name")}
+      ></TextField>
+      <TextField
+        label="Family name"
+        isRequired={false}
+        isReadOnly={false}
+        value={family_name}
+        onChange={(e) => {
+          let { value } = e.target;
+          if (onChange) {
+            const modelFields = {
+              given_name,
+              family_name: value,
+              city,
+              role,
+              email,
+              state,
+              status,
+              address,
+              country,
+              zipCode,
+              company,
+              avatarUrl,
+              phoneNumber,
+              isVerified,
+            };
+            const result = onChange(modelFields);
+            value = result?.family_name ?? value;
+          }
+          if (errors.family_name?.hasError) {
+            runValidationTasks("family_name", value);
+          }
+          setFamily_name(value);
+        }}
+        onBlur={() => runValidationTasks("family_name", family_name)}
+        errorMessage={errors.family_name?.errorMessage}
+        hasError={errors.family_name?.hasError}
+        {...getOverrideProps(overrides, "family_name")}
+      ></TextField>
       <TextField
         label="City"
         isRequired={false}
@@ -188,6 +285,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city: value,
               role,
               email,
@@ -223,6 +322,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role: value,
               email,
@@ -258,6 +359,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email: value,
@@ -293,6 +396,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -328,6 +433,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -363,6 +470,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -398,6 +507,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -433,6 +544,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -468,6 +581,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -503,6 +618,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -538,6 +655,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,
@@ -573,6 +692,8 @@ export default function UserUpdateForm(props) {
           let { value } = e.target;
           if (onChange) {
             const modelFields = {
+              given_name,
+              family_name,
               city,
               role,
               email,

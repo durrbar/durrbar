@@ -60,11 +60,11 @@ export const _socials = [
     path: 'https://www.linkedin.com/company/officialdurrbar',
   },
   {
-    value: 'twitter',
-    name: 'Twitter',
-    icon: 'eva:twitter-fill',
-    color: '#00AAEC',
-    path: 'https://www.twitter.com/OfficialDurrbar',
+    value: 'x',
+    name: 'X',
+    icon: 'simple-icons:x',
+    color: '#637381',
+    path: 'https://x.com/OfficialDurrbar',
   },
 ];
 

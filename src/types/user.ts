@@ -98,6 +98,8 @@ export type IUserCard = {
 export type IUserItem = {
   id: string;
   name: string;
+  family_name: string,
+  given_name: string,
   city: string;
   role: string;
   email: string;
@@ -108,6 +110,7 @@ export type IUserItem = {
   zipCode: string;
   company: string;
   avatarUrl: string;
+  avatarS3Url?: string;
   phoneNumber: string;
   isVerified: boolean;
 };

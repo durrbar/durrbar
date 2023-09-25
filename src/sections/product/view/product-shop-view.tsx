@@ -35,6 +35,7 @@ import ProductSort from '../product-sort';
 import ProductSearch from '../product-search';
 import ProductFilters from '../product-filters';
 import ProductFiltersResult from '../product-filters-result';
+import { ListProductsQueryVariables } from 'src/API';
 
 // ----------------------------------------------------------------------
 
@@ -63,14 +64,20 @@ export default function ProductShopView() {
 
   const [filters, setFilters] = useState(defaultFilters);
 
-  const { products, productsLoading, productsEmpty } = useGetProducts();
+  const productsProps: ListProductsQueryVariables = {
+    limit: 10,
+    filter: { publish: { eq: 'published' } },
+    // nextToken: "topu",
+  }
+
+  const { products, productsLoading, productsEmpty } = useGetProducts(productsProps);
 
   const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
 
   const handleFilters = useCallback((name: string, value: IProductFilterValue) => {
     setFilters((prevState) => ({
       ...prevState,
-      [name]: value,
+      [name]: { eq: value },
     }));
   }, []);
 

@@ -32,8 +32,8 @@ import { assetsUrl } from 'src/config-global';
 // ----------------------------------------------------------------------
 
 type Props = {
-    onOpenNav?: VoidFunction;
-  };
+  onOpenNav?: VoidFunction;
+};
 
 export default function Header({ onOpenNav }: Props) {
   const theme = useTheme();
@@ -72,7 +72,13 @@ export default function Header({ onOpenNav }: Props) {
           <Box sx={{ flexGrow: 1 }} />
 
           <Stack alignItems="center" direction="row">
-            <Button variant="contained" sx={{ mr: 1, }} color="primary" rel="noopener" href={paths.product.root}>
+            <Button
+              sx={{ mr: 1, }}
+              variant="soft"
+              color="primary"
+              size="small"
+              rel="noopener"
+              href={paths.product.root}>
               Shop
             </Button>
 
@@ -82,7 +88,7 @@ export default function Header({ onOpenNav }: Props) {
               </IconButton>
             )}
 
-            <AccountPopover />  
+            <AccountPopover />
           </Stack>
         </Container>
       </Toolbar>

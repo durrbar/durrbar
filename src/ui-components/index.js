@@ -4,12 +4,16 @@
  * Any changes to this file will be overwritten when running amplify pull. *
  **************************************************************************/
 
-export { default as studioTheme } from "./studioTheme";
-export { default as PostCommentCreateForm } from "./PostCommentCreateForm";
-export { default as PostCommentUpdateForm } from "./PostCommentUpdateForm";
-export { default as PostCreateForm } from "./PostCreateForm";
-export { default as PostUpdateForm } from "./PostUpdateForm";
+export { default as AddressBookCreateForm } from "./AddressBookCreateForm";
+export { default as AddressBookUpdateForm } from "./AddressBookUpdateForm";
+export { default as CourseCreateForm } from "./CourseCreateForm";
+export { default as CourseLessonCreateForm } from "./CourseLessonCreateForm";
+export { default as CourseLessonUpdateForm } from "./CourseLessonUpdateForm";
+export { default as CourseTeacherCreateForm } from "./CourseTeacherCreateForm";
+export { default as CourseTeacherUpdateForm } from "./CourseTeacherUpdateForm";
+export { default as CourseUpdateForm } from "./CourseUpdateForm";
 export { default as ProductCreateForm } from "./ProductCreateForm";
 export { default as ProductUpdateForm } from "./ProductUpdateForm";
 export { default as UserCreateForm } from "./UserCreateForm";
 export { default as UserUpdateForm } from "./UserUpdateForm";
+export { default as studioTheme } from "./studioTheme";
