@@ -70,6 +70,7 @@ export default function FaqsHero() {
                 },
                 [`& .${outlinedInputClasses.input}`]: {
                   typography: 'subtitle1',
+                  color: 'text.disabled',
                 },
               }}
             />

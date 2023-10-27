@@ -1,4 +1,4 @@
-const webpack = require("webpack");
+const webpack = require('webpack');
 
 module.exports = {
   trailingSlash: true,
@@ -24,10 +24,8 @@ module.exports = {
       use: ['@svgr/webpack'],
     });
     // Avoid AWS SDK Node.js require issue
-    if (isServer && nextRuntime === "nodejs")
-    config.plugins.push(
-      new webpack.IgnorePlugin({ resourceRegExp: /^aws-crt$/ })
-    );
+    if (isServer && nextRuntime === 'nodejs')
+      config.plugins.push(new webpack.IgnorePlugin({ resourceRegExp: /^aws-crt$/ }));
     return config;
   },
 };

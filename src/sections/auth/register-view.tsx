@@ -23,11 +23,14 @@ import { useAuthContext } from 'src/auth/hooks';
 // components
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { useLocales } from 'src/locales';
 
 // ----------------------------------------------------------------------
 
 export default function RegisterView() {
   const { register } = useAuthContext();
+
+  const { t } = useLocales();
 
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -36,10 +39,10 @@ export default function RegisterView() {
   const password = useBoolean();
 
   const RegisterSchema = Yup.object().shape({
-    firstName: Yup.string().required('First name required'),
-    lastName: Yup.string().required('Last name required'),
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-    password: Yup.string().required('Password is required'),
+    firstName: Yup.string().required(t('auth.firstName.required')),
+    lastName: Yup.string().required(t('auth.lastName.required')),
+    email: Yup.string().required(t('auth.email.required')).email(t('auth.email.invalid')),
+    password: Yup.string().required(t('auth.password.required')),
   });
 
   const defaultValues = {
@@ -78,13 +81,13 @@ export default function RegisterView() {
 
   const renderHead = (
     <Stack spacing={2} sx={{ mb: 5, position: 'relative' }}>
-      <Typography variant="h4">Get started absolutely free</Typography>
+      <Typography variant="h4">{t('auth.getStarted')}</Typography>
 
       <Stack direction="row" spacing={0.5}>
-        <Typography variant="body2"> Already have an account? </Typography>
+        <Typography variant="body2"> {t('auth.haveAccount')} </Typography>
 
         <Link href={paths.auth.login} component={RouterLink} variant="subtitle2">
-          Sign in
+          {t('auth.login.button')}
         </Link>
       </Stack>
     </Stack>
@@ -95,12 +98,12 @@ export default function RegisterView() {
       component="div"
       sx={{ color: 'text.secondary', mt: 2.5, typography: 'caption', textAlign: 'center' }}
     >
-      {'By signing up, I agree to '}
-      <Link underline="always" color="text.primary">
+      {t('auth.By_signing_up_I_agree_to')}
+      <Link href={paths.TermsNConditions} underline="always" color="text.primary">
         Terms of Service
       </Link>
-      {' and '}
-      <Link underline="always" color="text.primary">
+      {t('auth.and')}
+      <Link href={paths.privacyPolicy} underline="always" color="text.primary">
         Privacy Policy
       </Link>
       .
@@ -112,15 +115,15 @@ export default function RegisterView() {
       {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
 
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        <RHFTextField name="firstName" label="First name" />
-        <RHFTextField name="lastName" label="Last name" />
+        <RHFTextField name="firstName" label={t('auth.firstName.label')} />
+        <RHFTextField name="lastName" label={t('auth.lastName.label')} />
       </Stack>
 
-      <RHFTextField name="email" label="Email address" />
+      <RHFTextField name="email" label={t('auth.email.label')} />
 
       <RHFTextField
         name="password"
-        label="Password"
+        label={t('auth.password.label')}
         type={password.value ? 'text' : 'password'}
         InputProps={{
           endAdornment: (
@@ -141,7 +144,7 @@ export default function RegisterView() {
         variant="contained"
         loading={isSubmitting}
       >
-        Create account
+        {t('auth.register.button')}
       </LoadingButton>
     </Stack>
   );

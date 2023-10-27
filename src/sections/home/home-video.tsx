@@ -3,7 +3,6 @@ import { m } from 'framer-motion';
 import { alpha, useTheme } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Switch from '@mui/material/Switch';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 // components
@@ -22,20 +21,18 @@ export default function HomeVideo() {
     <Stack alignItems="center" sx={{ mb: 5 }} spacing={3}>
       <m.div variants={varFade().inUp}>
         <Typography component="div" variant="overline" sx={{ color: 'primary.main' }}>
-          Easy switch between styles.
+          Switch to new lifestyle.
         </Typography>
       </m.div>
 
       <m.div variants={varFade().inUp}>
-        <Typography variant="h2" sx={{ color: 'common.white' }}>
-          Dark mode
+        <Typography variant="h2" sx={{ color: 'text.primary' }}>
+          Our Vission
         </Typography>
       </m.div>
 
       <m.div variants={varFade().inUp}>
-        <Typography sx={{ color: 'grey.500' }}>
-          A dark theme that feels easier on the eyes.
-        </Typography>
+        <Typography sx={{ color: 'text.secondary' }}>Make life more easier than before.</Typography>
       </m.div>
     </Stack>
   );
@@ -51,7 +48,7 @@ export default function HomeVideo() {
   const renderImg = (
     <m.div variants={varFade().inUp}>
       <Image
-        src={assetsUrl+`/assets/images/about/vision.jpg`}
+        src={assetsUrl + `/assets/images/about/vision.jpg`}
         alt="about-vision"
         overlay={alpha(theme.palette.grey[900], 0.48)}
         sx={{
@@ -97,9 +94,9 @@ export default function HomeVideo() {
     <Box
       sx={{
         textAlign: 'center',
-        bgcolor: 'grey.900',
         pt: { xs: 10, md: 15 },
         pb: { xs: 10, md: 20 },
+        bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
       }}
     >
       <Container component={MotionViewport}>

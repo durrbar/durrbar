@@ -56,10 +56,16 @@ export default function HomeLookingFor() {
           variant="h2"
           sx={{
             mt: 3,
-            mb: { md: 5 },
           }}
         >
           Home Delivery Services?
+        </Typography>
+      </m.div>
+
+      <m.div variants={varFade().inDown}>
+        <Typography sx={{ mt: 3, mb: { md: 3 }, color: 'text.secondary' }}>
+          The best home delivery service in town. We provide delivery service for Clothes, Grocery,
+          Cosmetics, Foods, Pastry Cake etc.
         </Typography>
       </m.div>
 
@@ -79,21 +85,30 @@ export default function HomeLookingFor() {
           py: { xs: 10, md: 15 },
         }}
       >
-        <Grid container alignItems="center" justifyContent="space-between" spacing={{ xs: 5, md: 1 }}>
+        <Grid
+          container
+          alignItems="center"
+          justifyContent="space-between"
+          spacing={{ xs: 5, md: 1 }}
+        >
           <Grid xs={12} md={4}>
             {renderDescription}
           </Grid>
-          
+
           <Grid xs={12} md={6} sx={{ mx: 'auto' }}>
             <m.div variants={varFade().inUp}>
-              <Image disabledEffect alt="rocket" src={`${assetsUrl}/assets/images/home/man-computer-low.png`} />
+              <Image
+                disabledEffect
+                alt="Delivery By Truck"
+                src={`${assetsUrl}/assets/illustrations/delivery/transportation_delivery_by_truck.png`}
+              />
             </m.div>
           </Grid>
-          
+
           {!mdUp && (
-          <Grid xs={12} sx={{ textAlign: 'center' }}>
-            {renderBtn}
-          </Grid>
+            <Grid xs={12} sx={{ textAlign: 'center' }}>
+              {renderBtn}
+            </Grid>
           )}
         </Grid>
       </Container>

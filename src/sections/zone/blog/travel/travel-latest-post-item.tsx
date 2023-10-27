@@ -34,7 +34,7 @@ export default function TravelLatestPostItem({ post }: Props) {
       </Stack>
 
       <Stack spacing={1} direction="row" alignItems="center">
-        <Avatar src={post.author.avatarUrl} sx={{ width: 32, height: 32 }} />
+        <Avatar src={post.author.avatarUrl} alt={post.author.name} sx={{ width: 32, height: 32 }} />
         <Typography variant="body2">{post.author.name}</Typography>
       </Stack>
     </Stack>

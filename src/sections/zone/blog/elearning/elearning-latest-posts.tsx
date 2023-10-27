@@ -18,19 +18,25 @@ import PostItem from './elearning-post-item';
 
 type Props = {
   posts: IBlogPostProps[];
+  btnHref?: string;
+  btnText?: string;
 };
 
-export default function ElearningLatestPosts({ posts }: Props) {
+export default function ElearningLatestPosts({
+  posts,
+  btnHref = `${paths.eLearning.posts}`,
+  btnText = 'View All',
+}: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const viewAllBtn = (
     <Button
       component={RouterLink}
-      href={paths.eLearning.posts}
+      href={btnHref}
       color="inherit"
       endIcon={<Iconify icon="carbon:chevron-right" />}
     >
-      View All
+      {btnText}
     </Button>
   );
 
@@ -48,7 +54,7 @@ export default function ElearningLatestPosts({ posts }: Props) {
           mb: { xs: 8, md: 10 },
         }}
       >
-        <Typography variant="h3">Latest Posts</Typography>
+        <Typography variant="h3">{btnText}</Typography>
 
         {mdUp && viewAllBtn}
       </Stack>

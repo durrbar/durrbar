@@ -23,30 +23,17 @@ const ROOTS = {
 // ----------------------------------------------------------------------
 
 export const paths = {
-  privacyPolicy: '/privacy-policy',
-  TermsNConditions: '/terms-n-conditions',
-  comingSoon: '/coming-soon',
-  maintenance: '/maintenance',
-  pricing: '/pricing',
-  payment: '/payment',
-  about: '/about-us',
-  contact: '/contact-us',
-  faqs: '/faqs',
-  pages: 'pages',
-  page403: '/403',
-  page404: '/404',
-  page500: '/500',
-  docs: '/docs',
-  changelog: 'https://docs.minimals.cc/changelog',
-  minimalStore: 'https://material-ui.com/store/items/minimal-dashboard',
-  zoneStore: 'https://mui.com/store/items/zone-landing-page/',
-  zoneUI: 'https://mui.com/store/items/zone-landing-page/',
-  minimalUI: 'https://mui.com/store/items/minimal-dashboard/',
-  freeUI: 'https://mui.com/store/items/minimal-dashboard-free/',
-  figma:
-    'https://www.figma.com/file/kAYnYYdib0aQPNKZpgJT6J/%5BPreview%5D-Minimal-Web.v5.0.0?type=design&node-id=0%3A1&t=Al4jScQq97Aly0Mn-1',
-  figmaPreview:
-    'https://www.figma.com/file/X6OyiGHF8dnTk3aT38P0oN/%5BPreview%5D-Zone_Web.30.03.23?node-id=0-1',
+  // changelog: 'https://docs.minimals.cc/changelog',
+  // minimalStore: 'https://material-ui.com/store/items/minimal-dashboard',
+  // zoneStore: 'https://mui.com/store/items/zone-landing-page/',
+  // zoneUI: 'https://mui.com/store/items/zone-landing-page/',
+  // minimalUI: 'https://mui.com/store/items/minimal-dashboard/',
+  // freeUI: 'https://mui.com/store/items/minimal-dashboard-free/',
+  // figma:
+  //   'https://www.figma.com/file/kAYnYYdib0aQPNKZpgJT6J/%5BPreview%5D-Minimal-Web.v5.0.0?type=design&node-id=0%3A1&t=Al4jScQq97Aly0Mn-1',
+  // figmaPreview:
+  //   'https://www.figma.com/file/X6OyiGHF8dnTk3aT38P0oN/%5BPreview%5D-Zone_Web.30.03.23?node-id=0-1',
+
   product: {
     root: `/product`,
     checkout: `/product/checkout`,
@@ -65,7 +52,7 @@ export const paths = {
   // ACCOUNT
   account: {
     root: `/account`,
-    personal : `/account/personal`,
+    personal: `/account/personal`,
     wishlist: `/account/wishlist`,
     vouchers: `/account/vouchers`,
     orders: `/account/orders`,
@@ -79,20 +66,36 @@ export const paths = {
     newPassword: `${ROOTS.AUTH}/new-password`,
     forgotPassword: `${ROOTS.AUTH}/forgot-password`,
   },
+
   // Auth
-  loginCover: '/auth/login-cover',
-  loginBackground: '/auth/login-background',
-  loginIllustration: '/auth/login-illustration',
-  registerCover: '/auth/register-cover',
-  registerBackground: '/auth/register-background',
-  registerIllustration: '/auth/register-illustration',
-  forgotPassword: '/auth/forgot-password',
-  verify: '/auth/verify',
+  // loginCover: '/auth/login-cover',
+  // loginBackground: '/auth/login-background',
+  // loginIllustration: '/auth/login-illustration',
+  // registerCover: '/auth/register-cover',
+  // registerBackground: '/auth/register-background',
+  // registerIllustration: '/auth/register-illustration',
+  // forgotPassword: '/auth/forgot-password',
+  // verify: '/auth/verify',
+
   // Common
-  comingsoon: '/coming-soon',
+  docs: '/docs',
+  faqs: '/faqs',
+  pages: 'pages',
+  page403: '/403',
+  page404: '/404',
+  page500: '/500',
+  about: '/about-us',
+  payment: '/payment',
+  support: '/support',
+  pricing: '/pricing',
+  contact: '/contact-us',
   pricing01: '/pricing-01',
   pricing02: '/pricing-02',
-  support: '/support',
+  comingSoon: '/coming-soon',
+  // comingsoon: '/coming-soon',
+  maintenance: '/maintenance',
+  privacyPolicy: '/privacy-policy',
+  TermsNConditions: '/terms-n-conditions',
   // Others
   license: 'https://material-ui.com/store/license/#i-standard-license',
   // Career

@@ -28,6 +28,7 @@ import { SettingsButton, HeaderShadow, LoginButton, AccountPopover } from '../_c
 import { IconButton } from '@mui/material';
 import SvgColor from 'src/components/svg-color';
 import { assetsUrl } from 'src/config-global';
+import { RouterLink } from 'src/routes/components';
 
 // ----------------------------------------------------------------------
 
@@ -73,12 +74,14 @@ export default function Header({ onOpenNav }: Props) {
 
           <Stack alignItems="center" direction="row">
             <Button
-              sx={{ mr: 1, }}
+              sx={{ mr: 1 }}
               variant="soft"
               color="primary"
               size="small"
               rel="noopener"
-              href={paths.product.root}>
+              LinkComponent={RouterLink}
+              href={paths.product.root}
+            >
               Shop
             </Button>
 

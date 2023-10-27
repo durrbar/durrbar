@@ -20,8 +20,7 @@ export default function AboutHero() {
         position: 'relative',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        backgroundImage:
-          `url(${assetsUrl}/assets/background/overlay_1.svg), url(${assetsUrl}/assets/images/about/hero.jpg)`,
+        backgroundImage: `url(${assetsUrl}/assets/background/overlay_1.svg), url(${assetsUrl}/assets/images/about/hero.jpg)`,
       }}
     >
       <Container component={MotionContainer}>

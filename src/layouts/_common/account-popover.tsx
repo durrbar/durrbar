@@ -17,23 +17,9 @@ import { useAuthContext } from 'src/auth/hooks';
 import { varHover } from 'src/components/animate';
 import { useSnackbar } from 'src/components/snackbar';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { useLocales } from 'src/locales';
 
 // ----------------------------------------------------------------------
-
-const OPTIONS = [
-  {
-    label: 'Home',
-    linkTo: '/',
-  },
-  {
-    label: 'Profile',
-    linkTo: paths.dashboard.user.profile,
-  },
-  {
-    label: 'Account',
-    linkTo: paths.account.personal,
-  },
-];
 
 // ----------------------------------------------------------------------
 
@@ -46,9 +32,13 @@ export default function AccountPopover() {
 
   const popover = usePopover();
 
+  const { t } = useLocales();
+
   const searchParams = new URLSearchParams({ returnTo: window.location.pathname }).toString();
 
-  const { auth: { login, register} } = paths;
+  const {
+    auth: { login, register },
+  } = paths;
 
   const handleLogout = async () => {
     try {
@@ -66,62 +56,77 @@ export default function AccountPopover() {
     router.push(path);
   };
 
+  const OPTIONS = [
+    {
+      label: t('accountPopover.home'),
+      linkTo: '/',
+    },
+    {
+      label: t('accountPopover.profile'),
+      linkTo: paths.dashboard.user.profile,
+    },
+    {
+      label: t('accountPopover.account'),
+      linkTo: paths.account.personal,
+    },
+  ];
+
   const onAuthenticated = (
     <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width: 200, p: 0 }}>
-    <Box sx={{ p: 2, pb: 1.5 }}>
-      <Typography variant="subtitle2" noWrap>
-        {user?.displayName}
-      </Typography>
+      <Box sx={{ p: 2, pb: 1.5 }}>
+        <Typography variant="subtitle2" noWrap>
+          {user?.displayName}
+        </Typography>
 
-      <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
-        {user?.email}
-      </Typography>
-    </Box>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
+          {user?.email}
+        </Typography>
+      </Box>
 
-    <Divider sx={{ borderStyle: 'dashed' }} />
+      <Divider sx={{ borderStyle: 'dashed' }} />
 
-    <Stack sx={{ p: 1 }}>
-      {OPTIONS.map((option) => (
-        <MenuItem key={option.label} onClick={() => handleClickItem(option.linkTo)}>
-          {option.label}
-        </MenuItem>
-      ))}
-      {(user?.role === "admin") && (
-        <MenuItem onClick={() => handleClickItem(paths.dashboard.root)} >
-          Dashboard
-        </MenuItem>
-      )}
-    </Stack>
+      <Stack sx={{ p: 1 }}>
+        {OPTIONS.map((option) => (
+          <MenuItem key={option.label} onClick={() => handleClickItem(option.linkTo)}>
+            {option.label}
+          </MenuItem>
+        ))}
+        {user?.role === 'admin' && (
+          <MenuItem onClick={() => handleClickItem(paths.dashboard.root)}>
+            {t('accountPopover.dashboard')}
+          </MenuItem>
+        )}
+      </Stack>
 
-    <Divider sx={{ borderStyle: 'dashed' }} />
+      <Divider sx={{ borderStyle: 'dashed' }} />
 
-    <MenuItem
-      onClick={handleLogout}
-      sx={{ m: 1, fontWeight: 'fontWeightBold', color: 'error.main' }}
-    >
-      Logout
-    </MenuItem>
-  </CustomPopover>
+      <MenuItem
+        onClick={handleLogout}
+        sx={{ m: 1, fontWeight: 'fontWeightBold', color: 'error.main' }}
+      >
+        {t('accountPopover.logout')}
+      </MenuItem>
+    </CustomPopover>
   );
 
   const onUnAuthenticated = (
     <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width: 150, p: 0, py: 1.5 }}>
       <Divider sx={{ borderStyle: 'dashed' }} />
-    <MenuItem
-      onClick={() => router.push(`${login}?${searchParams}`)}
-      sx={{ m: 1, fontWeight: 'fontWeightBold', color: 'primary.main' }}
-    >
-      Login
-    </MenuItem>
-    
-    <MenuItem
-      onClick={() => router.push(`${register}?${searchParams}`)}
-      sx={{ m: 1, fontWeight: 'fontWeightBold', color: 'error.main' }}
-    >
-      Register
-    </MenuItem>
-    <Divider sx={{ borderStyle: 'dashed' }} />
-  </CustomPopover>
+      <MenuItem
+        onClick={() => router.push(`${login}?${searchParams}`)}
+        sx={{ m: 1, fontWeight: 'fontWeightBold', color: 'primary.main' }}
+      >
+        {t('accountPopover.login')}
+      </MenuItem>
+
+      <MenuItem
+        onClick={() => router.push(`${register}?${searchParams}`)}
+        sx={{ m: 1, fontWeight: 'fontWeightBold', color: 'error.main' }}
+      >
+        {t('accountPopover.register')}
+      </MenuItem>
+      <Divider sx={{ borderStyle: 'dashed' }} />
+    </CustomPopover>
   );
 
   return (

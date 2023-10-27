@@ -18,19 +18,25 @@ import PostItem from './travel-latest-post-item';
 
 type Props = {
   posts: IBlogPostProps[];
+  btnHref?: string;
+  btnText?: string;
 };
 
-export default function TravelLatestPosts({ posts }: Props) {
+export default function TravelLatestPosts({
+  posts,
+  btnHref = `${paths.travel.posts}`,
+  btnText = 'View All',
+}: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const viewAllBtn = (
     <Button
       component={RouterLink}
-      href={paths.travel.posts}
+      href={btnHref}
       color="inherit"
       endIcon={<Iconify icon="carbon:chevron-right" />}
     >
-      View All
+      {btnText}
     </Button>
   );
 
@@ -50,7 +56,7 @@ export default function TravelLatestPosts({ posts }: Props) {
             mb: { xs: 8, md: 10 },
           }}
         >
-          <Typography variant="h3">Latest Posts</Typography>
+          <Typography variant="h3">{btnText}</Typography>
 
           {mdUp && viewAllBtn}
         </Stack>

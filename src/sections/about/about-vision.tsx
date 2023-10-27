@@ -19,7 +19,7 @@ export default function AboutVision() {
 
   const renderImg = (
     <Image
-      src={assetsUrl+`/assets/images/about/vision.jpg`}
+      src={assetsUrl + `/assets/images/about/vision.jpg`}
       alt="about-vision"
       overlay={alpha(theme.palette.grey[900], 0.48)}
     />
@@ -89,7 +89,7 @@ export default function AboutVision() {
 
           {renderLogo}
 
-          <Fab sx={{ position: 'absolute', zIndex: 9 }}>
+          <Fab onClick={() => {}} sx={{ position: 'absolute', zIndex: 9 }}>
             <Iconify icon="solar:play-broken" width={24} />
           </Fab>
         </Box>

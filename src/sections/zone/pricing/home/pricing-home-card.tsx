@@ -111,7 +111,7 @@ export default function PricingHomeCard({ plan }: Props) {
             color={extendedLicense ? 'primary' : 'inherit'}
             target="_blank"
             rel="noopener"
-            href={paths.zoneStore}
+            href={paths.about}
           >
             Choose Package
           </Button>

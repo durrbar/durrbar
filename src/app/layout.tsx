@@ -21,6 +21,7 @@ import 'slick-carousel/slick/slick-theme.css';
 
 // lazy image
 import 'react-lazy-load-image-component/src/effects/blur.css';
+import './style.css';
 
 // ----------------------------------------------------------------------
 
@@ -40,7 +41,7 @@ import { SettingsProvider, SettingsDrawer } from 'src/components/settings';
 import { CheckoutProvider } from 'src/sections/checkout/context';
 // auth
 import { AuthProvider, AuthConsumer } from 'src/auth/context';
-import Amplify from 'src/utils/amplify'
+import Amplify from 'src/utils/amplify';
 
 // ----------------------------------------------------------------------
 
@@ -53,7 +54,7 @@ export const metadata = {
   description:
     'Durrbar, the best home delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.',
   keywords: 'durrbar,home,delivery,food,dashboard,admin,template',
-  themeColor: '#000000',
+  themeColor: '#2065D1',
   manifest: '/manifest.json',
   icons: [
     {

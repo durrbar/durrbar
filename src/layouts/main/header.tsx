@@ -21,6 +21,7 @@ import NavDesktop from './nav/desktop';
 import { HeaderShadow, AccountPopover } from '../_common';
 import { Button } from '@mui/material';
 import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
 
 type Props = {
   headerOnDark: boolean;
@@ -38,12 +39,13 @@ export default function Header({ headerOnDark }: Props) {
   return (
     <AppBar>
       <Toolbar
+        disableGutters
         sx={{
           height: {
             xs: HEADER.H_MOBILE,
             md: HEADER.H_DESKTOP,
           },
-          transition: theme.transitions.create(['height'], {
+          transition: theme.transitions.create(['height', 'background-color'], {
             easing: theme.transitions.easing.easeInOut,
             duration: theme.transitions.duration.shorter,
           }),
@@ -51,9 +53,8 @@ export default function Header({ headerOnDark }: Props) {
             color: 'common.white',
           }),
           ...(offsetTop && {
-            ...bgBlur({
-              color: theme.palette.background.default,
-            }),
+            ...bgBlur({ color: theme.palette.background.default }),
+            color: 'text.primary',
             height: {
               md: HEADER.H_DESKTOP_OFFSET,
             },
@@ -61,7 +62,6 @@ export default function Header({ headerOnDark }: Props) {
         }}
       >
         <Container sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
-
           <Logo />
 
           <Box sx={{ flexGrow: 1 }} />
@@ -69,15 +69,16 @@ export default function Header({ headerOnDark }: Props) {
           {mdUp && <NavDesktop data={navConfig} sx={{ mr: 2.5 }} />}
 
           <Stack alignItems="center" direction="row" spacing={{ xs: 0.5, md: 1 }}>
-
             {mdUp && (
               <Button
+                LinkComponent={RouterLink}
                 sx={{ mr: { md: 2 } }}
                 size="small"
                 variant="soft"
                 color="primary"
                 rel="noopener"
-                href={paths.docs}>
+                href={paths.docs}
+              >
                 Docs
               </Button>
             )}
@@ -90,10 +91,12 @@ export default function Header({ headerOnDark }: Props) {
       </Toolbar>
 
       {offsetTop && (
-        <HeaderShadow sx={{
-          borderBottom: (theme) => `solid 10px ${theme.palette.primary.darker}`,
-          borderTop: (theme) => `solid 10px ${theme.palette.error.darker}`
-        }} />
+        <HeaderShadow
+          sx={{
+            borderBottom: (theme) => `solid 10px ${theme.palette.primary.darker}`,
+            borderTop: (theme) => `solid 10px ${theme.palette.error.darker}`,
+          }}
+        />
       )}
     </AppBar>
   );

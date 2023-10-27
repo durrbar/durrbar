@@ -1,17 +1,12 @@
 import { m, useScroll } from 'framer-motion';
 import { useEffect, useRef, useState, useCallback } from 'react';
 // @mui
-import { styled, alpha, useTheme } from '@mui/material/styles';
+import { styled, alpha } from '@mui/material/styles';
 import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import Rating from '@mui/material/Rating';
-import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Unstable_Grid2';
-// routes
-import { paths } from 'src/routes/paths';
 // hooks
 import { useResponsive } from 'src/hooks/use-responsive';
 // theme
@@ -20,11 +15,10 @@ import { textGradient, bgGradient, bgBlur } from 'src/theme/css';
 // layouts
 import { HEADER } from 'src/layouts/config-layout';
 // components
-import Iconify from 'src/components/iconify';
-import { RouterLink } from 'src/routes/components';
 import { MotionContainer, varFade } from 'src/components/animate';
 import { assetsUrl } from 'src/config-global';
-import { Divider } from '@mui/material';
+import { Divider, Rating } from '@mui/material';
+import Image from 'next/image';
 
 // ----------------------------------------------------------------------
 
@@ -53,9 +47,7 @@ const StyledWrapper = styled('div')(({ theme }) => ({
 }));
 
 const StyledTextGradient = styled(m.h1)(({ theme }) => ({
-  ...textGradient(
-    `300deg, #0061FC 0%, #EC1C24 25%, #0061FC 50%, #EC1C24 75%, #0061FC 100%`
-  ),
+  ...textGradient(`300deg, #0061FC 0%, #EC1C24 25%, #0061FC 50%, #EC1C24 75%, #0061FC 100%`),
   padding: 0,
   marginTop: 8,
   lineHeight: 1,
@@ -126,15 +118,11 @@ const StyledPolygon = styled('div')<StyledPolygonProps>(
 export default function HomeHero() {
   const mdUp = useResponsive('up', 'md');
 
-  const theme = useTheme();
-
   const heroRef = useRef<HTMLDivElement | null>(null);
 
   const { scrollY } = useScroll();
 
   const [percent, setPercent] = useState(0);
-
-  const isLight = theme.palette.mode === 'light';
 
   const getScroll = useCallback(() => {
     let heroHeight = 0;
@@ -153,13 +141,6 @@ export default function HomeHero() {
   useEffect(() => {
     getScroll();
   }, [getScroll]);
-
-  const transition = {
-    repeatType: 'loop',
-    ease: 'linear',
-    duration: 60 * 4,
-    repeat: Infinity,
-  } as const;
 
   const opacity = 1 - percent / 100;
 
@@ -205,11 +186,11 @@ export default function HomeHero() {
         </StyledTextGradient>
       </m.div>
       <Stack spacing={3} sx={{ textAlign: 'center' }}>
-
         <Stack spacing={2} direction="row" justifyContent="center">
           {['users', 'bag', 'buy', 'message'].map((image) => (
             <m.div key={image} variants={varFade().in}>
               <Box
+                alt={image}
                 component="img"
                 src={`${assetsUrl}/assets/icons/glass/ic_glass_${image}.png`}
                 sx={{ width: 30, height: 30 }}
@@ -218,150 +199,53 @@ export default function HomeHero() {
           ))}
         </Stack>
         <Divider />
+
+        <m.div variants={varFade().in}>
+          <Stack spacing={0.75} direction="row" alignItems="center" justifyContent="center">
+            <Rating readOnly value={4.95} precision={0.1} max={5} />
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+              <Box component="strong" sx={{ mr: 0.5, color: 'text.primary' }}>
+                4.96/5
+              </Box>
+              (99+ reviews)
+            </Typography>
+          </Stack>
+        </m.div>
+
         <Stack spacing={2} direction="column" justifyContent="center">
           <m.div variants={varFade().in}>
             <Typography variant="body2" sx={{ textAlign: 'center' }}>
-              The Company of Solution. To provide you the best experiance in life.<br />
-              The best home delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.
+              The Company of Solution. To provide you the best experiance in life.
+              <br />
+              The best home delivery service in town. We provide delivery service for Clothes,
+              Grocery, Cosmetics, Foods, Pastry Cake etc.
             </Typography>
           </m.div>
         </Stack>
-      </Stack>
-
-      {/* <m.div variants={varFade().in}>
-        <Stack
-          spacing={0.75}
-          direction="row"
-          alignItems="center"
-          justifyContent="center"
-          sx={{ my: 3 }}
-        >
-          <Rating readOnly value={4.95} precision={0.1} max={5} />
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            <Box component="strong" sx={{ mr: 0.5, color: 'text.primary' }}>
-              4.96/5
-            </Box>
-            (99+ reviews)
-          </Typography>
-        </Stack>
-      </m.div> */}
-
-      {/* <m.div variants={varFade().in}>
-        <Stack spacing={1.5} direction={{ xs: 'column-reverse', sm: 'row' }} sx={{ my: 5 }}>
-          <Stack alignItems="center" spacing={2}>
-            <Button
-              component={RouterLink}
-              href={paths.dashboard.root}
-              color="inherit"
-              size="large"
-              variant="contained"
-              startIcon={<Iconify icon="eva:flash-fill" width={24} />}
-            >
-              Live Preview
-            </Button>
-          </Stack>
-
-          <Button
-            color="inherit"
-            size="large"
-            variant="outlined"
-            startIcon={<Iconify icon="eva:external-link-fill" width={24} />}
-            target="_blank"
-            rel="noopener"
-            href={paths.figma}
-            sx={{ borderColor: 'text.primary' }}
-          >
-            Design Preview
-          </Button>
-        </Stack>
-      </m.div> */}
-
-
-    </Stack>
-  );
-
-  const renderSlides = (
-    <Stack
-      direction="row"
-      alignItems="flex-start"
-      sx={{
-        height: '150%',
-        position: 'absolute',
-        opacity: opacity > 0 ? opacity : 0,
-        transform: `skew(${-16 - percent / 24}deg, ${4 - percent / 16}deg)`,
-      }}
-    >
-      <Stack
-        component={m.div}
-        variants={varFade().in}
-        sx={{
-          width: 344,
-          position: 'relative',
-        }}
-      >
-        <Box
-          component={m.img}
-          animate={{ y: ['0%', '100%'] }}
-          transition={transition}
-          alt={isLight ? 'light_1' : 'dark_1'}
-          src={
-            isLight
-              ? `/assets/images/home/hero/light_1.webp`
-              : `/assets/images/home/hero/dark_1.webp`
-          }
-          sx={{ position: 'absolute', mt: -5 }}
-        />
-        <Box
-          component={m.img}
-          animate={{ y: ['-100%', '0%'] }}
-          transition={transition}
-          alt={isLight ? 'light_1' : 'dark_1'}
-          src={assetsUrl+`logo/durrbar-icon.svg`}
-          sx={{ position: 'absolute' }}
-        />
-      </Stack>
-
-      <Stack
-        component={m.div}
-        variants={varFade().in}
-        sx={{ width: 720, position: 'relative', ml: -5 }}
-      >
-        <Box
-          component={m.img}
-          animate={{ y: ['100%', '0%'] }}
-          transition={transition}
-          alt={isLight ? 'light_2' : 'dark_2'}
-          src={
-            isLight
-              ? `/assets/images/home/hero/light_2.webp`
-              : `/assets/images/home/hero/dark_2.webp`
-          }
-          sx={{ position: 'absolute', mt: -5 }}
-        />
-        <Box
-          component={m.img}
-          animate={{ y: ['0%', '-100%'] }}
-          transition={transition}
-          alt={isLight ? 'light_2' : 'dark_2'}
-          src={
-            isLight
-              ? `/assets/images/home/hero/light_2.webp`
-              : `/assets/images/home/hero/dark_2.webp`
-          }
-          sx={{ position: 'absolute' }}
-        />
       </Stack>
     </Stack>
   );
 
   const renderImage = (
-    <Box
-          component={m.img}
-          // animate={{ y: ['0%', '100%'] }}
-          alt="Logo"
-          src={assetsUrl+`/logo/durrbar-icon.svg`}
-          // sx={{ position: 'relative', my: 'auto' }}
-        />
+    <Stack
+      alignItems="center"
+      justifyContent="center"
+      sx={{
+        height: 1,
+        opacity: opacity > 0 ? opacity : 0,
+        mt: {
+          md: `-${HEADER.H_DESKTOP + percent * 2.5}px`,
+        },
+      }}
+    >
+      <Image
+        priority
+        alt="Logo"
+        width={'500'}
+        height={'500'}
+        src={assetsUrl + `/logo/durrbar-icon.svg`}
+      />
+    </Stack>
   );
 
   const renderPolygons = (

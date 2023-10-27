@@ -68,6 +68,8 @@ export default function Header({ onOpenNav }: Props) {
 
         <ContactsPopover />
 
+        <LanguagePopover />
+
         <SettingsButton />
 
         <AccountPopover />

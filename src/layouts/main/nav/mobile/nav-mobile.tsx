@@ -35,7 +35,7 @@ export default function NavMobile({ data }: NavProps) {
   return (
     <>
       <IconButton onClick={mobileOpen.onTrue} sx={{ ml: 1, color: 'text.primary' }}>
-        <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" /> 
+        <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" />
       </IconButton>
 
       <Drawer
@@ -58,7 +58,7 @@ export default function NavMobile({ data }: NavProps) {
           </List>
 
           <Stack spacing={1.5} sx={{ p: 3 }}>
-            <Button fullWidth variant="contained" color="primary" href={paths.docs}>
+            <Button fullWidth variant="soft" color="primary" href={paths.docs}>
               Documentation
             </Button>
           </Stack>

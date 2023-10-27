@@ -53,7 +53,7 @@ export default function AboutTestimonials() {
       <m.div variants={varFade().inUp}>
         <Typography variant="h2" sx={{ my: 3, color: 'common.white' }}>
           Who love <br />
-          my work
+          Durrbar
         </Typography>
       </m.div>
 

@@ -2,46 +2,23 @@
 
 import { useScroll } from 'framer-motion';
 // @mui
-import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 // layouts
 import MainLayout from 'src/layouts/main';
 // components
 import ScrollProgress from 'src/components/scroll-progress';
+// mock
+import { _coursePosts } from 'src/_mock/zone';
 //
 import HomeHero from '../home-hero';
-import HomeMinimal from '../home-minimal';
-import HomeLookingFor from '../home-looking-for';
 import HomeVideo from '../home-video';
+import HomeMinimal from '../home-minimal';
 import HomeSubscribe from '../home-subscribe';
+import HomeLookingFor from '../home-looking-for';
+import HomeBestExperience from '../home-best-experience';
 import AboutTestimonials from 'src/sections/about/about-testimonials';
-import HomeNewStart from 'src/sections/zone/_home/home-new-start';
-
-// ----------------------------------------------------------------------
-
-type StyledPolygonProps = {
-  anchor?: 'top' | 'bottom';
-};
-
-const StyledPolygon = styled('div')<StyledPolygonProps>(({ anchor = 'top', theme }) => ({
-  left: 0,
-  zIndex: 9,
-  height: 80,
-  width: '100%',
-  position: 'absolute',
-  clipPath: 'polygon(0% 0%, 100% 100%, 0% 100%)',
-  backgroundColor: theme.palette.background.default,
-  display: 'block',
-  lineHeight: 0,
-  ...(anchor === 'top' && {
-    top: -1,
-    transform: 'scale(-1, -1)',
-  }),
-  ...(anchor === 'bottom' && {
-    bottom: -1,
-    backgroundColor: theme.palette.grey[900],
-  }),
-}));
+import TravelLatestPosts from 'src/sections/zone/blog/travel/travel-latest-posts';
+import EcommerceLandingFeaturedProducts from 'src/sections/zone/_ecommerce/landing/ecommerce-landing-featured-products';
 
 // ----------------------------------------------------------------------
 
@@ -62,14 +39,22 @@ export default function HomeView() {
         }}
       >
         <HomeMinimal />
-        
+
         <HomeLookingFor />
 
-        <HomeNewStart />
+        <HomeBestExperience />
+
+        <EcommerceLandingFeaturedProducts />
 
         <HomeVideo />
 
         <AboutTestimonials />
+
+        <TravelLatestPosts
+          posts={_coursePosts.slice(0, 4)}
+          btnText="Latest Updates"
+          btnHref="/news"
+        />
 
         <HomeSubscribe />
       </Box>

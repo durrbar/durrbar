@@ -1,27 +1,16 @@
-'use client';
-
-// @mui
 import Box from '@mui/material/Box';
-// routes
+
 import { usePathname } from 'src/routes/hooks';
-//
-import { HEADER } from '../config-layout';
-//
-import Footer from './footer';
+
 import Header from './header';
+import Footer from './footer';
+import { HEADER } from '../config-layout';
 
 // ----------------------------------------------------------------------
 
-const pathsOnDark = ['/career', '/career/', '/travel', '/travel/'];
+const pathsOnDark = ['/career', '/travel'];
 
-const spacingLayout = [
-  ...pathsOnDark,
-  '/',
-  '/e-learning',
-  '/e-learning/',
-  '/marketing',
-  '/marketing/',
-];
+const spacingLayout = [...pathsOnDark, '/', '/e-learning', '/marketing'];
 
 type Props = {
   children: React.ReactNode;
@@ -30,7 +19,8 @@ type Props = {
 export default function MainLayout({ children }: Props) {
   const pathname = usePathname();
 
-  const actionPage = (arr: string[]) => arr.some((path) => pathname === path);
+  const actionPage = (arr: string[]) =>
+    arr.some((path) => pathname === path || pathname === `${path}/`);
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: 1 }}>
@@ -40,15 +30,26 @@ export default function MainLayout({ children }: Props) {
         component="main"
         sx={{
           flexGrow: 1,
-          ...(!actionPage(spacingLayout) && {
-            pt: { xs: 8, md: 10 },
-          }),
         }}
-      >        
+      >
+        {!actionPage(spacingLayout) && <Spacing />}
+
         {children}
       </Box>
 
       <Footer />
     </Box>
+  );
+}
+
+// ----------------------------------------------------------------------
+
+function Spacing() {
+  return (
+    <Box
+      sx={{
+        height: { xs: HEADER.H_MOBILE, md: HEADER.H_DESKTOP },
+      }}
+    />
   );
 }

@@ -21,8 +21,8 @@ import { assetsUrl } from 'src/config-global';
 // ----------------------------------------------------------------------
 
 export const SKILLS = [...Array(3)].map((_, index) => ({
-  label: ['Development', 'Design', 'Marketing'][index],
-  value: [20, 40, 60][index],
+  label: ['Delevery', 'E-commerce', 'Marketing'][index],
+  value: [95, 90, 90][index],
 }));
 
 // ----------------------------------------------------------------------
@@ -54,7 +54,7 @@ export default function AboutWhat() {
               <m.div variants={varFade().inUp}>
                 <Image
                   alt="our office 2"
-                  src={assetsUrl+`/assets/images/about/what_2.png`}
+                  src={assetsUrl + `/assets/images/about/what_2.png`}
                   ratio="1/1"
                   sx={{ borderRadius: 3, boxShadow: shadow }}
                 />
@@ -65,7 +65,7 @@ export default function AboutWhat() {
               <m.div variants={varFade().inUp}>
                 <Image
                   alt="our office 1"
-                  src={assetsUrl+`/assets/images/about/what_1.png`}
+                  src={assetsUrl + `/assets/images/about/what_1.png`}
                   ratio="3/4"
                   sx={{ borderRadius: 3, boxShadow: shadow }}
                 />
@@ -77,7 +77,7 @@ export default function AboutWhat() {
         <Grid xs={12} md={6} lg={5}>
           <m.div variants={varFade().inRight}>
             <Typography variant="h2" sx={{ mb: 3 }}>
-              What is Minimal?
+              What is Durrbar?
             </Typography>
           </m.div>
 
@@ -87,10 +87,9 @@ export default function AboutWhat() {
                 color: theme.palette.mode === 'light' ? 'text.secondary' : 'common.white',
               }}
             >
-              Our theme is the most advanced and user-friendly theme you will find on the market, we
-              have documentation and video to help set your site really easily, pre-installed demos
-              you can import in one click and everything from the theme options to page content can
-              be edited from the front-end. This is the theme you are looking for.
+              The Company of Solution. To provide you the best experiance in life. The best home
+              delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics,
+              Foods, Pastry Cake etc.
             </Typography>
           </m.div>
 

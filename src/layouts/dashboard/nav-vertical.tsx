@@ -63,10 +63,10 @@ export default function NavVertical({ openNav, onCloseNav }: Props) {
         }}
       />
 
-      <Box sx={{ flexGrow: 1 }} />      
+      <Box sx={{ flexGrow: 1 }} />
 
       <NavUpgrade />
-      
+
       <Divider variant="middle" />
 
       <Stack alignItems="center" sx={{ py: 3 }}>

@@ -9,22 +9,23 @@ import Typography from '@mui/material/Typography';
 // components
 import { MotionViewport, varFade } from 'src/components/animate';
 import { assetsUrl } from 'src/config-global';
+import Image from 'next/image';
 
 // ----------------------------------------------------------------------
 
 const CARDS = [
   {
-    icon: `${assetsUrl}/assets/icons/faqs/ic_account.svg`,
+    icon: `${assetsUrl}/assets/3d/ecommerce/account.png`,
     title: 'Account',
     description: `Create a personal account to get Durrbar's services by using web or mobile app.`,
   },
   {
-    icon: `${assetsUrl}/assets/icons/faqs/ic_assurances.svg`,
+    icon: `${assetsUrl}/assets/3d/ecommerce/shopping_list.png`,
     title: 'Order',
     description: `Select your needs from Durrbar's services and make order by using your personal account.`,
   },
   {
-    icon: `${assetsUrl}/assets/icons/faqs/ic_delivery.svg`,
+    icon: `${assetsUrl}/assets/3d/ecommerce/fast_delivery.png`,
     title: 'Delivery',
     description: `Durrbar's representative will be at your door as soon as possible to provide services you order.`,
   },
@@ -88,11 +89,15 @@ export default function HomeMinimal() {
                 }),
               }}
             >
-              <Box
-                component="img"
+              <Image
+                className="image_shadow"
+                // component="img"
                 src={card.icon}
                 alt={card.title}
-                sx={{ mx: 'auto', width: 100, height: 100 }}
+                width={'100'}
+                height={'100'}
+                quality={'100'}
+                // sx={{ mx: 'auto', width: 100, height: 100 }}
               />
 
               <Typography variant="h5" sx={{ mt: 8, mb: 2 }}>
