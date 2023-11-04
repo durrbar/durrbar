@@ -3,7 +3,7 @@
 // auth
 import { GuestGuard } from 'src/auth/guard';
 // components
-import AuthClassicLayout from 'src/layouts/auth/classic';
+import CompactLayout from 'src/layouts/auth/modern-compact';
 
 // ----------------------------------------------------------------------
 
@@ -14,9 +14,7 @@ type Props = {
 export default function Layout({ children }: Props) {
   return (
     <GuestGuard>
-      <AuthClassicLayout title="Manage your lifestyle more effectively with Durrbar">
-        {children}
-      </AuthClassicLayout>
+      <CompactLayout>{children}</CompactLayout>
     </GuestGuard>
   );
 }

@@ -13,6 +13,9 @@ declare module '@mui/material/Fab' {
     soft: true;
     softExtended: true;
   }
+  interface FabPropsSizeOverrides {
+    smallest: true;
+  }
 }
 
 // ----------------------------------------------------------------------
@@ -153,6 +156,12 @@ export function fab(theme: Theme) {
           borderRadius: 24,
           padding: theme.spacing(0, 2),
         }),
+      }),
+      ...(ownerState.size === 'smallest' && {
+        height: 34,
+        minHeight: 34,
+        borderRadius: 17,
+        padding: theme.spacing(0, 1),
       }),
     };
 

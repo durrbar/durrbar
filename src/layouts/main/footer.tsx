@@ -21,8 +21,9 @@ import { RouterLink } from 'src/routes/components';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { NavListProps } from './nav/types';
-import { pageLinks, navConfig } from './zone-config-navigation';
+import { pageLinks, navConfig } from '../../constants/navigation/main-config-navigation';
 import { ThemeMode } from 'src/layouts/_common';
+import { _socialsDurrbar } from 'src/constants/socials';
 
 // ----------------------------------------------------------------------
 
@@ -36,37 +37,6 @@ const StyledAppStoreButton = styled(Button)(({ theme }) => ({
     marginLeft: 0,
   },
 }));
-
-export const _socials = [
-  {
-    value: 'facebook',
-    name: 'FaceBook',
-    icon: 'eva:facebook-fill',
-    color: '#1877F2',
-    path: 'https://www.facebook.com/OfficialDurrbar',
-  },
-  {
-    value: 'instagram',
-    name: 'Instagram',
-    icon: 'ant-design:instagram-filled',
-    color: '#E02D69',
-    path: 'https://www.instagram.com/officialdurrbar',
-  },
-  {
-    value: 'linkedin',
-    name: 'Linkedin',
-    icon: 'eva:linkedin-fill',
-    color: '#007EBB',
-    path: 'https://www.linkedin.com/company/officialdurrbar',
-  },
-  {
-    value: 'x',
-    name: 'X',
-    icon: 'simple-icons:x',
-    color: '#637381',
-    path: 'https://x.com/OfficialDurrbar',
-  },
-];
 
 // ----------------------------------------------------------------------
 
@@ -143,7 +113,7 @@ export default function Footer() {
                 <Stack spacing={2}>
                   <Typography variant="h6">Social</Typography>
                   <Stack direction="row" alignItems="center" spacing={1}>
-                    {_socials.map((social) => (
+                    {_socialsDurrbar.map((social) => (
                       <IconButton
                         key={social.name}
                         sx={{

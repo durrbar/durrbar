@@ -3,7 +3,7 @@
 // auth
 import { GuestGuard } from 'src/auth/guard';
 // components
-import CompactLayout from 'src/layouts/compact';
+import CompactLayout from 'src/layouts/auth/modern-compact';
 
 // ----------------------------------------------------------------------
 

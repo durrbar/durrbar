@@ -1,3 +1,5 @@
+'use client';
+
 import { useCallback, useEffect } from 'react';
 // routes
 import { paths } from 'src/routes/paths';

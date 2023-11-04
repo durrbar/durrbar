@@ -54,7 +54,6 @@ export const metadata = {
   description:
     'Durrbar, the best home delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.',
   keywords: 'durrbar,home,delivery,food,dashboard,admin,template',
-  themeColor: '#2065D1',
   manifest: '/manifest.json',
   icons: [
     {

@@ -92,9 +92,9 @@
     "yup": "^1.2.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.22.6",
+    "@babel/core": "^7.23.2",
     "@babel/plugin-syntax-flow": "^7.22.5",
-    "@babel/plugin-transform-react-jsx": "^7.22.5",
+    "@babel/plugin-transform-react-jsx": "^7.22.15",
     "@svgr/webpack": "^8.0.1",
     "@types/autosuggest-highlight": "^3.2.0",
     "@types/google-map-react": "^2.1.7",

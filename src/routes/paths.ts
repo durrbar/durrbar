@@ -23,16 +23,6 @@ const ROOTS = {
 // ----------------------------------------------------------------------
 
 export const paths = {
-  // changelog: 'https://docs.minimals.cc/changelog',
-  // minimalStore: 'https://material-ui.com/store/items/minimal-dashboard',
-  // zoneStore: 'https://mui.com/store/items/zone-landing-page/',
-  // zoneUI: 'https://mui.com/store/items/zone-landing-page/',
-  // minimalUI: 'https://mui.com/store/items/minimal-dashboard/',
-  // freeUI: 'https://mui.com/store/items/minimal-dashboard-free/',
-  // figma:
-  //   'https://www.figma.com/file/kAYnYYdib0aQPNKZpgJT6J/%5BPreview%5D-Minimal-Web.v5.0.0?type=design&node-id=0%3A1&t=Al4jScQq97Aly0Mn-1',
-  // figmaPreview:
-  //   'https://www.figma.com/file/X6OyiGHF8dnTk3aT38P0oN/%5BPreview%5D-Zone_Web.30.03.23?node-id=0-1',
 
   product: {
     root: `/product`,
@@ -67,18 +57,7 @@ export const paths = {
     forgotPassword: `${ROOTS.AUTH}/forgot-password`,
   },
 
-  // Auth
-  // loginCover: '/auth/login-cover',
-  // loginBackground: '/auth/login-background',
-  // loginIllustration: '/auth/login-illustration',
-  // registerCover: '/auth/register-cover',
-  // registerBackground: '/auth/register-background',
-  // registerIllustration: '/auth/register-illustration',
-  // forgotPassword: '/auth/forgot-password',
-  // verify: '/auth/verify',
-
   // Common
-  docs: '/docs',
   faqs: '/faqs',
   pages: 'pages',
   page403: '/403',
@@ -92,12 +71,25 @@ export const paths = {
   pricing01: '/pricing-01',
   pricing02: '/pricing-02',
   comingSoon: '/coming-soon',
-  // comingsoon: '/coming-soon',
   maintenance: '/maintenance',
   privacyPolicy: '/privacy-policy',
   TermsNConditions: '/terms-n-conditions',
+
+  // DOCS
+  docs: {
+    root: '/docs',
+    introduction: '/docs/introduction',
+    accounts: {
+      root: '/docs/accounts',
+      login: '/docs/accounts/login',
+      register: '/docs/accounts/register',
+      resetPassword: '/docs/accounts/reset-password'
+    }
+  },
+
   // Others
   license: 'https://material-ui.com/store/license/#i-standard-license',
+
   // Career
   career: {
     root: ROOTS.CAREER,

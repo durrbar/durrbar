@@ -1,8 +1,10 @@
+'use client';
+
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 
-import Image from 'src/components/image';
+import Image from 'next/image';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import Header from '../_common/header-simple';
@@ -31,10 +33,10 @@ export default function AuthIllustrationLayout({ children }: Props) {
           {mdUp && (
             <Grid xs={12} md={7}>
               <Image
-                visibleByDefault
-                disabledEffect
+                width={650}
+                height={650}
                 alt="login"
-                src="/assets/illustrations/illustration_login.svg"
+                src="/assets/illustrations/auth/security.svg"
               />
             </Grid>
           )}

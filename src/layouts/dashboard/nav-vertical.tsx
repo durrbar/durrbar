@@ -16,7 +16,7 @@ import { usePathname } from 'src/routes/hooks';
 import { NavSectionVertical } from 'src/components/nav-section';
 //
 import { NAV } from '../config-layout';
-import { useNavData } from './config-navigation';
+import { useNavData } from '../../constants/navigation/dashboard-config-navigation';
 import { NavToggleButton, NavUpgrade, ThemeMode } from '../_common';
 import { Divider } from '@mui/material';
 

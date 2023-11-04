@@ -154,7 +154,7 @@ export default function LoginView() {
     </Stack>
   );
 
-  const renderLoginOption = (
+  const renderOption = (
     <div>
       <Divider
         sx={{
@@ -169,34 +169,22 @@ export default function LoginView() {
         OR
       </Divider>
 
-      <Stack justifyContent="center">
-        <Grid container spacing={2}>
-          <Grid xs={12} lg={6}>
-            <Button
-              fullWidth
-              color="error"
-              size="large"
-              variant="outlined"
-              onClick={handleGoogleLogin}
-            >
-              <Iconify icon="flat-color-icons:google" />
-              &nbsp;&nbsp;{t('auth.option.google')}
-            </Button>
-          </Grid>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+        <Button fullWidth color="error" size="large" variant="outlined" onClick={handleGoogleLogin}>
+          <Iconify icon="flat-color-icons:google" />
+          &nbsp;&nbsp;{t('auth.option.google')}
+        </Button>
 
-          <Grid xs={12} lg={6}>
-            <Button
-              fullWidth
-              color="primary"
-              size="large"
-              variant="outlined"
-              onClick={handleFacebookLogin}
-            >
-              <Iconify icon="logos:facebook" />
-              &nbsp;&nbsp;{t('auth.option.facebook')}
-            </Button>
-          </Grid>
-        </Grid>
+        <Button
+          fullWidth
+          color="primary"
+          size="large"
+          variant="outlined"
+          onClick={handleFacebookLogin}
+        >
+          <Iconify icon="logos:facebook" />
+          &nbsp;&nbsp;{t('auth.option.facebook')}
+        </Button>
       </Stack>
     </div>
   );
@@ -208,7 +196,7 @@ export default function LoginView() {
 
         {renderForm}
 
-        {renderLoginOption}
+        {renderOption}
       </FormProvider>
     </>
   );

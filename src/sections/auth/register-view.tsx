@@ -24,11 +24,12 @@ import { useAuthContext } from 'src/auth/hooks';
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { useLocales } from 'src/locales';
+import { Button, Divider } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
 export default function RegisterView() {
-  const { register } = useAuthContext();
+  const { register, loginWithFacebook, loginWithGoogle } = useAuthContext();
 
   const { t } = useLocales();
 
@@ -78,6 +79,22 @@ export default function RegisterView() {
       setErrorMsg(typeof error === 'string' ? error : error.message);
     }
   });
+
+  const handleGoogleLogin = async () => {
+    try {
+      await loginWithGoogle?.();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const handleFacebookLogin = async () => {
+    try {
+      await loginWithFacebook?.();
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const renderHead = (
     <Stack spacing={2} sx={{ mb: 5, position: 'relative' }}>
@@ -148,12 +165,48 @@ export default function RegisterView() {
       </LoadingButton>
     </Stack>
   );
+  const renderOption = (
+    <div>
+      <Divider
+        sx={{
+          my: 2.5,
+          typography: 'overline',
+          color: 'text.disabled',
+          '&::before, ::after': {
+            borderTopStyle: 'dashed',
+          },
+        }}
+      >
+        OR
+      </Divider>
+
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+        <Button fullWidth color="error" size="large" variant="outlined" onClick={handleGoogleLogin}>
+          <Iconify icon="flat-color-icons:google" />
+          &nbsp;&nbsp;{t('auth.option.google')}
+        </Button>
+
+        <Button
+          fullWidth
+          color="primary"
+          size="large"
+          variant="outlined"
+          onClick={handleFacebookLogin}
+        >
+          <Iconify icon="logos:facebook" />
+          &nbsp;&nbsp;{t('auth.option.facebook')}
+        </Button>
+      </Stack>
+    </div>
+  );
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
       {renderHead}
 
       {renderForm}
+
+      {renderOption}
 
       {renderTerms}
     </FormProvider>

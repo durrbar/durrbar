@@ -14,7 +14,7 @@ import { bgBlur } from 'src/theme/css';
 import Logo from 'src/components/logo';
 //
 import { HEADER } from '../config-layout';
-import { navConfig } from './zone-config-navigation';
+import { navConfig } from '../../constants/navigation/main-config-navigation';
 import NavMobile from './nav/mobile';
 import NavDesktop from './nav/desktop';
 //
@@ -77,7 +77,7 @@ export default function Header({ headerOnDark }: Props) {
                 variant="soft"
                 color="primary"
                 rel="noopener"
-                href={paths.docs}
+                href={paths.docs.root}
               >
                 Docs
               </Button>

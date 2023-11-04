@@ -58,7 +58,7 @@ export default function NavMobile({ data }: NavProps) {
           </List>
 
           <Stack spacing={1.5} sx={{ p: 3 }}>
-            <Button fullWidth variant="soft" color="primary" href={paths.docs}>
+            <Button fullWidth variant="soft" color="primary" href={paths.docs.root}>
               Documentation
             </Button>
           </Stack>

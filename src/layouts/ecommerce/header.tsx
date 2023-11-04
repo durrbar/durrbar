@@ -14,7 +14,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { MegaMenuMobile, MegaMenuDesktopHorizon } from 'src/components/mega-menu';
 
-import { data } from './config-navigation';
+import { data } from '../../constants/navigation/ecommerce-config-navigation';
 
 // ----------------------------------------------------------------------
 
