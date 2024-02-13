@@ -70,7 +70,7 @@ export type IProductItem = {
   inventoryType: string;
   subDescription: string;
   priceSale: number | null;
-  reviews:{ 
+  reviews: {
     items: IReviewItem[]
   };
   createdAt: Date;

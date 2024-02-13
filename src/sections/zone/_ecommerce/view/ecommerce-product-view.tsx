@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
@@ -24,17 +24,45 @@ import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 import { paths } from 'src/routes/paths';
 import EcommerceProductDetailsSummary from '../product/details/ecommerce-product-details-summary';
+import { useDispatch } from 'src/redux/store';
+import { getProduct } from 'src/redux/slices/product';
+import { useParams } from 'src/routes/hooks';
+import { useProduct } from 'src/sections/product/hooks';
+import { IProductItem, IRatingItem } from 'src/types/product';
+import { IReviewItem } from 'src/types/review';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceProductView({ id } : { id: string }) {
+function useInitial() {
+  const dispatch = useDispatch();
+
+  const params = useParams();
+
+  const { id } = params;
+
+  const getProductCallback = useCallback(() => {
+    if (id) {
+      dispatch(getProduct(id as string));
+    }
+  }, [dispatch, id]);
+
+  useEffect(() => {
+    getProductCallback();
+  }, [getProductCallback]);
+
+  return null;
+}
+
+export default function EcommerceProductView() {
+  useInitial();
+
   const loading = useBoolean(true);
 
   const checkout = useCheckoutContext();
 
-  const { product, productLoading, productError } = useGetProduct(id);
+  const { product, productStatus } = useProduct();
 
-  console.log('product', product)
+  console.log('product', product);
 
   useEffect(() => {
     const fakeLoading = async () => {
@@ -44,14 +72,14 @@ export default function EcommerceProductView({ id } : { id: string }) {
     fakeLoading();
   }, [loading]);
 
-  if (productLoading) {
+  if (productStatus?.loading) {
     return <SplashScreen />;
   }
 
   const renderError = (
     <EmptyContent
       filled
-      title={`${productError?.message}`}
+      title={`${productStatus?.error?.message}`}
       action={
         <Button
           component={RouterLink}
@@ -66,7 +94,7 @@ export default function EcommerceProductView({ id } : { id: string }) {
     />
   );
 
-  if (productError) {
+  if (productStatus?.error) {
     return renderError;
   }
 
@@ -90,12 +118,12 @@ export default function EcommerceProductView({ id } : { id: string }) {
 
         <Grid container spacing={{ xs: 5, md: 8 }}>
           <Grid xs={12} md={6} lg={7}>
-            <EcommerceProductDetailsCarousel images={product.s3Images} />
+            <EcommerceProductDetailsCarousel images={product?.images as string[]} />
           </Grid>
 
           <Grid xs={12} md={6} lg={5}>
             <EcommerceProductDetailsSummary
-              product={product}
+              product={product as IProductItem}
               items={checkout.items}
               onAddCart={checkout.onAddToCart}
               onGotoStep={checkout.onGotoStep}
@@ -106,7 +134,7 @@ export default function EcommerceProductView({ id } : { id: string }) {
         <Grid container columnSpacing={{ md: 8 }}>
           <Grid xs={12} md={6} lg={7}>
             <EcommerceProductDetailsDescription
-              description={product.description}
+              description={product?.description as string}
               specifications={[
                 { label: 'Category', value: 'Mobile' },
                 { label: 'Manufacturer', value: 'Apple' },
@@ -119,7 +147,13 @@ export default function EcommerceProductView({ id } : { id: string }) {
         </Grid>
       </Container>
 
-      <ReviewEcommerce ratingNumber={product.totalRatings} reviewNumber={product.totalReviews} reviews={product.reviews.items} ratings={product.ratings} productID={product.id} />
+      <ReviewEcommerce
+        ratingNumber={product?.totalRatings as number}
+        reviewNumber={product?.totalReviews as number}
+        reviews={product?.reviews?.items as IReviewItem[]}
+        ratings={product?.ratings as IRatingItem[]}
+        productID={product?.id as string}
+      />
     </>
   );
 }

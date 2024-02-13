@@ -22,7 +22,6 @@ import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // types
 import { IProductItem } from 'src/types/product';
-import { Storage } from 'aws-amplify';
 
 // ----------------------------------------------------------------------
 

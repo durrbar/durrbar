@@ -42,11 +42,6 @@ import FormProvider, {
 } from 'src/components/hook-form';
 // types
 import { IProductItem } from 'src/types/product';
-import { useCreateProduct } from 'src/api/product';
-import { CreateProductInput, CreateProductMutation, UpdateAddressBookMutation, UpdateProductInput } from 'src/API';
-import { API } from 'aws-amplify';
-import { GRAPHQL_AUTH_MODE } from '@aws-amplify/auth';
-import { createProduct, updateProduct } from 'src/graphql/mutations';
 
 // ----------------------------------------------------------------------
 
@@ -137,60 +132,67 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
   }, [currentProduct?.taxes, includeTaxes, setValue]);
 
   const onUpdate = useCallback(async (data: IProductItem) => {
-    const { id, sku, name, code, price, taxes, tags, gender, sizes,
-      publish, coverUrl, images, colors, quantity, category, available,
-      totalSold, description, totalRatings, totalReviews, inventoryType,
-      subDescription, priceSale, saleLabel, newLabel } = data;
-  
-    const updateInput: UpdateProductInput = {
-      id: id as string, sku, name, code,
-      price: price as unknown as string,
-      taxes: taxes as unknown as string,
-      tags, gender, sizes, publish, coverUrl,
-      images, colors, quantity, category, available,
-      totalSold, description, totalRatings, totalReviews,
-      inventoryType, subDescription, priceSale, saleLabel, newLabel
-    }
-    const response = await API.graphql({
-      authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
-      query: updateProduct,
-      variables: {
-        input: updateInput
-      }
-    }) as { data: UpdateAddressBookMutation, error: any[] };
-
-    console.log('onUpdate', response)
+    const {
+      id,
+      sku,
+      name,
+      code,
+      price,
+      taxes,
+      tags,
+      gender,
+      sizes,
+      publish,
+      coverUrl,
+      images,
+      colors,
+      quantity,
+      category,
+      available,
+      totalSold,
+      description,
+      totalRatings,
+      totalReviews,
+      inventoryType,
+      subDescription,
+      priceSale,
+      saleLabel,
+      newLabel,
+    } = data;
   }, []);
 
   const onCreate = useCallback(async (data: IProductItem) => {
-    const { sku, name, code, price, taxes, tags, gender, sizes,
-      publish, coverUrl, images, colors, quantity, category, available,
-      totalSold, description, totalRatings, totalReviews, inventoryType,
-      subDescription, priceSale, saleLabel, newLabel } = data;
-  
-    const createInput: CreateProductInput = {
-      sku, name, code,
-      price: price as unknown as string,
-      taxes: taxes as unknown as string,
-      tags, gender, sizes, publish, coverUrl,
-      images, colors, quantity, category, available,
-      totalSold, description, totalRatings, totalReviews,
-      inventoryType, subDescription, priceSale, saleLabel, newLabel
-    }
-    const response = await API.graphql({
-      authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
-      query: createProduct,
-      variables: {
-        input: createInput
-      }
-    }) as { data: CreateProductMutation, error: any[] };
-
-    console.log('onCreate', response)
+    const {
+      sku,
+      name,
+      code,
+      price,
+      taxes,
+      tags,
+      gender,
+      sizes,
+      publish,
+      coverUrl,
+      images,
+      colors,
+      quantity,
+      category,
+      available,
+      totalSold,
+      description,
+      totalRatings,
+      totalReviews,
+      inventoryType,
+      subDescription,
+      priceSale,
+      saleLabel,
+      newLabel,
+    } = data;
   }, []);
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      currentProduct ? await onUpdate(data as IProductItem) : await onCreate(data as IProductItem);
+      await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
       enqueueSnackbar(currentProduct ? 'Update success!' : 'Create success!');
       router.push(paths.dashboard.product.root);
@@ -199,7 +201,6 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
       console.error(error);
     }
   });
-  
 
   const handleDrop = useCallback(
     (acceptedFiles: File[]) => {

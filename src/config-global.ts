@@ -6,6 +6,7 @@ import { paths } from 'src/routes/paths';
 
 export const HOST_API = process.env.NEXT_PUBLIC_HOST_API;
 export const ASSETS_API = process.env.NEXT_PUBLIC_ASSETS_API;
+export const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL
 
 export const FIREBASE_API = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -46,3 +47,8 @@ export const PATH_AFTER_LOGIN = paths.dashboard.root; // as '/dashboard'
 
 // PUBLIC ASSETS URL
 export const assetsUrl = process.env.NEXT_PUBLIC_ASSETS_URL;
+
+export const SUPABASE_API = {
+  supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+  supabaseKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+}

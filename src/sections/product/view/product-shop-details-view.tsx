@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 // @mui
 import { alpha } from '@mui/material/styles';
 import Tab from '@mui/material/Tab';
@@ -28,6 +28,10 @@ import ProductDetailsSummary from '../product-details-summary';
 import ProductDetailsCarousel from '../product-details-carousel';
 import ProductDetailsDescription from '../product-details-description';
 import { useCheckoutContext } from '../../checkout/context';
+import { useDispatch } from 'src/redux/store';
+import { getProduct } from 'src/redux/slices/product';
+import { useParams } from 'src/routes/hooks';
+import { useProduct } from '../hooks';
 
 // ----------------------------------------------------------------------
 
@@ -51,18 +55,36 @@ const SUMMARY = [
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  id: string;
-};
+function useInitial() {
+  const dispatch = useDispatch();
 
-export default function ProductShopDetailsView({ id }: Props) {
+  const params = useParams();
+
+  const { id } = params;
+
+  const getProductCallback = useCallback(() => {
+    if (id) {
+      dispatch(getProduct(id as string));
+    }
+  }, [dispatch, id]);
+
+  useEffect(() => {
+    getProductCallback();
+  }, [getProductCallback]);
+
+  return null;
+}
+
+export default function ProductShopDetailsView() {
+  useInitial();
+
   const settings = useSettingsContext();
 
   const checkout = useCheckoutContext();
 
   const [currentTab, setCurrentTab] = useState('description');
 
-  const { product, productLoading, productError } = useGetProduct(id);
+  const { product, productStatus } = useProduct();
 
   const handleChangeTab = useCallback((event: React.SyntheticEvent, newValue: string) => {
     setCurrentTab(newValue);
@@ -73,7 +95,7 @@ export default function ProductShopDetailsView({ id }: Props) {
   const renderError = (
     <EmptyContent
       filled
-      title={`${productError?.message}`}
+      title={`${productStatus?.error?.message}`}
       action={
         <Button
           component={RouterLink}
@@ -157,7 +179,9 @@ export default function ProductShopDetailsView({ id }: Props) {
             },
             {
               value: 'reviews',
-              label: `Reviews (${product?.reviews?.items?.length ? product?.reviews?.items?.length : 0 })`,
+              label: `Reviews (${
+                product?.reviews?.items?.length ? product?.reviews?.items?.length : 0
+              })`,
             },
           ].map((tab) => (
             <Tab key={tab.value} value={tab.value} label={tab.label} />
@@ -191,9 +215,9 @@ export default function ProductShopDetailsView({ id }: Props) {
     >
       <CartIcon totalItems={checkout.totalItems} />
 
-      {productLoading && renderSkeleton}
+      {productStatus?.loading && renderSkeleton}
 
-      {productError && renderError}
+      {productStatus?.error && renderError}
 
       {product && renderProduct}
     </Container>

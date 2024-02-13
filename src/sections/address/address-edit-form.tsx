@@ -23,7 +23,6 @@ import FormProvider, {
   RHFRadioGroup,
   RHFAutocomplete,
 } from 'src/components/hook-form';
-import { AddressBook } from 'src/API';
 // redux
 import { useDispatch } from 'src/redux/store';
 import { getUserAddressBook } from 'src/redux/slices/user';
@@ -73,16 +72,18 @@ export default function AddressEditForm({ open, onClose, onUpdate, addressId }: 
 
   const defaultValues = useMemo(
     () => ({
-    name: userAddressBook?.name || '',
-    city: userAddressBook?.city || '',
-    state: userAddressBook?.state || '',
-    address: userAddressBook?.address || '',
-    zipCode: userAddressBook?.zipCode || '',
-    primary: userAddressBook?.primary || true,
-    phoneNumber: userAddressBook?.phoneNumber || '',
-    addressType: userAddressBook?.addressType || 'Home',
-    country: userAddressBook?.country || '',
-  }), [userAddressBook])
+      name: userAddressBook?.name || '',
+      city: userAddressBook?.city || '',
+      state: userAddressBook?.state || '',
+      address: userAddressBook?.address || '',
+      zipCode: userAddressBook?.zipCode || '',
+      primary: userAddressBook?.primary || true,
+      phoneNumber: userAddressBook?.phoneNumber || '',
+      addressType: userAddressBook?.addressType || 'Home',
+      country: userAddressBook?.country || '',
+    }),
+    [userAddressBook]
+  );
 
   const methods = useForm({
     resolver: yupResolver(NewAddressSchema),
@@ -95,7 +96,8 @@ export default function AddressEditForm({ open, onClose, onUpdate, addressId }: 
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = data;
+    const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } =
+      data;
     try {
       onUpdate({
         id: userAddressBook.id,

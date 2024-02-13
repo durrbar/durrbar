@@ -1,16 +1,14 @@
 'use client';
 
-import { useEffect, useReducer, useCallback, useMemo, useState } from 'react';
-import { Auth, Storage } from 'aws-amplify';
-import { CognitoHostedUIIdentityProvider, CognitoUser } from '@aws-amplify/auth';
-// config
-import Amplify from 'src/utils/amplify';
-//
-import { AuthContext } from './auth-context';
-import { ActionMapType, AuthStateType, AuthUserType } from '../types';
-import { useRouter } from 'src/routes/hooks';
-import { useBoolean } from 'src/hooks/use-boolean';
+import { useMemo, useEffect, useReducer, useCallback } from 'react';
 
+import { endpoints, axiosInstanceB as axios } from 'src/utils/axios';
+
+import { AuthContext } from './auth-context';
+import { setSession, isValidToken } from './utils';
+import { AuthUserType, ActionMapType, AuthStateType } from '../types';
+import { useRouter } from 'next/navigation';
+// import useSWR from 'swr';
 
 // ----------------------------------------------------------------------
 
@@ -22,6 +20,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 enum Types {
   INITIAL = 'INITIAL',
+  LOGIN = 'LOGIN',
+  REGISTER = 'REGISTER',
   LOGOUT = 'LOGOUT',
 }
 
@@ -29,20 +29,40 @@ type Payload = {
   [Types.INITIAL]: {
     user: AuthUserType;
   };
+  [Types.LOGIN]: {
+    user: AuthUserType;
+  };
+  [Types.REGISTER]: {
+    user: AuthUserType;
+  };
   [Types.LOGOUT]: undefined;
 };
 
-type Action = ActionMapType<Payload>[keyof ActionMapType<Payload>];
+type ActionsType = ActionMapType<Payload>[keyof ActionMapType<Payload>];
+
+// ----------------------------------------------------------------------
 
 const initialState: AuthStateType = {
   user: null,
   loading: true,
 };
 
-const reducer = (state: AuthStateType, action: Action) => {
+const reducer = (state: AuthStateType, action: ActionsType) => {
   if (action.type === Types.INITIAL) {
     return {
       loading: false,
+      user: action.payload.user,
+    };
+  }
+  if (action.type === Types.LOGIN) {
+    return {
+      ...state,
+      user: action.payload.user,
+    };
+  }
+  if (action.type === Types.REGISTER) {
+    return {
+      ...state,
       user: action.payload.user,
     };
   }
@@ -57,9 +77,7 @@ const reducer = (state: AuthStateType, action: Action) => {
 
 // ----------------------------------------------------------------------
 
-Amplify;
-
-// ----------------------------------------------------------------------
+const STORAGE_KEY = 'accessToken';
 
 type Props = {
   children: React.ReactNode;
@@ -68,36 +86,44 @@ type Props = {
 export function AuthProvider({ children }: Props) {
   const [state, dispatch] = useReducer(reducer, initialState);
 
-  const [isUserMFA, setIsUserMFA] = useState<any>();
-
   const router = useRouter();
 
   const initialize = useCallback(async () => {
     try {
-      const currentUser = await Auth.currentAuthenticatedUser();
+      // const accessToken = sessionStorage.getItem(STORAGE_KEY);
 
-      if (currentUser) {
-        dispatch({
-          type: Types.INITIAL,
-          payload: {
-            user: {
-              ...currentUser,
-              id: currentUser.attributes.sub,
-              displayName: (currentUser.attributes.name) ? `${currentUser.attributes.name}` : `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
-              email: currentUser.attributes.email,
-              photoURL: (currentUser.attributes.picture) ? await Storage.get(currentUser.attributes.picture) : '',
-              role: currentUser["attributes"]["custom:roles"],
-            },
-          },
+      // if (accessToken && isValidToken(accessToken)) {
+      //   setSession(accessToken);
+
+      const res = await axios
+        .get(endpoints.auth.laravel.me)
+        .then((res) => res.data)
+        .catch((error) => {
+          if (error.response.status !== 409) throw error;
+
+          router.push('/verify-email');
         });
-      } else {
-        dispatch({
-          type: Types.INITIAL,
-          payload: {
-            user: null,
+
+      const { user } = res.data;
+
+      dispatch({
+        type: Types.INITIAL,
+        payload: {
+          user: {
+            ...user,
+            role: 'admin',
+            // accessToken,
           },
-        });
-      }
+        },
+      });
+      // } else {
+      //   dispatch({
+      //     type: Types.INITIAL,
+      //     payload: {
+      //       user: null,
+      //     },
+      //   });
+      // }
     } catch (error) {
       console.error(error);
       dispatch({
@@ -107,121 +133,249 @@ export function AuthProvider({ children }: Props) {
         },
       });
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     initialize();
   }, [initialize]);
 
   // LOGIN
-  
-  const login = useCallback(async (email: string, password: string) => {
-    let currentUser;
-    currentUser = await Auth.signIn(email, password);
+  const login = useCallback(
+    async (email: string, password: string) => {
+      // await csrf();
 
-    if (currentUser?.challengeName === 'SMS_MFA' || currentUser?.challengeName === 'SOFTWARE_TOKEN_MFA' || currentUser?.challengeName === 'SELECT_MFA_TYPE') {
-      // You need to get the code from the UI inputs
-      setIsUserMFA(currentUser);
-      router.push('/auth/login-verify')
-    } else {
+      const data = {
+        email,
+        password,
+      };
+
+      const res = await axios
+        .post(endpoints.auth.laravel.login, data)
+        .then((res) => res.data)
+        .catch((error) => {
+          if (error.response.status !== 409) throw error;
+
+          router.push('/verify-email');
+        });
+
+      const { user } = res.data;
+
+      // setSession(accessToken);
+
       dispatch({
-        type: Types.INITIAL,
+        type: Types.LOGIN,
         payload: {
           user: {
-            ...currentUser,
-            id: currentUser.attributes.sub,
-            displayName: (currentUser.attributes.name) ? `${currentUser.attributes.name}` : `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
-            email: currentUser.attributes.email,
-            photoURL: (currentUser.attributes.picture) ? await Storage.get(currentUser.attributes.picture) : '',
-            role: currentUser["attributes"]["custom:roles"],
+            ...user,
+            role: 'admin',
+            // accessToken,
           },
         },
-      })
-    };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+      });
+    },
+    [router]
+  );
+
+  const loginWithFacebook = useCallback(async () => {
+    //
   }, []);
 
-  // LOGIN WITH MFA
-
-  const loginWithMFA = useCallback(async ( currentUserData: CognitoUser, code: string, mfaType: "SMS_MFA" | "SOFTWARE_TOKEN_MFA" | null | undefined) => {
-    const currentUser = await Auth.confirmSignIn(
-      currentUserData, // Return object from Auth.signIn()
-      code, // Confirmation code
-      mfaType // MFA Type e.g. SMS_MFA, SOFTWARE_TOKEN_MFA
-    );
-
-    dispatch({
-      type: Types.INITIAL,
-      payload: {
-        user: {
-          ...currentUser,
-          id: currentUser.attributes.sub,
-          displayName: (currentUser.attributes.name) ? `${currentUser.attributes.name}` : `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
-          email: currentUser.attributes.email,
-          photoURL: (currentUser.attributes.picture) ? await Storage.get(currentUser.attributes.picture) : '',
-          role: currentUser["attributes"]["custom:roles"],
-        },
-      },
-    })
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const loginWithFacebook  = useCallback(async () => {
-    await Auth.federatedSignIn({provider: CognitoHostedUIIdentityProvider.Facebook })
-  }, []);
-
-  const loginWithGoogle  = useCallback(async () => {
-    await Auth.federatedSignIn({provider: CognitoHostedUIIdentityProvider.Google })
+  const loginWithGoogle = useCallback(async () => {
+    //
   }, []);
 
   // REGISTER
   const register = useCallback(
     async (email: string, password: string, firstName: string, lastName: string) => {
-      await Auth.signUp({
-        username: email,
+      const data = {
+        email,
         password,
-        attributes: {
-          email,
-          given_name: firstName,
-          family_name: lastName,
+        password_confirmation: password,
+        name: firstName + ' ' + lastName,
+        first_name: firstName,
+        last_name: lastName,
+      };
+
+      const res = await axios.post(endpoints.auth.laravel.register, data);
+
+      const { user } = res.data;
+
+      // sessionStorage.setItem(STORAGE_KEY, accessToken);
+
+      dispatch({
+        type: Types.REGISTER,
+        payload: {
+          user: {
+            ...user,
+            role: 'admin',
+            // accessToken,
+          },
         },
       });
     },
     []
   );
 
-  // CONFIRM REGISTER
-  const confirmRegister = useCallback(async (email: string, code: string) => {
-    await Auth.confirmSignUp(email, code);
-  }, []);
-
-  // RESEND CODE REGISTER
   const resendCodeRegister = useCallback(async (email: string) => {
-    await Auth.resendSignUp(email);
+    //
   }, []);
 
-  // LOGOUT
-  const logout = useCallback(async () => {
-    await Auth.signOut();
-    dispatch({
-      type: Types.LOGOUT,
-    });
-  }, []);
-
-  // FORGOT PASSWORD
-  const forgotPassword = useCallback(async (email: string) => {
-    await Auth.forgotPassword(email);
-  }, []);
-
-  // NEW PASSWORD
-  const newPassword = useCallback(async (email: string, code: string, password: string) => {
-    await Auth.forgotPasswordSubmit(email, code, password);
+  const confirmRegister = useCallback(async (email: string, code: string) => {
+    //
   }, []);
 
   // CHANGE PASSWORD
-  const changePassword = useCallback(async (oldPassword: string, newPassword: string) => {
-      const user = await Auth.currentAuthenticatedUser();
-      await Auth.changePassword(user, oldPassword, newPassword);
+  const changePassword = useCallback(
+    async (oldPassword: string, newPassword: string) => {
+      // await csrf();
+
+      const data = {
+        oldPassword,
+        newPassword,
+      };
+
+      const res = await axios
+        .post(endpoints.auth.laravel.login, data)
+        .then((res) => res.data)
+        .catch((error) => {
+          if (error.response.status !== 409) throw error;
+
+          router.push('/verify-email');
+        });
+
+      const { user } = res.data;
+
+      // setSession(accessToken);
+
+      dispatch({
+        type: Types.LOGIN,
+        payload: {
+          user: {
+            ...user,
+            role: 'admin',
+            // accessToken,
+          },
+        },
+      });
+    },
+    [router]
+  );
+
+  // NEW PASSWORD
+  const newPassword = useCallback(
+    async (code: string, password: string) => {
+      // await csrf();
+
+      const data = {
+        code,
+        password,
+      };
+
+      const res = await axios
+        .post(endpoints.auth.laravel.login, data)
+        .then((res) => res.data)
+        .catch((error) => {
+          if (error.response.status !== 409) throw error;
+
+          router.push('/verify-email');
+        });
+
+      const { user } = res.data;
+
+      // setSession(accessToken);
+
+      dispatch({
+        type: Types.LOGIN,
+        payload: {
+          user: {
+            ...user,
+            role: 'admin',
+            // accessToken,
+          },
+        },
+      });
+    },
+    [router]
+  );
+
+  // FORGOT PASSWORD
+  const forgotPassword = useCallback(
+    async (email: string) => {
+      // await csrf();
+
+      const data = {
+        email,
+      };
+
+      const res = await axios
+        .post(endpoints.auth.laravel.login, data)
+        .then((res) => res.data)
+        .catch((error) => {
+          if (error.response.status !== 409) throw error;
+
+          router.push('/verify-email');
+        });
+
+      const { user } = res.data;
+
+      // setSession(accessToken);
+
+      dispatch({
+        type: Types.LOGIN,
+        payload: {
+          user: {
+            ...user,
+            role: 'admin',
+            // accessToken,
+          },
+        },
+      });
+    },
+    [router]
+  );
+
+  // MFA LOGIN
+  const loginWithMFA = useCallback(
+    async (code: string) => {
+      // await csrf();
+
+      const data = {
+        code,
+      };
+
+      const res = await axios
+        .post(endpoints.auth.laravel.login, data)
+        .then((res) => res.data)
+        .catch((error) => {
+          if (error.response.status !== 409) throw error;
+
+          router.push('/verify-email');
+        });
+
+      const { user } = res.data;
+
+      // setSession(accessToken);
+
+      dispatch({
+        type: Types.LOGIN,
+        payload: {
+          user: {
+            ...user,
+            role: 'admin',
+            // accessToken,
+          },
+        },
+      });
+    },
+    [router]
+  );
+
+  // LOGOUT
+  const logout = useCallback(async () => {
+    // setSession(null);
+    dispatch({
+      type: Types.LOGOUT,
+    });
   }, []);
 
   // ----------------------------------------------------------------------
@@ -233,39 +387,37 @@ export function AuthProvider({ children }: Props) {
   const memoizedValue = useMemo(
     () => ({
       user: state.user,
+      method: 'laravel',
       loading: status === 'loading',
       authenticated: status === 'authenticated',
       unauthenticated: status === 'unauthenticated',
-      isUserMFA,
       //
       login,
-      logout,
+      loginWithMFA,
       register,
       newPassword,
-      loginWithMFA,
       forgotPassword,
       changePassword,
-      loginWithGoogle,
-      confirmRegister,
+      logout,
       loginWithFacebook,
+      loginWithGoogle,
       resendCodeRegister,
+      confirmRegister,
     }),
     [
-      status,
-      state.user,
-      isUserMFA,
-      //
-      login,
-      logout,
-      register,
-      newPassword,
-      loginWithMFA,
-      forgotPassword,
       changePassword,
-      loginWithGoogle,
       confirmRegister,
+      forgotPassword,
+      login,
       loginWithFacebook,
+      loginWithGoogle,
+      loginWithMFA,
+      logout,
+      newPassword,
+      register,
       resendCodeRegister,
+      state.user,
+      status,
     ]
   );
 

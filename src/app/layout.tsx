@@ -41,11 +41,6 @@ import { SettingsProvider, SettingsDrawer } from 'src/components/settings';
 import { CheckoutProvider } from 'src/sections/checkout/context';
 // auth
 import { AuthProvider, AuthConsumer } from 'src/auth/context';
-import Amplify from 'src/utils/amplify';
-
-// ----------------------------------------------------------------------
-
-Amplify;
 
 // ----------------------------------------------------------------------
 

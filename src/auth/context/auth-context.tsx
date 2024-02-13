@@ -1,9 +1,9 @@
 'use client';
 
 import { createContext } from 'react';
-//
-import { AmplifyContextType } from '../types';
+
+import { LaravelContextType } from '../types';
 
 // ----------------------------------------------------------------------
 
-export const AuthContext = createContext({} as AmplifyContextType);
+export const AuthContext = createContext({} as LaravelContextType);

@@ -17,21 +17,16 @@ import { useLocales } from 'src/locales';
 import { useAuthContext } from 'src/auth/hooks';
 // utils
 import { fData } from 'src/utils/format-number';
+import { axiosInstanceB as axios } from 'src/utils/axios';
 // components
 import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, {
-  RHFTextField,
-  RHFUploadAvatar,
-  RHFSelect,
-} from 'src/components/hook-form';
+import FormProvider, { RHFTextField, RHFUploadAvatar, RHFSelect } from 'src/components/hook-form';
 //
-import { Auth, Storage } from 'aws-amplify';
 import imageCompression from 'browser-image-compression';
 import md5 from 'md5';
 import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
-
 
 export default function AccountGeneral() {
   const { enqueueSnackbar } = useSnackbar();
@@ -43,7 +38,7 @@ export default function AccountGeneral() {
   const [progress, setProgress] = useState<number>();
 
   const UpdateUserSchema = Yup.object().shape({
-    photoURL: Yup.mixed<any>().nullable(),
+    photo: Yup.mixed<any>().nullable(),
     firstName: Yup.string().required('First Name is required'),
     lastName: Yup.string().required('Last Name is required'),
     displayName: Yup.string().required('Display Name is required'),
@@ -60,12 +55,12 @@ export default function AccountGeneral() {
   // const userBDFull = convertDateFull(user?.attributes?.birthdate) as any;
 
   const defaultValues = {
-    photoURL: user?.photoURL || null,
+    photo: user?.photo || null,
     firstName: user?.attributes?.given_name || '',
     lastName: user?.attributes?.family_name || '',
     displayName: user?.displayName || '',
     userName: user?.attributes?.preferred_username || '',
-    birthdate: convertDateFull(user?.attributes?.birthdate) as any || '',
+    birthdate: (convertDateFull(user?.attributes?.birthdate) as any) || '',
     gender: user?.attributes?.gender || '',
     website: user?.attributes?.website || '',
     locale: user?.attributes?.locale || '',
@@ -75,6 +70,7 @@ export default function AccountGeneral() {
   };
 
   const methods = useForm({
+    // @ts-ignore
     resolver: yupResolver(UpdateUserSchema),
     defaultValues,
   });
@@ -88,25 +84,13 @@ export default function AccountGeneral() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      const user = await Auth.currentAuthenticatedUser();
-
       const isUserLocale = Boolean(data?.locale);
 
-      await Auth.updateUserAttributes(user, {
-        'address': data.address,
-        'birthdate': convertDateSort(data.birthdate),
-        'email': data.email,
-        'family_name': data.lastName,
-        'gender': data.gender,
-        'given_name': data.firstName,
-        'locale': data.locale,
-        'name': data.displayName,
-        'phone_number': data.phoneNumber,
-        'preferred_username': data.userName,
-        'website': data.website,
-      });
+      await axios.post('/api/user');
 
-      if (isUserLocale)  {locales.onChangeLang(data.locale);}
+      if (isUserLocale) {
+        locales.onChangeLang(data.locale);
+      }
 
       enqueueSnackbar('Update success!');
     } catch (error) {
@@ -118,7 +102,7 @@ export default function AccountGeneral() {
     maxSizeMB: 0.1,
     maxWidthOrHeight: 500,
     useWebWorker: true,
-  }
+  };
 
   const handleDrop = useCallback(
     async (acceptedFiles: File[]) => {
@@ -126,50 +110,35 @@ export default function AccountGeneral() {
 
       if (file) {
         try {
-            const compressedFile = await imageCompression(file, options);
-            
-            const photoUpload = await Storage.put(
-              'user/'+ Date.now() + '-' + md5(compressedFile.name) + '-' + compressedFile.name,
-              compressedFile,{
-              level: "public",
-              contentType: compressedFile.type,
-              completeCallback: (event) => {
-                  console.log(`Successfully uploaded ${event.key}`);
-              },
-              progressCallback: (progress) => {
-                  setProgress((progress.loaded/progress.total)*100);
-                  if (progress.loaded === progress.total) {
-                    setTimeout(() => {
-                      setProgress(0)
-                    }, 2000)
-                  }
-              },
-              errorCallback: (err) => {
-                  console.error('Unexpected error while uploading', err);
-              }
-            });
-            
-            const newFile = Object.assign(compressedFile, {
-              preview: URL.createObjectURL(compressedFile),
-              uploadKey: photoUpload.key,
-            });
-            
-            setValue('photoURL', newFile, { shouldValidate: true });
+          const compressedFile = await imageCompression(file, options);
 
-            const user = await Auth.currentAuthenticatedUser();
+          const photo = new File([compressedFile], compressedFile.name, {
+            type: compressedFile.type,
+          });
 
-            if (user.attributes.picture) {
-              await Storage.remove(user.attributes.picture)
-            }
-            await Auth.updateUserAttributes(user, {
-              'picture': photoUpload.key
-            })
-            enqueueSnackbar('Upload success!');
-          } catch (error) {
+          // create a new FormData object and append the file to it
+          const formData = new FormData();
+          formData.append('photo', photo);
+
+          const res = await axios.post('api/v1/user/photo', formData, {
+            headers: {
+              'Content-Type': 'multipart/form-data',
+            },
+          });
+
+          console.log('res', res);
+
+          const newFile = Object.assign(compressedFile, {
+            preview: URL.createObjectURL(compressedFile),
+            uploadKey: res?.data?.path,
+          });
+
+          setValue('photo', newFile, { shouldValidate: true });
+          enqueueSnackbar('Upload success!');
+        } catch (error) {
           console.error(error);
         }
       }
-      
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [setValue]
@@ -181,25 +150,27 @@ export default function AccountGeneral() {
         <Grid xs={12} md={4}>
           <Card sx={{ py: 10, px: 3, textAlign: 'center' }}>
             <RHFUploadAvatar
-              name="photoURL"
+              name="photo"
               maxSize={3145728}
               onDrop={handleDrop}
               helperText={
                 <div>
-                <Typography
-                  variant="caption"
-                  sx={{
-                    mt: 3,
-                    mx: 'auto',
-                    display: 'block',
-                    textAlign: 'center',
-                    color: 'text.disabled',
-                  }}
-                >
-                  Allowed *.jpeg, *.jpg, *.png, *.gif
-                  <br /> max size of {fData(3145728)}
-                </Typography>
-                {!!progress && progress > 0 && (<LinearProgress sx={{ my: 1, mx: 3 }} variant="determinate" value={progress} />)}
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      mt: 3,
+                      mx: 'auto',
+                      display: 'block',
+                      textAlign: 'center',
+                      color: 'text.disabled',
+                    }}
+                  >
+                    Allowed *.jpeg, *.jpg, *.png, *.gif
+                    <br /> max size of {fData(3145728)}
+                  </Typography>
+                  {!!progress && progress > 0 && (
+                    <LinearProgress sx={{ my: 1, mx: 3 }} variant="determinate" value={progress} />
+                  )}
                 </div>
               }
             />
@@ -220,19 +191,23 @@ export default function AccountGeneral() {
               <RHFTextField name="firstName" label="First Name" />
               <RHFTextField name="lastName" label="Last Name" />
               <RHFTextField name="displayName" label="Display Name" />
-              <RHFTextField name="userName" label="Username" InputProps={{endAdornment:(
-                <InputAdornment position="end">
-                  <Iconify
-                    icon="fontisto:at"
-                  />
-              </InputAdornment>
-              )}}/>
+              <RHFTextField
+                name="userName"
+                label="Username"
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <Iconify icon="fontisto:at" />
+                    </InputAdornment>
+                  ),
+                }}
+              />
               <Controller
                 name="birthdate"
                 control={control}
                 render={({ field, fieldState: { error } }) => (
                   <DatePicker
-                    {...field}                    
+                    {...field}
                     label="Birth Date"
                     format="MM/dd/yyyy"
                     slotProps={{
@@ -245,7 +220,7 @@ export default function AccountGeneral() {
                   />
                 )}
               />
-              <RHFSelect name="gender" label="Gender" >
+              <RHFSelect name="gender" label="Gender">
                 <MenuItem value="male">Male</MenuItem>
                 <MenuItem value="female">Female</MenuItem>
                 <MenuItem value="other">Other</MenuItem>
@@ -253,12 +228,9 @@ export default function AccountGeneral() {
               <RHFTextField name="email" label="Email Address" />
               <RHFTextField name="phoneNumber" label="Phone Number" />
               <RHFTextField name="website" label="Website" />
-              <RHFSelect name="locale" label="Language" >
+              <RHFSelect name="locale" label="Language">
                 {locales.allLangs.map((option) => (
-                  <MenuItem
-                    key={option.value}
-                    value={option.value}
-                  >
+                  <MenuItem key={option.value} value={option.value}>
                     {option.label}
                   </MenuItem>
                 ))}
@@ -281,9 +253,9 @@ export default function AccountGeneral() {
 
 export function convertDateSort(str: Date) {
   var date = new Date(str),
-    mnth = ("0" + (date.getMonth() + 1)).slice(-2),
-    day = ("0" + date.getDate()).slice(-2);
-  return [date.getFullYear(), mnth, day].join("/");
+    mnth = ('0' + (date.getMonth() + 1)).slice(-2),
+    day = ('0' + date.getDate()).slice(-2);
+  return [date.getFullYear(), mnth, day].join('/');
 }
 
 export function convertDateFull(str: Date) {

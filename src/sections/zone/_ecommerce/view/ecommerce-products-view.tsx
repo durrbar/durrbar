@@ -21,6 +21,10 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import EcommerceFilters from '../product/filters/ecommerce-filters';
 import EcommerceProductList from '../product/list/ecommerce-product-list';
 import EcommerceProductListBestSellers from '../product/list/ecommerce-product-list-best-sellers';
+// import { getProducts } from 'src/redux/slices/product';
+import { useDispatch } from 'src/redux/store';
+import { getProducts } from 'src/redux/slices/product';
+import { useProduct } from 'src/sections/product/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -37,7 +41,29 @@ const SORT_OPTIONS = [
 
 // ----------------------------------------------------------------------
 
+// ----------------------------------------------------------------------
+
+function useInitial() {
+  const dispatch = useDispatch();
+
+  const getProductsCallback = useCallback(() => {
+    dispatch(getProducts());
+  }, [dispatch]);
+
+  useEffect(() => {
+    getProductsCallback();
+  }, [getProductsCallback]);
+
+  return null;
+}
+
+// ----------------------------------------------------------------------
+
 export default function EcommerceProductsView() {
+  useInitial();
+
+  const { products, productsStatus } = useProduct();
+
   const mobileOpen = useBoolean();
 
   const [sort, setSort] = useState('latest');

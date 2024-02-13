@@ -16,7 +16,6 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { useSnackbar } from 'src/components/snackbar';
 import { QRCodeSVG } from 'qrcode.react';
 //
-import { Auth } from 'aws-amplify';
 import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
@@ -27,8 +26,7 @@ interface Props extends DialogProps {
 }
 
 export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Props) {
-
-  const [ code, setCode ] = useState<string>("");
+  const [code, setCode] = useState<string>('');
 
   const popover = usePopover();
 
@@ -37,17 +35,22 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
   useEffect(() => {
     (async () => {
       try {
-        const user = await Auth.currentAuthenticatedUser();
-        const secretCode = await Auth.setupTOTP(user);
-        const str = "otpauth://totp/AWSCognito:"+ user.username + "?secret=" + secretCode + "&issuer=Durrbar";
+        // const user = await Auth.currentAuthenticatedUser();
+        // const secretCode = await Auth.setupTOTP(user);
+        const str =
+          'otpauth://totp/AWSCognito:' +
+          'user.username' +
+          '?secret=' +
+          'secretCode' +
+          '&issuer=Durrbar';
         setCode(str);
       } catch (error) {
-        console.log(error)
+        console.log(error);
       }
-    })()
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  
+
   const MFASchema = Yup.object().shape({
     code: Yup.string().required('Code is required'),
   });
@@ -63,22 +66,21 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-
     try {
-        const user = await Auth.currentAuthenticatedUser();
-        await Auth.verifyTotpToken(user, data.code);
-        // don't forget to set TOTP as the preferred MFA method
-        await Auth.setPreferredMFA(user, 'TOTP');
-        enqueueSnackbar('Update success!');
-        setMfa(true);
-        popover.onClose();
-        onClose();
-        reset();
-      } catch (error) {
-        // Token is not verified
-        console.log('error', error)
-        enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: "error" });
-      }
+      // const user = await Auth.currentAuthenticatedUser();
+      // await Auth.verifyTotpToken(user, data.code);
+      // don't forget to set TOTP as the preferred MFA method
+      // await Auth.setPreferredMFA(user, 'TOTP');
+      enqueueSnackbar('Update success!');
+      setMfa(true);
+      popover.onClose();
+      onClose();
+      reset();
+    } catch (error) {
+      // Token is not verified
+      console.log('error', error);
+      enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: 'error' });
+    }
   });
 
   return (
@@ -89,7 +91,7 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
         <DialogContent sx={{ overflow: 'unset', width: 300 }}>
           <Stack spacing={2.5} sx={{ alignItems: 'center', justifyContent: 'center' }}>
             <QRCodeSVG
-              size={200} 
+              size={200}
               value={code as string}
               imageSettings={{
                 src: `${assetsUrl}/logo/durrbar-icon.svg`,
@@ -121,13 +123,15 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
         sx={{ maxWidth: 300, typography: 'body2', textAlign: 'center' }}
       >
         <FormProvider methods={methods} onSubmit={onSubmit}>
-          <Stack spacing={3} sx={{ m: 2 }} >
-            <RHFTextField
-              name="code"
-              label="Code"
-              fullWidth
-            />
-            <LoadingButton type="submit" size="small" variant="contained" loading={isSubmitting} sx={{ ml: 'auto' }}>
+          <Stack spacing={3} sx={{ m: 2 }}>
+            <RHFTextField name="code" label="Code" fullWidth />
+            <LoadingButton
+              type="submit"
+              size="small"
+              variant="contained"
+              loading={isSubmitting}
+              sx={{ ml: 'auto' }}
+            >
               Submit
             </LoadingButton>
           </Stack>

@@ -11,8 +11,6 @@ import Dialog, { DialogProps } from '@mui/material/Dialog';
 import LoadingButton from '@mui/lab/LoadingButton';
 // components
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { Auth } from 'aws-amplify';
-import { CognitoUserSession } from 'amazon-cognito-identity-js';
 import { useEffect, useState } from 'react';
 import { useAuthContext } from 'src/auth/hooks';
 import { Alert } from '@mui/material';
@@ -30,18 +28,18 @@ interface Props extends DialogProps {
 export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Props) {
   const router = useRouter();
 
-  console.log('mfa l d', isUserMFA)
-  
+  console.log('mfa l d', isUserMFA);
+
   const searchParams = useSearchParams();
 
   const returnTo = searchParams.get('returnTo');
-  
-  const [ code, setCode ] = useState<string>("");
+
+  const [code, setCode] = useState<string>('');
 
   const [errorMsg, setErrorMsg] = useState('');
 
   const { loginWithMFA } = useAuthContext();
-  
+
   const MFASchema = Yup.object().shape({
     code: Yup.string().required('OTP is required'),
   });
@@ -62,25 +60,24 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-
     try {
-      await loginWithMFA?.(isUserMFA, data.code);
+      await loginWithMFA?.(data?.code);
 
       router.push(returnTo || PATH_AFTER_LOGIN);
-      } catch (error) {
-        console.error(error);
-        reset();
-        setErrorMsg(typeof error === 'string' ? error : error.message);
-      }
-  })
+    } catch (error) {
+      console.error(error);
+      reset();
+      setErrorMsg(typeof error === 'string' ? error : error.message);
+    }
+  });
 
   return (
     <>
       <Dialog onClose={onClose} {...other}>
         <DialogContent sx={{ overflow: 'unset', my: 4 }}>
           <FormProvider methods={methods} onSubmit={onSubmit}>
-            <Stack spacing={2.5} >
-            {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
+            <Stack spacing={2.5}>
+              {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
               <RHFTextField fullWidth name="code" label="TOTP Code" />
               <LoadingButton
                 color="inherit"

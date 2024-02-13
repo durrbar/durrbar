@@ -69,8 +69,6 @@ export default function DocsLayout({ children }: Props) {
 
           <Stack
             spacing={2.5}
-            display="flex"
-            alignItems="center"
             direction="row"
             justifyContent="space-between"
             sx={{
@@ -78,6 +76,8 @@ export default function DocsLayout({ children }: Props) {
               px: 3,
               mt: `${HEADER.H_DESKTOP + SPACING}px`,
               textAlign: 'center',
+              display: 'flex',
+              alignItems: 'center',
               borderTop: (theme) => `dashed 1px ${theme.palette.divider}`,
             }}
           >

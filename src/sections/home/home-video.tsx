@@ -11,11 +11,15 @@ import { MotionViewport, varFade } from 'src/components/animate';
 import { assetsUrl } from 'src/config-global';
 import { Fab } from '@mui/material';
 import Iconify from 'src/components/iconify';
+import { useBoolean } from 'src/hooks/use-boolean';
+import { PlayerDialog } from 'src/components/player';
 
 // ----------------------------------------------------------------------
 
 export default function HomeVideo() {
   const theme = useTheme();
+
+  const videoOpen = useBoolean();
 
   const renderDescription = (
     <Stack alignItems="center" sx={{ mb: 5 }} spacing={3}>
@@ -91,36 +95,44 @@ export default function HomeVideo() {
   );
 
   return (
-    <Box
-      sx={{
-        textAlign: 'center',
-        pt: { xs: 10, md: 15 },
-        pb: { xs: 10, md: 20 },
-        bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
-      }}
-    >
-      <Container component={MotionViewport}>
-        {renderDescription}
+    <>
+      <Box
+        sx={{
+          textAlign: 'center',
+          pt: { xs: 10, md: 15 },
+          pb: { xs: 10, md: 20 },
+          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+        }}
+      >
+        <Container component={MotionViewport}>
+          {renderDescription}
 
-        <Box
-          sx={{
-            borderRadius: 2,
-            display: 'flex',
-            overflow: 'hidden',
-            position: 'relative',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          {renderImg}
+          <Box
+            sx={{
+              borderRadius: 2,
+              display: 'flex',
+              overflow: 'hidden',
+              position: 'relative',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            {renderImg}
 
-          {renderLogo}
+            {renderLogo}
 
-          <Fab sx={{ position: 'absolute', zIndex: 9 }}>
-            <Iconify icon="solar:play-broken" width={24} />
-          </Fab>
-        </Box>
-      </Container>
-    </Box>
+            <Fab onClick={videoOpen.onTrue} sx={{ position: 'absolute', zIndex: 9 }}>
+              <Iconify icon="solar:play-broken" width={24} />
+            </Fab>
+          </Box>
+        </Container>
+      </Box>
+
+      <PlayerDialog
+        open={videoOpen.value}
+        onClose={videoOpen.onFalse}
+        videoPath={'https://youtu.be/3vDyCnOHo7w'}
+      />
+    </>
   );
 }

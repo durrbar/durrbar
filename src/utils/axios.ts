@@ -1,6 +1,6 @@
 import axios, { type AxiosRequestConfig } from 'axios';
 // config
-import { HOST_API } from 'src/config-global';
+import { HOST_API, BACKEND_URL } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -12,6 +12,20 @@ axiosInstance.interceptors.response.use(
 );
 
 export default axiosInstance;
+
+// ----------------------------------------------------------------------
+
+const axiosInstanceB = axios.create({
+  baseURL: BACKEND_URL,
+  withCredentials: true,
+});
+
+axiosInstanceB.interceptors.response.use(
+  (res) => res,
+  (error) => Promise.reject((error.response && error.response.data) || 'Something went wrong')
+);
+
+export { axiosInstanceB };
 
 // ----------------------------------------------------------------------
 
@@ -30,6 +44,11 @@ export const endpoints = {
   kanban: '/api/kanban',
   calendar: '/api/calendar',
   auth: {
+    laravel: {
+      me: '/api/v1/user',
+      login: '/api/v1/login',
+      register: '/api/v1/register',
+    },
     me: '/api/auth/me',
     login: '/api/auth/login',
     register: '/api/auth/register',

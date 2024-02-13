@@ -29,8 +29,21 @@ type Props = {
 export default function ProductItem({ product }: Props) {
   const { onAddToCart } = useCheckoutContext();
 
-  const { id, name, coverUrl, s3CoverUrl, price, colors, available, sizes, priceSale, newLabel, saleLabel } =
-    product;
+  console.log('pro', product);
+
+  const {
+    id,
+    name,
+    coverUrl,
+    s3CoverUrl,
+    price,
+    colors,
+    available,
+    sizes,
+    priceSale,
+    saleLabel,
+    newLabel,
+  } = product;
 
   const linkTo = paths.product.details(id);
 
@@ -53,21 +66,21 @@ export default function ProductItem({ product }: Props) {
     }
   };
 
-  const renderLabels = (newLabel.enabled || saleLabel.enabled) && (
+  const renderLabels = (newLabel?.enabled || saleLabel?.enabled) && (
     <Stack
       direction="row"
       alignItems="center"
       spacing={1}
       sx={{ position: 'absolute', zIndex: 9, top: 16, right: 16 }}
     >
-      {newLabel.enabled && (
+      {newLabel?.enabled && (
         <Label variant="filled" color="info">
-          {newLabel.content}
+          {newLabel?.content}
         </Label>
       )}
-      {saleLabel.enabled && (
+      {saleLabel?.enabled && (
         <Label variant="filled" color="error">
-          {saleLabel.content}
+          {saleLabel?.content}
         </Label>
       )}
     </Stack>
@@ -101,7 +114,7 @@ export default function ProductItem({ product }: Props) {
       <Tooltip title={!available && 'Out of stock'} placement="bottom-end">
         <Image
           alt={name}
-          src={s3CoverUrl}
+          src={coverUrl}
           ratio="1/1"
           sx={{
             borderRadius: 1.5,

@@ -2,7 +2,7 @@
 
 import orderBy from 'lodash/orderBy';
 import isEqual from 'lodash/isEqual';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 // @mui
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
@@ -35,7 +35,10 @@ import ProductSort from '../product-sort';
 import ProductSearch from '../product-search';
 import ProductFilters from '../product-filters';
 import ProductFiltersResult from '../product-filters-result';
-import { ListProductsQueryVariables } from 'src/API';
+//
+import { useProduct } from '../hooks';
+import { useDispatch } from 'src/redux/store';
+import { getProducts } from 'src/redux/slices/product';
 
 // ----------------------------------------------------------------------
 
@@ -49,7 +52,23 @@ const defaultFilters: IProductFilters = {
 
 // ----------------------------------------------------------------------
 
+function useInitial() {
+  const dispatch = useDispatch();
+
+  const getProductsCallback = useCallback(() => {
+    dispatch(getProducts());
+  }, [dispatch]);
+
+  useEffect(() => {
+    getProductsCallback();
+  }, [getProductsCallback]);
+
+  return null;
+}
+
 export default function ProductShopView() {
+  useInitial();
+
   const settings = useSettingsContext();
 
   const checkout = useCheckoutContext();
@@ -64,13 +83,7 @@ export default function ProductShopView() {
 
   const [filters, setFilters] = useState(defaultFilters);
 
-  const productsProps: ListProductsQueryVariables = {
-    limit: 10,
-    filter: { publish: { eq: 'published' } },
-    // nextToken: "topu",
-  }
-
-  const { products, productsLoading, productsEmpty } = useGetProducts(productsProps);
+  const { products, productsStatus } = useProduct();
 
   const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
 
@@ -184,9 +197,9 @@ export default function ProductShopView() {
         {canReset && renderResults}
       </Stack>
 
-      {(notFound || productsEmpty) && renderNotFound}
+      {(notFound || productsStatus?.empty) && renderNotFound}
 
-      <ProductList products={dataFiltered} loading={productsLoading} />
+      <ProductList products={dataFiltered} loading={productsStatus?.loading} />
     </Container>
   );
 }

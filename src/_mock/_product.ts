@@ -77,3 +77,30 @@ export const PRODUCT_CATEGORY_GROUP_OPTIONS = [
 ];
 
 export const PRODUCT_CHECKOUT_STEPS = ['Cart', 'Billing & address', 'Payment'];
+const ratings = [
+  {
+    "name": "1 Star",
+    "starCount": 9911,
+    "reviewCount": 1947
+  },
+  {
+    "name": "2 Star",
+    "starCount": 1947,
+    "reviewCount": 9124
+  },
+  {
+    "name": "3 Star",
+    "starCount": 9124,
+    "reviewCount": 6984
+  },
+  {
+    "name": "4 Star",
+    "starCount": 6984,
+    "reviewCount": 8488
+  },
+  {
+    "name": "5 Star",
+    "starCount": 8488,
+    "reviewCount": 2034
+  }
+]

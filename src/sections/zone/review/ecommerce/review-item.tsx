@@ -14,9 +14,6 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import ProductReviewNewEditForm from 'src/sections/product/product-review-new-edit-form';
 import { Box, IconButton, InputAdornment } from '@mui/material';
 import { useCallback, useState } from 'react';
-import { API } from 'aws-amplify';
-import { createReviewReplyComment } from 'src/graphql/mutations';
-import { GRAPHQL_AUTH_MODE } from '@aws-amplify/auth';
 import { set } from 'lodash';
 
 // ----------------------------------------------------------------------
@@ -56,50 +53,19 @@ export default function ReviewItem({
 
   const [reply, setReply] = useState<string>('');
 
-  const onSubmit = useCallback(async () => {
-    const newReviewReplyComment = await API.graphql({
-      query: createReviewReplyComment,
-      authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
-      variables: {
-        input: {
-          
-          "comment": reply,
-          "tagUser": "Kid",
-          "reviewID": "fc1b7cf2-1437-44e7-aab4-65ff8b1ff823",
-        }
-      }
-    });
-
-    setReply('')
-
-    console.log('reply', newReviewReplyComment)
-  }, [reply])
-
   const renderButton = (
-    <Stack
-      spacing={0.5}
-      direction="row"
-    >
-      <IconButton
-        size="small"
-        color="warning"
-        onClick={editReview.onTrue}
-      >
+    <Stack spacing={0.5} direction="row">
+      <IconButton size="small" color="warning" onClick={editReview.onTrue}>
         <Iconify icon="solar:pen-bold" />
       </IconButton>
 
-      <IconButton
-        size="small"
-        color="error"
-        onClick={editReview.onTrue}
-      >
+      <IconButton size="small" color="error" onClick={editReview.onTrue}>
         <Iconify icon="solar:trash-bin-trash-bold" />
       </IconButton>
     </Stack>
   );
 
   return (
-
     <>
       <Stack
         direction="row"
@@ -125,7 +91,7 @@ export default function ReviewItem({
             direction={{ xs: 'column', sm: 'row' }}
             justifyContent={{ sm: 'space-between' }}
           >
-            <Stack direction="row" spacing={0.5} >
+            <Stack direction="row" spacing={0.5}>
               <Typography variant="subtitle2">{name}</Typography>
               {isPurchased && (
                 <Stack
@@ -177,7 +143,11 @@ export default function ReviewItem({
           )}
 
           {!!user && userID === user.id && (
-            <Stack spacing={1} direction={{ xs: 'column', sm: 'row' }} alignItems={{ sm: 'center' }}>
+            <Stack
+              spacing={1}
+              direction={{ xs: 'column', sm: 'row' }}
+              alignItems={{ sm: 'center' }}
+            >
               <Typography variant="subtitle2">Want to edit or delete your review?</Typography>
 
               {renderButton}
@@ -185,14 +155,20 @@ export default function ReviewItem({
           )}
 
           {!hasReply && (
-            <Stack spacing={1} direction={{ xs: 'column', sm: 'row' }} alignItems={{ sm: 'center' }}>
+            <Stack
+              spacing={1}
+              direction={{ xs: 'column', sm: 'row' }}
+              alignItems={{ sm: 'center' }}
+            >
               <Typography variant="subtitle2">Was this review helpful?</Typography>
 
               <Stack direction="row" alignItems="center" spacing={1}>
-                <Button size="small"
+                <Button
+                  size="small"
                   color={helpfulClicked.value ? 'primary' : 'inherit'}
                   onClick={helpfulClicked.onToggle}
-                  startIcon={<Iconify icon="carbon:thumbs-up" />}>
+                  startIcon={<Iconify icon="carbon:thumbs-up" />}
+                >
                   Helpful ({helpful})
                 </Button>
 
@@ -239,12 +215,12 @@ export default function ReviewItem({
               InputProps={{
                 endAdornment: (
                   <InputAdornment position="end">
-                    <Button variant="outlined" color="primary" onClick={onSubmit}>
+                    <Button variant="outlined" color="primary">
                       Reply
                     </Button>
                   </InputAdornment>
                 ),
-                sx: { height: 48 }
+                sx: { height: 48 },
               }}
               sx={{ mt: 3 }}
               value={reply}
@@ -258,12 +234,16 @@ export default function ReviewItem({
 
       <Divider sx={{ ml: 'auto', width: WIDTH }} />
 
-      <ProductReviewNewEditForm currentReview={{
-        id: id as string,
-        rating: rating as number,
-        comment: comment as string,
-        attachments: attachments
-      }} open={editReview.value} onClose={editReview.onFalse} />
+      <ProductReviewNewEditForm
+        currentReview={{
+          id: id as string,
+          rating: rating as number,
+          comment: comment as string,
+          attachments: attachments,
+        }}
+        open={editReview.value}
+        onClose={editReview.onFalse}
+      />
     </>
   );
 }

@@ -21,8 +21,9 @@ import { RouterLink } from 'src/routes/components';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { NavListProps } from './nav/types';
-import { pageLinks, navConfig } from '../../constants/navigation/main-config-navigation';
+import AtlassianStatus from 'src/layouts/_common/atlassian-status';
 import { ThemeMode } from 'src/layouts/_common';
+import { pageLinks, navConfig } from '../../constants/navigation/main-config-navigation';
 import { _socialsDurrbar } from 'src/constants/socials';
 
 // ----------------------------------------------------------------------
@@ -168,7 +169,7 @@ export default function Footer() {
             spacing={2.5}
             direction={{ xs: 'column', md: 'row' }}
             justifyContent="space-between"
-            sx={{ py: 3, textAlign: 'center' }}
+            sx={{ py: 3, textAlign: 'center', display: 'flex', alignItems: 'center' }}
           >
             <Stack direction="row" spacing={3} justifyContent="center">
               <Link
@@ -189,6 +190,8 @@ export default function Footer() {
                 Terms of Service
               </Link>
             </Stack>
+
+            {/* <AtlassianStatus /> */}
 
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
               © 2020&nbsp;-&nbsp;{new Date().getFullYear()} All rights reserved

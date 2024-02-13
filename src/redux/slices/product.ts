@@ -4,9 +4,7 @@ import uniqBy from 'lodash/uniqBy';
 import { createSlice, Dispatch } from '@reduxjs/toolkit';
 // utils
 import { IProductState, ICheckoutCartItem, IProductItem } from 'src/types/product';
-import { API } from 'aws-amplify';
-import { listProducts, getProduct as singleProduct } from 'src/graphql/queries';
-import { GRAPHQL_AUTH_MODE } from '@aws-amplify/auth';
+import { axiosInstanceB as axios } from 'src/utils/axios';
 
 // ----------------------------------------------------------------------
 
@@ -50,9 +48,7 @@ const slice = createSlice({
       state.productsStatus.error = action.payload;
     },
     getProductsSuccess(state, action) {
-        console.log('action', action)
-      const products: IProductItem[] = action.payload.data.listProducts.items;
-      console.log('products', products)
+      const products = action.payload;
 
       state.products = products;
 
@@ -71,7 +67,7 @@ const slice = createSlice({
       state.productStatus.error = action.payload;
     },
     getProductSuccess(state, action) {
-      const product = action.payload;
+      const product: IProductItem = action.payload;
 
       state.product = product;
 
@@ -229,11 +225,9 @@ export function getProducts() {
   return async (dispatch: Dispatch) => {
     dispatch(slice.actions.getProductsStart());
     try {
-      const response = await API.graphql({
-        query: listProducts,
-        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS
-      });
-      dispatch(slice.actions.getProductsSuccess(response));
+      const { data } = await axios
+        .get('/api/products');
+      dispatch(slice.actions.getProductsSuccess(data));
     } catch (error) {
       dispatch(slice.actions.getProductsFailure(error));
     }
@@ -246,14 +240,9 @@ export function getProduct(productId: string) {
   return async (dispatch: Dispatch) => {
     dispatch(slice.actions.getProductStart());
     try {
-      const response: any = await API.graphql({
-        query: singleProduct,
-        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
-        variables: {
-            id: productId
-        }
-      });
-      dispatch(slice.actions.getProductSuccess(response.getProduct));
+      const { data } = await axios
+        .post('/api/product', productId);
+      dispatch(slice.actions.getProductSuccess(data));
     } catch (error) {
       console.error(error);
       dispatch(slice.actions.getProductFailure(error));
