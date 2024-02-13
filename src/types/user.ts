@@ -1,4 +1,3 @@
-import { IAuthDevice } from '@aws-amplify/auth/lib-esm/types';
 import { CustomFile } from 'src/components/upload';
 import { IErrorType } from './error';
 import { IAddressItem } from './address';
@@ -149,7 +148,7 @@ export type IUserAccountSecurityDevice = {
 }
 
 export type IUserAccountData = {
-  devices: IAuthDevice[];
+  devices: IUserAccountSecurityDevice[];
   devicesStatus: {
     loading: boolean;
     empty: boolean;

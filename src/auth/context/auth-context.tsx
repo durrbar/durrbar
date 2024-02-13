@@ -2,8 +2,8 @@
 
 import { createContext } from 'react';
 
-import { LaravelContextType } from '../types';
+import { AuthContextType } from '../types';
 
 // ----------------------------------------------------------------------
 
-export const AuthContext = createContext({} as LaravelContextType);
+export const AuthContext = createContext({} as AuthContextType);
