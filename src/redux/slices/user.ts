@@ -24,7 +24,7 @@ const initialState: IUserAccountData = {
     address: '',
     city: '',
     state: '',
-    zipCode: '',
+    zip_code: '',
     country: ''
   },
   userAddressBookStatus: {
@@ -102,7 +102,7 @@ const slice = createSlice({
     },
     getUserAddressBooksSuccess(state, action) {
       state.userAddressBooksStatus.loading = false;
-      const userAddressBooks: IAddressItem[] = action.payload.data.listAddressBooks.items;
+      const userAddressBooks: IAddressItem[] = action.payload.data.addresses;
       state.userAddressBooks = userAddressBooks;
     },
     deleteUserAddressBookSuccess(state, action) {
@@ -146,12 +146,12 @@ export function getAuthenticatedUser() {
 };
 
 export function createUserAddressBook(addressData: IAddressItem) {
-  const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = addressData;
+  const { name, city, state, address, zip_code, country, addressType, phone, primary } = addressData;
   return async (dispatch: Dispatch) => {
     try {
 
 
-      const response = await axios.post('/api/addresses', addressData);
+      const response = await axios.post('/api/v1/user/address');
 
       dispatch(slice.actions.createUserAddressBookSuccess(response));
     } catch (error) {
@@ -176,7 +176,8 @@ export function getUserAddressBooks() {
   return async (dispatch: Dispatch) => {
     dispatch(slice.actions.getUserAddressBooksStart());
     try {
-      const response = await axios.get('/api/address');
+      const response = await axios.get('/api/v1/user/address');
+      console.log('res', response)
       dispatch(slice.actions.getUserAddressBooksSuccess(response));
     } catch (error) {
       dispatch(slice.actions.getUserAddressBooksFailure(error));
@@ -185,9 +186,10 @@ export function getUserAddressBooks() {
 };
 
 export function deleteUserAddressBook(addressId: string) {
+  const URL = `/api/v1/user/address/${addressId}`;
   return async (dispatch: Dispatch) => {
     try {
-      const response = axios.post('/api/address', addressId);
+      const response = axios.delete(URL);
       dispatch(slice.actions.deleteUserAddressBookSuccess(response));
     } catch (error) {
       console.error(error);
@@ -196,7 +198,7 @@ export function deleteUserAddressBook(addressId: string) {
 }
 
 export function updateUserAddressBook(addressData: IAddressItem) {
-  const { id, name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = addressData;
+  const { id, name, city, state, address, zip_code, country, addressType, phone, primary } = addressData;
 
   return async (dispatch: Dispatch) => {
     try {

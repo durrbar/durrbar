@@ -23,10 +23,10 @@ const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceAccountPersonalView() {
+export default function AccountPersonalView() {
   const passwordShow = useBoolean();
 
-  const EcommerceAccountPersonalSchema = Yup.object().shape({
+  const AccountPersonalSchema = Yup.object().shape({
     firstName: Yup.string().required('First name is required'),
     lastName: Yup.string().required('Last name is required'),
     emailAddress: Yup.string().required('Email address is required'),
@@ -55,7 +55,7 @@ export default function EcommerceAccountPersonalView() {
   };
 
   const methods = useForm({
-    resolver: yupResolver(EcommerceAccountPersonalSchema),
+    resolver: yupResolver(AccountPersonalSchema),
     defaultValues,
   });
 

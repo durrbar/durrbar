@@ -24,7 +24,7 @@ type Props = {
   onSelectRow: VoidFunction;
 };
 
-export default function EcommerceAccountOrdersTableRow({ row, onSelectRow, selected }: Props) {
+export default function AccountOrdersTableRow({ row, onSelectRow, selected }: Props) {
   const [open, setOpen] = useState<HTMLButtonElement | null>(null);
 
   const handleOpen = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {

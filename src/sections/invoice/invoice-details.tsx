@@ -206,10 +206,13 @@ export default function InvoiceDetails({ invoice }: Props) {
             </Typography>
             {invoice.invoiceFrom.name}
             <br />
-            {invoice.invoiceFrom?.address}, {invoice.invoiceFrom?.city}{invoice.invoiceFrom?.state && `, ${invoice.invoiceFrom?.state}`}&nbsp;-&nbsp;{invoice.invoiceFrom?.zipCode}
-            <br />{invoice.invoiceFrom?.country}
+            {invoice.invoiceFrom?.address}, {invoice.invoiceFrom?.city}
+            {invoice.invoiceFrom?.state && `, ${invoice.invoiceFrom?.state}`}&nbsp;-&nbsp;
+            {invoice.invoiceFrom?.zip_code}
             <br />
-            Phone: {invoice.invoiceFrom.phoneNumber}
+            {invoice.invoiceFrom?.country}
+            <br />
+            Phone: {invoice.invoiceFrom.phone}
             <br />
           </Stack>
 
@@ -219,10 +222,13 @@ export default function InvoiceDetails({ invoice }: Props) {
             </Typography>
             {invoice.invoiceTo.name}
             <br />
-            {invoice.invoiceFrom?.address}, {invoice.invoiceFrom?.city}{invoice.invoiceFrom?.state && `, ${invoice.invoiceFrom?.state}`}&nbsp;-&nbsp;{invoice.invoiceFrom?.zipCode}
-            <br />{invoice.invoiceFrom?.country}
+            {invoice.invoiceFrom?.address}, {invoice.invoiceFrom?.city}
+            {invoice.invoiceFrom?.state && `, ${invoice.invoiceFrom?.state}`}&nbsp;-&nbsp;
+            {invoice.invoiceFrom?.zip_code}
             <br />
-            Phone: {invoice.invoiceTo.phoneNumber}
+            {invoice.invoiceFrom?.country}
+            <br />
+            Phone: {invoice.invoiceTo.phone}
             <br />
           </Stack>
 

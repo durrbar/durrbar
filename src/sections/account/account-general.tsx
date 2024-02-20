@@ -55,7 +55,7 @@ export default function AccountGeneral() {
   // const userBDFull = convertDateFull(user?.attributes?.birthdate) as any;
 
   const defaultValues = {
-    photo: user?.photo || null,
+    photo: user?.photo_url || null,
     firstName: user?.attributes?.given_name || '',
     lastName: user?.attributes?.family_name || '',
     displayName: user?.displayName || '',

@@ -8,8 +8,8 @@ import Typography from '@mui/material/Typography';
 
 import { _mock } from 'src/_mock/zone';
 
-import EcommerceAccountPaymentCard from '../account/ecommerce-account-payment-card';
-import EcommerceAccountNewCardForm from '../account/ecommerce-account-new-card-form';
+import AccountPaymentCard from '../account-payment-card';
+import AccountNewCardForm from '../account-new-card-form';
 
 // ----------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ export default function EcommerceAccountPaymentView() {
           gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
         >
           {CARD_OPTIONS.map((card) => (
-            <EcommerceAccountPaymentCard key={card.id} card={card} />
+            <AccountPaymentCard key={card.id} card={card} />
           ))}
         </Box>
       </Stack>
@@ -67,7 +67,7 @@ export default function EcommerceAccountPaymentView() {
       <Stack spacing={3}>
         <Typography variant="h5">Add New Card</Typography>
 
-        <EcommerceAccountNewCardForm />
+        <AccountNewCardForm />
 
         <Button color="inherit" size="large" variant="contained" sx={{ alignSelf: 'flex-end' }}>
           Save

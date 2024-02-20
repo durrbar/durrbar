@@ -29,9 +29,9 @@ export const _addressBooks = [...Array(24)].map((_, index) => ({
   address: "Kid Max Zone",
   city: "Barguna",
   state: "Barisal",
-  zipCode: "8700",
+  zip_code: "8700",
   country: "Bangladesh",
-  phoneNumber: _mock.phoneNumber(index),
+  phone: _mock.phoneNumber(index),
   company: _mock.companyName(index + 1),
   addressType: index === 0 ? 'Home' : 'Office',
 }));

@@ -148,7 +148,7 @@ export default function AccountPopover() {
         }}
       >
         <Avatar
-          src={user?.photo}
+          src={user?.photo_url}
           alt={user?.name}
           sx={{
             width: 30,

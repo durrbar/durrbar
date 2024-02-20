@@ -19,7 +19,7 @@ type Props = {
   };
 };
 
-export default function EcommerceAccountVoucherItem({ voucher }: Props) {
+export default function AccountVoucherItem({ voucher }: Props) {
   const dayLeft = differenceInCalendarDays(voucher.dueOn, new Date());
 
   return (

@@ -34,12 +34,12 @@ type Props = {
 export default function AddressNewForm({ open, onClose, onCreate }: Props) {
   const NewAddressSchema = Yup.object().shape({
     name: Yup.string().required('Fullname is required'),
-    phoneNumber: Yup.string().required('Phone number is required'),
+    phone: Yup.string().required('Phone number is required'),
     address: Yup.string().required('Address is required'),
     city: Yup.string().required('City is required'),
     state: Yup.string(),
     country: Yup.string().required('Country is required'),
-    zipCode: Yup.string().required('Zip code is required'),
+    zip_code: Yup.string().required('Zip code is required'),
     // not required
     addressType: Yup.string(),
     primary: Yup.boolean(),
@@ -50,9 +50,9 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
     city: '',
     state: '',
     address: '',
-    zipCode: '',
+    zip_code: '',
     primary: true,
-    phoneNumber: '',
+    phone: '',
     addressType: 'Home',
     country: '',
   };
@@ -68,8 +68,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } =
-      data;
+    const { name, city, state, address, zip_code, country, addressType, phone, primary } = data;
     try {
       onCreate({
         name,
@@ -77,9 +76,9 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
         city,
         state,
         country,
-        zipCode,
+        zip_code,
         addressType,
-        phoneNumber,
+        phone,
         primary,
       });
       onClose();
@@ -115,7 +114,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
             >
               <RHFTextField name="name" label="Full Name" />
 
-              <RHFTextField name="phoneNumber" label="Phone Number" />
+              <RHFTextField name="phone" label="Phone Number" />
             </Box>
 
             <RHFTextField name="address" label="Address" />
@@ -133,7 +132,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
 
               <RHFTextField name="state" label="State" />
 
-              <RHFTextField name="zipCode" label="Zip/Code" />
+              <RHFTextField name="zip_code" label="Zip/Code" />
             </Box>
 
             <RHFAutocomplete

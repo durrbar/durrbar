@@ -27,9 +27,9 @@ type Props = {
 };
 
 export default function AccountBillingAddress({ addressBook }: Props) {
-  const [addressId, setAddressId] = useState<null | string>();
+  const [address, setAddress] = useState<IAddressItem>();
 
-  const emptyAddress = !addressBook.length;
+  const emptyAddress = !addressBook?.length;
 
   const popover = usePopover();
 
@@ -63,9 +63,9 @@ export default function AccountBillingAddress({ addressBook }: Props) {
   );
 
   const handleSelectedId = useCallback(
-    (event: React.MouseEvent<HTMLElement>, id: string) => {
+    (event: React.MouseEvent<HTMLElement>, id: IAddressItem) => {
       popover.onOpen(event);
-      setAddressId(id);
+      setAddress(id);
     },
     [popover]
   );
@@ -104,7 +104,7 @@ export default function AccountBillingAddress({ addressBook }: Props) {
                 action={
                   <IconButton
                     onClick={(event: React.MouseEvent<HTMLElement>) => {
-                      handleSelectedId(event, `${address.id}`);
+                      handleSelectedId(event, address);
                     }}
                     sx={{ position: 'absolute', top: 8, right: 8 }}
                   >
@@ -124,8 +124,8 @@ export default function AccountBillingAddress({ addressBook }: Props) {
         <MenuItem
           onClick={() => {
             popover.onClose();
-            console.info('SET AS PRIMARY', addressId);
-            setAddressId('');
+            console.info('SET AS PRIMARY', address);
+            setAddress(undefined);
           }}
         >
           <Iconify icon="eva:star-fill" />
@@ -164,17 +164,17 @@ export default function AccountBillingAddress({ addressBook }: Props) {
         open={addressUpdateForm.value}
         onClose={() => {
           addressUpdateForm.onFalse();
-          setAddressId('');
+          setAddress(undefined);
         }}
         onUpdate={handleUpdateAddress}
-        addressId={addressId as string}
+        address={address as IAddressItem}
       />
 
       <ConfirmDialog
         open={confirm.value}
         onClose={() => {
           confirm.onFalse;
-          setAddressId('');
+          setAddress(undefined);
         }}
         title="Delete"
         content={<>Are you sure want to delete?</>}
@@ -184,8 +184,8 @@ export default function AccountBillingAddress({ addressBook }: Props) {
             color="error"
             onClick={() => {
               confirm.onFalse();
-              handleDeleteAddress(addressId as string);
-              setAddressId('');
+              handleDeleteAddress(address?.id as string);
+              setAddress(undefined);
             }}
           >
             Delete

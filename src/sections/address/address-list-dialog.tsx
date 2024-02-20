@@ -46,7 +46,7 @@ export default function AddressListDialog({
     query: searchAddress,
   });
 
-  const notFound = !dataFiltered.length && !!searchAddress;
+  const notFound = !dataFiltered?.length && !!searchAddress;
 
   const handleSearchAddress = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchAddress(event.target.value);
@@ -70,7 +70,7 @@ export default function AddressListDialog({
         overflowX: 'hidden',
       }}
     >
-      {dataFiltered.map((address) => (
+      {dataFiltered?.map((address) => (
         <Stack
           key={address.id}
           spacing={0.5}
@@ -97,18 +97,20 @@ export default function AddressListDialog({
             {address.primary && <Label color="info">Default</Label>}
           </Stack>
 
-          {address.company && (
-            <Box sx={{ color: 'primary.main', typography: 'caption' }}>{address.company}</Box>
+          {address?.company && (
+            <Box sx={{ color: 'primary.main', typography: 'caption' }}>{address?.company}</Box>
           )}
 
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {address?.address}, {address?.city}{address?.state && `, ${address?.state}`}&nbsp;-&nbsp;{address?.zipCode}
-              <br />{address?.country}
+            {address?.address}, {address?.city}
+            {address?.state && `, ${address?.state}`}&nbsp;-&nbsp;{address?.zip_code}
+            <br />
+            {address?.country}
           </Typography>
 
-          {address.phoneNumber && (
+          {address?.phone && (
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {address.phoneNumber}
+              {address?.phone}
             </Typography>
           )}
         </Stack>
@@ -169,6 +171,8 @@ function applyFilter({ inputData, query }: { inputData: IAddressItem[]; query: s
 }
 
 function getFullAddress(address: IAddressItem) {
-  return `${address?.address}, ${address?.city}${address?.state && `, ${address?.state}`} - ${address?.zipCode}
-  <br />${address?.country}`
+  return `${address?.address}, ${address?.city}${
+    address?.state && `, ${address?.state}`
+  } - ${address?.zip_code}
+  <br />${address?.country}`;
 }

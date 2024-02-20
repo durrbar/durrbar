@@ -72,11 +72,11 @@ export default function VerifyView() {
   const handleResendCode = useCallback(async () => {
     try {
       startCountdown();
-      await resendCodeRegister?.(values.email);
+      await resendCodeRegister?.();
     } catch (error) {
       console.error(error);
     }
-  }, [resendCodeRegister, startCountdown, values.email]);
+  }, [resendCodeRegister, startCountdown]);
 
   const renderForm = (
     <Stack spacing={3} alignItems="center">
@@ -140,8 +140,8 @@ export default function VerifyView() {
         <Typography variant="h3">Please check your email!</Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          We have emailed a 6-digit confirmation code to {email}, please enter the code in below
-          box to verify your email.
+          We have emailed a 6-digit confirmation code to {email}, please enter the code in below box
+          to verify your email.
         </Typography>
       </Stack>
     </>

@@ -1,4 +1,4 @@
-import EcommerceAccountOrdersView from 'src/sections/zone/_ecommerce/view/ecommerce-account-orders-view';
+import AccountOrdersView from 'src/sections/zone/_account/view/account-orders-view';
 
 // ----------------------------------------------------------------------
 
@@ -6,6 +6,6 @@ export const metadata = {
   title: 'Account: Orders',
 };
 
-export default function EcommerceAccountOrdersPage() {
-  return <EcommerceAccountOrdersView />;
+export default function AccountOrdersPage() {
+  return <AccountOrdersView />;
 }

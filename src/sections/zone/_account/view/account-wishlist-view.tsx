@@ -10,11 +10,11 @@ import { paths } from 'src/routes/paths';
 import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 
-import EcommerceCartList from '../cart/ecommerce-cart-list';
+import EcommerceCartList from '../../_ecommerce/cart/ecommerce-cart-list';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceAccountWishlistView() {
+export default function AccountWishlistView() {
   return (
     <>
       <Typography variant="h5" sx={{ mb: 3 }}>

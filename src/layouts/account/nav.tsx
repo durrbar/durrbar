@@ -28,6 +28,11 @@ const navigations = [
     icon: <Iconify icon="carbon:user" />,
   },
   {
+    title: 'Address',
+    path: paths.account.address,
+    icon: <Iconify icon="carbon:document-multiple-01" />,
+  },
+  {
     title: 'Wishlist',
     path: paths.account.wishlist,
     icon: <Iconify icon="carbon:favorite" />,
@@ -89,7 +94,7 @@ export default function Nav({ open, onClose }: Props) {
     >
       <Stack spacing={2} sx={{ p: 3, pb: 2 }}>
         <Stack spacing={2} direction="row" alignItems="center">
-          <Avatar src={user?.photo} alt={user?.name} sx={{ width: 64, height: 64 }} />
+          <Avatar src={user?.photo_url} alt={user?.name} sx={{ width: 64, height: 64 }} />
           <Stack
             direction="row"
             alignItems="center"

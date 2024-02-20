@@ -14,7 +14,7 @@ interface Props {
   onSelectAllRows: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-export default function EcommerceAccountOrdersTableToolbar({
+export default function AccountOrdersTableToolbar({
   rowCount,
   numSelected,
   onSelectAllRows,

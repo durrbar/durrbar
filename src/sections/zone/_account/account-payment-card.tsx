@@ -26,7 +26,7 @@ type Props = {
   };
 };
 
-export default function EcommerceAccountPaymentCard({ card }: Props) {
+export default function AccountPaymentCard({ card }: Props) {
   const { value, label, cardNumber, cardHolder, expirationDate, isPrimary } = card;
 
   const [open, setOpen] = useState<HTMLButtonElement | null>(null);

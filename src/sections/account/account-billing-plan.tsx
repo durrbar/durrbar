@@ -39,7 +39,7 @@ export default function AccountBillingPlan({ cardList, addressBook, plans }: Pro
 
   const openCards = useBoolean();
 
-  const primaryAddress = addressBook.filter((address) => address.primary)[0];
+  const primaryAddress = addressBook?.filter((address) => address.primary)[0];
 
   const primaryCard = cardList.filter((card) => card.primary)[0];
 
@@ -158,8 +158,11 @@ export default function AccountBillingPlan({ cardList, addressBook, plans }: Pro
               Billing address
             </Grid>
             <Grid xs={12} md={8} sx={{ color: 'text.secondary' }}>
-              {selectedAddress?.address}, {selectedAddress?.city}{selectedAddress?.state && `, ${selectedAddress?.state}`}&nbsp;-&nbsp;{selectedAddress?.zipCode}
-              <br />{selectedAddress?.country}
+              {selectedAddress?.address}, {selectedAddress?.city}
+              {selectedAddress?.state && `, ${selectedAddress?.state}`}&nbsp;-&nbsp;
+              {selectedAddress?.zip_code}
+              <br />
+              {selectedAddress?.country}
             </Grid>
           </Grid>
 
@@ -168,7 +171,7 @@ export default function AccountBillingPlan({ cardList, addressBook, plans }: Pro
               Billing phone number
             </Grid>
             <Grid xs={12} md={8} sx={{ color: 'text.secondary' }}>
-              {selectedAddress?.phoneNumber}
+              {selectedAddress?.phone}
             </Grid>
           </Grid>
 

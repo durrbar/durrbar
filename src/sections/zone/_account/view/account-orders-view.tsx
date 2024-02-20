@@ -23,10 +23,10 @@ import { _productsTable } from 'src/_mock/zone';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 
-import { stableSort, getComparator } from '../account/utils';
-import EcommerceAccountOrdersTableRow from '../account/ecommerce-account-orders-table-row';
-import EcommerceAccountOrdersTableHead from '../account/ecommerce-account-orders-table-head';
-import EcommerceAccountOrdersTableToolbar from '../account/ecommerce-account-orders-table-toolbar';
+import { stableSort, getComparator } from '../utils';
+import EcommerceAccountOrdersTableRow from '../account-orders-table-row';
+import EcommerceAccountOrdersTableHead from '../account-orders-table-head';
+import EcommerceAccountOrdersTableToolbar from '../account-orders-table-toolbar';
 
 // ----------------------------------------------------------------------
 
@@ -43,7 +43,7 @@ export const TABLE_HEAD = [
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceAccountOrdersPage() {
+export default function AccountOrdersPage() {
   const [tab, setTab] = useState('All Orders');
 
   const [order, setOrder] = useState<'asc' | 'desc'>('asc');

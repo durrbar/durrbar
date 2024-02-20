@@ -32,7 +32,7 @@ export { axiosInstanceB };
 export const fetcher = async (args: string | [string, AxiosRequestConfig]) => {
   const [url, config] = Array.isArray(args) ? args : [args];
 
-  const res = await axiosInstance.get(url, { ...config });
+  const res = await axiosInstanceB.get(url, { ...config });
 
   return res.data;
 };
@@ -46,12 +46,26 @@ export const endpoints = {
   auth: {
     laravel: {
       me: '/api/v1/user',
-      login: '/api/v1/login',
-      register: '/api/v1/register',
+      login: '/api/v1/auth/login',
+      loginCallback: '/api/v1/auth/login/callback',
+      loginProvider: '/api/v1/auth/login/redirect/{provider}',
+      register: '/api/v1/auth/register',
+      logout: '/api/v1/auth/logout',
+      forgotPassword: '/api/v1/auth/forgot-password',
+      newPassword: '/api/v1/auth/reset-password',
+      resendCodeEmailVerification: '/api/v1/auth/email/verification-notification',
     },
     me: '/api/auth/me',
     login: '/api/auth/login',
     register: '/api/auth/register',
+  },
+  user: {
+    address: '/api/v1/user/address',
+    updatePhoto: '/api/v1/user/profile-photo',
+    removePhoto: '/api/v1/user/remove-photo',
+    updateProfileInfo: '/api/v1/user/profile-information',
+    updatePassword: '/api/v1/user/update-password',
+    confirmPassword: '/api/v1/user/confirm-password',
   },
   cloudinary: {
     upload: '/api/cloudinary/upload'
@@ -74,3 +88,6 @@ export const endpoints = {
     search: '/api/product/search',
   },
 };
+
+
+

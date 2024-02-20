@@ -75,7 +75,7 @@ export default function NewPasswordView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await newPassword?.(data.email, data.code, data.password);
+      await newPassword?.(data.email, data.code, data.password, data.confirmPassword);
 
       router.push(paths.auth.login);
     } catch (error) {

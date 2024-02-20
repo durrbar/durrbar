@@ -14,7 +14,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { _mock } from 'src/_mock/zone';
 
-import EcommerceAccountVoucherItem from '../account/ecommerce-account-voucher-item';
+import AccountVoucherItem from '../account-voucher-item';
 
 // ----------------------------------------------------------------------
 
@@ -81,7 +81,7 @@ const VOUCHERS = [
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceAccountVouchersView() {
+export default function AccountVouchersView() {
   const [tab, setTab] = useState('All Vouchers');
 
   const handleChangeTab = useCallback((event: React.SyntheticEvent, newValue: string) => {
@@ -132,7 +132,7 @@ export default function EcommerceAccountVouchersView() {
         }}
       >
         {VOUCHERS.map((voucher) => (
-          <EcommerceAccountVoucherItem key={voucher.id} voucher={voucher} />
+          <AccountVoucherItem key={voucher.id} voucher={voucher} />
         ))}
       </Box>
     </>

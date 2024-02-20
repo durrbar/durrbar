@@ -6,8 +6,8 @@ export type IAddressItem = {
   address: string;
   city: string;
   state?: string;
-  zipCode: string;
+  zip_code: string;
   country: string;
-  phoneNumber?: string;
+  phone?: string;
   addressType?: string;
 };

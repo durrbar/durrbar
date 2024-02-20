@@ -99,9 +99,9 @@ export function AuthProvider({ children }: Props) {
         .get(endpoints.auth.laravel.me)
         .then((res) => res.data)
         .catch((error) => {
-          if (error.response.status !== 409) throw error;
+          if (error?.response?.status !== 409) throw error;
 
-          router.push('/verify-email');
+          router.push('/auth/verify-email');
         });
 
       const { user } = res.data;
@@ -125,7 +125,7 @@ export function AuthProvider({ children }: Props) {
       //   });
       // }
     } catch (error) {
-      console.error(error);
+      if (error?.message === 'Your email address is not verified.') router.push('/auth/verify');
       dispatch({
         type: Types.INITIAL,
         payload: {
@@ -216,8 +216,10 @@ export function AuthProvider({ children }: Props) {
     []
   );
 
-  const resendCodeRegister = useCallback(async (email: string) => {
-    //
+  const resendCodeRegister = useCallback(async () => {
+    const res = await axios.post(endpoints.auth.laravel.resendCodeEmailVerification);
+
+    console.log('resendCodeRegister', res);
   }, []);
 
   const confirmRegister = useCallback(async (email: string, code: string) => {
@@ -263,16 +265,18 @@ export function AuthProvider({ children }: Props) {
 
   // NEW PASSWORD
   const newPassword = useCallback(
-    async (code: string, password: string) => {
+    async (email: string, token: string, password: string, password_confirmation: string) => {
       // await csrf();
 
       const data = {
-        code,
+        email,
+        token,
         password,
+        password_confirmation,
       };
 
       const res = await axios
-        .post(endpoints.auth.laravel.login, data)
+        .post(endpoints.auth.laravel.newPassword, data)
         .then((res) => res.data)
         .catch((error) => {
           if (error.response.status !== 409) throw error;
@@ -308,7 +312,7 @@ export function AuthProvider({ children }: Props) {
       };
 
       const res = await axios
-        .post(endpoints.auth.laravel.login, data)
+        .post(endpoints.auth.laravel.forgotPassword, data)
         .then((res) => res.data)
         .catch((error) => {
           if (error.response.status !== 409) throw error;
@@ -333,6 +337,22 @@ export function AuthProvider({ children }: Props) {
     },
     [router]
   );
+
+  // CONFIRM PASSWORD
+  const confirmPassword = useCallback(async (password: string) => {
+    const data = {
+      password,
+    };
+
+    const res = await axios
+      .post(endpoints.auth.laravel.forgotPassword, data)
+      .then((res) => res.data)
+      .catch((error) => {
+        if (error.response.status !== 409) throw error;
+      });
+
+    console.log('confirmPassword', res);
+  }, []);
 
   // MFA LOGIN
   const loginWithMFA = useCallback(
@@ -373,6 +393,7 @@ export function AuthProvider({ children }: Props) {
   // LOGOUT
   const logout = useCallback(async () => {
     // setSession(null);
+    await axios.post(endpoints.auth.laravel.logout);
     dispatch({
       type: Types.LOGOUT,
     });
@@ -394,18 +415,23 @@ export function AuthProvider({ children }: Props) {
       //
       login,
       loginWithMFA,
+      loginWithFacebook,
+      loginWithGoogle,
+      //
       register,
+      //
+      confirmPassword,
       newPassword,
       forgotPassword,
       changePassword,
-      logout,
-      loginWithFacebook,
-      loginWithGoogle,
       resendCodeRegister,
       confirmRegister,
+      //
+      logout,
     }),
     [
       changePassword,
+      confirmPassword,
       confirmRegister,
       forgotPassword,
       login,
