@@ -29,7 +29,6 @@ import { Alert, FormControl, FormControlLabel, Radio, RadioGroup } from '@mui/ma
 // ----------------------------------------------------------------------
 
 export default function LoginMFAVerifyView() {
-
   const router = useRouter();
 
   const { loginWithMFA } = useAuthContext();
@@ -64,20 +63,20 @@ export default function LoginMFAVerifyView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-        await loginWithMFA?.(data?.code);
+      await loginWithMFA?.(data?.code);
 
-        router.push(returnTo || PATH_AFTER_LOGIN);
+      router.push(returnTo || PATH_AFTER_LOGIN);
     } catch (error) {
-        console.error(error);
-        reset();
-        setErrorMsg(typeof error === 'string' ? error : error.message );
+      console.error(error);
+      reset();
+      setErrorMsg(typeof error === 'string' ? error : error.message);
     }
   });
 
   const handleResendCode = useCallback(async () => {
     try {
       startCountdown();
-    //   await resendCodeRegister?.(values.email);
+      //   await resendCodeRegister?.(values.email);
     } catch (error) {
       console.error(error);
     }
@@ -140,8 +139,8 @@ export default function LoginMFAVerifyView() {
         <Typography variant="h3">Please check your Message App!</Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          We sent a 6-digit confirmation code to your number, please enter the code in below
-          box to verify your login.
+          We sent a 6-digit confirmation code to your number, please enter the code in below box to
+          verify your login.
         </Typography>
       </Stack>
     </>
@@ -164,25 +163,25 @@ export default function LoginMFAVerifyView() {
 
   const renderDefault = (
     <Link
-        component={RouterLink}
-        href={paths.auth.login}
-        color="inherit"
-        variant="subtitle2"
-        sx={{
-          alignItems: 'center',
-          display: 'inline-flex',
-        }}
-      >
-        <Iconify icon="eva:arrow-ios-back-fill" width={16} />
-        Return to sign in
-      </Link>
+      component={RouterLink}
+      href={paths.auth.login}
+      color="inherit"
+      variant="subtitle2"
+      sx={{
+        alignItems: 'center',
+        display: 'inline-flex',
+      }}
+    >
+      <Iconify icon="eva:arrow-ios-back-fill" width={16} />
+      Return to sign in
+    </Link>
   );
 
   return (
     <>
-    <FormProvider methods={methods} onSubmit={onSubmit}>
-      {renderForm}
-    </FormProvider>
+      <FormProvider methods={methods} onSubmit={onSubmit}>
+        {renderForm}
+      </FormProvider>
     </>
   );
 }

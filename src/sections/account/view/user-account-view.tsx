@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 // @mui
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
@@ -8,7 +8,7 @@ import Container from '@mui/material/Container';
 // routes
 import { paths } from 'src/routes/paths';
 // _mock
-import { _userAbout, _userPlans, _userPayment, _userInvoices, _userAddressBook } from 'src/_mock';
+import { _userAbout, _userPlans, _userPayment, _userInvoices } from 'src/_mock';
 // components
 import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';
@@ -19,27 +19,10 @@ import AccountBilling from '../account-billing';
 import AccountSocialLinks from '../account-social-links';
 import AccountNotifications from '../account-notifications';
 import AccountSecurity from '../account-security';
-// redux
-import { useDispatch } from 'src/redux/store';
-import { getUserAddressBooks } from 'src/redux/slices/user';
 //
-import { useUser } from '../hooks';
+import { useGetAddresses } from 'src/api/user/address';
 
 // ----------------------------------------------------------------------
-
-function useInitial() {
-  const dispatch = useDispatch();
-
-  const getUserAddressBooksCallback = useCallback(() => {
-    dispatch(getUserAddressBooks());
-  }, [dispatch]);
-
-  useEffect(() => {
-    getUserAddressBooksCallback();
-  }, [getUserAddressBooksCallback]);
-
-  return null;
-}
 
 const TABS = [
   {
@@ -72,10 +55,7 @@ const TABS = [
 // ----------------------------------------------------------------------
 
 export default function AccountView() {
-
-  useInitial();
-
-  const { userAddressBooks } = useUser();
+  const { addresses } = useGetAddresses();
 
   const settings = useSettingsContext();
 
@@ -118,7 +98,7 @@ export default function AccountView() {
           plans={_userPlans}
           cards={_userPayment}
           invoices={_userInvoices}
-          addressBook={userAddressBooks}
+          addressBook={addresses}
         />
       )}
 

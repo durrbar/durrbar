@@ -1,8 +1,6 @@
 // @mui
 import { Theme, SxProps } from '@mui/material/styles';
 import Button from '@mui/material/Button';
-// hooks
-import { useMockedUser } from 'src/hooks/use-mocked-user';
 // routes
 import { RouterLink } from 'src/routes/components';
 // config
@@ -19,7 +17,7 @@ type Props = {
 
 export default function LoginButton({ sx }: Props) {
   // Logic here to get current user role
-  const { user } = useMockedUser();
+  const { user } = useAuthContext();
 
   // const currentRole = 'user';
   const currentRole = user?.role; // admin;
@@ -27,22 +25,30 @@ export default function LoginButton({ sx }: Props) {
   const { authenticated } = useAuthContext();
 
   if (authenticated) {
-
-    if (currentRole === "admin") {
+    if (currentRole === 'admin') {
       return (
-        <Button component={RouterLink} href={paths.dashboard.root} variant="outlined" sx={{ mr: 1, ...sx }}>
+        <Button
+          component={RouterLink}
+          href={paths.dashboard.root}
+          variant="outlined"
+          sx={{ mr: 1, ...sx }}
+        >
           Dashboard
         </Button>
       );
     }
 
     return (
-      <Button component={RouterLink} href={paths.dashboard.user.account} variant="outlined" sx={{ mr: 1, ...sx }}>
+      <Button
+        component={RouterLink}
+        href={paths.dashboard.user.account}
+        variant="outlined"
+        sx={{ mr: 1, ...sx }}
+      >
         Account
       </Button>
     );
   }
-
 
   return (
     <Button component={RouterLink} href={PATH_AFTER_LOGIN} variant="outlined" sx={{ mr: 1, ...sx }}>

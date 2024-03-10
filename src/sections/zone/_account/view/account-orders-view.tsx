@@ -24,9 +24,9 @@ import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 
 import { stableSort, getComparator } from '../utils';
-import EcommerceAccountOrdersTableRow from '../account-orders-table-row';
-import EcommerceAccountOrdersTableHead from '../account-orders-table-head';
-import EcommerceAccountOrdersTableToolbar from '../account-orders-table-toolbar';
+import EcommerceAccountOrdersTableRow from '../order/account-orders-table-row';
+import EcommerceAccountOrdersTableHead from '../order/account-orders-table-head';
+import EcommerceAccountOrdersTableToolbar from '../order/account-orders-table-toolbar';
 
 // ----------------------------------------------------------------------
 

@@ -19,24 +19,6 @@ const initialState: IUserAccountData = {
     loading: false,
     error: null
   },
-  userAddressBook: {
-    name: '',
-    address: '',
-    city: '',
-    state: '',
-    zip_code: '',
-    country: ''
-  },
-  userAddressBookStatus: {
-    loading: false,
-    error: null
-  },
-  userAddressBooks: [],
-  userAddressBooksStatus: {
-    loading: false,
-    empty: false,
-    error: null
-  },
 };
 
 const slice = createSlice({
@@ -77,46 +59,6 @@ const slice = createSlice({
       const user: IUserAccountSecurityDevice[] = action.payload;
       state.user = user;
     },
-
-    // userAddressBook
-    getUserAddressBookStart(state) {
-      state.userAddressBookStatus.loading = true;
-      state.userAddressBookStatus.error = null;
-    },
-    getUserAddressBookFailure(state, action) {
-      state.userAddressBookStatus.loading = false;
-      state.userAddressBookStatus.error = action.payload;
-    },
-    getUserAddressBookSuccess(state, action) {
-      state.userAddressBookStatus.loading = false;
-      const userAddressBook: IAddressItem = action.payload.data.getAddressBook;
-      state.userAddressBook = userAddressBook;
-    },
-    getUserAddressBooksStart(state) {
-      state.userAddressBooksStatus.loading = true;
-      state.userAddressBooksStatus.error = null;
-    },
-    getUserAddressBooksFailure(state, action) {
-      state.userAddressBooksStatus.loading = false;
-      state.userAddressBooksStatus.error = action.payload;
-    },
-    getUserAddressBooksSuccess(state, action) {
-      state.userAddressBooksStatus.loading = false;
-      const userAddressBooks: IAddressItem[] = action.payload.data.addresses;
-      state.userAddressBooks = userAddressBooks;
-    },
-    deleteUserAddressBookSuccess(state, action) {
-      state.userAddressBooks = state.userAddressBooks.filter((address) => address.id !== action.payload.data.deleteAddressBook.id);
-    },
-    createUserAddressBookSuccess(state, action) {
-      state.userAddressBooks.push(action.payload.data.createAddressBook) as unknown as IAddressItem[];
-      state.userAddressBooks.sort();
-    },
-    updateUserAddressBookSuccess(state, action) {
-      state.userAddressBooksStatus.loading = false;
-      state.userAddressBooks = state.userAddressBooks.filter((address) => address.id !== action.payload.data.updateAddressBook.id);
-      state.userAddressBooks.push(action.payload.data.updateAddressBook) as unknown as IAddressItem[];
-    }
   },
 });
 
@@ -126,8 +68,6 @@ export default slice.reducer;
 // Actions
 export const {
   getUserLoggedInDevicesSuccess,
-  getUserAddressBookSuccess,
-  getUserAddressBooksSuccess,
 } = slice.actions;
 
 
@@ -144,71 +84,3 @@ export function getAuthenticatedUser() {
     }
   };
 };
-
-export function createUserAddressBook(addressData: IAddressItem) {
-  const { name, city, state, address, zip_code, country, addressType, phone, primary } = addressData;
-  return async (dispatch: Dispatch) => {
-    try {
-
-
-      const response = await axios.post('/api/v1/user/address');
-
-      dispatch(slice.actions.createUserAddressBookSuccess(response));
-    } catch (error) {
-      console.error(error);
-    }
-  };
-}
-
-export function getUserAddressBook(addressId: string) {
-  return async (dispatch: Dispatch) => {
-    dispatch(slice.actions.getUserAddressBookStart());
-    try {
-      const response = await axios.post('/api/address', addressId);;
-      dispatch(slice.actions.getUserAddressBookSuccess(response));
-    } catch (error) {
-      dispatch(slice.actions.getUserAddressBookFailure(error));
-    }
-  };
-};
-
-export function getUserAddressBooks() {
-  return async (dispatch: Dispatch) => {
-    dispatch(slice.actions.getUserAddressBooksStart());
-    try {
-      const response = await axios.get('/api/v1/user/address');
-      console.log('res', response)
-      dispatch(slice.actions.getUserAddressBooksSuccess(response));
-    } catch (error) {
-      dispatch(slice.actions.getUserAddressBooksFailure(error));
-    }
-  };
-};
-
-export function deleteUserAddressBook(addressId: string) {
-  const URL = `/api/v1/user/address/${addressId}`;
-  return async (dispatch: Dispatch) => {
-    try {
-      const response = axios.delete(URL);
-      dispatch(slice.actions.deleteUserAddressBookSuccess(response));
-    } catch (error) {
-      console.error(error);
-    }
-  };
-}
-
-export function updateUserAddressBook(addressData: IAddressItem) {
-  const { id, name, city, state, address, zip_code, country, addressType, phone, primary } = addressData;
-
-  return async (dispatch: Dispatch) => {
-    try {
-
-
-      const response = axios.post('/api/address', addressData);
-
-      dispatch(slice.actions.updateUserAddressBookSuccess(response));
-    } catch (error) {
-      console.error(error);
-    }
-  };
-}

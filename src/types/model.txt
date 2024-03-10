@@ -105,9 +105,9 @@
     Review has 5 Ratings
 
     Review hasOne User
-    public function user(): MorphOne
+    public function user(): HasOne
     {
-        return $this->morphOne(User::class, 'userable');
+        return $this->hasOne(User::class);
     }
 
 /// Model Size
@@ -120,10 +120,10 @@
     }
 
 /// Model Tag
-public function tagable()
-    {
-        return $this->morphTo();
-    }
+    public function tagable()
+        {
+            return $this->morphTo();
+        }
 
     Tag hasMany Posts
     Tag hasMany Products

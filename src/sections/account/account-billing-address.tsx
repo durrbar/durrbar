@@ -15,10 +15,10 @@ import { IAddressItem } from 'src/types/address';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-//
+// sections
 import { AddressNewForm, AddressItem, AddressEditForm } from '../address';
 //
-import { useUser } from './hooks';
+import { createAddress, deleteAddress, updateAddress } from 'src/api/user/address';
 
 // ----------------------------------------------------------------------
 
@@ -39,28 +39,17 @@ export default function AccountBillingAddress({ addressBook }: Props) {
 
   const confirm = useBoolean();
 
-  const { onDeleteUserAddressBook, onCreateAddressBook, onUpdateAddressBook } = useUser();
+  const handleAddNewAddress = useCallback(async (addressData: IAddressItem) => {
+    await createAddress(addressData);
+  }, []);
 
-  const handleAddNewAddress = useCallback(
-    async (addressData: IAddressItem) => {
-      onCreateAddressBook(addressData);
-    },
-    [onCreateAddressBook]
-  );
+  const handleUpdateAddress = useCallback(async (addressData: IAddressItem) => {
+    await updateAddress(addressData);
+  }, []);
 
-  const handleUpdateAddress = useCallback(
-    async (addressData: IAddressItem) => {
-      onUpdateAddressBook(addressData);
-    },
-    [onUpdateAddressBook]
-  );
-
-  const handleDeleteAddress = useCallback(
-    async (id: string) => {
-      onDeleteUserAddressBook(id);
-    },
-    [onDeleteUserAddressBook]
-  );
+  const handleDeleteAddress = useCallback(async (id: string) => {
+    await deleteAddress(id);
+  }, []);
 
   const handleSelectedId = useCallback(
     (event: React.MouseEvent<HTMLElement>, id: IAddressItem) => {

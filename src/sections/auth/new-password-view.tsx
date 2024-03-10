@@ -14,7 +14,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 // routes
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-import { useRouter, useSearchParams } from 'src/routes/hooks';
+import { useParams, useRouter, useSearchParams } from 'src/routes/hooks';
 // hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useCountdownSeconds } from 'src/hooks/use-countdown';
@@ -37,26 +37,28 @@ export default function NewPasswordView() {
 
   const email = searchParams.get('email');
 
+  const params = useParams();
+
+  const { token } = params;
+
   const password = useBoolean();
 
   const { countdown, counting, startCountdown } = useCountdownSeconds(60);
 
   const VerifySchema = Yup.object().shape({
-    code: Yup.string().min(6, 'Code must be at least 6 characters').required('Code is required'),
     email: Yup.string().required('Email is required').email('Email must be a valid email address'),
     password: Yup.string()
       .min(6, 'Password must be at least 6 characters')
       .required('Password is required'),
-    confirmPassword: Yup.string()
+    password_confirmation: Yup.string()
       .required('Confirm password is required')
       .oneOf([Yup.ref('password')], 'Passwords must match'),
   });
 
   const defaultValues = {
-    code: '',
     email: email || '',
     password: '',
-    confirmPassword: '',
+    password_confirmation: '',
   };
 
   const methods = useForm({
@@ -75,7 +77,7 @@ export default function NewPasswordView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await newPassword?.(data.email, data.code, data.password, data.confirmPassword);
+      await newPassword?.(data.email, token as string, data.password, data.password_confirmation);
 
       router.push(paths.auth.login);
     } catch (error) {
@@ -101,8 +103,6 @@ export default function NewPasswordView() {
         InputLabelProps={{ shrink: true }}
       />
 
-      <RHFCode name="code" />
-
       <RHFTextField
         name="password"
         label="Password"
@@ -119,7 +119,7 @@ export default function NewPasswordView() {
       />
 
       <RHFTextField
-        name="confirmPassword"
+        name="password_confirmation"
         label="Confirm New Password"
         type={password.value ? 'text' : 'password'}
         InputProps={{

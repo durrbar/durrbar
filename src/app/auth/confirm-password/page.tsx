@@ -1,12 +1,12 @@
 // sections
-import { LoginMFAVerifyView } from 'src/sections/auth';
+import { ConfirmPasswordView } from 'src/sections/auth';
 
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Login Verify',
+  title: 'Confirm Password',
 };
 
 export default function VerifyPage() {
-  return <LoginMFAVerifyView />;
+  return <ConfirmPasswordView />;
 }

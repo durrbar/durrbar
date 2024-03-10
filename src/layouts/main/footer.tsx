@@ -99,7 +99,7 @@ export default function Footer() {
                         <InputAdornment position="end">
                           <Button
                             variant="contained"
-                            color="primary"
+                            color="inherit"
                             size="large"
                             sx={{ mr: -1.25 }}
                           >

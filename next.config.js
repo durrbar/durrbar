@@ -21,6 +21,14 @@ module.exports = {
       },
     ],
   },
+  rewrites: () => {
+    return [
+      {
+        source: '/backend/:path*',
+        destination: 'http://api.durrbar.local/:path*',
+      },
+    ];
+  },
   webpack(config, { isServer, nextRuntime }) {
     config.module.rules.push({
       test: /\.svg$/,

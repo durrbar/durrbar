@@ -11,7 +11,6 @@ const MOCK_TITLE = _postTitles[2];
 const ROOTS = {
   ACCOUNT: '/account',
   AUTH: '/auth',
-  AUTH_DEMO: '/auth-demo',
   CAREER: '/career',
   DASHBOARD: '/dashboard',
   ECOMMERCE: '/e-commerce',
@@ -39,15 +38,17 @@ export const paths = {
       details: `/post/${paramCase(MOCK_TITLE)}`,
     },
   },
+
   // ACCOUNT
   account: {
     root: `/account`,
     address: `/account/addresses`,
-    personal: `/account/personal`,
-    wishlist: `/account/wishlist`,
-    vouchers: `/account/vouchers`,
     orders: `/account/orders`,
     payment: `/account/payment`,
+    personal: `/account/personal`,
+    security: `/account/security`,
+    vouchers: `/account/vouchers`,
+    wishlist: `/account/wishlist`,
   },
   // AUTH
   auth: {
@@ -56,6 +57,7 @@ export const paths = {
     register: `${ROOTS.AUTH}/register`,
     newPassword: `${ROOTS.AUTH}/new-password`,
     forgotPassword: `${ROOTS.AUTH}/forgot-password`,
+    confirmPassword: `${ROOTS.AUTH}/confirm-password`,
   },
 
   // Common

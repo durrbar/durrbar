@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 // @mui
 import LoadingButton from '@mui/lab/LoadingButton';
 import Box from '@mui/material/Box';
@@ -37,6 +37,7 @@ export default function AddressEditForm({ open, onClose, onUpdate, address }: Pr
   const NewAddressSchema = Yup.object().shape({
     id: Yup.string(),
     name: Yup.string().required('Fullname is required'),
+    email: Yup.string().required('Email address is requires'),
     phone: Yup.string().required('Phone number is required'),
     address: Yup.string().required('Address is required'),
     city: Yup.string().required('City is required'),
@@ -44,7 +45,7 @@ export default function AddressEditForm({ open, onClose, onUpdate, address }: Pr
     country: Yup.string().required('Country is required'),
     zip_code: Yup.string().required('Zip code is required'),
     // not required
-    addressType: Yup.string(),
+    address_type: Yup.string(),
     primary: Yup.boolean(),
   });
 
@@ -52,13 +53,14 @@ export default function AddressEditForm({ open, onClose, onUpdate, address }: Pr
     () => ({
       id: address?.id || '',
       name: address?.name || '',
+      email: address?.email || '',
       city: address?.city || '',
       state: address?.state || '',
       address: address?.address || '',
       zip_code: address?.zip_code || '',
-      primary: address?.primary || true,
+      primary: address?.primary || false,
       phone: address?.phone || '',
-      addressType: address?.addressType || 'Home',
+      address_type: address?.address_type || 'Home',
       country: address?.country || '',
     }),
     [address]
@@ -70,22 +72,42 @@ export default function AddressEditForm({ open, onClose, onUpdate, address }: Pr
   });
 
   const {
+    reset,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
 
+  useEffect(() => {
+    if (address) {
+      reset(defaultValues);
+    }
+  }, [address, defaultValues, reset]);
+
   const onSubmit = handleSubmit(async (data) => {
-    const { id, name, city, state, address, zip_code, country, addressType, phone, primary } = data;
+    const {
+      id,
+      name,
+      email,
+      city,
+      state,
+      address,
+      zip_code,
+      country,
+      address_type,
+      phone,
+      primary,
+    } = data;
     try {
       onUpdate({
         id,
         name,
+        email,
         address,
         city,
         state,
         country,
         zip_code,
-        addressType,
+        address_type,
         phone,
         primary,
       });
@@ -104,13 +126,14 @@ export default function AddressEditForm({ open, onClose, onUpdate, address }: Pr
           <Stack spacing={3}>
             <RHFRadioGroup
               row
-              name="addressType"
+              name="address_type"
               options={[
                 { label: 'Home', value: 'Home' },
                 { label: 'Office', value: 'Office' },
               ]}
             />
 
+            <RHFTextField name="name" label="Full Name" />
             <Box
               rowGap={3}
               columnGap={2}
@@ -120,7 +143,7 @@ export default function AddressEditForm({ open, onClose, onUpdate, address }: Pr
                 sm: 'repeat(2, 1fr)',
               }}
             >
-              <RHFTextField name="name" label="Full Name" />
+              <RHFTextField name="email" label="Email" />
 
               <RHFTextField name="phone" label="Phone Number" />
             </Box>

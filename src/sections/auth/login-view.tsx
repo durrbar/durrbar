@@ -71,7 +71,7 @@ export default function LoginView() {
     try {
       await login?.(data.email, data.password);
 
-      // router.push(returnTo || PATH_AFTER_LOGIN);
+      router.push(returnTo || PATH_AFTER_LOGIN);
     } catch (error) {
       console.error(error);
       reset();

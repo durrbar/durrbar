@@ -34,6 +34,7 @@ type Props = {
 export default function AddressNewForm({ open, onClose, onCreate }: Props) {
   const NewAddressSchema = Yup.object().shape({
     name: Yup.string().required('Fullname is required'),
+    email: Yup.string().required('Email address is requires'),
     phone: Yup.string().required('Phone number is required'),
     address: Yup.string().required('Address is required'),
     city: Yup.string().required('City is required'),
@@ -41,19 +42,20 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
     country: Yup.string().required('Country is required'),
     zip_code: Yup.string().required('Zip code is required'),
     // not required
-    addressType: Yup.string(),
+    address_type: Yup.string(),
     primary: Yup.boolean(),
   });
 
   const defaultValues = {
     name: '',
+    email: '',
     city: '',
     state: '',
     address: '',
     zip_code: '',
     primary: true,
     phone: '',
-    addressType: 'Home',
+    address_type: 'Home',
     country: '',
   };
 
@@ -68,16 +70,18 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    const { name, city, state, address, zip_code, country, addressType, phone, primary } = data;
+    const { name, email, city, state, address, zip_code, country, address_type, phone, primary } =
+      data;
     try {
       onCreate({
         name,
+        email,
         address,
         city,
         state,
         country,
         zip_code,
-        addressType,
+        address_type,
         phone,
         primary,
       });
@@ -96,7 +100,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
           <Stack spacing={3}>
             <RHFRadioGroup
               row
-              name="addressType"
+              name="address_type"
               options={[
                 { label: 'Home', value: 'Home' },
                 { label: 'Office', value: 'Office' },

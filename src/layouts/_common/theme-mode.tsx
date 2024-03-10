@@ -24,7 +24,7 @@ export default function ThemeMode() {
           return (
             <Fab
               key={option}
-              color="warning"
+              color="inherit"
               component={m.button}
               whileTap="tap"
               whileHover="hover"

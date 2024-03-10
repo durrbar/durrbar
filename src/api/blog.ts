@@ -3,22 +3,22 @@ import { useMemo } from 'react';
 // utils
 import { fetcher, endpoints } from 'src/utils/axios';
 // types
-import type { IPostItem } from 'src/types/blog';
+import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
 
 // ----------------------------------------------------------------------
 
 export function useGetPosts() {
-  const URL = endpoints.post.list;
+  const URL = endpoints.post.main;
 
   const { data, isLoading, error, isValidating } = useSWR(URL, fetcher);
 
   const memoizedValue = useMemo(
     () => ({
-      posts: (data?.posts as IPostItem[]) || [],
+      posts: (data?.posts as IPostItemsPagination) || [],
       postsLoading: isLoading,
       postsError: error,
       postsValidating: isValidating,
-      postsEmpty: !isLoading && !data?.posts.length,
+      postsEmpty: !isLoading && !data?.posts.data.length,
     }),
     [data?.posts, error, isLoading, isValidating]
   );
@@ -28,8 +28,10 @@ export function useGetPosts() {
 
 // ----------------------------------------------------------------------
 
-export function useGetPost(title: string) {
-  const URL = title ? [endpoints.post.details, { params: { title } }] : '';
+export function useGetPost(id: string, queryParams?: Record<string, string>) {
+  // Construct the URL with query parameters
+  const queryString = new URLSearchParams(queryParams).toString();
+  const URL = endpoints.post.main.concat('/', id).concat('?', queryString);
 
   const { data, isLoading, error, isValidating } = useSWR(URL, fetcher);
 
@@ -48,20 +50,20 @@ export function useGetPost(title: string) {
 
 // ----------------------------------------------------------------------
 
-export function useGetLatestPosts(title: string) {
-  const URL = title ? [endpoints.post.latest, { params: { title } }] : '';
+export function useGetLatestPosts(id: string) {
+  const URL = endpoints.post.main;
 
   const { data, isLoading, error, isValidating } = useSWR(URL, fetcher);
 
   const memoizedValue = useMemo(
     () => ({
-      latestPosts: (data?.latestPosts as IPostItem[]) || [],
+      latestPosts: (data?.posts.data as IPostItem[]) || [],
       latestPostsLoading: isLoading,
       latestPostsError: error,
       latestPostsValidating: isValidating,
-      latestPostsEmpty: !isLoading && !data?.latestPosts.length,
+      latestPostsEmpty: !isLoading && !data?.posts.length,
     }),
-    [data?.latestPosts, error, isLoading, isValidating]
+    [data?.posts, error, isLoading, isValidating]
   );
 
   return memoizedValue;

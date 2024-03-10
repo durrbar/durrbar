@@ -102,6 +102,10 @@ export default function AddressListDialog({
           )}
 
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {address?.email}
+          </Typography>
+
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {address?.address}, {address?.city}
             {address?.state && `, ${address?.state}`}&nbsp;-&nbsp;{address?.zip_code}
             <br />

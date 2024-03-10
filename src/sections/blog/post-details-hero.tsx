@@ -8,8 +8,6 @@ import SpeedDial from '@mui/material/SpeedDial';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
 import SpeedDialAction from '@mui/material/SpeedDialAction';
-// _mock
-import { _socials } from 'src/_mock';
 // hooks
 import { useResponsive } from 'src/hooks/use-responsive';
 // utils
@@ -27,6 +25,56 @@ export default function PostDetailsHero({ title, author, coverUrl, createdAt }: 
   const theme = useTheme();
 
   const smUp = useResponsive('up', 'sm');
+
+  const handleFBShare = () => {
+    const urlToShare = 'https://www.durrbar.com/'; // Replace with your actual website URL
+
+    const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${urlToShare}&amp;src=sdkpreparse`;
+
+    window.open(facebookShareUrl, '_blank', 'width=550,height=350');
+  };
+  const handleTwitterShare = () => {
+    const tweetText = 'Check out this awesome content!';
+    const urlToShare = 'https://www.durrbar.com/'; // Replace with your actual website URL
+
+    const twitterShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+      tweetText
+    )}&url=${encodeURIComponent(urlToShare)}`;
+
+    window.open(twitterShareUrl, '_blank', 'width=550,height=350');
+  };
+  const socialsShare = [
+    {
+      value: 'facebook',
+      name: 'FaceBook',
+      icon: 'eva:facebook-fill',
+      color: '#1877F2',
+      path: 'https://www.facebook.com/Durrbar',
+      onShare: handleFBShare,
+    },
+    {
+      value: 'instagram',
+      name: 'Instagram',
+      icon: 'ant-design:instagram-filled',
+      color: '#E02D69',
+      path: 'https://www.instagram.com/officialdurrbar',
+    },
+    {
+      value: 'linkedin',
+      name: 'Linkedin',
+      icon: 'eva:linkedin-fill',
+      color: '#007EBB',
+      path: 'https://www.linkedin.com/company/officialdurrbar',
+    },
+    {
+      value: 'twitter',
+      name: 'Twitter',
+      icon: 'eva:twitter-fill',
+      color: '#00AAEC',
+      path: 'https://www.twitter.com/OfficialDurrbar',
+      onShare: handleTwitterShare,
+    },
+  ];
 
   return (
     <Box
@@ -74,7 +122,7 @@ export default function PostDetailsHero({ title, author, coverUrl, createdAt }: 
             >
               <Avatar
                 alt={author.name}
-                src={author.avatarUrl}
+                src={author.photo_url}
                 sx={{ width: 64, height: 64, mr: 2 }}
               />
 
@@ -99,13 +147,16 @@ export default function PostDetailsHero({ title, author, coverUrl, createdAt }: 
               right: { xs: 16, md: 24 },
             }}
           >
-            {_socials.map((action) => (
+            {socialsShare.map((action) => (
               <SpeedDialAction
                 key={action.name}
                 icon={<Iconify icon={action.icon} sx={{ color: action.color }} />}
+                onClick={action.onShare}
                 tooltipTitle={action.name}
                 tooltipPlacement="top"
-                FabProps={{ color: 'default' }}
+                FabProps={{
+                  color: 'default',
+                }}
               />
             ))}
           </SpeedDial>

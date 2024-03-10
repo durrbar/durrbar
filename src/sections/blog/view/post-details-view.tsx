@@ -87,7 +87,7 @@ export default function PostDetailsView() {
         publishOptions={POST_PUBLISH_OPTIONS}
       />
 
-      <PostDetailsHero title={post.title} coverUrl={post.coverUrl} />
+      <PostDetailsHero title={post.title} coverUrl={post.cover_url} />
 
       <Stack
         sx={{
@@ -127,7 +127,7 @@ export default function PostDetailsView() {
                   checkedIcon={<Iconify icon="solar:heart-bold" />}
                 />
               }
-              label={fShortenNumber(post.totalFavorites)}
+              label={fShortenNumber(post.total_favorites)}
               sx={{ mr: 1 }}
             />
 
@@ -140,7 +140,7 @@ export default function PostDetailsView() {
               }}
             >
               {post.favoritePerson.map((person) => (
-                <Avatar key={person.name} alt={person.name} src={person.avatarUrl} />
+                <Avatar key={person.name} alt={person.name} src={person.photo_url} />
               ))}
             </AvatarGroup>
           </Stack>
@@ -150,7 +150,7 @@ export default function PostDetailsView() {
           <Typography variant="h4">Comments</Typography>
 
           <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
-            ({post.comments.length})
+            ({post.total_comments})
           </Typography>
         </Stack>
 

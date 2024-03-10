@@ -60,12 +60,20 @@ export type AuthContextType = CanRemove & {
   confirmRegister: (email: string, code: string) => Promise<void>;
   resendCodeRegister: () => Promise<void>;
 
+  //
+  updateProfileInfo: (data: Record<string, any>) => Promise<void>;
+
   // PASSWORD
   confirmPassword: (password: string) => Promise<void>;
   forgotPassword: (email: string) => Promise<void>;
-  changePassword: (oldPassword: string, newPassword: string) => Promise<void>;
+  changePassword: (current_password: string, password: string, password_confirmation: string) => Promise<void>;
   newPassword: (email: string, token: string, password: string, password_confirmation: string) => Promise<void>;
-
+  // MFA
+  enableMFA: (returnTo?: string) => Promise<unknown>;
+  disableMFA: (returnTo?: string) => Promise<unknown>;
+  confirmMFA: (code: string, returnTo?: string) => Promise<unknown>;
+  mfaQrCode: (returnTo?: string) => Promise<unknown>;
+  mfaRecoveryCodes: (returnTo?: string) => Promise<unknown>;
   //
   logout: () => Promise<unknown>;
 };

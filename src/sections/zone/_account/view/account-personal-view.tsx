@@ -5,17 +5,14 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm, Controller } from 'react-hook-form';
 // @mui
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
-import InputAdornment from '@mui/material/InputAdornment';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
-import { countries } from 'src/assets/data';
-import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
-import FormProvider, { RHFSelect, RHFTextField, RHFAutocomplete } from 'src/components/hook-form';
+import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
+import { useAuthContext } from 'src/auth/hooks';
+import { useEffect, useMemo } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -24,35 +21,29 @@ const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
 // ----------------------------------------------------------------------
 
 export default function AccountPersonalView() {
-  const passwordShow = useBoolean();
+  const { user, updateProfileInfo } = useAuthContext();
 
   const AccountPersonalSchema = Yup.object().shape({
-    firstName: Yup.string().required('First name is required'),
-    lastName: Yup.string().required('Last name is required'),
-    emailAddress: Yup.string().required('Email address is required'),
-    phoneNumber: Yup.string().required('Phone number is required'),
+    first_name: Yup.string().required('First name is required'),
+    last_name: Yup.string().required('Last name is required'),
+    email: Yup.string().required('Email address is required'),
+    phone: Yup.string().required('Phone number is required'),
     birthday: Yup.mixed<any>().nullable().required('Birthday is required'),
     gender: Yup.string().required('Gender is required'),
-    streetAddress: Yup.string().required('Street address is required'),
-    city: Yup.string().required('City is required'),
-    zipCode: Yup.string().required('Zip code is required'),
   });
 
-  const defaultValues = {
-    firstName: 'Jayvion',
-    lastName: 'Simon',
-    emailAddress: 'nannie_abernathy70@yahoo.com',
-    phoneNumber: '365-374-4961',
-    birthday: null,
-    gender: 'Male',
-    streetAddress: '',
-    zipCode: '',
-    city: '',
-    country: 'United States',
-    oldPassword: '',
-    newPassword: '',
-    confirmNewPassword: '',
-  };
+  const defaultValues = useMemo(
+    () => ({
+      first_name: (user?.first_name as string) || '',
+      last_name: (user?.last_name as string) || '',
+      name: `${user?.first_name as string} ${user?.last_name as string}`,
+      email: (user?.email as string) || '',
+      phone: (user?.phone as string) || '',
+      birthday: user?.birthday || null,
+      gender: (user?.gender as string) || 'Male',
+    }),
+    [user]
+  );
 
   const methods = useForm({
     resolver: yupResolver(AccountPersonalSchema),
@@ -65,9 +56,14 @@ export default function AccountPersonalView() {
     formState: { isSubmitting },
   } = methods;
 
+  useEffect(() => {
+    if (user) {
+      reset(defaultValues);
+    }
+  }, [defaultValues, reset, user]);
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      await updateProfileInfo(data);
       reset();
       console.log('DATA', data);
     } catch (error) {
@@ -87,13 +83,13 @@ export default function AccountPersonalView() {
         display="grid"
         gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
       >
-        <RHFTextField name="firstName" label="First Name" />
+        <RHFTextField name="first_name" label="First Name" />
 
-        <RHFTextField name="lastName" label="Last Name" />
+        <RHFTextField name="last_name" label="Last Name" />
 
-        <RHFTextField name="emailAddress" label="Email Address" />
+        <RHFTextField name="email" label="Email Address" />
 
-        <RHFTextField name="phoneNumber" label="Phone Number" />
+        <RHFTextField name="phone" label="Phone Number" />
 
         <Controller
           name="birthday"
@@ -119,92 +115,7 @@ export default function AccountPersonalView() {
             </option>
           ))}
         </RHFSelect>
-
-        <RHFTextField name="streetAddress" label="Street Address" />
-
-        <RHFTextField name="zipCode" label="Zip Code" />
-
-        <RHFTextField name="city" label="City" />
-
-        <RHFAutocomplete
-          name="country"
-          label="Country"
-          options={countries.map((country) => country.label)}
-          getOptionLabel={(option) => option}
-          renderOption={(props, option) => {
-            const { code, label, phone } = countries.filter(
-              (country) => country.label === option
-            )[0];
-
-            if (!label) {
-              return null;
-            }
-
-            return (
-              <li {...props} key={label}>
-                <Iconify
-                  key={label}
-                  icon={`circle-flags:${code.toLowerCase()}`}
-                  width={28}
-                  sx={{ mr: 1 }}
-                />
-                {label} ({code}) +{phone}
-              </li>
-            );
-          }}
-        />
       </Box>
-
-      <Stack spacing={3} sx={{ my: 5 }}>
-        <Typography variant="h5"> Change Password </Typography>
-
-        <Stack spacing={2.5}>
-          <RHFTextField
-            name="oldPassword"
-            label="Old Password"
-            type={passwordShow.value ? 'text' : 'password'}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton onClick={passwordShow.onToggle} edge="end">
-                    <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
-          />
-
-          <RHFTextField
-            name="newPassword"
-            label="New Password"
-            type={passwordShow.value ? 'text' : 'password'}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton onClick={passwordShow.onToggle} edge="end">
-                    <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
-          />
-
-          <RHFTextField
-            name="confirmNewPassword"
-            label="Confirm New Password"
-            type={passwordShow.value ? 'text' : 'password'}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton onClick={passwordShow.onToggle} edge="end">
-                    <Iconify icon={passwordShow.value ? 'carbon:view' : 'carbon:view-off'} />
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
-          />
-        </Stack>
-      </Stack>
 
       <LoadingButton
         color="inherit"
@@ -212,6 +123,7 @@ export default function AccountPersonalView() {
         type="submit"
         variant="contained"
         loading={isSubmitting}
+        sx={{ my: 3 }}
       >
         Save Changes
       </LoadingButton>

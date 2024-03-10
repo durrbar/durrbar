@@ -53,7 +53,7 @@ export default function PostListView() {
   const { searchResults, searchLoading } = useSearchPosts(debouncedQuery);
 
   const dataFiltered = applyFilter({
-    inputData: posts,
+    inputData: posts.data,
     filters,
     sortBy,
   });
@@ -150,11 +150,12 @@ export default function PostListView() {
                 variant={((tab === 'all' || tab === filters.publish) && 'filled') || 'soft'}
                 color={(tab === 'published' && 'info') || 'default'}
               >
-                {tab === 'all' && posts.length}
+                {tab === 'all' && posts.data.length}
 
-                {tab === 'published' && posts.filter((post) => post.publish === 'published').length}
+                {tab === 'published' &&
+                  posts.data.filter((post) => post.publish === 'published').length}
 
-                {tab === 'draft' && posts.filter((post) => post.publish === 'draft').length}
+                {tab === 'draft' && posts.data.filter((post) => post.publish === 'draft').length}
               </Label>
             }
             sx={{ textTransform: 'capitalize' }}

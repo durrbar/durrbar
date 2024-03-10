@@ -4,30 +4,28 @@
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 
-import Stack, { StackProps } from '@mui/material/Stack';
+import Stack from '@mui/material/Stack';
 import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
 //
 
-import { useUser } from '../hooks';
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useState } from 'react';
 import { IAddressItem } from 'src/types/address';
-import Label from 'src/components/label/label';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import { Button, Card, CardHeader, Divider, MenuItem, Typography } from '@mui/material';
-import { AddressEditForm, AddressNewForm } from 'src/sections/address';
+import { Button, Divider, MenuItem, Typography, alpha } from '@mui/material';
+import { AddressEditForm } from 'src/sections/address';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import AccountAddressNewForm from '../account-address-new-form';
-import AddressItem from '../account-address-item';
+import AccountAddressNewForm from '../address/account-address-new-form';
+import AddressItem, { AddressSkeleton, AddressEmpty } from '../address/account-address-item';
 // api
-import { useGetAddresses } from 'src/api/user';
+import { useGetAddresses, createAddress, updateAddress, deleteAddress } from 'src/api/user/address';
 
 // ----------------------------------------------------------------------
 
 export default function AccountAddressView() {
   const { addresses, addressesEmpty, addressesLoading } = useGetAddresses();
 
-  const [addressId, setAddressId] = useState<IAddressItem>();
+  const [address, setAddress] = useState<IAddressItem>();
 
   const popover = usePopover();
 
@@ -35,41 +33,25 @@ export default function AccountAddressView() {
 
   const confirm = useBoolean();
 
-  const { onDeleteUserAddressBook, onCreateAddressBook, onUpdateAddressBook } = useUser();
+  const handleAddNewAddress = useCallback(async (addressData: IAddressItem) => {
+    await createAddress(addressData);
+  }, []);
 
-  const handleAddNewAddress = useCallback(
-    async (addressData: IAddressItem) => {
-      onCreateAddressBook(addressData);
-    },
-    [onCreateAddressBook]
-  );
+  const handleUpdateAddress = useCallback(async (addressData: IAddressItem) => {
+    await updateAddress(addressData);
+  }, []);
 
-  const handleUpdateAddress = useCallback(
-    async (addressData: IAddressItem) => {
-      onUpdateAddressBook(addressData);
-    },
-    [onUpdateAddressBook]
-  );
+  const handleDeleteAddress = useCallback(async (id: string) => {
+    await deleteAddress(id);
+  }, []);
 
-  const handleDeleteAddress = useCallback(
-    async (id: string) => {
-      onDeleteUserAddressBook(id);
-    },
-    [onDeleteUserAddressBook]
-  );
-
-  const handleSelectedId = useCallback(
+  const handleSelect = useCallback(
     (event: React.MouseEvent<HTMLElement>, address: IAddressItem) => {
       popover.onOpen(event);
-      setAddressId(address);
+      setAddress(address);
     },
     [popover]
   );
-
-  const handleClose = useCallback(() => {
-    popover.onClose();
-    // setAddressId(null);
-  }, [popover]);
 
   return (
     <>
@@ -82,8 +64,29 @@ export default function AccountAddressView() {
             display="grid"
             gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
           >
-            {!addressesLoading &&
-              !addressesEmpty &&
+            {addressesLoading ? (
+              [...Array(4)].map((_, index) => (
+                <Fragment key={index}>
+                  <AddressSkeleton
+                    sx={{
+                      p: 2.5,
+                      borderRadius: 2,
+                      bgcolor: 'inherit',
+                      border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.16)}`,
+                    }}
+                  />
+                </Fragment>
+              ))
+            ) : addressesEmpty ? (
+              <AddressEmpty
+                sx={{
+                  p: 2.5,
+                  borderRadius: 2,
+                  bgcolor: 'inherit',
+                  border: 'solid 1px',
+                }}
+              />
+            ) : (
               addresses.map((address) => (
                 <AddressItem
                   variant="outlined"
@@ -92,7 +95,7 @@ export default function AccountAddressView() {
                   action={
                     <IconButton
                       onClick={(event: React.MouseEvent<HTMLElement>) => {
-                        handleSelectedId(event, address);
+                        handleSelect(event, address);
                       }}
                       sx={{ position: 'absolute', top: 8, right: 8 }}
                     >
@@ -105,7 +108,8 @@ export default function AccountAddressView() {
                     bgcolor: 'inherit',
                   }}
                 />
-              ))}
+              ))
+            )}
           </Box>
         </Stack>
 
@@ -119,17 +123,6 @@ export default function AccountAddressView() {
       </Stack>
 
       <CustomPopover open={popover.open} onClose={popover.onClose}>
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-            console.info('SET AS PRIMARY', addressId);
-            setAddressId(undefined);
-          }}
-        >
-          <Iconify icon="eva:star-fill" />
-          Set as primary
-        </MenuItem>
-
         <MenuItem
           onClick={() => {
             addressUpdateForm.onTrue();
@@ -156,17 +149,17 @@ export default function AccountAddressView() {
         open={addressUpdateForm.value}
         onClose={() => {
           addressUpdateForm.onFalse();
-          setAddressId(undefined);
+          setAddress(undefined);
         }}
         onUpdate={handleUpdateAddress}
-        address={addressId as IAddressItem}
+        address={address as IAddressItem}
       />
 
       <ConfirmDialog
         open={confirm.value}
         onClose={() => {
           confirm.onFalse();
-          setAddressId(undefined);
+          setAddress(undefined);
         }}
         title="Delete"
         content={<>Are you sure want to delete?</>}
@@ -176,8 +169,8 @@ export default function AccountAddressView() {
             color="error"
             onClick={() => {
               confirm.onFalse();
-              handleDeleteAddress(addressId?.id as string);
-              setAddressId(undefined);
+              handleDeleteAddress(address?.id as string);
+              setAddress(undefined);
             }}
           >
             Delete

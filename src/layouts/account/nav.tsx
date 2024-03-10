@@ -33,6 +33,11 @@ const navigations = [
     icon: <Iconify icon="carbon:document-multiple-01" />,
   },
   {
+    title: 'Security',
+    path: paths.account.security,
+    icon: <Iconify icon="carbon:security" />,
+  },
+  {
     title: 'Wishlist',
     path: paths.account.wishlist,
     icon: <Iconify icon="carbon:favorite" />,
