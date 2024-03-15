@@ -43,15 +43,13 @@ export default function PostDetailsHomeView() {
 
   const [postData, setPostData] = useState<IPostItem>();
 
-  const { post, postError, postLoading } = useGetPost(`${id}`, {
-    page: pageIndex as unknown as string,
-  });
+  const { post, postError, postLoading } = useGetPost(`${id}`);
 
   useEffect(() => {
     setPostData(post);
   }, [post]);
 
-  const { latestPosts, latestPostsLoading } = useGetLatestPosts(`${id}`);
+  const { latestPosts, latestPostsLoading } = useGetLatestPosts();
 
   const handleChangePage = (event: React.ChangeEvent<unknown>, newPage: number) => {
     setPageIndex(newPage);

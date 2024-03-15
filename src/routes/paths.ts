@@ -1,6 +1,7 @@
 // utils
 import { paramCase } from 'src/utils/change-case';
 import { _id, _postTitles } from 'src/_mock/assets';
+import { id } from 'date-fns/locale';
 
 // ----------------------------------------------------------------------
 
@@ -32,11 +33,8 @@ export const paths = {
     },
   },
   post: {
-    root: `/post`,
-    details: (title: string) => `/post/${paramCase(title)}`,
-    demo: {
-      details: `/post/${paramCase(MOCK_TITLE)}`,
-    },
+    root: `/posts`,
+    details: (id: string) => `/post/${paramCase(id)}`,
   },
 
   // ACCOUNT

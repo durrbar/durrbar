@@ -19,11 +19,16 @@ import HomeBestExperience from '../home-best-experience';
 import AboutTestimonials from 'src/sections/about/about-testimonials';
 import TravelLatestPosts from 'src/sections/zone/blog/travel/travel-latest-posts';
 import EcommerceLandingFeaturedProducts from 'src/sections/zone/_ecommerce/landing/ecommerce-landing-featured-products';
+import StandardLatestPosts from 'src/sections/zone/blog/standard/standard-latest-posts';
+import { useGetLatestPosts } from 'src/api/blog';
+import MinimalLatestPosts from 'src/sections/zone/blog/minimal/minimal-latest-posts';
 
 // ----------------------------------------------------------------------
 
 export default function HomeView() {
   const { scrollYProgress } = useScroll();
+
+  const { latestPosts, latestPostsLoading } = useGetLatestPosts();
 
   return (
     <MainLayout>
@@ -50,11 +55,13 @@ export default function HomeView() {
 
         <AboutTestimonials />
 
-        <TravelLatestPosts
-          posts={_coursePosts.slice(0, 4)}
-          btnText="Latest Updates"
-          btnHref="/news"
-        />
+        {!latestPostsLoading && latestPosts?.length > 0 && (
+          <MinimalLatestPosts
+            posts={latestPosts.slice(0, 4)}
+            btnText="Latest Updates"
+            btnHref="/news"
+          />
+        )}
 
         <HomeSubscribe />
       </Box>

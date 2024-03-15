@@ -9,10 +9,10 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
-import { useBoolean } from 'src/hooks/use-boolean';
 import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { useAuthContext } from 'src/auth/hooks';
 import { useEffect, useMemo } from 'react';
+import { fDate, fFullDateTime } from 'src/utils/format-time';
 
 // ----------------------------------------------------------------------
 
@@ -39,7 +39,7 @@ export default function AccountPersonalView() {
       name: `${user?.first_name as string} ${user?.last_name as string}`,
       email: (user?.email as string) || '',
       phone: (user?.phone as string) || '',
-      birthday: user?.birthday || null,
+      birthday: fFullDateTime(user?.birthday) || null,
       gender: (user?.gender as string) || 'Male',
     }),
     [user]
@@ -63,6 +63,7 @@ export default function AccountPersonalView() {
   }, [defaultValues, reset, user]);
   const onSubmit = handleSubmit(async (data) => {
     try {
+      data.birthday = fDate(data.birthday, 'yyyy-MM-dd');
       await updateProfileInfo(data);
       reset();
       console.log('DATA', data);

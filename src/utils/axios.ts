@@ -26,7 +26,7 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.response.use(
   (res) => res,
-  (error) => Promise.reject((error.response && error.response.data) || 'Something went wrong')
+  (error) => Promise.reject(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong')
 );
 
 export default axiosInstance;
@@ -91,8 +91,9 @@ export const endpoints = {
     main: '/api/v1/posts',
     list: '/api/post/list',
     details: '/api/post/details',
-    latest: '/api/post/latest',
+    latest: '/api/v1/post/latest',
     search: '/api/post/search',
+    featureds: '/api/v1/post/featureds'
   },
   product: {
     create: '/api/product',

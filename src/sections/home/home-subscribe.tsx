@@ -41,8 +41,17 @@ export default function HomeSubscribe() {
           }}
         >
           <div>
-            <Stack spacing={{ xs: 1.5, md: 2 }} display="inline-flex" direction="row" sx={{ color: 'common.white' }}>
-              <TextAnimate text="Subscribe" sx={{ color: 'primary.main' }} variants={varFade().inRight} />
+            <Stack
+              spacing={{ xs: 1.5, md: 2 }}
+              display="inline-flex"
+              direction="row"
+              sx={{ color: 'common.white' }}
+            >
+              <TextAnimate
+                text="Subscribe"
+                sx={{ color: 'primary.main' }}
+                variants={varFade().inRight}
+              />
               <TextAnimate text="our" />
               <TextAnimate text="mail" />
               <TextAnimate text="list..." />
@@ -51,6 +60,7 @@ export default function HomeSubscribe() {
 
           <m.div variants={varFade().in}>
             <TextField
+              variant="outlined"
               fullWidth
               placeholder="Subscribe our mail list..."
               InputProps={{
@@ -60,12 +70,12 @@ export default function HomeSubscribe() {
                   </InputAdornment>
                 ),
                 endAdornment: (
-                    <InputAdornment position="end">
-                      <Button color="primary" size="large" variant="contained" sx={{ mr: -1 }}>
-                        Subscribe
-                      </Button>
-                    </InputAdornment>
-                  ),
+                  <InputAdornment position="end">
+                    <Button color="primary" size="large" variant="contained" sx={{ mr: -1 }}>
+                      Subscribe
+                    </Button>
+                  </InputAdornment>
+                ),
               }}
               sx={{
                 mt: 5,

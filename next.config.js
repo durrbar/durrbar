@@ -11,8 +11,6 @@ module.exports = {
     },
   },
   images: {
-    // loader: 'custom',
-    // loaderFile: 'src/utils/supabase-image-loader.ts',
     dangerouslyAllowSVG: true,
     remotePatterns: [
       {

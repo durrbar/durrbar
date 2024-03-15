@@ -92,7 +92,6 @@ export default function Footer() {
                   <TextField
                     fullWidth
                     hiddenLabel
-                    variant="filled"
                     placeholder="Email address"
                     InputProps={{
                       endAdornment: (

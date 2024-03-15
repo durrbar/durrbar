@@ -73,9 +73,8 @@ export default function LoginView() {
 
       router.push(returnTo || PATH_AFTER_LOGIN);
     } catch (error) {
-      console.error(error);
       reset();
-      setErrorMsg(typeof error === 'string' ? error : error.message);
+      setErrorMsg(typeof error?.data === 'string' ? error?.data : error?.data?.message);
     }
   });
 

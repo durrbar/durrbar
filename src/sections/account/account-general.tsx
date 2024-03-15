@@ -23,8 +23,8 @@ import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField, RHFUploadAvatar, RHFSelect } from 'src/components/hook-form';
 //
 import imageCompression from 'browser-image-compression';
-import md5 from 'md5';
 import Iconify from 'src/components/iconify';
+import { fFullDateTime } from 'src/utils/format-time';
 
 // ----------------------------------------------------------------------
 
@@ -52,15 +52,13 @@ export default function AccountGeneral() {
     address: Yup.string().required('Address is required'),
   });
 
-  // const userBDFull = convertDateFull(user?.attributes?.birthdate) as any;
-
   const defaultValues = {
     photo: user?.photo_url || null,
     firstName: user?.attributes?.given_name || '',
     lastName: user?.attributes?.family_name || '',
     displayName: user?.displayName || '',
     userName: user?.attributes?.preferred_username || '',
-    birthdate: (convertDateFull(user?.attributes?.birthdate) as any) || '',
+    birthdate: (fFullDateTime(user?.attributes?.birthdate) as any) || '',
     gender: user?.attributes?.gender || '',
     website: user?.attributes?.website || '',
     locale: user?.attributes?.locale || '',
@@ -249,16 +247,4 @@ export default function AccountGeneral() {
       </Grid>
     </FormProvider>
   );
-}
-
-export function convertDateSort(str: Date) {
-  var date = new Date(str),
-    mnth = ('0' + (date.getMonth() + 1)).slice(-2),
-    day = ('0' + date.getDate()).slice(-2);
-  return [date.getFullYear(), mnth, day].join('/');
-}
-
-export function convertDateFull(str: Date) {
-  var date = new Date(str);
-  return date;
 }

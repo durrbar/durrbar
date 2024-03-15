@@ -5,11 +5,9 @@ import { useMemo, useEffect, useReducer, useCallback } from 'react';
 import axios, { endpoints } from 'src/utils/axios';
 
 import { AuthContext } from './auth-context';
-import { setSession, isValidToken } from './utils';
 import { AuthUserType, ActionMapType, AuthStateType } from '../types';
 import { useRouter } from 'next/navigation';
 import { paths } from 'src/routes/paths';
-// import useSWR from 'swr';
 
 // ----------------------------------------------------------------------
 
@@ -80,8 +78,6 @@ const reducer = (state: AuthStateType, action: ActionsType) => {
 
 // ----------------------------------------------------------------------
 
-const STORAGE_KEY = 'accessToken';
-
 type Props = {
   children: React.ReactNode;
 };
@@ -93,20 +89,8 @@ export function AuthProvider({ children }: Props) {
 
   const initialize = useCallback(async () => {
     try {
-      // const accessToken = sessionStorage.getItem(STORAGE_KEY);
+      const res = await axios.get(endpoints.user.me);
 
-      // if (accessToken && isValidToken(accessToken)) {
-      //   setSession(accessToken);
-
-      const res = await axios
-        .get(endpoints.user.me)
-        .then((res) => res.data)
-        .catch((error) => {
-          if (error?.response?.status !== 409) throw error;
-
-          router.push('/auth/email-verify');
-        });
-      console.log('user', res);
       const { user } = res.data;
 
       dispatch({
@@ -115,21 +99,13 @@ export function AuthProvider({ children }: Props) {
           user: {
             ...user,
             role: 'admin',
-            // accessToken,
           },
         },
       });
-      // } else {
-      //   dispatch({
-      //     type: Types.INITIAL,
-      //     payload: {
-      //       user: null,
-      //     },
-      //   });
-      // }
     } catch (error) {
-      if (error?.message === 'Your email address is not verified.')
-        router.push('/auth/email-verify');
+      if (error?.data?.message === 'Your email address is not verified.' && error?.status === 403) {
+        router.push('/auth/verify-email');
+      }
       dispatch({
         type: Types.INITIAL,
         payload: {
@@ -151,29 +127,19 @@ export function AuthProvider({ children }: Props) {
     };
 
     // await csrf();
-    axios
-      .post(endpoints.auth.login, data)
-      .then((res) => {
-        res.data;
+    const res = await axios.post(endpoints.auth.login, data);
 
-        const { user } = res.data;
+    const { user } = res.data;
 
-        dispatch({
-          type: Types.LOGIN,
-          payload: {
-            user: {
-              ...user,
-              role: 'admin',
-              // accessToken,
-            },
-          },
-        });
-      })
-      .catch((error) => {
-        throw error;
-      });
-
-    // setSession(accessToken);
+    dispatch({
+      type: Types.LOGIN,
+      payload: {
+        user: {
+          ...user,
+          role: 'admin',
+        },
+      },
+    });
   }, []);
 
   const loginWithFacebook = useCallback(async () => {
@@ -197,23 +163,18 @@ export function AuthProvider({ children }: Props) {
       };
 
       // await csrf();
-      axios.post(endpoints.auth.register, data).then((res) => {
-        res.data;
+      const res = await axios.post(endpoints.auth.register, data);
 
-        const { user } = res.data;
+      const { user } = res.data;
 
-        // sessionStorage.setItem(STORAGE_KEY, accessToken);
-
-        dispatch({
-          type: Types.REGISTER,
-          payload: {
-            user: {
-              ...user,
-              role: 'admin',
-              // accessToken,
-            },
+      dispatch({
+        type: Types.REGISTER,
+        payload: {
+          user: {
+            ...user,
+            role: 'admin',
           },
-        });
+        },
       });
     },
     []
@@ -253,7 +214,7 @@ export function AuthProvider({ children }: Props) {
         .catch((error) => {
           if (error.response.status !== 409) throw error;
 
-          router.push('/auth/email-verify');
+          router.push('/auth/verify-email');
         });
     },
     [router]
@@ -276,7 +237,7 @@ export function AuthProvider({ children }: Props) {
         .catch((error) => {
           if (error.response.status !== 409) throw error;
 
-          router.push('/auth/email-verify');
+          router.push('/auth/verify-email');
         });
     },
     [router]
@@ -296,7 +257,7 @@ export function AuthProvider({ children }: Props) {
         .catch((error) => {
           if (error.response.status !== 409) throw error;
 
-          router.push('/auth/email-verify');
+          router.push('/auth/verify-email');
         });
     },
     [router]
@@ -471,7 +432,6 @@ export function AuthProvider({ children }: Props) {
 
   // LOGOUT
   const logout = useCallback(async () => {
-    // setSession(null);
     // await csrf();
     axios
       .post(endpoints.auth.logout)

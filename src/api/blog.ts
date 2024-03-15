@@ -5,12 +5,19 @@ import { fetcher, endpoints } from 'src/utils/axios';
 // types
 import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
 
+const options = {
+  revalidateIfStale: false,
+  revalidateOnFocus: false
+}
+
 // ----------------------------------------------------------------------
 
-export function useGetPosts() {
-  const URL = endpoints.post.main;
+export function useGetPosts(queryParams?: string) {
+  // Construct the URL with query parameters
+  const queryString = new URLSearchParams(queryParams).toString();
+  const URL = endpoints.post.main.concat('?', queryString);
 
-  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher);
+  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, options);
 
   const memoizedValue = useMemo(
     () => ({
@@ -18,7 +25,7 @@ export function useGetPosts() {
       postsLoading: isLoading,
       postsError: error,
       postsValidating: isValidating,
-      postsEmpty: !isLoading && !data?.posts.data.length,
+      postsEmpty: !isLoading && !data?.posts?.data?.length,
     }),
     [data?.posts, error, isLoading, isValidating]
   );
@@ -28,12 +35,12 @@ export function useGetPosts() {
 
 // ----------------------------------------------------------------------
 
-export function useGetPost(id: string, queryParams?: Record<string, string>) {
+export function useGetPost(id: string, queryParams?: string) {
   // Construct the URL with query parameters
   const queryString = new URLSearchParams(queryParams).toString();
   const URL = endpoints.post.main.concat('/', id).concat('?', queryString);
 
-  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher);
+  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, options);
 
   const memoizedValue = useMemo(
     () => ({
@@ -50,20 +57,41 @@ export function useGetPost(id: string, queryParams?: Record<string, string>) {
 
 // ----------------------------------------------------------------------
 
-export function useGetLatestPosts(id: string) {
-  const URL = endpoints.post.main;
+export function useGetLatestPosts() {
+  const URL = endpoints.post.latest;
 
-  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher);
+  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, options);
 
   const memoizedValue = useMemo(
     () => ({
-      latestPosts: (data?.posts.data as IPostItem[]) || [],
+      latestPosts: (data?.latest as IPostItem[]) || [],
       latestPostsLoading: isLoading,
       latestPostsError: error,
       latestPostsValidating: isValidating,
-      latestPostsEmpty: !isLoading && !data?.posts.length,
+      latestPostsEmpty: !isLoading && !data?.latest.length,
     }),
-    [data?.posts, error, isLoading, isValidating]
+    [data?.latest, error, isLoading, isValidating]
+  );
+
+  return memoizedValue;
+}
+
+// ----------------------------------------------------------------------
+
+export function useGetFeaturedPosts() {
+  const URL = endpoints.post.featureds;
+
+  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, options);
+
+  const memoizedValue = useMemo(
+    () => ({
+      featuredPosts: (data?.featureds as IPostItem[]) || [],
+      featuredPostsLoading: isLoading,
+      featuredPostsError: error,
+      featuredPostsValidating: isValidating,
+      featuredPostsEmpty: !isLoading && !data?.featureds?.length,
+    }),
+    [data?.featureds, error, isLoading, isValidating]
   );
 
   return memoizedValue;

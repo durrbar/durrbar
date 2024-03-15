@@ -56,6 +56,7 @@ const StyledTextGradient = styled(m.h1)(({ theme }) => ({
   textAlign: 'center',
   backgroundSize: '400%',
   fontSize: `${64 / 16}rem`,
+  fontWeight: 900,
   fontFamily: secondaryFont.style.fontFamily,
   [theme.breakpoints.up('md')]: {
     fontSize: `${96 / 16}rem`,
@@ -163,6 +164,7 @@ export default function HomeHero() {
       <m.div variants={varFade().in}>
         <Typography
           variant="h2"
+          fontWeight={800}
           sx={{
             textAlign: 'center',
           }}

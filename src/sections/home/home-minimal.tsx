@@ -1,6 +1,7 @@
 import { m } from 'framer-motion';
+import Image from 'next/image';
 // @mui
-import { alpha } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -9,7 +10,6 @@ import Typography from '@mui/material/Typography';
 // components
 import { MotionViewport, varFade } from 'src/components/animate';
 import { assetsUrl } from 'src/config-global';
-import Image from 'next/image';
 
 // ----------------------------------------------------------------------
 
@@ -30,6 +30,10 @@ const CARDS = [
     description: `Durrbar's representative will be at your door as soon as possible to provide services you order.`,
   },
 ];
+
+const ShadowedImage = styled(Image)(({ theme }) => ({
+  filter: `drop-shadow(0px 0px 12px ${alpha(theme.palette.primary.main, 0.73)})`,
+}));
 
 // ----------------------------------------------------------------------
 
@@ -89,15 +93,12 @@ export default function HomeMinimal() {
                 }),
               }}
             >
-              <Image
-                className="image_shadow"
-                // component="img"
+              <ShadowedImage
                 src={card.icon}
                 alt={card.title}
                 width={'100'}
                 height={'100'}
                 quality={'100'}
-                // sx={{ mx: 'auto', width: 100, height: 100 }}
               />
 
               <Typography variant="h5" sx={{ mt: 8, mb: 2 }}>

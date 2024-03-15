@@ -41,6 +41,15 @@ export type IPostComment = {
   }[];
 };
 
+export type IPostAuthor = {
+  name: string;
+  photo_url: string;
+  role: string;
+  about: string;
+  quotes: string;
+  created_at: string;
+}
+
 export type IPostCommentPagination = {
   total: number;
   per_page: number;
@@ -64,6 +73,7 @@ export type IPostItem = {
   tags: string[];
   publish: string;
   content: string;
+  duration: string;
   cover_url: string;
   meta_title: string;
   total_views: number;
@@ -79,10 +89,7 @@ export type IPostItem = {
     name: string;
     photo_url: string;
   }[];
-  author: {
-    name: string;
-    photo_url: string;
-  };
+  author: IPostAuthor;
 };
 
 export type IPostItemsPagination = {
