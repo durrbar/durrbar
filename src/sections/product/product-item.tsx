@@ -18,7 +18,7 @@ import { ColorPreview } from 'src/components/color-utils';
 // types
 import { IProductItem } from 'src/types/product';
 //
-import { useCheckoutContext } from '../checkout/context';
+import { useCheckoutContext } from '../root/checkout/context';
 
 // ----------------------------------------------------------------------
 
@@ -29,30 +29,16 @@ type Props = {
 export default function ProductItem({ product }: Props) {
   const { onAddToCart } = useCheckoutContext();
 
-  console.log('pro', product);
+  const { id, name, coverUrl, price, colors, available, sizes, priceSale, saleLabel, newLabel } =
+    product;
 
-  const {
-    id,
-    name,
-    coverUrl,
-    s3CoverUrl,
-    price,
-    colors,
-    available,
-    sizes,
-    priceSale,
-    saleLabel,
-    newLabel,
-  } = product;
-
-  const linkTo = paths.product.details(id);
+  const linkTo = paths.eCommerce.product.details(id);
 
   const handleAddCart = async () => {
     const newProduct = {
       id,
       name,
       coverUrl,
-      s3CoverUrl,
       available,
       price,
       colors: [colors[0]],

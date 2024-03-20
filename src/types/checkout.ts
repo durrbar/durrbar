@@ -6,7 +6,6 @@ export type ICheckoutItem = {
   id: string;
   name: string;
   coverUrl: string;
-  s3CoverUrl: string;
   available: number;
   price: number;
   colors: string[];
@@ -36,11 +35,12 @@ export type ICheckoutValue = {
   total: number;
   subTotal: number;
   discount: number;
-  shipping: number;
   activeStep: number;
   totalItems: number;
   items: ICheckoutItem[];
-  billing: IAddressItem | null;
+  shippingCharge: number;
+  billingAddress: IAddressItem | null;
+  shippingAddress: IAddressItem | null;
 };
 
 export type CheckoutContextProps = ICheckoutValue & {
@@ -56,9 +56,10 @@ export type CheckoutContextProps = ICheckoutValue & {
   onNextStep: VoidFunction;
   onGotoStep: (step: number) => void;
   //
-  onCreateBilling: (billing: IAddressItem) => void;
-  onApplyDiscount: (discount: number) => void;
-  onApplyShipping: (discount: number) => void;
+  onCreateBillingAddress: (address: IAddressItem) => void;
+  onCreateShippingAddress: (address: IAddressItem) => void;
+  onApplyDiscount: (code: string) => void;
+  onApplyShippingCharge: (charge: number) => void;
   //
   canReset: boolean;
   onReset: VoidFunction;

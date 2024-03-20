@@ -8,10 +8,20 @@ const axiosInstanceB = axios.create({ baseURL: HOST_API });
 
 axiosInstanceB.interceptors.response.use(
   (res) => res,
-  (error) => Promise.reject((error.response && error.response.data) || 'Something went wrong')
+  (error) => Promise.reject(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong')
 );
 
 export { axiosInstanceB };
+
+// ----------------------------------------------------------------------
+
+export const fetcherB = async (args: string | [string, AxiosRequestConfig]) => {
+  const [url, config] = Array.isArray(args) ? args : [args];
+
+  const res = await axiosInstanceB.get(url, { ...config });
+
+  return res.data;
+};
 
 // ----------------------------------------------------------------------
 

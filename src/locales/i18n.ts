@@ -9,11 +9,7 @@ import { localStorageGetItem } from 'src/utils/storage-available';
 import { defaultLang } from './config-lang';
 //
 import translationEn from './langs/en.json';
-import translationBn from './langs/bn.json'
-import translationFr from './langs/fr.json';
-import translationVi from './langs/vi.json';
-import translationCn from './langs/cn.json';
-import translationAr from './langs/ar.json';
+import translationBn from './langs/bn.json';
 
 // ----------------------------------------------------------------------
 
@@ -26,10 +22,6 @@ i18n
     resources: {
       en: { translations: translationEn },
       bn: { translations: translationBn },
-      fr: { translations: translationFr },
-      vi: { translations: translationVi },
-      cn: { translations: translationCn },
-      ar: { translations: translationAr },
     },
     lng,
     fallbackLng: lng,

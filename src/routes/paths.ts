@@ -1,7 +1,6 @@
 // utils
 import { paramCase } from 'src/utils/change-case';
 import { _id, _postTitles } from 'src/_mock/assets';
-import { id } from 'date-fns/locale';
 
 // ----------------------------------------------------------------------
 
@@ -17,6 +16,7 @@ const ROOTS = {
   ECOMMERCE: '/e-commerce',
   ELEARNING: '/e-learning',
   MARKETING: '/marketing',
+  SUPPORT: '/support',
   TRAVEL: `/travel`,
 };
 
@@ -24,14 +24,6 @@ const ROOTS = {
 
 export const paths = {
 
-  product: {
-    root: `/product`,
-    checkout: `/product/checkout`,
-    details: (id: string) => `/product/${id}`,
-    demo: {
-      details: `/product/${MOCK_ID}`,
-    },
-  },
   post: {
     root: `/posts`,
     details: (id: string) => `/post/${paramCase(id)}`,
@@ -59,6 +51,9 @@ export const paths = {
   },
 
   // Common
+  cart: '/cart',
+  checkout: '/checkout',
+  compare: '/compare',
   faqs: '/faqs',
   pages: 'pages',
   page403: '/403',
@@ -66,7 +61,6 @@ export const paths = {
   page500: '/500',
   about: '/about-us',
   payment: '/payment',
-  support: '/support',
   pricing: '/pricing',
   contact: '/contact-us',
   pricing01: '/pricing-01',
@@ -75,18 +69,7 @@ export const paths = {
   maintenance: '/maintenance',
   privacyPolicy: '/privacy-policy',
   TermsNConditions: '/terms-n-conditions',
-
-  // DOCS
-  docs: {
-    root: '/docs',
-    introduction: '/docs/introduction',
-    accounts: {
-      root: '/docs/accounts',
-      login: '/docs/accounts/login',
-      register: '/docs/accounts/register',
-      resetPassword: '/docs/accounts/reset-password'
-    }
-  },
+  wishlist: '/wishlist',
 
   // Others
   license: 'https://material-ui.com/store/license/#i-standard-license',
@@ -101,6 +84,7 @@ export const paths = {
     about: `${ROOTS.CAREER}/about`,
     contact: `${ROOTS.CAREER}/contact`,
   },
+
   // Components
   components: {
     root: '/components',
@@ -119,6 +103,7 @@ export const paths = {
     player: '/components/player',
     textMaxLine: '/components/text-max-line',
   },
+
   // DASHBOARD
   dashboard: {
     root: ROOTS.DASHBOARD,
@@ -207,17 +192,28 @@ export const paths = {
       },
     },
   },
+
+  // DOCS
+  docs: {
+    root: '/docs',
+    introduction: '/docs/introduction',
+    accounts: {
+      root: '/docs/accounts',
+      login: '/docs/accounts/login',
+      register: '/docs/accounts/register',
+      resetPassword: '/docs/accounts/reset-password'
+    }
+  },
+
   // E-commerce
   eCommerce: {
     root: ROOTS.ECOMMERCE,
-    products: `${ROOTS.ECOMMERCE}/products`,
-    product: `${ROOTS.ECOMMERCE}/product`,
-    cart: `${ROOTS.ECOMMERCE}/cart`,
-    checkout: `${ROOTS.ECOMMERCE}/checkout`,
-    orderCompleted: `${ROOTS.ECOMMERCE}/order-completed`,
-    wishlist: `${ROOTS.ECOMMERCE}/wishlist`,
-    compare: `${ROOTS.ECOMMERCE}/compare`,
+    product: {
+      root: `${ROOTS.ECOMMERCE}/products`,
+      details: (id: string) => `${ROOTS.ECOMMERCE}/product/${id}`,
+    },
   },
+
   // E-learning
   eLearning: {
     root: ROOTS.ELEARNING,
@@ -228,6 +224,7 @@ export const paths = {
     about: `${ROOTS.ELEARNING}/about`,
     contact: `${ROOTS.ELEARNING}/contact`,
   },
+
   // Marketing
   marketing: {
     root: ROOTS.MARKETING,
@@ -239,6 +236,14 @@ export const paths = {
     about: `${ROOTS.MARKETING}/about`,
     contact: `${ROOTS.MARKETING}/contact`,
   },
+
+  // Support
+  support: {
+    root: ROOTS.SUPPORT,
+    ticket: `${ROOTS.SUPPORT}/ticket`,
+  },
+
+
   // Travel
   travel: {
     root: ROOTS.TRAVEL,

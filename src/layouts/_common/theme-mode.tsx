@@ -7,33 +7,35 @@ import { m } from 'framer-motion';
 export default function ThemeMode() {
   const settings = useSettingsContext();
 
-  const value = settings.themeModeType;
+  const value = settings.themeMode;
 
-  const options = ['light', 'system', 'dark'];
+  const modes = [
+    { option: 'light', icon: 'line-md:sun-rising-filled-loop' },
+    { option: 'system', icon: 'iconoir:pc-check' },
+    { option: 'dark', icon: 'line-md:moon-loop' },
+  ];
 
-  const icons = ['line-md:sun-rising-filled-loop', 'iconoir:pc-check', 'line-md:moon-loop'];
-
-  const onChange = (newValue: string) => settings.onUpdate('themeModeType', newValue);
+  const onChange = (newValue: string) => settings.onUpdate('themeMode', newValue);
 
   return (
     <>
       <Stack direction="row" spacing={1}>
-        {options.map((option, index) => {
-          const selected = value === option;
+        {modes.map((mode) => {
+          const selected = value === mode.option;
 
           return (
             <Fab
-              key={option}
+              key={mode.option}
               color="inherit"
               component={m.button}
               whileTap="tap"
               whileHover="hover"
               variants={varHover()}
               variant={selected ? 'circular' : 'outlined'}
-              onClick={() => onChange(option)}
+              onClick={() => onChange(mode.option)}
               size="smallest"
             >
-              <Iconify icon={index === 0 ? icons[0] : index === 1 ? icons[1] : icons[2]} />
+              <Iconify icon={mode.icon} />
             </Fab>
           );
         })}

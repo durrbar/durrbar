@@ -1,5 +1,5 @@
 // import { Metadata, ResolvingMetadata } from 'next';
-import PostView from 'src/sections/zone/_post/view/post-view';
+import PostView from 'src/sections/root/view/post-view';
 
 // type Props = {
 //   params: { id: string };

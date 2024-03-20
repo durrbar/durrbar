@@ -1,5 +1,5 @@
 // sections
-import PostsView from 'src/sections/zone/_post/view/posts-view';
+import PostsView from 'src/sections/root/view/posts-view';
 
 // ----------------------------------------------------------------------
 

@@ -13,6 +13,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import { fCurrency } from 'src/utils/format-number';
 // components
 import Iconify from 'src/components/iconify';
+import { useState } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -23,7 +24,7 @@ type Props = {
   shipping?: number;
   //
   onEdit?: VoidFunction;
-  onApplyDiscount?: (discount: number) => void;
+  onApplyDiscount?: (code: string) => void;
 };
 
 export default function CheckoutSummary({
@@ -36,6 +37,8 @@ export default function CheckoutSummary({
   onApplyDiscount,
 }: Props) {
   const displayShipping = shipping !== null ? 'Free' : '-';
+
+  const [code, setCode] = useState('');
 
   return (
     <Card sx={{ mb: 3 }}>
@@ -93,11 +96,13 @@ export default function CheckoutSummary({
             <TextField
               fullWidth
               placeholder="Discount codes / Gifts"
-              value="DISCOUNT5"
+              onChange={(e) => {
+                setCode(e.target.value);
+              }}
               InputProps={{
                 endAdornment: (
                   <InputAdornment position="end">
-                    <Button color="primary" onClick={() => onApplyDiscount(5)} sx={{ mr: -0.5 }}>
+                    <Button color="primary" onClick={() => onApplyDiscount(code)} sx={{ mr: -0.5 }}>
                       Apply
                     </Button>
                   </InputAdornment>

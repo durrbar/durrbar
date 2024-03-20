@@ -1,5 +1,5 @@
 // sections
-import { AboutView } from 'src/sections/about/view';
+import { AboutView } from 'src/sections/root/view';
 
 // ----------------------------------------------------------------------
 

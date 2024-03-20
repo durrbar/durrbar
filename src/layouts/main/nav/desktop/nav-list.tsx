@@ -30,11 +30,9 @@ export default function NavList({ item }: { item: NavItemBaseProps }) {
 
   const externalLink = item.path.includes('http');
 
-  const mainList = item.children ? item.children.filter((list) => list.subheader !== 'Other') : [];
+  const mainList = item.children ? item.children.filter((list) => list.subheader !== 'More') : [];
 
-  const commonList = item.children
-    ? item.children.find((list) => list.subheader === 'Other')
-    : null;
+  const moreList = item.children ? item.children.find((list) => list.subheader === 'More') : null;
 
   useEffect(() => {
     if (menuOpen.value) {
@@ -89,10 +87,10 @@ export default function NavList({ item }: { item: NavItemBaseProps }) {
                   </Box>
                 </Grid>
 
-                {commonList && (
+                {moreList && (
                   <Grid xs={3}>
                     <Box sx={{ bgcolor: 'background.default', p: 5 }}>
-                      <NavSubList subheader={commonList.subheader} items={commonList.items} />
+                      <NavSubList subheader={moreList.subheader} items={moreList.items} />
                     </Box>
                   </Grid>
                 )}
@@ -112,7 +110,7 @@ function NavSubList({ subheader, isNew, cover, items }: NavListProps) {
 
   const coverPath = items.length ? items[0].path : '';
 
-  const commonList = subheader === 'Other';
+  const moreList = subheader === 'More';
 
   return (
     <Stack spacing={2}>
@@ -125,7 +123,7 @@ function NavSubList({ subheader, isNew, cover, items }: NavListProps) {
         )}
       </StyledSubheader>
 
-      {!commonList && coverPath && (
+      {!moreList && coverPath && (
         <Link component={RouterLink} href={coverPath}>
           <Image
             disabledEffect

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 // @mui
 import { alpha } from '@mui/material/styles';
 import Tab from '@mui/material/Tab';
@@ -13,6 +13,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 // routes
 import { paths } from 'src/routes/paths';
+import { useParams } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 import { useGetProduct } from 'src/api/product';
 // components
@@ -27,11 +28,7 @@ import { ProductDetailsSkeleton } from '../product-skeleton';
 import ProductDetailsSummary from '../product-details-summary';
 import ProductDetailsCarousel from '../product-details-carousel';
 import ProductDetailsDescription from '../product-details-description';
-import { useCheckoutContext } from '../../checkout/context';
-import { useDispatch } from 'src/redux/store';
-import { getProduct } from 'src/redux/slices/product';
-import { useParams } from 'src/routes/hooks';
-import { useProduct } from '../hooks';
+import { useCheckoutContext } from '../../root/checkout/context';
 
 // ----------------------------------------------------------------------
 
@@ -55,28 +52,10 @@ const SUMMARY = [
 
 // ----------------------------------------------------------------------
 
-function useInitial() {
-  const dispatch = useDispatch();
-
+export default function ProductShopDetailsView() {
   const params = useParams();
 
   const { id } = params;
-
-  const getProductCallback = useCallback(() => {
-    if (id) {
-      dispatch(getProduct(id as string));
-    }
-  }, [dispatch, id]);
-
-  useEffect(() => {
-    getProductCallback();
-  }, [getProductCallback]);
-
-  return null;
-}
-
-export default function ProductShopDetailsView() {
-  useInitial();
 
   const settings = useSettingsContext();
 
@@ -84,7 +63,7 @@ export default function ProductShopDetailsView() {
 
   const [currentTab, setCurrentTab] = useState('description');
 
-  const { product, productStatus } = useProduct();
+  const { product, productLoading, productError } = useGetProduct(`${id}`);
 
   const handleChangeTab = useCallback((event: React.SyntheticEvent, newValue: string) => {
     setCurrentTab(newValue);
@@ -95,11 +74,11 @@ export default function ProductShopDetailsView() {
   const renderError = (
     <EmptyContent
       filled
-      title={`${productStatus?.error?.message}`}
+      title={`${productError?.data?.message}`}
       action={
         <Button
           component={RouterLink}
-          href={paths.product.root}
+          href={paths.eCommerce.product.root}
           startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
           sx={{ mt: 3 }}
         >
@@ -117,7 +96,7 @@ export default function ProductShopDetailsView() {
           { name: 'Home', href: '/' },
           {
             name: 'Shop',
-            href: paths.product.root,
+            href: paths.eCommerce.product.root,
           },
           { name: product?.name },
         ]}
@@ -179,9 +158,7 @@ export default function ProductShopDetailsView() {
             },
             {
               value: 'reviews',
-              label: `Reviews (${
-                product?.reviews?.items?.length ? product?.reviews?.items?.length : 0
-              })`,
+              label: `Reviews (${product?.reviews?.length ? product?.reviews?.length : 0})`,
             },
           ].map((tab) => (
             <Tab key={tab.value} value={tab.value} label={tab.label} />
@@ -195,7 +172,7 @@ export default function ProductShopDetailsView() {
         {currentTab === 'reviews' && (
           <ProductDetailsReview
             ratings={product.ratings}
-            reviews={product?.reviews?.items}
+            reviews={product?.reviews}
             totalRatings={product.totalRatings}
             totalReviews={product.totalReviews}
             productID={product.id}
@@ -215,9 +192,9 @@ export default function ProductShopDetailsView() {
     >
       <CartIcon totalItems={checkout.totalItems} />
 
-      {productStatus?.loading && renderSkeleton}
+      {productLoading && renderSkeleton}
 
-      {productStatus?.error && renderError}
+      {productError && renderError}
 
       {product && renderProduct}
     </Container>

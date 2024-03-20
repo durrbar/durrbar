@@ -77,7 +77,7 @@ export default function Header({ onOpenNav }: Props) {
             size="small"
             rel="noopener"
             LinkComponent={RouterLink}
-            href={paths.eCommerce.products}
+            href={paths.eCommerce.product.root}
           >
             <Iconify icon="solar:cart-bold" />
             &nbsp;{' Shop'}

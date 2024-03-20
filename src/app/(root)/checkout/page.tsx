@@ -1,4 +1,6 @@
-import { CheckoutView } from 'src/sections/checkout/view';
+import { CheckoutView } from 'src/sections/root/view';
+
+// ----------------------------------------------------------------------
 
 export const metadata = {
   title: 'Checkout',

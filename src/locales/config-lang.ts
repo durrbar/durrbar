@@ -1,5 +1,5 @@
 // @mui
-import { enUS, frFR, zhCN, viVN, arSA, bnBD } from '@mui/material/locale';
+import { enUS, bnBD } from '@mui/material/locale';
 
 // PLEASE REMOVE `LOCAL STORAGE` WHEN YOU CHANGE SETTINGS.
 // ----------------------------------------------------------------------
@@ -12,34 +12,10 @@ export const allLangs = [
     icon: 'flagpack:us',
   },
   {
-    label: 'Bangla',
+    label: 'বাংলা',
     value: 'bn',
     systemValue: bnBD,
     icon: 'flagpack:bd',
-  },
-  {
-    label: 'French',
-    value: 'fr',
-    systemValue: frFR,
-    icon: 'flagpack:fr',
-  },
-  {
-    label: 'Vietnamese',
-    value: 'vi',
-    systemValue: viVN,
-    icon: 'flagpack:vn',
-  },
-  {
-    label: 'Chinese',
-    value: 'cn',
-    systemValue: zhCN,
-    icon: 'flagpack:cn',
-  },
-  {
-    label: 'Arabic',
-    value: 'ar',
-    systemValue: arSA,
-    icon: 'flagpack:sa',
   },
 ];
 

@@ -26,9 +26,9 @@ export const navConfig = [
       {
         subheader: 'Concepts',
         items: [
-          { title: 'Shop', path: paths.product.root },
-          { title: 'Products', path: paths.product.root },
-          { title: 'Checkout', path: paths.product.checkout },
+          { title: 'Shop', path: paths.eCommerce.root },
+          { title: 'Products', path: paths.eCommerce.product.root },
+          { title: 'Checkout', path: paths.checkout },
           { title: 'Posts', path: paths.post.root },
         ],
       },

@@ -1,5 +1,5 @@
 // sections
-import { HomeView } from 'src/sections/home/view';
+import { HomeView } from 'src/sections/root/view';
 // import HomeView from 'src/sections/zone/_home/view/home-view';
 
 // ----------------------------------------------------------------------

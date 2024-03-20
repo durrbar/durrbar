@@ -1,6 +1,6 @@
 import { m } from 'framer-motion';
 // @mui
-import { alpha } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
@@ -18,8 +18,20 @@ import { varHover } from 'src/components/animate';
 import { useSnackbar } from 'src/components/snackbar';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 import { useLocales } from 'src/locales';
+import { Badge, BadgeProps } from '@mui/material';
+import Iconify from 'src/components/iconify';
+import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
 // ----------------------------------------------------------------------
+
+const StyledBadge = styled(Badge)<BadgeProps>(({ theme }) => ({
+  '& .MuiBadge-badge': {
+    right: 12,
+    top: 6,
+    border: `1px solid ${theme.palette.background.paper}`,
+    padding: '0 0px',
+  },
+}));
 
 // ----------------------------------------------------------------------
 
@@ -27,6 +39,8 @@ export default function AccountPopover() {
   const router = useRouter();
 
   const { user, authenticated, logout } = useAuthContext();
+
+  const checkout = useCheckoutContext();
 
   const { enqueueSnackbar } = useSnackbar();
 
@@ -69,6 +83,12 @@ export default function AccountPopover() {
       label: t('accountPopover.account'),
       linkTo: paths.account.personal,
     },
+    {
+      label: 'Cart',
+      linkTo: paths.cart,
+      icon: 'carbon:shopping-cart',
+      badgeCount: checkout?.totalItems,
+    },
   ];
 
   const onAuthenticated = (
@@ -89,6 +109,18 @@ export default function AccountPopover() {
         {OPTIONS.map((option) => (
           <MenuItem key={option.label} onClick={() => handleClickItem(option.linkTo)}>
             {option.label}
+            {option.icon && (
+              <StyledBadge
+                showZero
+                badgeContent={option?.badgeCount}
+                sx={{ ml: 'auto', mr: 1 }}
+                color="error"
+              >
+                <IconButton size="small" color="inherit" sx={{ p: 0, m: 0 }}>
+                  <Iconify icon={option.icon} width={24} />
+                </IconButton>
+              </StyledBadge>
+            )}
           </MenuItem>
         ))}
         {user?.role === 'admin' && (

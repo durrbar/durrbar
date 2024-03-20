@@ -1,4 +1,4 @@
-import AccountWishlistView from 'src/sections/zone/_account/view/account-wishlist-view';
+import AccountWishlistView from 'src/sections/_account/view/account-wishlist-view';
 
 // ----------------------------------------------------------------------
 

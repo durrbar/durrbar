@@ -1,4 +1,4 @@
-import AccountPaymentView from 'src/sections/zone/_account/view/account-payment-view';
+import AccountPaymentView from 'src/sections/_account/view/account-payment-view';
 
 // ----------------------------------------------------------------------
 

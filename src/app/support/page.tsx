@@ -1,4 +1,4 @@
-import SupportView from 'src/sections/zone/support/view/support-view';
+import SupportView from 'src/sections/support/view/support-view';
 
 // ----------------------------------------------------------------------
 

@@ -1,4 +1,4 @@
-import AccountPersonalView from 'src/sections/zone/_account/view/account-personal-view';
+import AccountPersonalView from 'src/sections/_account/view/account-personal-view';
 
 // ----------------------------------------------------------------------
 

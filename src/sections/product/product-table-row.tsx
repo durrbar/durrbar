@@ -46,7 +46,7 @@ export default function ProductTableRow({
     name,
     price,
     publish,
-    s3CoverUrl,
+    coverUrl,
     category,
     quantity,
     createdAt,
@@ -68,7 +68,7 @@ export default function ProductTableRow({
         <TableCell sx={{ display: 'flex', alignItems: 'center' }}>
           <Avatar
             alt={name}
-            src={s3CoverUrl}
+            src={coverUrl}
             variant="rounded"
             sx={{ width: 64, height: 64, mr: 2 }}
           />

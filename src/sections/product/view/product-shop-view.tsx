@@ -28,17 +28,13 @@ import { useSettingsContext } from 'src/components/settings';
 // types
 import { IProductItem, IProductFilters, IProductFilterValue } from 'src/types/product';
 //
-import { useCheckoutContext } from '../../checkout/context';
+import { useCheckoutContext } from '../../root/checkout/context';
 import CartIcon from '../common/cart-icon';
 import ProductList from '../product-list';
 import ProductSort from '../product-sort';
 import ProductSearch from '../product-search';
 import ProductFilters from '../product-filters';
 import ProductFiltersResult from '../product-filters-result';
-//
-import { useProduct } from '../hooks';
-import { useDispatch } from 'src/redux/store';
-import { getProducts } from 'src/redux/slices/product';
 
 // ----------------------------------------------------------------------
 
@@ -52,23 +48,7 @@ const defaultFilters: IProductFilters = {
 
 // ----------------------------------------------------------------------
 
-function useInitial() {
-  const dispatch = useDispatch();
-
-  const getProductsCallback = useCallback(() => {
-    dispatch(getProducts());
-  }, [dispatch]);
-
-  useEffect(() => {
-    getProductsCallback();
-  }, [getProductsCallback]);
-
-  return null;
-}
-
 export default function ProductShopView() {
-  useInitial();
-
   const settings = useSettingsContext();
 
   const checkout = useCheckoutContext();
@@ -83,7 +63,7 @@ export default function ProductShopView() {
 
   const [filters, setFilters] = useState(defaultFilters);
 
-  const { products, productsStatus } = useProduct();
+  const { products, productsLoading, productsError, productsEmpty } = useGetProducts();
 
   const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
 
@@ -128,7 +108,7 @@ export default function ProductShopView() {
         results={searchResults}
         onSearch={handleSearch}
         loading={searchLoading}
-        hrefItem={(id: string) => paths.product.details(id)}
+        hrefItem={(id: string) => paths.eCommerce.product.details(id)}
       />
 
       <Stack direction="row" spacing={1} flexShrink={0}>
@@ -197,9 +177,9 @@ export default function ProductShopView() {
         {canReset && renderResults}
       </Stack>
 
-      {(notFound || productsStatus?.empty) && renderNotFound}
+      {(notFound || productsEmpty) && renderNotFound}
 
-      <ProductList products={dataFiltered} loading={productsStatus?.loading} />
+      <ProductList products={dataFiltered} loading={productsLoading} />
     </Container>
   );
 }

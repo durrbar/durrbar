@@ -1,15 +1,12 @@
 'use client';
 
 import isEqual from 'lodash/isEqual';
-import { useEffect, useMemo, useCallback, useState } from 'react';
+import { useMemo, useCallback, useState } from 'react';
 // hooks
 import { useLocalStorage } from 'src/hooks/use-local-storage';
-// utils
-import { localStorageGetItem } from 'src/utils/storage-available';
 //
 import { SettingsValueProps } from '../types';
 import { SettingsContext } from './settings-context';
-import { useMediaQuery } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -23,29 +20,6 @@ export function SettingsProvider({ children, defaultSettings }: SettingsProvider
 
   const [settings, setSettings] = useLocalStorage('settings', defaultSettings);
 
-  const isArabic = localStorageGetItem('i18nextLng') === 'ar';
-
-  const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
-
-  const prefersLightMode = useMediaQuery('(prefers-color-scheme: light)');
-
-  useEffect(() => {
-    if (isArabic) {
-      onChangeDirectionByLang('ar');
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isArabic]);
-
-  useEffect(() => {
-    if (settings.themeModeType === 'system') {
-      const mode = prefersDarkMode ? 'dark' : 'light';
-      onChangeMode(mode);
-    } else {
-      onChangeMode(settings.themeModeType)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settings.themeModeType, prefersDarkMode, prefersLightMode]);
-
   const onUpdate = useCallback(
     (name: string, value: string | boolean) => {
       setSettings((prevState: SettingsValueProps) => ({
@@ -55,22 +29,6 @@ export function SettingsProvider({ children, defaultSettings }: SettingsProvider
     },
     [setSettings]
   );
-
-  // Direction by lang
-  const onChangeDirectionByLang = useCallback(
-    (lang: string) => {
-      onUpdate('themeDirection', lang === 'ar' ? 'rtl' : 'ltr');
-    },
-    [onUpdate]
-  );
-
-    // Direction by lang
-    const onChangeMode = useCallback(
-      (mode: string) => {
-        onUpdate('themeMode', mode);
-      },
-      [onUpdate]
-    );
 
   // Reset
   const onReset = useCallback(() => {
@@ -92,8 +50,6 @@ export function SettingsProvider({ children, defaultSettings }: SettingsProvider
     () => ({
       ...settings,
       onUpdate,
-      // Direction
-      onChangeDirectionByLang,
       // Reset
       canReset,
       onReset,
@@ -102,16 +58,7 @@ export function SettingsProvider({ children, defaultSettings }: SettingsProvider
       onToggle: onToggleDrawer,
       onClose: onCloseDrawer,
     }),
-    [
-      onReset,
-      onUpdate,
-      settings,
-      canReset,
-      openDrawer,
-      onCloseDrawer,
-      onToggleDrawer,
-      onChangeDirectionByLang,
-    ]
+    [onReset, onUpdate, settings, canReset, openDrawer, onCloseDrawer, onToggleDrawer]
   );
 
   return <SettingsContext.Provider value={memoizedValue}>{children}</SettingsContext.Provider>;

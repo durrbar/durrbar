@@ -1,4 +1,4 @@
-import AccountVouchersView from 'src/sections/zone/_account/view/account-vouchers-view';
+import AccountVouchersView from 'src/sections/_account/view/account-vouchers-view';
 
 // ----------------------------------------------------------------------
 

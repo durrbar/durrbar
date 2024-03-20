@@ -1,4 +1,4 @@
-import AccountSecurityView from 'src/sections/zone/_account/view/account-security-view';
+import AccountSecurityView from 'src/sections/_account/view/account-security-view';
 
 // ----------------------------------------------------------------------
 

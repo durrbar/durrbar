@@ -18,7 +18,6 @@ import { HEADER, NAV } from '../config-layout';
 import {
   Searchbar,
   AccountPopover,
-  SettingsButton,
   LanguagePopover,
   ContactsPopover,
   NotificationsPopover,
@@ -69,8 +68,6 @@ export default function Header({ onOpenNav }: Props) {
         <ContactsPopover />
 
         <LanguagePopover />
-
-        <SettingsButton />
 
         <AccountPopover />
       </Stack>

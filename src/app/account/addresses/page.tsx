@@ -1,4 +1,4 @@
-import AccountAddressView from 'src/sections/zone/_account/view/account-address-view';
+import AccountAddressView from 'src/sections/_account/view/account-address-view';
 
 // ----------------------------------------------------------------------
 
