@@ -95,7 +95,7 @@ export default function PostSearch({ query, results, onSearch, hrefItem, loading
             <Avatar
               key={post.id}
               alt={post.title}
-              src={post.coverUrl}
+              src={post.cover_url}
               variant="rounded"
               sx={{ width: 48, height: 48, flexShrink: 0, mr: 1.5, borderRadius: 1 }}
             />

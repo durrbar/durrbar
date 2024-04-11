@@ -35,11 +35,12 @@ export default function PostListHomeView() {
   const debouncedQuery = useDebounce(searchQuery);
 
   const { posts, postsLoading } = useGetPosts();
+  console.log('posts', posts);
 
   const { searchResults, searchLoading } = useSearchPosts(debouncedQuery);
 
   const dataFiltered = applyFilter({
-    inputData: posts,
+    inputData: posts?.data,
     sortBy,
   });
 

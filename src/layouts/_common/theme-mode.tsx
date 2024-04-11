@@ -1,44 +1,45 @@
-import { Stack, Fab } from "@mui/material";
+import { Stack, Fab } from '@mui/material';
 import { useSettingsContext } from 'src/components/settings';
 import Iconify from 'src/components/iconify/iconify';
-import { varHover } from "src/components/animate";
-import { m } from "framer-motion";
-
-
+import { varHover } from 'src/components/animate';
+import { m } from 'framer-motion';
 
 export default function ThemeMode() {
-    const settings = useSettingsContext();
+  const settings = useSettingsContext();
 
-    const value = settings.themeModeType;
+  const value = settings.themeMode;
 
-    const options = ['light', 'system', 'dark'];
+  const modes = [
+    { option: 'light', icon: 'line-md:sun-rising-filled-loop' },
+    { option: 'system', icon: 'iconoir:pc-check' },
+    { option: 'dark', icon: 'line-md:moon-loop' },
+  ];
 
-    const icons= ['line-md:sun-rising-filled-loop', 'iconoir:pc-check', 'line-md:moon-loop'];
+  const onChange = (newValue: string) => settings.onUpdate('themeMode', newValue);
 
-    const onChange= (newValue: string) => settings.onUpdate('themeModeType', newValue);
-
-    return(
-      <>
-      <Stack direction="row" spacing={2}>
-        {options.map((option, index) => {
-          const selected = value === option;
+  return (
+    <>
+      <Stack direction="row" spacing={1}>
+        {modes.map((mode) => {
+          const selected = value === mode.option;
 
           return (
-            <Fab 
-              key={option}
-              color="warning"
-              component={m.button} 
+            <Fab
+              key={mode.option}
+              color="inherit"
+              component={m.button}
               whileTap="tap"
               whileHover="hover"
-              variants={varHover()} 
-              variant={selected ? "circular" : "outlined"}
-              onClick={() => onChange(option)}
-              size="small">
-              <Iconify  icon={index === 0 ? icons[0] : index === 1 ? icons[1] : icons[2]} />
+              variants={varHover()}
+              variant={selected ? 'circular' : 'outlined'}
+              onClick={() => onChange(mode.option)}
+              size="smallest"
+            >
+              <Iconify icon={mode.icon} />
             </Fab>
-          )
+          );
         })}
       </Stack>
-      </>
-    )
+    </>
+  );
 }

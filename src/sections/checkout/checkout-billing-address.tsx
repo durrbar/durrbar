@@ -2,17 +2,15 @@
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
-// _mock
-import { _addressBooks } from 'src/_mock';
 // hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 // components
 import Iconify from 'src/components/iconify';
 //
-import { useCheckoutContext } from './context';
+import { useCheckoutContext } from '../root/checkout/context';
 import CheckoutSummary from './checkout-summary';
 import { AddressNewForm, AddressItem } from '../address';
-import { useUser } from '../account/hooks';
+import { useGetAddresses } from 'src/api/user/address';
 
 // ----------------------------------------------------------------------
 
@@ -21,13 +19,13 @@ export default function CheckoutBillingAddress() {
 
   const addressForm = useBoolean();
 
-  const { userAddressBooks } = useUser();
+  const { addresses } = useGetAddresses();
 
   return (
     <>
       <Grid container spacing={3}>
         <Grid xs={12} md={8}>
-          {userAddressBooks.map((address) => (
+          {addresses.map((address) => (
             <AddressItem
               key={address.id}
               addressData={address}
@@ -41,7 +39,7 @@ export default function CheckoutBillingAddress() {
                   <Button
                     variant="outlined"
                     size="small"
-                    onClick={() => checkout.onCreateBilling(address)}
+                    onClick={() => checkout.onCreateBillingAddress(address)}
                   >
                     Deliver to this Address
                   </Button>
@@ -89,7 +87,7 @@ export default function CheckoutBillingAddress() {
       <AddressNewForm
         open={addressForm.value}
         onClose={addressForm.onFalse}
-        onCreate={checkout.onCreateBilling}
+        onCreate={checkout.onCreateBillingAddress}
       />
     </>
   );

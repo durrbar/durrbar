@@ -20,6 +20,7 @@ import ProductReviewList from './product-review-list';
 import ProductReviewNewEditForm from './product-review-new-edit-form';
 import { useAuthContext } from 'src/auth/hooks';
 import { useEffect, useState } from 'react';
+import { IProductReview } from 'src/types/product';
 
 // ----------------------------------------------------------------------
 
@@ -31,7 +32,7 @@ type Props = {
     starCount: number;
     reviewCount: number;
   }[];
-  reviews: IReviewItem[];
+  reviews: IProductReview[];
   productID: string;
 };
 
@@ -48,17 +49,17 @@ export default function ProductDetailsReview({
 
   const { user } = useAuthContext();
 
-  const [userHasReview, setUserHasReview] = useState<boolean>(false)
+  const [userHasReview, setUserHasReview] = useState<boolean>(false);
 
-  useEffect(() => {
-    if (user) {
-      const userHasReview = reviews.some(review => review.userID === user.id)
+  // useEffect(() => {
+  //   if (user) {
+  //     const userHasReview = reviews.some(review => review.userID === user.id)
 
-      if (userHasReview) {
-        setUserHasReview(true);
-      }
-    }
-  }, [reviews, user])
+  //     if (userHasReview) {
+  //       setUserHasReview(true);
+  //     }
+  //   }
+  // }, [reviews, user])
 
   const renderSummary = (
     <Stack spacing={1} alignItems="center" justifyContent="center">
@@ -88,37 +89,38 @@ export default function ProductDetailsReview({
         }),
       }}
     >
-      {!!ratings && ratings
-        .slice(0)
-        .reverse()
-        .map((rating) => (
-          <Stack key={rating.name} direction="row" alignItems="center">
-            <Typography variant="subtitle2" component="span" sx={{ width: 42 }}>
-              {rating.name}
-            </Typography>
+      {!!ratings &&
+        ratings
+          .slice(0)
+          .reverse()
+          .map((rating) => (
+            <Stack key={rating.name} direction="row" alignItems="center">
+              <Typography variant="subtitle2" component="span" sx={{ width: 42 }}>
+                {rating.name}
+              </Typography>
 
-            <LinearProgress
-              color="inherit"
-              variant="determinate"
-              value={(rating.starCount / total) * 100}
-              sx={{
-                mx: 2,
-                flexGrow: 1,
-              }}
-            />
+              <LinearProgress
+                color="inherit"
+                variant="determinate"
+                value={(rating.starCount / total) * 100}
+                sx={{
+                  mx: 2,
+                  flexGrow: 1,
+                }}
+              />
 
-            <Typography
-              variant="body2"
-              component="span"
-              sx={{
-                minWidth: 48,
-                color: 'text.secondary',
-              }}
-            >
-              {fShortenNumber(rating.reviewCount)}
-            </Typography>
-          </Stack>
-        ))}
+              <Typography
+                variant="body2"
+                component="span"
+                sx={{
+                  minWidth: 48,
+                  color: 'text.secondary',
+                }}
+              >
+                {fShortenNumber(rating.reviewCount)}
+              </Typography>
+            </Stack>
+          ))}
     </Stack>
   );
 
@@ -152,14 +154,18 @@ export default function ProductDetailsReview({
 
         {renderProgress}
 
-        {(!userHasReview) ? renderReviewButton : ''}
+        {!userHasReview ? renderReviewButton : ''}
       </Box>
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
       <ProductReviewList reviews={reviews} />
 
-      <ProductReviewNewEditForm productID={productID} open={review.value} onClose={review.onFalse} />
+      <ProductReviewNewEditForm
+        productID={productID}
+        open={review.value}
+        onClose={review.onFalse}
+      />
     </>
   );
 }

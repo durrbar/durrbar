@@ -1,4 +1,4 @@
-import ElearningCoursesView from 'src/sections/zone/_elearning/view/elearning-courses-view';
+import ElearningCoursesView from 'src/sections/_elearning/view/elearning-courses-view';
 
 // ----------------------------------------------------------------------
 

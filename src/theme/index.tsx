@@ -1,25 +1,30 @@
 'use client';
 
-import merge from 'lodash/merge';
 import { useMemo } from 'react';
-// @mui
-import { CssBaseline, darkScrollbar, GlobalStyles } from '@mui/material';
-import { createTheme, ThemeProvider as MuiThemeProvider, ThemeOptions } from '@mui/material/styles';
-// locales
+import merge from 'lodash/merge';
+
+import CssBaseline from '@mui/material/CssBaseline';
+import {
+  alpha,
+  createTheme,
+  ThemeOptions,
+  ThemeProvider as MuiThemeProvider,
+} from '@mui/material/styles';
+
 import { useLocales } from 'src/locales';
-// components
+
 import { useSettingsContext } from 'src/components/settings';
+
 // system
 import { palette } from './palette';
 import { shadows } from './shadows';
 import { typography } from './typography';
+// options
 import { customShadows } from './custom-shadows';
 import { componentsOverrides } from './overrides';
-// options
-import { presets } from './options/presets';
-import { darkMode } from './options/dark-mode';
-import { contrast } from './options/contrast';
-import RTL, { direction } from './options/right-to-left';
+import { createContrast } from './options/contrast';
+import NextAppDirEmotionCacheProvider from './next-emotion-cache';
+import { GlobalStyles, darkScrollbar, useMediaQuery } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -32,45 +37,60 @@ export default function ThemeProvider({ children }: Props) {
 
   const settings = useSettingsContext();
 
-  const darkModeOption = darkMode(settings.themeMode);
+  const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
 
-  const presetsOption = presets(settings.themeColorPresets);
+  function getMode() {
+    if (settings.themeMode === 'system') {
+      if (prefersDarkMode) {
+        return 'dark';
+      } else {
+        return 'light';
+      }
+    } else {
+      return settings.themeMode;
+    }
+  }
 
-  const contrastOption = contrast(settings.themeContrast === 'bold', settings.themeMode);
+  const presets = {
+    palette: {
+      primary: {
+        lighter: '#D1E9FC',
+        light: '#76B0F1',
+        main: '#2065D1',
+        dark: '#103996',
+        darker: '#061B64',
+        contrastText: '#FFFFFF',
+      },
+    },
+    customShadows: {
+      primary: `0 8px 16px 0 ${alpha('#2065D1', 0.24)}`,
+    },
+  };
 
-  const directionOption = direction(settings.themeDirection);
-
-  const baseOption = useMemo(
-    () => ({
-      palette: palette('light'),
-      shadows: shadows('light'),
-      customShadows: customShadows('light'),
-      typography,
-      shape: { borderRadius: 8 },
-    }),
-    []
-  );
+  const contrast = createContrast(settings.themeContrast, getMode());
 
   const memoizedValue = useMemo(
-    () =>
-      merge(
-        // Base
-        baseOption,
-        // Direction: remove if not in use
-        directionOption,
-        // Dark mode: remove if not in use
-        darkModeOption,
-        // Presets: remove if not in use
-        presetsOption,
-        // Contrast: remove if not in use
-        contrastOption.theme
-      ),
-    [baseOption, directionOption, darkModeOption, presetsOption, contrastOption.theme]
+    () => ({
+      palette: {
+        ...palette(getMode()),
+        ...presets.palette,
+        ...contrast.palette,
+      },
+      customShadows: {
+        ...customShadows(getMode()),
+        ...presets.customShadows,
+      },
+      shadows: shadows(getMode()),
+      shape: { borderRadius: 8 },
+      typography,
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [presets.palette, presets.customShadows, contrast.palette]
   );
 
   const theme = createTheme(memoizedValue as ThemeOptions);
 
-  theme.components = merge(componentsOverrides(theme), contrastOption.components);
+  theme.components = merge(componentsOverrides(theme), contrast.components);
 
   const themeWithLocale = useMemo(
     () => createTheme(theme, currentLang.systemValue),
@@ -78,28 +98,29 @@ export default function ThemeProvider({ children }: Props) {
   );
 
   return (
-    <MuiThemeProvider theme={themeWithLocale}>
-      <RTL themeDirection={settings.themeDirection}>
+    <NextAppDirEmotionCacheProvider options={{ key: 'css' }}>
+      <MuiThemeProvider theme={themeWithLocale}>
         <CssBaseline />
         <GlobalStyles
-        styles={{
-          ...darkScrollbar(
-            settings.themeMode === "light"
-            ? {
-              track: palette('light').background.paper,
-              thumb: palette('light').primary.main,
-              active: palette('light').primary.dark
-              }
-            : {
-              track: palette('dark').grey[900],
-              thumb: palette('dark').primary.dark,
-              active: palette('dark').primary.main
-            }
-          ),
-          scrollbarWidth: "thin",
-        }} />
+          styles={{
+            ...darkScrollbar(
+              theme.palette.mode === 'light'
+                ? {
+                    track: theme.palette.background.paper,
+                    thumb: theme.palette.primary.main,
+                    active: theme.palette.primary.dark,
+                  }
+                : {
+                    track: theme.palette.background.paper,
+                    thumb: theme.palette.primary.dark,
+                    active: theme.palette.primary.main,
+                  }
+            ),
+            scrollbarWidth: 'thin',
+          }}
+        />
         {children}
-      </RTL>
-    </MuiThemeProvider>
+      </MuiThemeProvider>
+    </NextAppDirEmotionCacheProvider>
   );
 }

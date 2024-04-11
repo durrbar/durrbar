@@ -18,7 +18,7 @@ import { ColorPreview } from 'src/components/color-utils';
 // types
 import { IProductItem } from 'src/types/product';
 //
-import { useCheckoutContext } from '../checkout/context';
+import { useCheckoutContext } from '../root/checkout/context';
 
 // ----------------------------------------------------------------------
 
@@ -29,17 +29,16 @@ type Props = {
 export default function ProductItem({ product }: Props) {
   const { onAddToCart } = useCheckoutContext();
 
-  const { id, name, coverUrl, s3CoverUrl, price, colors, available, sizes, priceSale, newLabel, saleLabel } =
+  const { id, name, coverUrl, price, colors, available, sizes, priceSale, saleLabel, newLabel } =
     product;
 
-  const linkTo = paths.product.details(id);
+  const linkTo = paths.eCommerce.product.details(id);
 
   const handleAddCart = async () => {
     const newProduct = {
       id,
       name,
       coverUrl,
-      s3CoverUrl,
       available,
       price,
       colors: [colors[0]],
@@ -53,21 +52,21 @@ export default function ProductItem({ product }: Props) {
     }
   };
 
-  const renderLabels = (newLabel.enabled || saleLabel.enabled) && (
+  const renderLabels = (newLabel?.enabled || saleLabel?.enabled) && (
     <Stack
       direction="row"
       alignItems="center"
       spacing={1}
       sx={{ position: 'absolute', zIndex: 9, top: 16, right: 16 }}
     >
-      {newLabel.enabled && (
+      {newLabel?.enabled && (
         <Label variant="filled" color="info">
-          {newLabel.content}
+          {newLabel?.content}
         </Label>
       )}
-      {saleLabel.enabled && (
+      {saleLabel?.enabled && (
         <Label variant="filled" color="error">
-          {saleLabel.content}
+          {saleLabel?.content}
         </Label>
       )}
     </Stack>
@@ -101,7 +100,7 @@ export default function ProductItem({ product }: Props) {
       <Tooltip title={!available && 'Out of stock'} placement="bottom-end">
         <Image
           alt={name}
-          src={s3CoverUrl}
+          src={coverUrl}
           ratio="1/1"
           sx={{
             borderRadius: 1.5,

@@ -2,7 +2,7 @@
 
 import orderBy from 'lodash/orderBy';
 import isEqual from 'lodash/isEqual';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 // @mui
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
@@ -28,14 +28,13 @@ import { useSettingsContext } from 'src/components/settings';
 // types
 import { IProductItem, IProductFilters, IProductFilterValue } from 'src/types/product';
 //
-import { useCheckoutContext } from '../../checkout/context';
+import { useCheckoutContext } from '../../root/checkout/context';
 import CartIcon from '../common/cart-icon';
 import ProductList from '../product-list';
 import ProductSort from '../product-sort';
 import ProductSearch from '../product-search';
 import ProductFilters from '../product-filters';
 import ProductFiltersResult from '../product-filters-result';
-import { ListProductsQueryVariables } from 'src/API';
 
 // ----------------------------------------------------------------------
 
@@ -64,13 +63,7 @@ export default function ProductShopView() {
 
   const [filters, setFilters] = useState(defaultFilters);
 
-  const productsProps: ListProductsQueryVariables = {
-    limit: 10,
-    filter: { publish: { eq: 'published' } },
-    // nextToken: "topu",
-  }
-
-  const { products, productsLoading, productsEmpty } = useGetProducts(productsProps);
+  const { products, productsLoading, productsError, productsEmpty } = useGetProducts();
 
   const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
 
@@ -115,7 +108,7 @@ export default function ProductShopView() {
         results={searchResults}
         onSearch={handleSearch}
         loading={searchLoading}
-        hrefItem={(id: string) => paths.product.details(id)}
+        hrefItem={(id: string) => paths.eCommerce.product.details(id)}
       />
 
       <Stack direction="row" spacing={1} flexShrink={0}>

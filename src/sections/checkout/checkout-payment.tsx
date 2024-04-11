@@ -15,7 +15,7 @@ import {
 import Iconify from 'src/components/iconify';
 import FormProvider from 'src/components/hook-form';
 //
-import { useCheckoutContext } from './context';
+import { useCheckoutContext } from '../root/checkout/context';
 import CheckoutSummary from './checkout-summary';
 import CheckoutDelivery from './checkout-delivery';
 import CheckoutBillingInfo from './checkout-billing-info';
@@ -73,7 +73,7 @@ export default function CheckoutPayment() {
   });
 
   const defaultValues = {
-    delivery: checkout.shipping,
+    delivery: checkout.shippingCharge,
     payment: '',
   };
 
@@ -101,7 +101,10 @@ export default function CheckoutPayment() {
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
         <Grid xs={12} md={8}>
-          <CheckoutDelivery onApplyShipping={checkout.onApplyShipping} options={DELIVERY_OPTIONS} />
+          <CheckoutDelivery
+            onApplyShipping={checkout.onApplyShippingCharge}
+            options={DELIVERY_OPTIONS}
+          />
 
           <CheckoutPaymentMethods
             cardOptions={CARDS_OPTIONS}
@@ -120,13 +123,13 @@ export default function CheckoutPayment() {
         </Grid>
 
         <Grid xs={12} md={4}>
-          <CheckoutBillingInfo billing={checkout.billing} onBackStep={checkout.onBackStep} />
+          <CheckoutBillingInfo billing={checkout.billingAddress} onBackStep={checkout.onBackStep} />
 
           <CheckoutSummary
             total={checkout.total}
             subTotal={checkout.subTotal}
             discount={checkout.discount}
-            shipping={checkout.shipping}
+            shipping={checkout.shippingCharge}
             onEdit={() => checkout.onGotoStep(0)}
           />
 

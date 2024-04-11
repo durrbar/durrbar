@@ -4,20 +4,19 @@ import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import { IReviewItem } from 'src/types/review';
 //
 import ProductReviewItem from './product-review-item';
+import { IProductReview } from 'src/types/product';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  reviews: IReviewItem[];
+  reviews: IProductReview[];
 };
 
 export default function ProductReviewList({ reviews }: Props) {
   return (
     <>
-    {!reviews && "No review found"}
-      {!!reviews && reviews.map((review) => (
-        <ProductReviewItem key={review.id} review={review} />
-      ))}
+      {!reviews && 'No review found'}
+      {!!reviews && reviews.map((review) => <ProductReviewItem key={review.id} review={review} />)}
 
       <Pagination
         count={10}

@@ -41,7 +41,7 @@ export default function Map({ offices, sx, ...other }: Props) {
       <GoogleMapReact
         bootstrapURLKeys={{ key: GOOGLE_MAP_API as string }}
         center={centerMap}
-        zoom={2}
+        zoom={15}
         options={{
           styles: mapStyle,
           disableDefaultUI: true,

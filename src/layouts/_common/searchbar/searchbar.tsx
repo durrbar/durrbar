@@ -24,16 +24,16 @@ import { useRouter } from 'src/routes/hooks';
 import SearchNotFound from 'src/components/search-not-found';
 //
 import ResultItem from './result-item';
-import { useNavData } from '../../dashboard/config-navigation';
+import { useNavData } from '../../../constants/navigation/dashboard-config-navigation';
 import { applyFilter, groupedData, getAllItems } from './utils';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   single?: boolean;
-}
+};
 
-function Searchbar({ single = false } : Props) {
+function Searchbar({ single = false }: Props) {
   const theme = useTheme();
 
   const router = useRouter();
@@ -117,7 +117,9 @@ function Searchbar({ single = false } : Props) {
         <Iconify icon="eva:search-fill" />
       </IconButton>
 
-      {!single && mdUp && <Label sx={{ px: 0.75, fontSize: 12, color: 'text.secondary' }}>⌘K</Label>}
+      {!single && mdUp && (
+        <Label sx={{ px: 0.75, fontSize: 12, color: 'text.secondary' }}>⌘K</Label>
+      )}
     </Stack>
   );
 

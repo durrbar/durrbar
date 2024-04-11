@@ -1,16 +1,13 @@
 'use client';
 
-import { useEffect, useReducer, useCallback, useMemo, useState } from 'react';
-import { Auth, Storage } from 'aws-amplify';
-import { CognitoHostedUIIdentityProvider, CognitoUser } from '@aws-amplify/auth';
-// config
-import Amplify from 'src/utils/amplify';
-//
-import { AuthContext } from './auth-context';
-import { ActionMapType, AuthStateType, AuthUserType } from '../types';
-import { useRouter } from 'src/routes/hooks';
-import { useBoolean } from 'src/hooks/use-boolean';
+import { useMemo, useEffect, useReducer, useCallback } from 'react';
 
+import axios, { endpoints } from 'src/utils/axios';
+
+import { AuthContext } from './auth-context';
+import { AuthUserType, ActionMapType, AuthStateType } from '../types';
+import { useRouter } from 'next/navigation';
+import { paths } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------
 
@@ -22,6 +19,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 enum Types {
   INITIAL = 'INITIAL',
+  LOGIN = 'LOGIN',
+  REGISTER = 'REGISTER',
   LOGOUT = 'LOGOUT',
 }
 
@@ -29,20 +28,40 @@ type Payload = {
   [Types.INITIAL]: {
     user: AuthUserType;
   };
+  [Types.LOGIN]: {
+    user: AuthUserType;
+  };
+  [Types.REGISTER]: {
+    user: AuthUserType;
+  };
   [Types.LOGOUT]: undefined;
 };
 
-type Action = ActionMapType<Payload>[keyof ActionMapType<Payload>];
+type ActionsType = ActionMapType<Payload>[keyof ActionMapType<Payload>];
+
+// ----------------------------------------------------------------------
 
 const initialState: AuthStateType = {
   user: null,
   loading: true,
 };
 
-const reducer = (state: AuthStateType, action: Action) => {
+const reducer = (state: AuthStateType, action: ActionsType) => {
   if (action.type === Types.INITIAL) {
     return {
       loading: false,
+      user: action.payload.user,
+    };
+  }
+  if (action.type === Types.LOGIN) {
+    return {
+      ...state,
+      user: action.payload.user,
+    };
+  }
+  if (action.type === Types.REGISTER) {
+    return {
+      ...state,
       user: action.payload.user,
     };
   }
@@ -55,9 +74,7 @@ const reducer = (state: AuthStateType, action: Action) => {
   return state;
 };
 
-// ----------------------------------------------------------------------
-
-Amplify;
+// const csrf = () => axios.get('/sanctum/csrf-cookie');
 
 // ----------------------------------------------------------------------
 
@@ -68,38 +85,27 @@ type Props = {
 export function AuthProvider({ children }: Props) {
   const [state, dispatch] = useReducer(reducer, initialState);
 
-  const [isUserMFA, setIsUserMFA] = useState<any>();
-
   const router = useRouter();
 
   const initialize = useCallback(async () => {
     try {
-      const currentUser = await Auth.currentAuthenticatedUser();
+      const res = await axios.get(endpoints.user.me);
 
-      if (currentUser) {
-        dispatch({
-          type: Types.INITIAL,
-          payload: {
-            user: {
-              ...currentUser,
-              id: currentUser.attributes.sub,
-              displayName: (currentUser.attributes.name) ? `${currentUser.attributes.name}` : `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
-              email: currentUser.attributes.email,
-              photoURL: (currentUser.attributes.picture) ? await Storage.get(currentUser.attributes.picture) : '',
-              role: currentUser["attributes"]["custom:roles"],
-            },
+      const { user } = res.data;
+
+      dispatch({
+        type: Types.INITIAL,
+        payload: {
+          user: {
+            ...user,
+            role: 'admin',
           },
-        });
-      } else {
-        dispatch({
-          type: Types.INITIAL,
-          payload: {
-            user: null,
-          },
-        });
-      }
+        },
+      });
     } catch (error) {
-      console.error(error);
+      if (error?.data?.message === 'Your email address is not verified.' && error?.status === 403) {
+        router.push('/auth/verify-email');
+      }
       dispatch({
         type: Types.INITIAL,
         payload: {
@@ -107,121 +113,338 @@ export function AuthProvider({ children }: Props) {
         },
       });
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     initialize();
   }, [initialize]);
 
   // LOGIN
-  
   const login = useCallback(async (email: string, password: string) => {
-    let currentUser;
-    currentUser = await Auth.signIn(email, password);
-
-    if (currentUser?.challengeName === 'SMS_MFA' || currentUser?.challengeName === 'SOFTWARE_TOKEN_MFA' || currentUser?.challengeName === 'SELECT_MFA_TYPE') {
-      // You need to get the code from the UI inputs
-      setIsUserMFA(currentUser);
-      router.push('/auth/login-verify')
-    } else {
-      dispatch({
-        type: Types.INITIAL,
-        payload: {
-          user: {
-            ...currentUser,
-            id: currentUser.attributes.sub,
-            displayName: (currentUser.attributes.name) ? `${currentUser.attributes.name}` : `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
-            email: currentUser.attributes.email,
-            photoURL: (currentUser.attributes.picture) ? await Storage.get(currentUser.attributes.picture) : '',
-            role: currentUser["attributes"]["custom:roles"],
-          },
-        },
-      })
+    const data = {
+      email,
+      password,
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
-  // LOGIN WITH MFA
+    // await csrf();
+    const res = await axios.post(endpoints.auth.login, data);
 
-  const loginWithMFA = useCallback(async ( currentUserData: CognitoUser, code: string, mfaType: "SMS_MFA" | "SOFTWARE_TOKEN_MFA" | null | undefined) => {
-    const currentUser = await Auth.confirmSignIn(
-      currentUserData, // Return object from Auth.signIn()
-      code, // Confirmation code
-      mfaType // MFA Type e.g. SMS_MFA, SOFTWARE_TOKEN_MFA
-    );
+    const { user } = res.data;
 
     dispatch({
-      type: Types.INITIAL,
+      type: Types.LOGIN,
       payload: {
         user: {
-          ...currentUser,
-          id: currentUser.attributes.sub,
-          displayName: (currentUser.attributes.name) ? `${currentUser.attributes.name}` : `${currentUser.attributes.given_name} ${currentUser.attributes.family_name}`,
-          email: currentUser.attributes.email,
-          photoURL: (currentUser.attributes.picture) ? await Storage.get(currentUser.attributes.picture) : '',
-          role: currentUser["attributes"]["custom:roles"],
+          ...user,
+          role: 'admin',
         },
       },
-    })
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    });
   }, []);
 
-  const loginWithFacebook  = useCallback(async () => {
-    await Auth.federatedSignIn({provider: CognitoHostedUIIdentityProvider.Facebook })
+  const loginWithFacebook = useCallback(async () => {
+    //
   }, []);
 
-  const loginWithGoogle  = useCallback(async () => {
-    await Auth.federatedSignIn({provider: CognitoHostedUIIdentityProvider.Google })
+  const loginWithGoogle = useCallback(async () => {
+    //
   }, []);
 
   // REGISTER
   const register = useCallback(
     async (email: string, password: string, firstName: string, lastName: string) => {
-      await Auth.signUp({
-        username: email,
+      const data = {
+        email,
         password,
-        attributes: {
-          email,
-          given_name: firstName,
-          family_name: lastName,
+        password_confirmation: password,
+        name: firstName + ' ' + lastName,
+        first_name: firstName,
+        last_name: lastName,
+      };
+
+      // await csrf();
+      const res = await axios.post(endpoints.auth.register, data);
+
+      const { user } = res.data;
+
+      dispatch({
+        type: Types.REGISTER,
+        payload: {
+          user: {
+            ...user,
+            role: 'admin',
+          },
         },
       });
     },
     []
   );
 
-  // CONFIRM REGISTER
+  const resendCodeRegister = useCallback(async () => {
+    // await csrf();
+    const res = await axios.post(endpoints.auth.resendCodeEmailVerification);
+
+    console.log('resendCodeRegister', res);
+  }, []);
+
   const confirmRegister = useCallback(async (email: string, code: string) => {
-    await Auth.confirmSignUp(email, code);
+    //
   }, []);
 
-  // RESEND CODE REGISTER
-  const resendCodeRegister = useCallback(async (email: string) => {
-    await Auth.resendSignUp(email);
-  }, []);
+  //
+  const updateProfileInfo = useCallback(async (data: Record<string, any>) => {
+    // await csrf();
+    const res = await axios.put(endpoints.user.updateProfileInfo, data);
 
-  // LOGOUT
-  const logout = useCallback(async () => {
-    await Auth.signOut();
-    dispatch({
-      type: Types.LOGOUT,
-    });
-  }, []);
-
-  // FORGOT PASSWORD
-  const forgotPassword = useCallback(async (email: string) => {
-    await Auth.forgotPassword(email);
-  }, []);
-
-  // NEW PASSWORD
-  const newPassword = useCallback(async (email: string, code: string, password: string) => {
-    await Auth.forgotPasswordSubmit(email, code, password);
+    console.log('updateProfileInfo', res);
   }, []);
 
   // CHANGE PASSWORD
-  const changePassword = useCallback(async (oldPassword: string, newPassword: string) => {
-      const user = await Auth.currentAuthenticatedUser();
-      await Auth.changePassword(user, oldPassword, newPassword);
+  const changePassword = useCallback(
+    async (oldPassword: string, newPassword: string) => {
+      const data = {
+        oldPassword,
+        newPassword,
+      };
+
+      // await csrf();
+      await axios
+        .post(endpoints.user.changePassword, data)
+        .then((res) => res.data)
+        .catch((error) => {
+          if (error.response.status !== 409) throw error;
+
+          router.push('/auth/verify-email');
+        });
+    },
+    [router]
+  );
+
+  // NEW PASSWORD
+  const newPassword = useCallback(
+    async (email: string, token: string, password: string, password_confirmation: string) => {
+      const data = {
+        email,
+        token,
+        password,
+        password_confirmation,
+      };
+
+      // await csrf();
+      await axios
+        .post(endpoints.auth.newPassword, data)
+        .then((res) => res.data)
+        .catch((error) => {
+          if (error.response.status !== 409) throw error;
+
+          router.push('/auth/verify-email');
+        });
+    },
+    [router]
+  );
+
+  // FORGOT PASSWORD
+  const forgotPassword = useCallback(
+    async (email: string) => {
+      const data = {
+        email,
+      };
+
+      // await csrf();
+      await axios
+        .post(endpoints.auth.forgotPassword, data)
+        .then((res) => res.data)
+        .catch((error) => {
+          if (error.response.status !== 409) throw error;
+
+          router.push('/auth/verify-email');
+        });
+    },
+    [router]
+  );
+
+  // CONFIRM PASSWORD
+  const confirmPassword = useCallback(async (password: string) => {
+    const data = {
+      password,
+    };
+
+    // await csrf();
+    axios
+      .post(endpoints.user.confirmPassword, data)
+      .then((res) => res.data)
+      .catch((error) => {
+        if (error.response.status !== 409) throw error;
+      });
+  }, []);
+
+  // MFA LOGIN
+  const loginWithMFA = useCallback(async (code: string) => {
+    const data = {
+      code,
+    };
+    // await csrf();
+    const res = await axios
+      .post(endpoints.auth.login, data)
+      .then((res) => res.data)
+      .catch((error) => {
+        console.log(error);
+      });
+
+    // const { user } = res.data;
+    console.log('res', res);
+
+    dispatch({
+      type: Types.LOGIN,
+      payload: {
+        user: {
+          // ...user,
+          role: 'admin',
+        },
+      },
+    });
+  }, []);
+
+  // MFA ENABLE
+  const enableMFA = useCallback(
+    async (returnTo?: string) => {
+      // await csrf();
+      axios
+        .post(endpoints.user.twoFactorAuthentication)
+        .then((res) => res.data)
+        .catch((error) => {
+          console.error(error);
+          if (error?.message === 'Password confirmation required.') {
+            const {
+              auth: { confirmPassword },
+            } = paths;
+
+            if (returnTo) {
+              const href = `${confirmPassword}?${returnTo}`;
+              router.push(href);
+            }
+          }
+        });
+    },
+    [router]
+  );
+
+  // MFA DISENABLE
+  const disableMFA = useCallback(
+    async (returnTo?: string) => {
+      // await csrf();
+      const res = await axios
+        .delete(endpoints.user.twoFactorAuthentication)
+        .then((res) => res.data)
+        .catch((error) => {
+          console.error(error);
+          if (error?.message === 'Password confirmation required.') {
+            const {
+              auth: { confirmPassword },
+            } = paths;
+
+            if (returnTo) {
+              const href = `${confirmPassword}?${returnTo}`;
+              router.push(href);
+            }
+          }
+        });
+
+      console.log('res', res);
+      return res;
+    },
+    [router]
+  );
+
+  // MFA CONFIRM
+  const confirmMFA = useCallback(
+    async (code: string, returnTo?: string) => {
+      // await csrf();
+      const res = await axios
+        .post(endpoints.user.confirmedTwoFactorAuthentication, code)
+        .then((res) => res.data)
+        .catch((error) => {
+          console.error(error);
+          if (error?.message === 'Password confirmation required.') {
+            const {
+              user: { confirmPassword },
+            } = endpoints;
+
+            if (returnTo) {
+              const href = `${confirmPassword}?${returnTo}`;
+              router.push(href);
+            }
+          }
+        });
+
+      console.log('res', res);
+    },
+    [router]
+  );
+
+  // MFA QR CODE
+  const mfaQrCode = useCallback(
+    async (returnTo?: string) => {
+      const res = await axios
+        .get(endpoints.user.twoFactorQrCode)
+        .then((res) => res.data)
+        .catch((error) => {
+          console.error(error);
+          if (error?.message === 'Password confirmation required.') {
+            const {
+              user: { confirmPassword },
+            } = endpoints;
+
+            if (returnTo) {
+              const href = `${confirmPassword}?${returnTo}`;
+              router.push(href);
+            }
+          }
+        });
+      console.log('res', res);
+    },
+    [router]
+  );
+
+  // MFA RECOVERY CODES
+  const mfaRecoveryCodes = useCallback(
+    async (returnTo?: string) => {
+      const res = await axios
+        .get(endpoints.user.twoFactorQrCode)
+        .then((res) => res.data)
+        .catch((error) => {
+          console.error(error);
+          if (error?.message === 'Password confirmation required.') {
+            const {
+              user: { confirmPassword },
+            } = endpoints;
+
+            if (returnTo) {
+              const href = `${confirmPassword}?${returnTo}`;
+              router.push(href);
+            }
+          }
+        });
+      console.log('res', res);
+    },
+    [router]
+  );
+
+  // LOGOUT
+  const logout = useCallback(async () => {
+    // await csrf();
+    axios
+      .post(endpoints.auth.logout)
+      .then((res) => {
+        console.log(res); // this one failed with 419 csrf token mismatch
+
+        dispatch({
+          type: Types.LOGOUT,
+        });
+      })
+      .catch((error) => {
+        throw error;
+      });
   }, []);
 
   // ----------------------------------------------------------------------
@@ -233,39 +456,56 @@ export function AuthProvider({ children }: Props) {
   const memoizedValue = useMemo(
     () => ({
       user: state.user,
+      method: 'laravel',
       loading: status === 'loading',
       authenticated: status === 'authenticated',
       unauthenticated: status === 'unauthenticated',
-      isUserMFA,
       //
       login,
-      logout,
-      register,
-      newPassword,
       loginWithMFA,
+      loginWithFacebook,
+      loginWithGoogle,
+      //
+      register,
+      //
+      updateProfileInfo,
+      //
+      confirmPassword,
+      newPassword,
       forgotPassword,
       changePassword,
-      loginWithGoogle,
-      confirmRegister,
-      loginWithFacebook,
       resendCodeRegister,
+      confirmRegister,
+      //
+      enableMFA,
+      disableMFA,
+      confirmMFA,
+      mfaQrCode,
+      mfaRecoveryCodes,
+      //
+      logout,
     }),
     [
-      status,
-      state.user,
-      isUserMFA,
-      //
-      login,
-      logout,
-      register,
-      newPassword,
-      loginWithMFA,
-      forgotPassword,
       changePassword,
-      loginWithGoogle,
+      confirmMFA,
+      confirmPassword,
       confirmRegister,
+      disableMFA,
+      enableMFA,
+      forgotPassword,
+      login,
       loginWithFacebook,
+      loginWithGoogle,
+      loginWithMFA,
+      logout,
+      mfaQrCode,
+      mfaRecoveryCodes,
+      newPassword,
+      register,
       resendCodeRegister,
+      state.user,
+      status,
+      updateProfileInfo,
     ]
   );
 

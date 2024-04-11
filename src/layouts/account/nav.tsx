@@ -28,6 +28,16 @@ const navigations = [
     icon: <Iconify icon="carbon:user" />,
   },
   {
+    title: 'Address',
+    path: paths.account.address,
+    icon: <Iconify icon="carbon:document-multiple-01" />,
+  },
+  {
+    title: 'Security',
+    path: paths.account.security,
+    icon: <Iconify icon="carbon:security" />,
+  },
+  {
     title: 'Wishlist',
     path: paths.account.wishlist,
     icon: <Iconify icon="carbon:favorite" />,
@@ -89,7 +99,7 @@ export default function Nav({ open, onClose }: Props) {
     >
       <Stack spacing={2} sx={{ p: 3, pb: 2 }}>
         <Stack spacing={2} direction="row" alignItems="center">
-          <Avatar src={user?.photoURL} alt={user?.displayName} sx={{ width: 64, height: 64 }} />
+          <Avatar src={user?.photo_url} alt={user?.name} sx={{ width: 64, height: 64 }} />
           <Stack
             direction="row"
             alignItems="center"
@@ -106,7 +116,7 @@ export default function Nav({ open, onClose }: Props) {
 
         <Stack spacing={0.5}>
           <TextMaxLine variant="subtitle1" line={1}>
-            {user?.displayName}
+            {user?.name}
           </TextMaxLine>
           <TextMaxLine variant="body2" line={1} sx={{ color: 'text.secondary' }}>
             {user?.email}
@@ -124,7 +134,7 @@ export default function Nav({ open, onClose }: Props) {
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <Stack sx={{ my: 1, px: 2, color: "error.main" }}>
+      <Stack sx={{ my: 1, px: 2, color: 'error.main' }}>
         <ListItemButton
           sx={{
             px: 1,

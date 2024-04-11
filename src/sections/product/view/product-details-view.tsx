@@ -104,7 +104,7 @@ export default function ProductDetailsView({ id }: Props) {
       <ProductDetailsToolbar
         backLink={paths.dashboard.product.root}
         editLink={paths.dashboard.product.edit(`${product?.id}`)}
-        liveLink={paths.product.details(`${product?.id}`)}
+        liveLink={paths.eCommerce.product.details(`${product?.id}`)}
         publish={publish || ''}
         onChangePublish={handleChangePublish}
         publishOptions={PRODUCT_PUBLISH_OPTIONS}
@@ -160,7 +160,7 @@ export default function ProductDetailsView({ id }: Props) {
             },
             {
               value: 'reviews',
-              label: `Reviews (${product?.reviews?.items?.length ? product?.reviews?.items?.length : 0 })`,
+              label: `Reviews (${product?.reviews?.length ? product?.reviews?.length : 0})`,
             },
           ].map((tab) => (
             <Tab key={tab.value} value={tab.value} label={tab.label} />
@@ -174,7 +174,7 @@ export default function ProductDetailsView({ id }: Props) {
         {currentTab === 'reviews' && (
           <ProductDetailsReview
             ratings={product.ratings}
-            reviews={product.reviews.items}
+            reviews={product.reviews}
             totalRatings={product.totalRatings}
             totalReviews={product.totalReviews}
             productID={product.id}

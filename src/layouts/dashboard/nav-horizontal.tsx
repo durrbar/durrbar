@@ -11,7 +11,7 @@ import { useAuthContext } from 'src/auth/hooks';
 import { NavSectionHorizontal } from 'src/components/nav-section';
 //
 import { HEADER } from '../config-layout';
-import { useNavData } from './config-navigation';
+import { useNavData } from '../../constants/navigation/dashboard-config-navigation';
 import { HeaderShadow } from '../_common';
 
 // ----------------------------------------------------------------------

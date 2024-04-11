@@ -1,0 +1,20 @@
+            <>
+              <Button type="button" onClick={newCard.onTrue} variant="outlined" color="primary">
+                Enable Authenticator
+              </Button>
+              <Divider
+                sx={{
+                  // my: 0.5,
+                  typography: 'overline',
+                  color: 'text.disabled',
+                  '&::before, ::after': {
+                    borderTopStyle: 'dashed',
+                  },
+                }}
+              >
+                OR
+              </Divider>
+              <Button type="button" onClick={enableSmsType} variant="outlined" color="primary">
+                Enable SMS
+              </Button>
+            </>

@@ -1,9 +1,12 @@
+'use client';
+
 import { useEffect, useCallback, useState } from 'react';
 // routes
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 //
 import { useAuthContext } from '../hooks';
+import { SplashScreen } from 'src/components/loading-screen';
 
 // ----------------------------------------------------------------------
 
@@ -12,6 +15,14 @@ type Props = {
 };
 
 export default function AuthGuard({ children }: Props) {
+  const { loading } = useAuthContext();
+
+  return <>{loading ? <SplashScreen /> : <Container>{children}</Container>}</>;
+}
+
+// ----------------------------------------------------------------------
+
+function Container({ children }: Props) {
   const router = useRouter();
 
   const { authenticated } = useAuthContext();
@@ -22,7 +33,9 @@ export default function AuthGuard({ children }: Props) {
     if (!authenticated) {
       const searchParams = new URLSearchParams({ returnTo: window.location.pathname }).toString();
 
-      const {auth: { login} } = paths;
+      const {
+        auth: { login },
+      } = paths;
 
       const href = `${login}?${searchParams}`;
 

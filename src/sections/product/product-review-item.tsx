@@ -8,7 +8,7 @@ import ListItemText from '@mui/material/ListItemText';
 // utils
 import { fDateTime } from 'src/utils/format-time';
 // types
-import { IReviewItem } from 'src/types/review';
+import { IProductReview } from 'src/types/product';
 // components
 import Iconify from 'src/components/iconify';
 import { useAuthContext } from 'src/auth/hooks';
@@ -19,14 +19,13 @@ import ProductReviewNewEditForm from './product-review-new-edit-form';
 // ----------------------------------------------------------------------
 
 type Props = {
-  review: IReviewItem;
+  review: IProductReview;
 };
 
 export default function ProductReviewItem({ review }: Props) {
   const editReview = useBoolean();
 
-  const { userID, user: { avatarUrl, family_name, given_name },
-  rating, comment, createdAt, attachments, isPurchased } = review;
+  const { avatarUrl, name, rating, comment, postedAt, attachments, isPurchased } = review;
 
   const { user } = useAuthContext();
 
@@ -34,7 +33,7 @@ export default function ProductReviewItem({ review }: Props) {
     <Stack
       spacing={2}
       alignItems="center"
-      justifyContent={{ xs: "start", md: "center" }}
+      justifyContent={{ xs: 'start', md: 'center' }}
       direction={{
         xs: 'row',
         md: 'column',
@@ -43,7 +42,7 @@ export default function ProductReviewItem({ review }: Props) {
         mx: { md: 5 },
         width: { md: 240 },
         minWidth: { md: 200 },
-        maxWidth : { md: 240 },
+        maxWidth: { md: 240 },
         textAlign: { md: 'center' },
       }}
     >
@@ -79,7 +78,7 @@ export default function ProductReviewItem({ review }: Props) {
         mx: { md: 5 },
         width: { md: 240 },
         minWidth: { md: 200 },
-        maxWidth : { md: 240 },
+        maxWidth: { md: 240 },
         textAlign: { md: 'center' },
       }}
     >
@@ -92,8 +91,8 @@ export default function ProductReviewItem({ review }: Props) {
       />
 
       <ListItemText
-        primary={`${given_name} ${family_name}`}
-        secondary={fDateTime(createdAt)}
+        primary={name}
+        secondary={fDateTime(postedAt)}
         primaryTypographyProps={{ noWrap: true, typography: 'subtitle2', mb: 0.5 }}
         secondaryTypographyProps={{ noWrap: true, typography: 'caption', component: 'span' }}
       />
@@ -150,22 +149,26 @@ export default function ProductReviewItem({ review }: Props) {
 
   return (
     <>
-    <Stack
-      spacing={2}
-      direction={{
-        xs: 'column',
-        md: 'row',
-      }}
-      sx={{ mt: 5, px: { xs: 2.5, md: 0 } }}
-    >
-      {renderInfo}
+      <Stack
+        spacing={2}
+        direction={{
+          xs: 'column',
+          md: 'row',
+        }}
+        sx={{ mt: 5, px: { xs: 2.5, md: 0 } }}
+      >
+        {renderInfo}
 
-      {renderContent}
+        {renderContent}
 
-      {!!user && userID === user.id && renderButton}
-    </Stack>
-    
-    <ProductReviewNewEditForm currentReview={review} open={editReview.value} onClose={editReview.onFalse} />
-</>
+        {/* {!!user && userID === user.id && renderButton} */}
+      </Stack>
+
+      <ProductReviewNewEditForm
+        currentReview={review}
+        open={editReview.value}
+        onClose={editReview.onFalse}
+      />
+    </>
   );
 }

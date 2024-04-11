@@ -67,11 +67,11 @@ export default function PostNewEditForm({ currentPost }: Props) {
       title: currentPost?.title || '',
       description: currentPost?.description || '',
       content: currentPost?.content || '',
-      coverUrl: currentPost?.coverUrl || null,
+      coverUrl: currentPost?.cover_url || null,
       tags: currentPost?.tags || [],
-      metaKeywords: currentPost?.metaKeywords || [],
-      metaTitle: currentPost?.metaTitle || '',
-      metaDescription: currentPost?.metaDescription || '',
+      metaKeywords: currentPost?.meta_keywords || [],
+      metaTitle: currentPost?.meta_title || '',
+      metaDescription: currentPost?.meta_description || '',
     }),
     [currentPost]
   );

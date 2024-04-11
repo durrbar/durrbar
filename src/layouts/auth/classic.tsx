@@ -20,7 +20,6 @@ type Props = {
 };
 
 export default function AuthClassicLayout({ children, image, title }: Props) {
-
   const theme = useTheme();
 
   const upMd = useResponsive('up', 'md');
@@ -68,26 +67,28 @@ export default function AuthClassicLayout({ children, image, title }: Props) {
       <Stack
         sx={{
           ...bgGradient({
-            color: alpha(theme.palette.grey[900], 0.8),
-            imgUrl: image || `${assetsUrl}/assets/illustrations/illustration_dashboard.png`,
+            color: alpha(theme.palette.grey[900], 0.5),
+            imgUrl: image || `${assetsUrl}/assets/illustrations/auth/webpage-login-browser.png`,
           }),
           height: '100%',
           width: '100%',
-          m: 6
+          mx: 6,
         }}
       >
-        <Grid
-          container
-          alignItems="center"
-          justifyContent="center"
-          sx={{ height: 1 }}
-        >
-          <Typography variant="h3" sx={{ maxWidth: 480, textAlign: 'center' }}>
+        <Grid container alignItems="center" justifyContent="center" sx={{ height: 1 }}>
+          <Typography
+            color={
+              theme.palette.mode === 'light'
+                ? theme.palette.common.black
+                : theme.palette.common.white
+            }
+            variant="h3"
+            sx={{ maxWidth: 480, textAlign: 'center' }}
+          >
             {title || 'Hi, Welcome back'}
           </Typography>
         </Grid>
       </Stack>
-
     </Stack>
   );
 

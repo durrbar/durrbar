@@ -2,45 +2,48 @@
 import Box from '@mui/material/Box';
 import Pagination from '@mui/material/Pagination';
 // types
-import { IPostComment } from 'src/types/blog';
+import { IPostComment, IPostCommentPagination } from 'src/types/blog';
 //
 import PostCommentItem from './post-comment-item';
+import { Fragment } from 'react';
+import { Stack } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  comments: IPostComment[];
+  comments: IPostCommentPagination;
+  onChangePage?: (event: React.ChangeEvent<unknown>, newPage: number) => void;
 };
 
-export default function PostCommentList({ comments }: Props) {
+export default function PostCommentList({ comments, onChangePage }: Props) {
+  const { current_page, last_page } = comments;
+
   return (
     <>
       <>
-        {comments.map((comment) => {
-          const { id, replyComment, name, users, message, avatarUrl, postedAt } = comment;
+        {comments.data.map((comment) => {
+          const { id, children, user, content, created_at } = comment;
 
-          const hasReply = !!replyComment.length;
+          const hasReply = !!children?.length;
 
           return (
             <Box key={id}>
               <PostCommentItem
-                name={name}
-                message={message}
-                postedAt={postedAt}
-                avatarUrl={avatarUrl}
+                name={user?.name}
+                message={content}
+                postedAt={created_at}
+                avatarUrl={user?.photo_url}
               />
               {hasReply &&
-                replyComment.map((reply) => {
-                  const userReply = users.find((user) => user.id === reply.userId);
-
+                children.map((reply) => {
                   return (
                     <PostCommentItem
                       key={reply.id}
-                      name={userReply?.name || ''}
-                      message={reply.message}
-                      postedAt={reply.postedAt}
-                      avatarUrl={userReply?.avatarUrl || ''}
-                      tagUser={reply.tagUser}
+                      name={user?.name || ''}
+                      message={reply.content}
+                      postedAt={reply.created_at}
+                      avatarUrl={user?.photo_url || ''}
+                      tagUser={reply.tag_user}
                       hasReply
                     />
                   );
@@ -49,8 +52,11 @@ export default function PostCommentList({ comments }: Props) {
           );
         })}
       </>
-
-      <Pagination count={8} sx={{ my: 5, mx: 'auto' }} />
+      <Stack sx={{ my: 5, mx: 'auto' }}>
+        {last_page > 1 && (
+          <Pagination count={last_page} page={current_page} onChange={onChangePage} />
+        )}
+      </Stack>
     </>
   );
 }

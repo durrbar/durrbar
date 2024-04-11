@@ -11,7 +11,7 @@ import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 import EmptyContent from 'src/components/empty-content';
 //
-import { useCheckoutContext } from './context';
+import { useCheckoutContext } from '../root/checkout/context';
 import CheckoutSummary from './checkout-summary';
 import CheckoutCartProductList from './checkout-cart-product-list';
 
@@ -57,7 +57,7 @@ export default function CheckoutCart() {
 
         <Button
           component={RouterLink}
-          href={paths.product.root}
+          href={paths.eCommerce.product.root}
           color="inherit"
           startIcon={<Iconify icon="eva:arrow-ios-back-fill" />}
         >

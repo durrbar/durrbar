@@ -69,7 +69,7 @@ type Props = {
 export default function ProductDetailsCarousel({ product }: Props) {
   const theme = useTheme();
 
-  const slides = product.s3Images.map((img) => ({
+  const slides = product.images.map((img) => ({
     src: img,
   }));
 

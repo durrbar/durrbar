@@ -8,7 +8,7 @@ import type { EmotionCache, Options as OptionsOfCreateCache } from '@emotion/cac
 
 // ----------------------------------------------------------------------
 
-type NextAppDirEmotionCacheProviderProps = {
+export type NextAppDirEmotionCacheProviderProps = {
   /** This is the options passed to createCache() from 'import createCache from "@emotion/cache"' */
   options: Omit<OptionsOfCreateCache, 'insertionPoint'>;
   /** By default <CacheProvider /> from 'import { CacheProvider } from "@emotion/react"' */
@@ -19,7 +19,7 @@ type NextAppDirEmotionCacheProviderProps = {
   children: React.ReactNode;
 };
 
-// Adatped from https://github.com/garronej/tss-react/blob/main/src/next/appDir.tsx
+// Adapted from https://github.com/garronej/tss-react/blob/main/src/next/appDir.tsx
 export default function NextAppDirEmotionCacheProvider(props: NextAppDirEmotionCacheProviderProps) {
   const { options, CacheProvider = DefaultCacheProvider, children } = props;
 
@@ -33,7 +33,7 @@ export default function NextAppDirEmotionCacheProvider(props: NextAppDirEmotionC
       if (cache.inserted[serialized.name] === undefined) {
         inserted.push({
           name: serialized.name,
-          isGlobal: selector === '',
+          isGlobal: !selector,
         });
       }
       return prevInsert(...args);
@@ -82,7 +82,7 @@ export default function NextAppDirEmotionCacheProvider(props: NextAppDirEmotionC
             dangerouslySetInnerHTML={{ __html: style }}
           />
         ))}
-        {styles !== '' && (
+        {styles && (
           <style
             data-emotion={dataEmotionAttribute}
             // eslint-disable-next-line react/no-danger

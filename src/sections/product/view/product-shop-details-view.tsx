@@ -13,6 +13,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 // routes
 import { paths } from 'src/routes/paths';
+import { useParams } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 import { useGetProduct } from 'src/api/product';
 // components
@@ -27,7 +28,7 @@ import { ProductDetailsSkeleton } from '../product-skeleton';
 import ProductDetailsSummary from '../product-details-summary';
 import ProductDetailsCarousel from '../product-details-carousel';
 import ProductDetailsDescription from '../product-details-description';
-import { useCheckoutContext } from '../../checkout/context';
+import { useCheckoutContext } from '../../root/checkout/context';
 
 // ----------------------------------------------------------------------
 
@@ -51,18 +52,18 @@ const SUMMARY = [
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  id: string;
-};
+export default function ProductShopDetailsView() {
+  const params = useParams();
 
-export default function ProductShopDetailsView({ id }: Props) {
+  const { id } = params;
+
   const settings = useSettingsContext();
 
   const checkout = useCheckoutContext();
 
   const [currentTab, setCurrentTab] = useState('description');
 
-  const { product, productLoading, productError } = useGetProduct(id);
+  const { product, productLoading, productError } = useGetProduct(`${id}`);
 
   const handleChangeTab = useCallback((event: React.SyntheticEvent, newValue: string) => {
     setCurrentTab(newValue);
@@ -73,11 +74,11 @@ export default function ProductShopDetailsView({ id }: Props) {
   const renderError = (
     <EmptyContent
       filled
-      title={`${productError?.message}`}
+      title={`${productError?.data?.message}`}
       action={
         <Button
           component={RouterLink}
-          href={paths.product.root}
+          href={paths.eCommerce.product.root}
           startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
           sx={{ mt: 3 }}
         >
@@ -95,7 +96,7 @@ export default function ProductShopDetailsView({ id }: Props) {
           { name: 'Home', href: '/' },
           {
             name: 'Shop',
-            href: paths.product.root,
+            href: paths.eCommerce.product.root,
           },
           { name: product?.name },
         ]}
@@ -157,7 +158,7 @@ export default function ProductShopDetailsView({ id }: Props) {
             },
             {
               value: 'reviews',
-              label: `Reviews (${product?.reviews?.items?.length ? product?.reviews?.items?.length : 0 })`,
+              label: `Reviews (${product?.reviews?.length ? product?.reviews?.length : 0})`,
             },
           ].map((tab) => (
             <Tab key={tab.value} value={tab.value} label={tab.label} />
@@ -171,7 +172,7 @@ export default function ProductShopDetailsView({ id }: Props) {
         {currentTab === 'reviews' && (
           <ProductDetailsReview
             ratings={product.ratings}
-            reviews={product?.reviews?.items}
+            reviews={product?.reviews}
             totalRatings={product.totalRatings}
             totalReviews={product.totalReviews}
             productID={product.id}

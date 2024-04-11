@@ -15,7 +15,7 @@ import { usePathname } from 'src/routes/hooks';
 import { NavSectionVertical } from 'src/components/nav-section';
 //
 import { HEADER, NAV } from '../config-layout';
-import { useNavData } from './config-navigation';
+import { useNavData } from '../../constants/navigation/docs-config-navigation';
 import Logo from 'src/components/logo';
 
 // ----------------------------------------------------------------------
@@ -55,11 +55,13 @@ export default function NavDocs({ openNav, onCloseNav }: Props) {
       }}
     >
       {!mdUp && <Logo sx={{ mx: 2, my: 3 }} />}
-      
+
       <NavSectionVertical
         data={navData}
         config={{
           currentRole: user?.role || 'admin',
+          itemRootHeight: 30,
+          itemSubHeight: 30,
         }}
       />
 
@@ -74,7 +76,7 @@ export default function NavDocs({ openNav, onCloseNav }: Props) {
         flexShrink: { lg: 0 },
         width: { lg: NAV.W_VERTICAL },
         ...(lgUp && {
-          mt: `${HEADER.H_DESKTOP}px`,
+          mt: `${HEADER.H_DESKTOP_OFFSET}px`,
         }),
       }}
     >
@@ -84,6 +86,7 @@ export default function NavDocs({ openNav, onCloseNav }: Props) {
             height: 1,
             position: 'fixed',
             width: NAV.W_VERTICAL,
+            pb: `${HEADER.H_DESKTOP_OFFSET + 10}px`,
             borderRight: (theme) => `dashed 1px ${theme.palette.divider}`,
           }}
         >

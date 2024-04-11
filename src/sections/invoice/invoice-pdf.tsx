@@ -111,10 +111,10 @@ export default function InvoicePDF({ invoice, currentStatus }: Props) {
     <Document>
       <Page size="A4" style={styles.page}>
         <View style={[styles.gridContainer, styles.mb40]}>
-          
-          {// eslint-disable-next-line jsx-a11y/alt-text
-          }<Image source="/logo/logo_single.png" style={{ width: 48, height: 48 }} />
-
+          {
+            // eslint-disable-next-line jsx-a11y/alt-text
+            <Image source="/logo/logo_single.png" style={{ width: 48, height: 48 }} />
+          }
           <View style={{ alignItems: 'flex-end', flexDirection: 'column' }}>
             <Text style={styles.h3}>{currentStatus}</Text>
             <Text> {invoiceNumber} </Text>
@@ -126,20 +126,24 @@ export default function InvoicePDF({ invoice, currentStatus }: Props) {
             <Text style={[styles.subtitle2, styles.mb4]}>Invoice from</Text>
             <Text style={styles.body2}>{invoiceFrom.name}</Text>
             <Text style={styles.body2}>
-              {invoiceFrom?.address}, {invoiceFrom?.city}{invoiceFrom?.state && `, ${invoiceFrom?.state}`}&nbsp;-&nbsp;{invoiceFrom?.zipCode}
-              <br />{invoiceFrom?.country}
+              {invoiceFrom?.address}, {invoiceFrom?.city}
+              {invoiceFrom?.state && `, ${invoiceFrom?.state}`}&nbsp;-&nbsp;{invoiceFrom?.zip_code}
+              <br />
+              {invoiceFrom?.country}
             </Text>
-            <Text style={styles.body2}>{invoiceFrom.phoneNumber}</Text>
+            <Text style={styles.body2}>{invoiceFrom.phone}</Text>
           </View>
 
           <View style={styles.col6}>
             <Text style={[styles.subtitle2, styles.mb4]}>Invoice to</Text>
             <Text style={styles.body2}>{invoiceTo.name}</Text>
             <Text style={styles.body2}>
-              {invoiceTo?.address}, {invoiceTo?.city}{invoiceTo?.state && `, ${invoiceTo?.state}`}&nbsp;-&nbsp;{invoiceTo?.zipCode}
-              <br />{invoiceTo?.country}
+              {invoiceTo?.address}, {invoiceTo?.city}
+              {invoiceTo?.state && `, ${invoiceTo?.state}`}&nbsp;-&nbsp;{invoiceTo?.zip_code}
+              <br />
+              {invoiceTo?.country}
             </Text>
-            <Text style={styles.body2}>{invoiceTo.phoneNumber}</Text>
+            <Text style={styles.body2}>{invoiceTo.phone}</Text>
           </View>
         </View>
 

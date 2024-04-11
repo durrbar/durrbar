@@ -22,7 +22,6 @@ import FormProvider, {
   RHFRadioGroup,
   RHFAutocomplete,
 } from 'src/components/hook-form';
-import { AddressBook } from 'src/API';
 
 // ----------------------------------------------------------------------
 
@@ -35,26 +34,28 @@ type Props = {
 export default function AddressNewForm({ open, onClose, onCreate }: Props) {
   const NewAddressSchema = Yup.object().shape({
     name: Yup.string().required('Fullname is required'),
-    phoneNumber: Yup.string().required('Phone number is required'),
+    email: Yup.string().required('Email address is requires'),
+    phone: Yup.string().required('Phone number is required'),
     address: Yup.string().required('Address is required'),
     city: Yup.string().required('City is required'),
     state: Yup.string(),
     country: Yup.string().required('Country is required'),
-    zipCode: Yup.string().required('Zip code is required'),
+    zip_code: Yup.string().required('Zip code is required'),
     // not required
-    addressType: Yup.string(),
+    address_type: Yup.string(),
     primary: Yup.boolean(),
   });
 
   const defaultValues = {
     name: '',
+    email: '',
     city: '',
     state: '',
     address: '',
-    zipCode: '',
+    zip_code: '',
     primary: true,
-    phoneNumber: '',
-    addressType: 'Home',
+    phone: '',
+    address_type: 'Home',
     country: '',
   };
 
@@ -69,17 +70,19 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = data;
+    const { name, email, city, state, address, zip_code, country, address_type, phone, primary } =
+      data;
     try {
       onCreate({
         name,
+        email,
         address,
         city,
         state,
         country,
-        zipCode,
-        addressType,
-        phoneNumber,
+        zip_code,
+        address_type,
+        phone,
         primary,
       });
       onClose();
@@ -97,7 +100,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
           <Stack spacing={3}>
             <RHFRadioGroup
               row
-              name="addressType"
+              name="address_type"
               options={[
                 { label: 'Home', value: 'Home' },
                 { label: 'Office', value: 'Office' },
@@ -115,7 +118,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
             >
               <RHFTextField name="name" label="Full Name" />
 
-              <RHFTextField name="phoneNumber" label="Phone Number" />
+              <RHFTextField name="phone" label="Phone Number" />
             </Box>
 
             <RHFTextField name="address" label="Address" />
@@ -133,7 +136,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
 
               <RHFTextField name="state" label="State" />
 
-              <RHFTextField name="zipCode" label="Zip/Code" />
+              <RHFTextField name="zip_code" label="Zip/Code" />
             </Box>
 
             <RHFAutocomplete

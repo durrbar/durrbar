@@ -14,7 +14,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { MegaMenuMobile, MegaMenuDesktopHorizon } from 'src/components/mega-menu';
 
-import { data } from './config-navigation';
+import { data } from '../../constants/navigation/ecommerce-config-navigation';
+import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
 // ----------------------------------------------------------------------
 
@@ -24,6 +25,8 @@ export default function Header() {
   const mdUp = useResponsive('up', 'md');
 
   const menuOpen = useBoolean();
+
+  const { totalItems } = useCheckoutContext();
 
   return (
     <Box
@@ -78,7 +81,7 @@ export default function Header() {
           <Badge badgeContent={2} color="info">
             <IconButton
               component={RouterLink}
-              href={paths.eCommerce.wishlist}
+              href={paths.wishlist}
               size="small"
               color="inherit"
               sx={{ p: 0 }}
@@ -87,10 +90,10 @@ export default function Header() {
             </IconButton>
           </Badge>
 
-          <Badge badgeContent={4} color="error">
+          <Badge showZero badgeContent={totalItems} color="error">
             <IconButton
               component={RouterLink}
-              href={paths.eCommerce.cart}
+              href={paths.cart}
               size="small"
               color="inherit"
               sx={{ p: 0 }}

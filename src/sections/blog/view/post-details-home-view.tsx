@@ -29,17 +29,31 @@ import PostCommentList from '../post-comment-list';
 import PostCommentForm from '../post-comment-form';
 import PostDetailsHero from '../post-details-hero';
 import { PostDetailsSkeleton } from '../post-skeleton';
+import { useEffect, useState } from 'react';
+import { IPostItem } from 'src/types/blog';
 
 // ----------------------------------------------------------------------
 
 export default function PostDetailsHomeView() {
   const params = useParams();
 
-  const { title } = params;
+  const { id } = params;
 
-  const { post, postError, postLoading } = useGetPost(`${title}`);
+  const [pageIndex, setPageIndex] = useState<number>();
 
-  const { latestPosts, latestPostsLoading } = useGetLatestPosts(`${title}`);
+  const [postData, setPostData] = useState<IPostItem>();
+
+  const { post, postError, postLoading } = useGetPost(`${id}`);
+
+  useEffect(() => {
+    setPostData(post);
+  }, [post]);
+
+  const { latestPosts, latestPostsLoading } = useGetLatestPosts();
+
+  const handleChangePage = (event: React.ChangeEvent<unknown>, newPage: number) => {
+    setPageIndex(newPage);
+  };
 
   const renderSkeleton = <PostDetailsSkeleton />;
 
@@ -63,13 +77,13 @@ export default function PostDetailsHomeView() {
     </Container>
   );
 
-  const renderPost = post && (
+  const renderPost = postData && (
     <>
       <PostDetailsHero
-        title={post.title}
-        author={post.author}
-        coverUrl={post.coverUrl}
-        createdAt={post.createdAt}
+        title={postData.title}
+        author={postData.author}
+        coverUrl={postData.cover_url}
+        createdAt={postData.created_at}
       />
 
       <Container
@@ -91,7 +105,7 @@ export default function PostDetailsHomeView() {
               href: paths.post.root,
             },
             {
-              name: post?.title,
+              name: postData?.title,
             },
           ]}
           sx={{ maxWidth: 720, mx: 'auto' }}
@@ -101,10 +115,10 @@ export default function PostDetailsHomeView() {
       <Container maxWidth={false}>
         <Stack sx={{ maxWidth: 720, mx: 'auto' }}>
           <Typography variant="subtitle1" sx={{ mb: 5 }}>
-            {post.description}
+            {postData.description}
           </Typography>
 
-          <Markdown children={post.content} />
+          <Markdown children={postData?.content} />
 
           <Stack
             spacing={3}
@@ -115,7 +129,7 @@ export default function PostDetailsHomeView() {
             }}
           >
             <Stack direction="row" flexWrap="wrap" spacing={1}>
-              {post.tags.map((tag) => (
+              {postData.tags.map((tag) => (
                 <Chip key={tag} label={tag} variant="soft" />
               ))}
             </Stack>
@@ -131,13 +145,17 @@ export default function PostDetailsHomeView() {
                     checkedIcon={<Iconify icon="solar:heart-bold" />}
                   />
                 }
-                label={fShortenNumber(post.totalFavorites)}
+                label={fShortenNumber(postData.total_favorites)}
                 sx={{ mr: 1 }}
               />
 
               <AvatarGroup>
-                {post.favoritePerson.map((person) => (
-                  <Avatar key={person.name} alt={person.name} src={person.avatarUrl} />
+                {postData?.comments?.data?.map((comment) => (
+                  <Avatar
+                    key={comment.user.name}
+                    alt={comment.user.name}
+                    src={comment.user.photo_url}
+                  />
                 ))}
               </AvatarGroup>
             </Stack>
@@ -147,7 +165,7 @@ export default function PostDetailsHomeView() {
             <Typography variant="h4">Comments</Typography>
 
             <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
-              ({post.comments.length})
+              ({postData?.comments?.total ? postData?.comments?.total : 0})
             </Typography>
           </Stack>
 
@@ -155,7 +173,7 @@ export default function PostDetailsHomeView() {
 
           <Divider sx={{ mt: 5, mb: 2 }} />
 
-          <PostCommentList comments={post.comments} />
+          <PostCommentList comments={postData.comments} onChangePage={handleChangePage} />
         </Stack>
       </Container>
     </>
@@ -181,7 +199,7 @@ export default function PostDetailsHomeView() {
 
       {postError && renderError}
 
-      {post && renderPost}
+      {postData && renderPost}
 
       <Container sx={{ pb: 15 }}>{!!latestPosts.length && renderLatestPosts}</Container>
     </>

@@ -1,35 +1,14 @@
 // i18n
 import 'src/locales/i18n';
-
-// scroll bar
-import 'simplebar-react/dist/simplebar.min.css';
-
-// lightbox
-import 'yet-another-react-lightbox/styles.css';
-import 'yet-another-react-lightbox/plugins/captions.css';
-import 'yet-another-react-lightbox/plugins/thumbnails.css';
-
-// map
-import 'mapbox-gl/dist/mapbox-gl.css';
-
-// editor
-import 'react-quill/dist/quill.snow.css';
-
-// slick-carousel
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
-
-// lazy image
-import 'react-lazy-load-image-component/src/effects/blur.css';
+//
+import 'src/global.css';
 
 // ----------------------------------------------------------------------
 
-// redux
-import ReduxProvider from 'src/redux/redux-provider';
-// locales
-import { LocalizationProvider } from 'src/locales';
 // theme
 import ThemeProvider from 'src/theme';
+// locales
+import { LocalizationProvider } from 'src/locales';
 import { primaryFont } from 'src/theme/typography';
 // components
 import ProgressBar from 'src/components/progress-bar';
@@ -37,14 +16,9 @@ import MotionLazy from 'src/components/animate/motion-lazy';
 import SnackbarProvider from 'src/components/snackbar/snackbar-provider';
 import { SettingsProvider, SettingsDrawer } from 'src/components/settings';
 // sections
-import { CheckoutProvider } from 'src/sections/checkout/context';
+import { CheckoutProvider } from 'src/sections/root/checkout/context';
 // auth
 import { AuthProvider, AuthConsumer } from 'src/auth/context';
-import Amplify from 'src/utils/amplify'
-
-// ----------------------------------------------------------------------
-
-Amplify;
 
 // ----------------------------------------------------------------------
 
@@ -53,7 +27,6 @@ export const metadata = {
   description:
     'Durrbar, the best home delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.',
   keywords: 'durrbar,home,delivery,food,dashboard,admin,template',
-  themeColor: '#000000',
   manifest: '/manifest.json',
   icons: [
     {
@@ -89,33 +62,28 @@ export default function RootLayout({ children }: Props) {
     <html lang="en" className={primaryFont.className}>
       <body>
         <AuthProvider>
-          <ReduxProvider>
-            <LocalizationProvider>
-              <SettingsProvider
-                defaultSettings={{
-                  themeModeType: 'system', // 'system' | 'light' | 'dark'
-                  themeMode: 'light', // 'light' | 'dark'
-                  themeDirection: 'ltr', //  'rtl' | 'ltr'
-                  themeContrast: 'default', // 'default' | 'bold'
-                  themeLayout: 'vertical', // 'vertical' | 'horizontal' | 'mini'
-                  themeColorPresets: 'blue', // 'default' | 'cyan' | 'purple' | 'blue' | 'orange' | 'red'
-                  themeStretch: false,
-                }}
-              >
-                <ThemeProvider>
-                  <MotionLazy>
-                    <SnackbarProvider>
-                      <CheckoutProvider>
-                        <SettingsDrawer />
-                        <ProgressBar />
-                        <AuthConsumer>{children}</AuthConsumer>
-                      </CheckoutProvider>
-                    </SnackbarProvider>
-                  </MotionLazy>
-                </ThemeProvider>
-              </SettingsProvider>
-            </LocalizationProvider>
-          </ReduxProvider>
+          <LocalizationProvider>
+            <SettingsProvider
+              defaultSettings={{
+                themeMode: 'system', // 'light' | 'dark'
+                themeContrast: 'default', // 'default' | 'bold'
+                themeLayout: 'vertical', // 'vertical' | 'horizontal' | 'mini'
+                themeStretch: false,
+              }}
+            >
+              <ThemeProvider>
+                <MotionLazy>
+                  <SnackbarProvider>
+                    <CheckoutProvider>
+                      <SettingsDrawer />
+                      <ProgressBar />
+                      <AuthConsumer>{children}</AuthConsumer>
+                    </CheckoutProvider>
+                  </SnackbarProvider>
+                </MotionLazy>
+              </ThemeProvider>
+            </SettingsProvider>
+          </LocalizationProvider>
         </AuthProvider>
       </body>
     </html>

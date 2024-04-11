@@ -52,7 +52,6 @@ export default function ProductDetailsSummary({
     sizes,
     price,
     coverUrl,
-    s3CoverUrl,
     colors,
     newLabel,
     available,
@@ -74,7 +73,6 @@ export default function ProductDetailsSummary({
     id,
     name,
     coverUrl,
-    s3CoverUrl,
     available,
     price,
     colors: colors[0],
@@ -107,7 +105,7 @@ export default function ProductDetailsSummary({
         });
       }
       onGotoStep?.(0);
-      router.push(paths.product.checkout);
+      router.push(paths.checkout);
     } catch (error) {
       console.error(error);
     }

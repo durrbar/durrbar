@@ -20,7 +20,7 @@ import Logo from 'src/components/logo';
 import Label from 'src/components/label';
 //
 import { HEADER } from '../config-layout';
-import { navConfig } from '../main/config-navigation';
+import { navConfig } from '../../constants/navigation/main-old-config-navigation';
 import NavMobile from '../main/nav/mobile';
 import NavDesktop from '../main/nav/desktop';
 //
@@ -28,6 +28,8 @@ import { SettingsButton, HeaderShadow, LoginButton, AccountPopover } from '../_c
 import { IconButton } from '@mui/material';
 import SvgColor from 'src/components/svg-color';
 import { assetsUrl } from 'src/config-global';
+import { RouterLink } from 'src/routes/components';
+import Iconify from 'src/components/iconify/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -49,51 +51,54 @@ export default function Header({ onOpenNav }: Props) {
       <Toolbar
         sx={{
           height: {
+            display: 'flex',
+            alignItems: 'center',
             xs: HEADER.H_MOBILE,
-            md: HEADER.H_DESKTOP,
+            md: HEADER.H_DESKTOP_OFFSET,
           },
           transition: theme.transitions.create(['height'], {
             easing: theme.transitions.easing.easeInOut,
             duration: theme.transitions.duration.shorter,
           }),
-          ...(offsetTop && {
-            ...bgBlur({
-              color: theme.palette.background.default,
-            }),
-            height: {
-              md: HEADER.H_DESKTOP_OFFSET,
-            },
-          }),
+          color: 'text.primary',
+          ...bgBlur({ color: theme.palette.background.default }),
+          borderBottom: (theme) => `dashed 1px ${theme.palette.divider}`,
         }}
       >
-        <Container disableGutters sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
-          <Logo />
+        <Logo />
 
-          <Box sx={{ flexGrow: 1 }} />
+        <Box sx={{ flexGrow: 1 }} />
 
-          <Stack alignItems="center" direction="row">
-            <Button
-              sx={{ mr: 1, }}
-              variant="soft"
-              color="primary"
-              size="small"
-              rel="noopener"
-              href={paths.product.root}>
-              Shop
-            </Button>
+        <Stack alignItems="center" direction="row">
+          <Button
+            sx={{ mr: 1 }}
+            variant="soft"
+            color="primary"
+            size="small"
+            rel="noopener"
+            LinkComponent={RouterLink}
+            href={paths.eCommerce.product.root}
+          >
+            <Iconify icon="solar:cart-bold" />
+            &nbsp;{' Shop'}
+          </Button>
 
-            {!lgUp && (
-              <IconButton onClick={onOpenNav}>
-                <SvgColor src={`${assetsUrl}/assets/icons/navbar/ic_menu_item.svg`} />
-              </IconButton>
-            )}
+          {!lgUp && (
+            <IconButton onClick={onOpenNav}>
+              <SvgColor src={`${assetsUrl}/assets/icons/navbar/ic_menu_item.svg`} />
+            </IconButton>
+          )}
 
-            <AccountPopover />
-          </Stack>
-        </Container>
+          <AccountPopover />
+        </Stack>
       </Toolbar>
 
-      {offsetTop && <HeaderShadow />}
+      <HeaderShadow
+        sx={{
+          borderBottom: (theme) => `solid 10px ${theme.palette.primary.darker}`,
+          borderTop: (theme) => `solid 10px ${theme.palette.error.darker}`,
+        }}
+      />
     </AppBar>
   );
 }

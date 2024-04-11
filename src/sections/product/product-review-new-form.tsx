@@ -17,10 +17,6 @@ import Dialog, { DialogProps } from '@mui/material/Dialog';
 // components
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 //
-import { API } from "aws-amplify";
-import { createReview } from 'src/graphql/mutations';
-import { GRAPHQL_AUTH_MODE } from '@aws-amplify/auth';
-import { CreateReviewInput } from 'src/API';
 
 // ----------------------------------------------------------------------
 
@@ -54,21 +50,7 @@ export default function ProductReviewNewForm({ onClose, productID, ...other }: P
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      const createInput: CreateReviewInput = {
-        rating: data.rating,
-        comment: data.review,
-        isPurchased: false,
-        attachments: [],
-        productID,
-
-      }
-      await API.graphql({
-        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
-        query: createReview,
-        variables: {
-            input: createInput
-        }
-    });
+      console.log('onSubmit', data);
       reset();
       onClose();
     } catch (error) {

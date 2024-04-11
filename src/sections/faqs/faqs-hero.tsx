@@ -54,6 +54,7 @@ export default function FaqsHero() {
           <m.div variants={varFade().in}>
             <TextField
               fullWidth
+              variant="outlined"
               placeholder="Search support..."
               InputProps={{
                 startAdornment: (
@@ -70,6 +71,7 @@ export default function FaqsHero() {
                 },
                 [`& .${outlinedInputClasses.input}`]: {
                   typography: 'subtitle1',
+                  color: 'text.disabled',
                 },
               }}
             />

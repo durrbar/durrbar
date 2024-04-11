@@ -1,4 +1,4 @@
-import ElearningLandingView from 'src/sections/zone/_elearning/view/elearning-landing-view';
+import ElearningLandingView from 'src/sections/_elearning/view/elearning-landing-view';
 
 // ----------------------------------------------------------------------
 

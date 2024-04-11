@@ -36,7 +36,8 @@ export default function PostItem({ post, index }: Props) {
 
   const mdUp = useResponsive('up', 'md');
 
-  const { coverUrl, title, totalViews, totalComments, totalShares, author, createdAt } = post;
+  const { id, cover_url, title, total_views, total_comments, total_shares, author, created_at } =
+    post;
 
   const latestPost = index === 0 || index === 1 || index === 2;
 
@@ -45,7 +46,7 @@ export default function PostItem({ post, index }: Props) {
       <Card>
         <Avatar
           alt={author.name}
-          src={author.avatarUrl}
+          src={author.photo_url}
           sx={{
             top: 24,
             left: 24,
@@ -55,17 +56,18 @@ export default function PostItem({ post, index }: Props) {
         />
 
         <PostContent
+          id={id}
           title={title}
-          createdAt={createdAt}
-          totalViews={totalViews}
-          totalShares={totalShares}
-          totalComments={totalComments}
+          createdAt={created_at}
+          totalViews={total_views}
+          totalShares={total_shares}
+          totalComments={total_comments}
           index={index}
         />
 
         <Image
           alt={title}
-          src={coverUrl}
+          src={cover_url}
           overlay={alpha(theme.palette.grey[900], 0.48)}
           sx={{
             width: 1,
@@ -92,7 +94,7 @@ export default function PostItem({ post, index }: Props) {
 
         <Avatar
           alt={author.name}
-          src={author.avatarUrl}
+          src={author.photo_url}
           sx={{
             left: 24,
             zIndex: 9,
@@ -101,15 +103,16 @@ export default function PostItem({ post, index }: Props) {
           }}
         />
 
-        <Image alt={title} src={coverUrl} ratio="4/3" />
+        <Image alt={title} src={cover_url} ratio="4/3" />
       </Box>
 
       <PostContent
+        id={id}
         title={title}
-        totalViews={totalViews}
-        totalComments={totalComments}
-        totalShares={totalShares}
-        createdAt={createdAt}
+        totalViews={total_views}
+        totalComments={total_comments}
+        totalShares={total_shares}
+        createdAt={created_at}
       />
     </Card>
   );
@@ -118,6 +121,7 @@ export default function PostItem({ post, index }: Props) {
 // ----------------------------------------------------------------------
 
 type PostContentProps = {
+  id: string;
   title: string;
   index?: number;
   totalViews: number;
@@ -127,6 +131,7 @@ type PostContentProps = {
 };
 
 export function PostContent({
+  id,
   title,
   createdAt,
   totalViews,
@@ -136,7 +141,7 @@ export function PostContent({
 }: PostContentProps) {
   const mdUp = useResponsive('up', 'md');
 
-  const linkTo = paths.post.details(title);
+  const linkTo = paths.post.details(id);
 
   const latestPostLarge = index === 0;
 

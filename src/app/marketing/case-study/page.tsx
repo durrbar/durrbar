@@ -1,4 +1,4 @@
-import MarketingCaseStudyView from 'src/sections/zone/_marketing/view/marketing-case-study-view';
+import MarketingCaseStudyView from 'src/sections/_marketing/view/marketing-case-study-view';
 
 // ----------------------------------------------------------------------
 

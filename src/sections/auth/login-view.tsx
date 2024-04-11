@@ -2,7 +2,7 @@
 
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
-import {  useState } from 'react';
+import { useState } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 // @mui
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -27,6 +27,7 @@ import { useAuthContext } from 'src/auth/hooks';
 // components
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { useLocales } from 'src/locales';
 
 // ----------------------------------------------------------------------
 
@@ -34,6 +35,8 @@ export default function LoginView() {
   const { login, loginWithFacebook, loginWithGoogle } = useAuthContext();
 
   const router = useRouter();
+
+  const { t } = useLocales();
 
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -44,8 +47,8 @@ export default function LoginView() {
   const password = useBoolean();
 
   const LoginSchema = Yup.object().shape({
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-    password: Yup.string().required('Password is required'),
+    email: Yup.string().required(t('auth.email.required')).email(t('auth.email.invalid')),
+    password: Yup.string().required(t('auth.password.required')),
   });
 
   const defaultValues = {
@@ -68,11 +71,10 @@ export default function LoginView() {
     try {
       await login?.(data.email, data.password);
 
-      // router.push(returnTo || PATH_AFTER_LOGIN);
+      router.push(returnTo || PATH_AFTER_LOGIN);
     } catch (error) {
-      console.error(error);
       reset();
-      setErrorMsg(typeof error === 'string' ? error : error.message);
+      setErrorMsg(typeof error?.data === 'string' ? error?.data : error?.data?.message);
     }
   });
 
@@ -94,13 +96,13 @@ export default function LoginView() {
 
   const renderHead = (
     <Stack spacing={2} sx={{ mb: 5 }}>
-      <Typography variant="h4">Sign in to Durrbar</Typography>
+      <Typography variant="h4">{t('auth.SignInToDurrbar')}</Typography>
 
       <Stack direction="row" spacing={0.5}>
-        <Typography variant="body2">New user?</Typography>
+        <Typography variant="body2">{t('auth.newUser')}</Typography>
 
         <Link component={RouterLink} href={paths.auth.register} variant="subtitle2">
-          Create an account
+          {t('auth.register.button')}
         </Link>
       </Stack>
     </Stack>
@@ -110,11 +112,11 @@ export default function LoginView() {
     <Stack spacing={3}>
       {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
 
-      <RHFTextField name="email" label="Email address" />
+      <RHFTextField name="email" label={t('auth.email.label')} />
 
       <RHFTextField
         name="password"
-        label="Password"
+        label={t('auth.password.label')}
         type={password.value ? 'text' : 'password'}
         InputProps={{
           endAdornment: (
@@ -135,7 +137,7 @@ export default function LoginView() {
         underline="always"
         sx={{ alignSelf: 'flex-end' }}
       >
-        Forgot password?
+        {t('auth.forgetPassword.text')}
       </Link>
 
       <LoadingButton
@@ -146,12 +148,12 @@ export default function LoginView() {
         variant="contained"
         loading={isSubmitting}
       >
-        Login
+        {t('auth.login.text')}
       </LoadingButton>
     </Stack>
   );
 
-  const renderLoginOption = (
+  const renderOption = (
     <div>
       <Divider
         sx={{
@@ -166,33 +168,35 @@ export default function LoginView() {
         OR
       </Divider>
 
-      <Stack justifyContent="center">
-        <Grid container spacing={2}>
-          <Grid xs={12} lg={6}>
-            <Button fullWidth color='error' size="large" variant='outlined' onClick={handleGoogleLogin}>
-              <Iconify icon="flat-color-icons:google" />&nbsp;&nbsp;Google
-            </Button>
-          </Grid>
-          
-          <Grid xs={12} lg={6}>
-            <Button fullWidth color="primary" size="large" variant='outlined' onClick={handleFacebookLogin}>
-              <Iconify icon="logos:facebook" />&nbsp;&nbsp;Facebook
-            </Button>
-          </Grid>
-        </Grid>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+        <Button fullWidth color="error" size="large" variant="outlined" onClick={handleGoogleLogin}>
+          <Iconify icon="flat-color-icons:google" />
+          &nbsp;&nbsp;{t('auth.option.google')}
+        </Button>
+
+        <Button
+          fullWidth
+          color="primary"
+          size="large"
+          variant="outlined"
+          onClick={handleFacebookLogin}
+        >
+          <Iconify icon="logos:facebook" />
+          &nbsp;&nbsp;{t('auth.option.facebook')}
+        </Button>
       </Stack>
     </div>
   );
 
   return (
     <>
-    <FormProvider methods={methods} onSubmit={onSubmit}>
-      {renderHead}
+      <FormProvider methods={methods} onSubmit={onSubmit}>
+        {renderHead}
 
-      {renderForm}
+        {renderForm}
 
-      {renderLoginOption}
-    </FormProvider>
+        {renderOption}
+      </FormProvider>
     </>
   );
 }

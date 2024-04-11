@@ -1,13 +1,14 @@
 export type IAddressItem = {
   id?: string;
   name: string;
+  email: string;
   company?: string;
   primary?: boolean;
   address: string;
   city: string;
   state?: string;
-  zipCode: string;
+  zip_code: string;
   country: string;
-  phoneNumber?: string;
-  addressType?: string;
+  phone?: string;
+  address_type?: string;
 };

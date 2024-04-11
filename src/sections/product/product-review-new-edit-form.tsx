@@ -17,10 +17,6 @@ import Dialog, { DialogProps } from '@mui/material/Dialog';
 // components
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 //
-import { API } from "aws-amplify";
-import { createReview, updateReview } from 'src/graphql/mutations';
-import { GRAPHQL_AUTH_MODE } from '@aws-amplify/auth';
-import { CreateProductMutation, CreateReviewInput, UpdateReviewInput } from 'src/API';
 import { IProductReview } from 'src/types/product';
 
 // ----------------------------------------------------------------------
@@ -28,15 +24,20 @@ import { IProductReview } from 'src/types/product';
 interface Props extends DialogProps {
   onClose: VoidFunction;
   currentReview?: {
-    id: string,
-    rating: number,
-    comment: string,
-    attachments?: string[],
+    id: string;
+    rating: number;
+    comment: string;
+    attachments?: string[];
   };
   productID?: string;
 }
 
-export default function ProductReviewNewEditForm({ onClose, currentReview, productID, ...other }: Props) {
+export default function ProductReviewNewEditForm({
+  onClose,
+  currentReview,
+  productID,
+  ...other
+}: Props) {
   const ReviewSchema = Yup.object().shape({
     rating: Yup.number().min(1, 'Rating must be greater than or equal to 1'),
     comment: Yup.string().required('Review is required'),
@@ -64,47 +65,18 @@ export default function ProductReviewNewEditForm({ onClose, currentReview, produ
   } = methods;
 
   const onCreate = useCallback(async (data: IProductReview) => {
-    const createInput: CreateReviewInput = {
-      rating: data.rating,
-      comment: data.comment,
-      isPurchased: false,
-      attachments: [],
-      productID: productID as string,
-
-    }
-    console.log('createInput', createInput)
-    const response = await API.graphql({
-      authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
-      query: createReview,
-      variables: {
-        input: createInput
-      }
-    }) as { data: CreateProductMutation, error: any[] };
-    console.log('onCreate', response)
-  }, [productID]);
+    console.log('onCreate', data);
+  }, []);
 
   const onUpdate = useCallback(async (data: IProductReview) => {
-    const updateInput: UpdateReviewInput = {
-      id: currentReview?.id as string,
-      rating: data.rating,
-      comment: data.comment,
-      isPurchased: false,
-      attachments: currentReview?.attachments,
-      productID: productID as string,
-
-    }
-    await API.graphql({
-      authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
-      query: updateReview,
-      variables: {
-        input: updateInput
-      }
-    });
-  }, [currentReview, productID]);
+    console.log('onUpdate', data);
+  }, []);
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      currentReview ? await onUpdate(data as IProductReview) : await onCreate(data as IProductReview);
+      currentReview
+        ? await onUpdate(data as IProductReview)
+        : await onCreate(data as IProductReview);
 
       reset();
       onClose();

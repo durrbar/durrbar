@@ -41,7 +41,7 @@ export default function PostList({ posts, loading, disabledIndex }: Props) {
 
   return (
     <>
-      <Grid container spacing={3}>
+      <Grid container sx={{ mb: 8 }} spacing={3}>
         {loading ? renderSkeleton : renderList}
       </Grid>
 
@@ -49,7 +49,6 @@ export default function PostList({ posts, loading, disabledIndex }: Props) {
         <Stack
           alignItems="center"
           sx={{
-            mt: 8,
             mb: { xs: 10, md: 15 },
           }}
         >

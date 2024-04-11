@@ -22,7 +22,6 @@ import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // types
 import { IProductItem } from 'src/types/product';
-import { Storage } from 'aws-amplify';
 
 // ----------------------------------------------------------------------
 
@@ -47,7 +46,7 @@ export default function ProductTableRow({
     name,
     price,
     publish,
-    s3CoverUrl,
+    coverUrl,
     category,
     quantity,
     createdAt,
@@ -69,7 +68,7 @@ export default function ProductTableRow({
         <TableCell sx={{ display: 'flex', alignItems: 'center' }}>
           <Avatar
             alt={name}
-            src={s3CoverUrl}
+            src={coverUrl}
             variant="rounded"
             sx={{ width: 64, height: 64, mr: 2 }}
           />

@@ -4,11 +4,13 @@ import { useState, useCallback } from 'react';
 // @mui
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import Radio from '@mui/material/Radio';
 import Button from '@mui/material/Button';
+import { alpha } from '@mui/material/styles';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import ListItemText from '@mui/material/ListItemText';
-import Paper, { PaperProps } from '@mui/material/Paper';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormControlLabel';
 // hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 // components
@@ -51,8 +53,8 @@ export default function PaymentMethods() {
 
   const [method, setMethod] = useState('paypal');
 
-  const handleChangeMethod = useCallback((newValue: string) => {
-    setMethod(newValue);
+  const handleChangeMethod = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+    setMethod((event.target as HTMLInputElement).value);
   }, []);
 
   return (
@@ -60,18 +62,19 @@ export default function PaymentMethods() {
       <Stack spacing={5}>
         <Typography variant="h6">Payment Method</Typography>
 
-        <Stack spacing={3}>
-          {PAYMENT_OPTIONS.map((option) => (
-            <OptionItem
-              key={option.label}
-              option={option}
-              selected={method === option.value}
-              isCredit={option.value === 'credit' && method === 'credit'}
-              onOpen={newCard.onTrue}
-              onClick={() => handleChangeMethod(option.value)}
-            />
-          ))}
-        </Stack>
+        <RadioGroup value={method} onChange={handleChangeMethod}>
+          <Stack spacing={3}>
+            {PAYMENT_OPTIONS.map((option) => (
+              <OptionItem
+                key={option.label}
+                option={option}
+                selected={method === option.value}
+                isCredit={option.value === 'credit' && method === 'credit'}
+                onOpen={newCard.onTrue}
+              />
+            ))}
+          </Stack>
+        </RadioGroup>
       </Stack>
 
       <PaymentNewCardDialog open={newCard.value} onClose={newCard.onFalse} />
@@ -81,7 +84,7 @@ export default function PaymentMethods() {
 
 // ----------------------------------------------------------------------
 
-type OptionItemProps = PaperProps & {
+type OptionItemProps = {
   option: {
     value: string;
     label: string;
@@ -91,59 +94,75 @@ type OptionItemProps = PaperProps & {
   onOpen: VoidFunction;
 };
 
-function OptionItem({ option, selected, isCredit, onOpen, ...other }: OptionItemProps) {
+function OptionItem({ option, selected, isCredit, onOpen }: OptionItemProps) {
   const { value, label } = option;
 
+  const renderLabel = (
+    <Stack direction="row" alignItems="center">
+      <Box component="span" sx={{ typography: 'subtitle1', flexGrow: 1 }}>
+        {label}
+      </Box>
+
+      <Stack spacing={1} direction="row" alignItems="center">
+        {value === 'credit' && (
+          <>
+            <Iconify icon="logos:mastercard" width={24} />,
+            <Iconify icon="logos:visa" width={24} />
+          </>
+        )}
+        {value === 'paypal' && <Iconify icon="logos:paypal" width={24} />}
+        {value === 'cash' && <Iconify icon="solar:wad-of-money-bold" width={24} />}
+      </Stack>
+    </Stack>
+  );
+
   return (
-    <Paper
-      variant="outlined"
-      key={value}
+    <Box
       sx={{
-        p: 2.5,
-        cursor: 'pointer',
+        borderRadius: 1,
+        border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
         ...(selected && {
           boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
         }),
       }}
-      {...other}
     >
-      <ListItemText
-        primary={
-          <Stack direction="row" alignItems="center">
-            <Iconify
-              icon={selected ? 'eva:checkmark-circle-2-fill' : 'eva:radio-button-off-fill'}
-              width={24}
-              sx={{ mr: 2, color: selected ? 'primary.main' : 'text.secondary' }}
-            />
-
-            <Box component="span" sx={{ flexGrow: 1 }}>
-              {label}
-            </Box>
-
-            <Stack spacing={1} direction="row" alignItems="center">
-              {value === 'credit' && (
-                <>
-                  <Iconify icon="logos:mastercard" width={24} />,
-                  <Iconify icon="logos:visa" width={24} />
-                </>
-              )}
-              {value === 'paypal' && <Iconify icon="logos:paypal" width={24} />}
-              {value === 'cash' && <Iconify icon="solar:wad-of-money-bold" width={24} />}
-            </Stack>
-          </Stack>
+      <FormControlLabel
+        value={value}
+        control={
+          <Radio
+            disableRipple
+            checkedIcon={<Iconify icon="eva:checkmark-circle-2-fill" />}
+            sx={{ mx: 1 }}
+          />
         }
-        primaryTypographyProps={{ typography: 'subtitle2' }}
+        label={renderLabel}
+        sx={{
+          m: 0,
+          py: 2,
+          pr: 2.5,
+          width: 1,
+          [`& .${formControlLabelClasses.label}`]: {
+            width: 1,
+          },
+        }}
       />
 
       {isCredit && (
         <Stack
-          spacing={2.5}
           alignItems="flex-end"
           sx={{
-            pt: 2.5,
+            px: 3,
+            width: 1,
           }}
         >
-          <TextField select fullWidth label="Cards" SelectProps={{ native: true }}>
+          <TextField
+            select
+            fullWidth
+            label="Card"
+            SelectProps={{
+              native: true,
+            }}
+          >
             {CARD_OPTIONS.map((card) => (
               <option key={card.value} value={card.value}>
                 {card.label}
@@ -153,14 +172,15 @@ function OptionItem({ option, selected, isCredit, onOpen, ...other }: OptionItem
 
           <Button
             size="small"
-            color="primary"
-            startIcon={<Iconify icon="mingcute:add-line" />}
+            color="inherit"
+            startIcon={<Iconify icon="carbon:add" />}
             onClick={onOpen}
+            sx={{ my: 3 }}
           >
-            Add New Card
+            Add new card
           </Button>
         </Stack>
       )}
-    </Paper>
+    </Box>
   );
 }

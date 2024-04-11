@@ -44,7 +44,6 @@ import { IProductItem, IProductTableFilters, IProductTableFilterValue } from 'sr
 import ProductTableRow from '../product-table-row';
 import ProductTableToolbar from '../product-table-toolbar';
 import ProductTableFiltersResult from '../product-table-filters-result';
-import { ListProductsQueryVariables } from 'src/API';
 
 // ----------------------------------------------------------------------
 
@@ -80,14 +79,8 @@ export default function ProductListView() {
   const [tableData, setTableData] = useState<IProductItem[]>([]);
 
   const [filters, setFilters] = useState(defaultFilters);
-  
-  const productsProps: ListProductsQueryVariables = {
-    limit: table.rowsPerPage,
-    // filter: { publish: { eq: 'published' } },
-    // nextToken: "topu",
-  }
 
-  const { products, productsLoading, productsEmpty } = useGetProducts(productsProps);
+  const { products, productsLoading, productsEmpty } = useGetProducts();
 
   const confirm = useBoolean();
 

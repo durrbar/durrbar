@@ -3,22 +3,29 @@ import { useMemo } from 'react';
 // utils
 import { fetcher, endpoints } from 'src/utils/axios';
 // types
-import type { IPostItem } from 'src/types/blog';
+import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
+
+const options = {
+  revalidateIfStale: false,
+  revalidateOnFocus: false
+}
 
 // ----------------------------------------------------------------------
 
-export function useGetPosts() {
-  const URL = endpoints.post.list;
+export function useGetPosts(queryParams?: string) {
+  // Construct the URL with query parameters
+  const queryString = new URLSearchParams(queryParams).toString();
+  const URL = endpoints.post.main.concat('?', queryString);
 
-  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher);
+  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, options);
 
   const memoizedValue = useMemo(
     () => ({
-      posts: (data?.posts as IPostItem[]) || [],
+      posts: (data?.posts as IPostItemsPagination) || [],
       postsLoading: isLoading,
       postsError: error,
       postsValidating: isValidating,
-      postsEmpty: !isLoading && !data?.posts.length,
+      postsEmpty: !isLoading && !data?.posts?.data?.length,
     }),
     [data?.posts, error, isLoading, isValidating]
   );
@@ -28,10 +35,12 @@ export function useGetPosts() {
 
 // ----------------------------------------------------------------------
 
-export function useGetPost(title: string) {
-  const URL = title ? [endpoints.post.details, { params: { title } }] : null;
+export function useGetPost(id: string, queryParams?: string) {
+  // Construct the URL with query parameters
+  const queryString = new URLSearchParams(queryParams).toString();
+  const URL = endpoints.post.main.concat('/', id).concat('?', queryString);
 
-  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher);
+  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, options);
 
   const memoizedValue = useMemo(
     () => ({
@@ -48,20 +57,41 @@ export function useGetPost(title: string) {
 
 // ----------------------------------------------------------------------
 
-export function useGetLatestPosts(title: string) {
-  const URL = title ? [endpoints.post.latest, { params: { title } }] : null;
+export function useGetLatestPosts() {
+  const URL = endpoints.post.latest;
 
-  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher);
+  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, options);
 
   const memoizedValue = useMemo(
     () => ({
-      latestPosts: (data?.latestPosts as IPostItem[]) || [],
+      latestPosts: (data?.latest as IPostItem[]) || [],
       latestPostsLoading: isLoading,
       latestPostsError: error,
       latestPostsValidating: isValidating,
-      latestPostsEmpty: !isLoading && !data?.latestPosts.length,
+      latestPostsEmpty: !isLoading && !data?.latest.length,
     }),
-    [data?.latestPosts, error, isLoading, isValidating]
+    [data?.latest, error, isLoading, isValidating]
+  );
+
+  return memoizedValue;
+}
+
+// ----------------------------------------------------------------------
+
+export function useGetFeaturedPosts() {
+  const URL = endpoints.post.featureds;
+
+  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, options);
+
+  const memoizedValue = useMemo(
+    () => ({
+      featuredPosts: (data?.featureds as IPostItem[]) || [],
+      featuredPostsLoading: isLoading,
+      featuredPostsError: error,
+      featuredPostsValidating: isValidating,
+      featuredPostsEmpty: !isLoading && !data?.featureds?.length,
+    }),
+    [data?.featureds, error, isLoading, isValidating]
   );
 
   return memoizedValue;
@@ -70,7 +100,7 @@ export function useGetLatestPosts(title: string) {
 // ----------------------------------------------------------------------
 
 export function useSearchPosts(query: string) {
-  const URL = query ? [endpoints.post.search, { params: { query } }] : null;
+  const URL = query ? [endpoints.post.search, { params: { query } }] : '';
 
   const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, {
     keepPreviousData: true,
