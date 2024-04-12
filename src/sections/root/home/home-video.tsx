@@ -8,7 +8,6 @@ import Typography from '@mui/material/Typography';
 // components
 import Image from 'src/components/image';
 import { MotionViewport, varFade } from 'src/components/animate';
-import { assetsUrl } from 'src/config-global';
 import { Fab } from '@mui/material';
 import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -52,7 +51,7 @@ export default function HomeVideo() {
   const renderImg = (
     <m.div variants={varFade().inUp}>
       <Image
-        src={assetsUrl + `/assets/images/about/vision.jpg`}
+        src={`/assets/images/about/vision.jpg`}
         alt="about-vision"
         overlay={alpha(theme.palette.grey[900], 0.48)}
         sx={{

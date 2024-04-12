@@ -9,23 +9,22 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 // components
 import { MotionViewport, varFade } from 'src/components/animate';
-import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
 const CARDS = [
   {
-    icon: `${assetsUrl}/assets/3d/ecommerce/account.png`,
+    icon: `/assets/3d/ecommerce/account.png`,
     title: 'Account',
     description: `Create a personal account to get Durrbar's services by using web or mobile app.`,
   },
   {
-    icon: `${assetsUrl}/assets/3d/ecommerce/shopping_list.png`,
+    icon: `/assets/3d/ecommerce/shopping_list.png`,
     title: 'Order',
     description: `Select your needs from Durrbar's services and make order by using your personal account.`,
   },
   {
-    icon: `${assetsUrl}/assets/3d/ecommerce/fast_delivery.png`,
+    icon: `/assets/3d/ecommerce/fast_delivery.png`,
     title: 'Delivery',
     description: `Durrbar's representative will be at your door as soon as possible to provide services you order.`,
   },

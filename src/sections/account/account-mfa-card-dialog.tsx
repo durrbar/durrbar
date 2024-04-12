@@ -15,8 +15,6 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { useSnackbar } from 'src/components/snackbar';
 import { QRCodeSVG } from 'qrcode.react';
-//
-import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -94,7 +92,7 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
               size={200}
               value={code as string}
               imageSettings={{
-                src: `${assetsUrl}/logo/durrbar-icon.svg`,
+                src: `/logo/durrbar-icon.svg`,
                 x: undefined,
                 y: undefined,
                 height: 24,

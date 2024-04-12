@@ -10,7 +10,6 @@ import Typography from '@mui/material/Typography';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import { MotionViewport, varFade } from 'src/components/animate';
-import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -19,7 +18,7 @@ export default function AboutOurVision() {
 
   const renderImg = (
     <Image
-      src={assetsUrl + `/assets/images/about/vision.jpg`}
+      src={`/assets/images/about/vision.jpg`}
       alt="about-vision"
       overlay={alpha(theme.palette.grey[900], 0.48)}
     />

@@ -22,7 +22,6 @@ import { bgBlur, bgGradient, hideScroll } from 'src/theme/css';
 // components
 import Iconify from 'src/components/iconify';
 import { MotionViewport, varFade } from 'src/components/animate';
-import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -102,7 +101,7 @@ export default function AboutTestimonials() {
       sx={{
         ...bgGradient({
           color: alpha(theme.palette.grey[900], 0.9),
-          imgUrl: `${assetsUrl}/assets/images/about/testimonials.jpg`,
+          imgUrl: `/assets/images/about/testimonials.jpg`,
         }),
         overflow: 'hidden',
         height: { md: 840 },
