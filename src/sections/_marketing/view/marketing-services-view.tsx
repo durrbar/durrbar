@@ -9,12 +9,15 @@ import MarketingServicesHero from '../services/marketing-services-hero';
 import MarketingLandingFreeSEO from '../landing/marketing-landing-free-seo';
 import MarketingServicesInclude from '../services/marketing-services-include';
 import MarketingServicesBenefits from '../services/marketing-services-benefits';
-import BlogMarketingLatestPosts from '../../blog/marketing/marketing-latest-posts';
 import MarketingServicesHowItWork from '../services/marketing-services-how-it-work';
+import MinimalLatestPosts from 'src/sections/blog/minimal/minimal-latest-posts';
+
+import { useGetLatestPosts } from 'src/api/blog';
 
 // ----------------------------------------------------------------------
 
 export default function MarketingServicesView() {
+  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
   return (
     <>
       <MarketingServicesHero />
@@ -29,7 +32,9 @@ export default function MarketingServicesView() {
 
       <MarketingTestimonial testimonials={_testimonials} />
 
-      <BlogMarketingLatestPosts posts={_marketingPosts.slice(0, 4)} />
+      {!latestPostsLoading && latestPosts && latestPostsEmpty && (
+        <MinimalLatestPosts posts={latestPosts} />
+      )}
 
       <MarketingLandingFreeSEO />
 

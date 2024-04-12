@@ -24,7 +24,7 @@ export default function MarketingCaseStudyListSimilar({ caseStudies }: Props) {
   const viewAllBtn = (
     <Button
       component={RouterLink}
-      href={paths.marketing.caseStudies}
+      href={paths.marketing.caseStudy.root}
       color="inherit"
       endIcon={<Iconify icon="carbon:chevron-right" />}
     >

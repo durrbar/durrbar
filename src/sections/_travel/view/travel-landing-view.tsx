@@ -59,7 +59,7 @@ export default function TravelLandingView() {
 
       <TravelLandingToursByCity tours={_tours.slice(0, 8)} />
 
-      <BlogTravelLandingLatestPosts posts={_travelPosts.slice(2, 6)} />
+      <BlogTravelLandingLatestPosts />
 
       <TravelTestimonial testimonials={_testimonials} />
 

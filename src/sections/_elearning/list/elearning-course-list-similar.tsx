@@ -24,7 +24,7 @@ export default function ElearningCourseListSimilar({ courses }: Props) {
   const viewAllBtn = (
     <Button
       component={RouterLink}
-      href={paths.eLearning.courses}
+      href={paths.eLearning.course.root}
       color="inherit"
       endIcon={<Iconify icon="carbon:chevron-right" />}
     >

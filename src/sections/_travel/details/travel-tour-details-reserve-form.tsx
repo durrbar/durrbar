@@ -61,7 +61,7 @@ export default function TravelTourDetailsReserveForm({ tour }: Props) {
   );
 
   const handleClickReserve = useCallback(() => {
-    router.push(paths.travel.checkout);
+    router.push(paths.checkout);
   }, [router]);
 
   return (

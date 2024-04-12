@@ -46,7 +46,7 @@ export default function CareerJobDetailsHero({ job }: Props) {
         <CustomBreadcrumbs
           links={[
             { name: 'Home', href: '/' },
-            { name: 'Jobs', href: paths.career.jobs },
+            { name: 'Jobs', href: paths.career.job.root },
             { name: job.slug },
           ]}
           sx={{

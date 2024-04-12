@@ -111,7 +111,11 @@ export default function ElearningCourseItem({ course, vertical }: Props) {
           </Stack>
 
           <Stack spacing={1}>
-            <Link component={RouterLink} href={paths.eLearning.course} color="inherit">
+            <Link
+              component={RouterLink}
+              href={paths.eLearning.course.details(course.id)}
+              color="inherit"
+            >
               <TextMaxLine variant="h6" line={1}>
                 {slug}
               </TextMaxLine>

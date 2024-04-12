@@ -9,8 +9,11 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // ----------------------------------------------------------------------
 
 type Props = {
-  sort: string;
-  onSort: (newValue: string) => void;
+  sort: {
+    value: string;
+    label: string;
+  };
+  onSort: (newValue: string, label: string) => void;
   sortOptions: {
     value: string;
     label: string;
@@ -35,7 +38,7 @@ export default function PostSort({ sort, sortOptions, onSort }: Props) {
       >
         Sort By:
         <Box component="span" sx={{ ml: 0.5, fontWeight: 'fontWeightBold' }}>
-          {sort}
+          {sort.label}
         </Box>
       </Button>
 
@@ -43,10 +46,10 @@ export default function PostSort({ sort, sortOptions, onSort }: Props) {
         {sortOptions.map((option) => (
           <MenuItem
             key={option.value}
-            selected={sort === option.value}
+            selected={sort.value === option.value}
             onClick={() => {
               popover.onClose();
-              onSort(option.value);
+              onSort(option.value, option.label);
             }}
           >
             {option.label}

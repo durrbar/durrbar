@@ -68,7 +68,7 @@ export default function CareerLandingFeaturedJobs({ jobs }: Props) {
       <Stack alignItems="center">
         <Button
           component={RouterLink}
-          href={paths.career.jobs}
+          href={paths.career.job.root}
           color="inherit"
           size="large"
           variant="outlined"

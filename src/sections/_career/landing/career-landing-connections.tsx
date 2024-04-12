@@ -108,7 +108,7 @@ export default function CareerLandingConnections({ countries }: Props) {
 
               <Button
                 component={RouterLink}
-                href={paths.career.jobs}
+                href={paths.career.job.root}
                 color="inherit"
                 size="large"
                 variant="contained"
@@ -170,7 +170,7 @@ function JobByCountryItem({ country }: JobByCountryItemProp) {
   const { location, coverUrl, totalJobs } = country;
 
   return (
-    <Link component={RouterLink} href={paths.career.jobs} underline="none">
+    <Link component={RouterLink} href={paths.career.job.root} underline="none">
       <Card
         component={m.div}
         whileHover="hover"

@@ -8,20 +8,21 @@ import IconButton from '@mui/material/IconButton';
 // components
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { ICommentItem } from 'src/types/comment';
 
 // ----------------------------------------------------------------------
 
-export default function CommentForm() {
+type Props = {
+  onCreate: (data: Partial<ICommentItem>) => void;
+};
+
+export default function CommentForm({ onCreate }: Props) {
   const CommentSchema = Yup.object().shape({
-    comment: Yup.string().required('Comment is required'),
-    name: Yup.string().required('Name is required'),
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
+    content: Yup.string().required('Comment is required'),
   });
 
   const defaultValues = {
-    comment: '',
-    name: '',
-    email: '',
+    content: '',
   };
 
   const methods = useForm({
@@ -37,7 +38,7 @@ export default function CommentForm() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      onCreate(data);
       reset();
       console.info('DATA', data);
     } catch (error) {
@@ -49,7 +50,8 @@ export default function CommentForm() {
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Stack spacing={3}>
         <RHFTextField
-          name="comment"
+          name="content"
+          hiddenLabel
           placeholder="Write some of your comments..."
           multiline
           rows={4}
@@ -71,7 +73,7 @@ export default function CommentForm() {
           </Stack>
 
           <LoadingButton type="submit" variant="contained" loading={isSubmitting}>
-            Post comment
+            comment
           </LoadingButton>
         </Stack>
       </Stack>

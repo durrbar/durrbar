@@ -63,7 +63,7 @@ export default function ElearningCourseDetailsHero({ course }: Props) {
           <CustomBreadcrumbs
             links={[
               { name: 'Home', href: '/' },
-              { name: 'Courses', href: paths.eLearning.courses },
+              { name: 'Courses', href: paths.eLearning.course.root },
               { name: course.slug || '' },
             ]}
             sx={{

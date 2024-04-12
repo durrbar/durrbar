@@ -40,7 +40,12 @@ export default function CareerJobDetailsCompanySimilar({ jobs }: Props) {
             },
           }}
         >
-          <Link component={RouterLink} href={paths.career.job} variant="subtitle1" color="inherit">
+          <Link
+            component={RouterLink}
+            href={paths.career.job.details(job.id)}
+            variant="subtitle1"
+            color="inherit"
+          >
             {job.slug}
           </Link>
 

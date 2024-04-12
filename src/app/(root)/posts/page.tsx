@@ -1,5 +1,5 @@
 // sections
-import PostsView from 'src/sections/root/view/posts-view';
+import { PostListHomeView } from 'src/sections/blog/view';
 
 // ----------------------------------------------------------------------
 
@@ -8,5 +8,5 @@ export const metadata = {
 };
 
 export default function PostListHomePage() {
-  return <PostsView />;
+  return <PostListHomeView />;
 }

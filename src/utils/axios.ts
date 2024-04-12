@@ -89,20 +89,17 @@ export const endpoints = {
     twoFactorRecoveryCodes: '/api/v1/user/two-factor-recovery-codes',
     confirmedTwoFactorAuthentication: '/api/v1/user/confirmed-two-factor-authentication',
   },
-  cloudinary: {
-    upload: '/api/cloudinary/upload'
-  },
   mail: {
     list: '/api/mail/list',
     details: '/api/mail/details',
     labels: '/api/mail/labels',
   },
   post: {
-    main: '/api/v1/posts',
-    list: '/api/post/list',
-    details: '/api/post/details',
+    dashboard: '/api/v1/dashboard/posts',
+    list: '/api/v1/posts',
+    details: '/api/v1/posts',
     latest: '/api/v1/post/latest',
-    search: '/api/post/search',
+    search: '/api/v1/post/search',
     featureds: '/api/v1/post/featureds'
   },
   product: {
@@ -111,6 +108,11 @@ export const endpoints = {
     details: '/api/product/details',
     search: '/api/product/search',
   },
+  tag: {
+    list: '/api/v1/tag/list',
+    dashboard: '/api/v1/dashboard/tag',
+    search: '/api/v1/tag/search'
+  }
 };
 
 

@@ -15,7 +15,7 @@ type Props = {
 };
 
 export default function MarketingCaseStudyItem({ project }: Props) {
-  const { title, coverUrl, category } = project;
+  const { id, title, coverUrl, category } = project;
 
   return (
     <div>
@@ -26,7 +26,7 @@ export default function MarketingCaseStudyItem({ project }: Props) {
           {category}
         </Typography>
 
-        <Link component={RouterLink} href={paths.marketing.caseStudy} color="inherit">
+        <Link component={RouterLink} href={paths.marketing.caseStudy.details(id)} color="inherit">
           <TextMaxLine variant="h5" line={1}>
             {title}
           </TextMaxLine>

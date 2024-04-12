@@ -65,7 +65,7 @@ export default function MarketingServices() {
 
           <Button
             component={RouterLink}
-            href={paths.marketing.caseStudies}
+            href={paths.marketing.caseStudy.root}
             size="large"
             color="inherit"
             variant="outlined"

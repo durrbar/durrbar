@@ -2,6 +2,7 @@
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
 import Avatar from '@mui/material/Avatar';
 import ListItem from '@mui/material/ListItem';
 import TextField from '@mui/material/TextField';
@@ -12,40 +13,55 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { fDate } from 'src/utils/format-time';
 // components
 import Iconify from 'src/components/iconify';
+import { InputAdornment } from '@mui/material';
+import { ICommentItem } from 'src/types/comment';
+import { useState } from 'react';
+import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
 type Props = {
+  id: string;
   name: string;
-  avatarUrl: string;
+  avatar_url: string;
+  user_id: string;
   message: string;
   tagUser?: string;
-  postedAt: Date;
+  created_at: Date;
   hasReply?: boolean;
+  onCreate: (data: Partial<ICommentItem>, commentId?: string) => void;
+  onDelete: (commentId: string) => void;
 };
 
 export default function CommentItem({
+  id,
   name,
-  avatarUrl,
+  avatar_url,
+  user_id,
   message,
   tagUser,
-  postedAt,
+  created_at,
   hasReply,
+  onCreate,
+  onDelete,
 }: Props) {
   const reply = useBoolean();
+  const [replyText, setReplyText] = useState('');
+
+  const { user } = useAuthContext();
 
   return (
     <ListItem
       sx={{
         p: 0,
-        pt: 3,
         alignItems: 'flex-start',
         ...(hasReply && {
           pl: 8,
+          pt: 3,
         }),
       }}
     >
-      <Avatar alt={name} src={avatarUrl} sx={{ mr: 2, width: 48, height: 48 }} />
+      <Avatar alt={name} src={avatar_url} sx={{ mr: 2, width: 48, height: 48 }} />
 
       <Stack
         flexGrow={1}
@@ -59,7 +75,7 @@ export default function CommentItem({
         </Typography>
 
         <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-          {fDate(postedAt)}
+          {fDate(created_at)}
         </Typography>
 
         <Typography variant="body2" sx={{ mt: 1 }}>
@@ -73,22 +89,57 @@ export default function CommentItem({
 
         {reply.value && (
           <Box sx={{ mt: 2 }}>
-            <TextField fullWidth autoFocus placeholder="Write comment..." />
+            <TextField
+              fullWidth
+              autoFocus
+              hiddenLabel
+              placeholder="Write reply..."
+              onChange={(e) => {
+                setReplyText(e.target.value);
+              }}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <Button
+                      variant="soft"
+                      color="primary"
+                      onClick={() => {
+                        onCreate({ content: replyText }, id);
+                      }}
+                    >
+                      Reply
+                    </Button>
+                  </InputAdornment>
+                ),
+              }}
+            />
           </Box>
         )}
       </Stack>
 
-      {!hasReply && (
-        <Button
-          size="small"
-          color={reply.value ? 'primary' : 'inherit'}
-          startIcon={<Iconify icon="solar:pen-bold" width={16} />}
-          onClick={reply.onToggle}
-          sx={{ right: 0, position: 'absolute' }}
-        >
-          Reply
-        </Button>
-      )}
+      <Stack spacing={2} direction="row" sx={{ right: 0, position: 'absolute' }}>
+        {!hasReply && (
+          <Button
+            size="small"
+            color={reply.value ? 'primary' : 'inherit'}
+            startIcon={<Iconify icon="solar:pen-bold" width={16} />}
+            onClick={reply.onToggle}
+          >
+            Reply
+          </Button>
+        )}
+
+        {user && user.id === user_id && (
+          <IconButton
+            color="error"
+            onClick={() => {
+              onDelete(id);
+            }}
+          >
+            <Iconify icon="solar:trash-bin-2-bold" width={16} />
+          </IconButton>
+        )}
+      </Stack>
     </ListItem>
   );
 }

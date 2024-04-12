@@ -13,8 +13,6 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
 import { _tours } from 'src/_mock/zone';
-import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 import FormProvider from 'src/components/hook-form';
 
@@ -25,8 +23,6 @@ import TravelCheckOutShippingForm from '../checkout/travel-check-out-shipping-fo
 // ----------------------------------------------------------------------
 
 export default function TravelCheckoutView() {
-  const router = useRouter();
-
   const sameBilling = useBoolean();
 
   const [departureDay, setDepartureDay] = useState<Date | null>(new Date());
@@ -83,7 +79,6 @@ export default function TravelCheckoutView() {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
-      router.push(paths.travel.orderCompleted);
       console.log('DATA', data);
     } catch (error) {
       console.error(error);
