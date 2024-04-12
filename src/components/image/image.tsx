@@ -6,7 +6,6 @@ import { alpha, useTheme } from '@mui/material/styles';
 //
 import { getRatio } from './utils';
 import { ImageProps } from './types';
-import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -166,7 +165,7 @@ const AssetImage = forwardRef<HTMLSpanElement, ImageProps>(
         component={LazyLoadImage}
         //
         alt={alt}
-        src={`${assetsUrl}${src}`}
+        src={src}
         afterLoad={afterLoad}
         delayTime={delayTime}
         threshold={threshold}

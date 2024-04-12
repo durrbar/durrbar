@@ -2,6 +2,7 @@ import { m, MotionProps } from 'framer-motion';
 // @mui
 import { alpha, useTheme } from '@mui/material/styles';
 import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import TextField from '@mui/material/TextField';
 import Box, { BoxProps } from '@mui/material/Box';
@@ -12,8 +13,6 @@ import { bgGradient } from 'src/theme/css';
 // components
 import Iconify from 'src/components/iconify';
 import { MotionContainer, varFade } from 'src/components/animate';
-import { Button } from '@mui/material';
-import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -25,7 +24,7 @@ export default function HomeSubscribe() {
       sx={{
         ...bgGradient({
           color: alpha(theme.palette.grey[900], 0.8),
-          imgUrl: `${assetsUrl}/assets/background/overlay_3.jpg`,
+          imgUrl: `/assets/background/overlay_3.jpg`,
         }),
         height: { md: 560 },
         py: { xs: 10, md: 10 },

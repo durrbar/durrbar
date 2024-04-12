@@ -7,6 +7,8 @@ import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Unstable_Grid2';
+import Divider from '@mui/material/Divider';
+import Rating from '@mui/material/Rating';
 // hooks
 import { useResponsive } from 'src/hooks/use-responsive';
 // theme
@@ -16,8 +18,6 @@ import { textGradient, bgGradient, bgBlur } from 'src/theme/css';
 import { HEADER } from 'src/layouts/config-layout';
 // components
 import { MotionContainer, varFade } from 'src/components/animate';
-import { assetsUrl } from 'src/config-global';
-import { Divider, Rating } from '@mui/material';
 import Image from 'next/image';
 
 // ----------------------------------------------------------------------
@@ -194,7 +194,7 @@ export default function HomeHero() {
               <Box
                 alt={image}
                 component="img"
-                src={`${assetsUrl}/assets/icons/glass/ic_glass_${image}.png`}
+                src={`/assets/icons/glass/ic_glass_${image}.png`}
                 sx={{ width: 30, height: 30 }}
               />
             </m.div>
@@ -240,13 +240,7 @@ export default function HomeHero() {
         },
       }}
     >
-      <Image
-        priority
-        alt="Logo"
-        width={'500'}
-        height={'500'}
-        src={assetsUrl + `/logo/durrbar-icon.svg`}
-      />
+      <Image priority alt="Logo" width={'500'} height={'500'} src={`/logo/durrbar-icon.svg`} />
     </Stack>
   );
 

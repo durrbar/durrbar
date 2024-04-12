@@ -15,7 +15,6 @@ import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import { MotionViewport, varFade } from 'src/components/animate';
 import { Box } from '@mui/material';
-import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -99,7 +98,7 @@ export default function HomeLookingFor() {
               <Image
                 disabledEffect
                 alt="Delivery By Truck"
-                src={`${assetsUrl}/assets/illustrations/delivery/transportation_delivery_by_truck.png`}
+                src={`/assets/illustrations/delivery/transportation_delivery_by_truck.png`}
               />
             </m.div>
           </Grid>

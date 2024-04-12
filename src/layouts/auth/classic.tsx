@@ -2,14 +2,13 @@
 import { alpha, useTheme } from '@mui/material/styles';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { Grid } from '@mui/material';
 // hooks
 import { useResponsive } from 'src/hooks/use-responsive';
 // theme
 import { bgGradient } from 'src/theme/css';
 // components
 import Logo from 'src/components/logo';
-import { Grid } from '@mui/material';
-import { assetsUrl } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
@@ -60,7 +59,7 @@ export default function AuthClassicLayout({ children, image, title }: Props) {
             theme.palette.background.default,
             theme.palette.mode === 'light' ? 0.88 : 0.94
           ),
-          imgUrl: `${assetsUrl}/assets/background/overlay_2.jpg`,
+          imgUrl: `/assets/background/overlay_2.jpg`,
         }),
       }}
     >
@@ -68,7 +67,7 @@ export default function AuthClassicLayout({ children, image, title }: Props) {
         sx={{
           ...bgGradient({
             color: alpha(theme.palette.grey[900], 0.5),
-            imgUrl: image || `${assetsUrl}/assets/illustrations/auth/webpage-login-browser.png`,
+            imgUrl: image || `/assets/illustrations/auth/webpage-login-browser.png`,
           }),
           height: '100%',
           width: '100%',
