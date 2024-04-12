@@ -36,8 +36,16 @@ export default function PostItem({ post, index }: Props) {
 
   const mdUp = useResponsive('up', 'md');
 
-  const { id, cover_url, title, total_views, total_comments, total_shares, author, created_at } =
-    post;
+  const {
+    id,
+    cover: { url: cover_url },
+    title,
+    total_views,
+    total_comments,
+    total_shares,
+    author,
+    created_at,
+  } = post;
 
   const latestPost = index === 0 || index === 1 || index === 2;
 

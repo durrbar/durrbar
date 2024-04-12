@@ -26,7 +26,7 @@ export default function TravelLandingToursByCity({ tours }: Props) {
   const viewAllBtn = (
     <Button
       component={RouterLink}
-      href={paths.travel.tours}
+      href={paths.travel.tour.root}
       color="inherit"
       endIcon={<Iconify icon="carbon:chevron-right" />}
     >
@@ -94,10 +94,15 @@ type TourItemProps = {
 };
 
 function TourItem({ tour }: TourItemProps) {
-  const { coverUrl, location } = tour;
+  const { id, coverUrl, location } = tour;
 
   return (
-    <Link component={RouterLink} href={paths.travel.tour} color="inherit" underline="none">
+    <Link
+      component={RouterLink}
+      href={paths.travel.tour.details(id)}
+      color="inherit"
+      underline="none"
+    >
       <Paper
         variant="outlined"
         sx={{

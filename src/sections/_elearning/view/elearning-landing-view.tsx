@@ -16,13 +16,16 @@ import ElearningDownloadApp from '../elearning-download-app';
 import ElearningLandingHero from '../landing/elearning-landing-hero';
 import ElearningTestimonial from '../testimonial/elearning-testimonial';
 import ElearningLandingIntroduce from '../landing/elearning-landing-introduce';
-import ElearningLatestPosts from '../../blog/elearning/elearning-latest-posts';
 import ElearningLandingCategories from '../landing/elearning-landing-categories';
+import StandardLatestPosts from 'src/sections/blog/standard/standard-latest-posts';
 import ElearningLandingFeaturedCourses from '../landing/elearning-landing-featured-courses';
+
+import { useGetLatestPosts } from 'src/api/blog';
 
 // ----------------------------------------------------------------------
 
 export default function ElearningLandingView() {
+  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
   return (
     <>
       <ElearningLandingHero />
@@ -39,7 +42,9 @@ export default function ElearningLandingView() {
 
       <ElearningTestimonial testimonials={_testimonials} />
 
-      <ElearningLatestPosts posts={_coursePosts.slice(0, 4)} />
+      {!latestPostsLoading && !latestPostsEmpty && latestPosts && (
+        <StandardLatestPosts posts={latestPosts.slice(0, 4)} />
+      )}
 
       <ElearningDownloadApp />
 

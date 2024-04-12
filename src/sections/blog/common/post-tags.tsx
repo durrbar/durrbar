@@ -1,36 +1,25 @@
-import Skeleton from '@mui/material/Skeleton';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { ITagItem } from 'src/types/tag';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  tags: string[];
-  loading?: boolean;
+  tags: ITagItem[];
 };
 
-export default function PostTags({ tags, loading }: Props) {
+export default function PostTags({ tags }: Props) {
   return (
-    <Stack direction="row" alignItems="center" flexWrap="wrap" sx={{ mt: 5 }}>
+    <Stack direction="row" alignItems="center" flexWrap="wrap">
       <Typography variant="subtitle2" sx={{ mr: 1 }}>
         Tags:
       </Typography>
 
       <Stack direction="row" flexWrap="wrap" spacing={1}>
-        {loading
-          ? [...Array(4)].map((_, index) => (
-              <Skeleton
-                key={index}
-                variant="rectangular"
-                sx={{ borderRadius: 1 }}
-                width={60}
-                height={24}
-              />
-            ))
-          : tags?.map((tag) => (
-              <Chip key={tag} size="small" variant="soft" label={tag} onClick={() => {}} />
-            ))}
+        {tags?.map((tag) => (
+          <Chip key={tag.id} size="small" variant="soft" label={tag.name.en} onClick={() => {}} />
+        ))}
       </Stack>
     </Stack>
   );

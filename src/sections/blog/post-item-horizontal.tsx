@@ -38,10 +38,11 @@ export default function PostItemHorizontal({ post }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const {
+    id,
     title,
     author,
     publish,
-    cover_url,
+    cover: { url: cover_url },
     created_at,
     total_views,
     total_shares,
@@ -68,7 +69,7 @@ export default function PostItemHorizontal({ post }: Props) {
           </Stack>
 
           <Stack spacing={1} flexGrow={1}>
-            <Link color="inherit" component={RouterLink} href={paths.dashboard.post.details(title)}>
+            <Link color="inherit" component={RouterLink} href={paths.dashboard.post.details(id)}>
               <TextMaxLine variant="subtitle2" line={2}>
                 {title}
               </TextMaxLine>
@@ -133,7 +134,7 @@ export default function PostItemHorizontal({ post }: Props) {
         <MenuItem
           onClick={() => {
             popover.onClose();
-            router.push(paths.dashboard.post.details(title));
+            router.push(paths.dashboard.post.details(id));
           }}
         >
           <Iconify icon="solar:eye-bold" />
@@ -143,7 +144,7 @@ export default function PostItemHorizontal({ post }: Props) {
         <MenuItem
           onClick={() => {
             popover.onClose();
-            router.push(paths.dashboard.post.edit(title));
+            router.push(paths.dashboard.post.edit(id));
           }}
         >
           <Iconify icon="solar:pen-bold" />

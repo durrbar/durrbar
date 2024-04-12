@@ -17,7 +17,7 @@ import { useLocales } from 'src/locales';
 import { useAuthContext } from 'src/auth/hooks';
 // utils
 import { fData } from 'src/utils/format-number';
-import { axiosInstanceB as axios } from 'src/utils/axios';
+import axios from 'src/utils/axios';
 // components
 import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField, RHFUploadAvatar, RHFSelect } from 'src/components/hook-form';
@@ -96,15 +96,15 @@ export default function AccountGeneral() {
     }
   });
 
-  const options = {
-    maxSizeMB: 0.1,
-    maxWidthOrHeight: 500,
-    useWebWorker: true,
-  };
-
   const handleDrop = useCallback(
     async (acceptedFiles: File[]) => {
       const file = acceptedFiles[0];
+
+      const options = {
+        maxSizeMB: 0.1,
+        maxWidthOrHeight: 500,
+        useWebWorker: true,
+      };
 
       if (file) {
         try {
@@ -118,7 +118,7 @@ export default function AccountGeneral() {
           const formData = new FormData();
           formData.append('photo', photo);
 
-          const res = await axios.post('api/v1/user/photo', formData, {
+          const res = await axios.post('api/v1/user/profile-photo', formData, {
             headers: {
               'Content-Type': 'multipart/form-data',
             },

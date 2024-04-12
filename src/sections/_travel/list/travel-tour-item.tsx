@@ -23,7 +23,8 @@ type Props = {
 };
 
 export default function TravelTourItem({ tour }: Props) {
-  const { slug, location, price, priceSale, favorited, duration, ratingNumber, coverUrl } = tour;
+  const { id, slug, location, price, priceSale, favorited, duration, ratingNumber, coverUrl } =
+    tour;
 
   const [favorite, setFavorite] = useState(favorited);
 
@@ -89,7 +90,7 @@ export default function TravelTourItem({ tour }: Props) {
           {location}
         </Typography>
 
-        <Link component={RouterLink} href={paths.travel.tour} color="inherit">
+        <Link component={RouterLink} href={paths.travel.tour.details(id)} color="inherit">
           <TextMaxLine variant="h6" persistent>
             {slug}
           </TextMaxLine>

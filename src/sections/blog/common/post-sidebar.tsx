@@ -2,32 +2,33 @@ import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Chip from '@mui/material/Chip';
 import Avatar from '@mui/material/Avatar';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import Stack, { StackProps } from '@mui/material/Stack';
-import InputAdornment from '@mui/material/InputAdornment';
 
 import { _socials } from 'src/_mock/zone';
 import Iconify from 'src/components/iconify';
-import { IAuthorProps } from 'src/types/zone/author';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { IBlogPostProps, IBlogCategoryProps } from 'src/types/zone/blog';
+import { IBlogCategoryProps } from 'src/types/zone/blog';
 
 import Advertisement, { AdvertisementProps } from '../../advertisement';
 
 import PostItemMobile from './post-item-mobile';
+import { IPostAuthor, IPostItem } from 'src/types/blog';
+import { paths } from 'src/routes/paths';
+import { useCallback, useState } from 'react';
+import { useDebounce } from 'src/hooks/use-debounce';
+import { useSearchPosts } from 'src/api/blog';
+import PostSearch from './post-search';
 
 // ----------------------------------------------------------------------
 
 interface Props extends StackProps {
-  author?: IAuthorProps;
+  author?: IPostAuthor;
   popularTags?: string[];
   categories?: IBlogCategoryProps[];
   advertisement?: AdvertisementProps;
-  recentPosts?: {
-    list: IBlogPostProps[];
-  };
+  recentPosts?: IPostItem[];
 }
 
 export default function PostSidebar({
@@ -41,15 +42,25 @@ export default function PostSidebar({
 }: Props) {
   const mdUp = useResponsive('up', 'md');
 
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const debouncedQuery = useDebounce(searchQuery);
+
+  const { searchResults, searchLoading } = useSearchPosts(debouncedQuery);
+
+  const handleSearch = useCallback((inputValue: string) => {
+    setSearchQuery(inputValue);
+  }, []);
+
   const renderAuthor = author && (
     <Stack spacing={2} direction="row" sx={{ mb: { md: 5 } }}>
-      <Avatar src={author.avatarUrl} sx={{ width: 64, height: 64 }} />
+      <Avatar src={author.photo_url} sx={{ width: 64, height: 64 }} />
 
       <Stack>
         <Typography variant="h5">{author.name}</Typography>
 
         <Typography variant="body2" sx={{ mt: 0.5, mb: 2, color: 'text.secondary' }}>
-          {author.role}
+          HR Manager
         </Typography>
 
         <Stack direction="row">
@@ -93,8 +104,13 @@ export default function PostSidebar({
     <Stack spacing={3}>
       <Typography variant="h5">Recent Posts</Typography>
 
-      {recentPosts.list.map((post) => (
-        <PostItemMobile key={post.id} post={post} onSiderbar />
+      {recentPosts.map((post) => (
+        <PostItemMobile
+          key={post.id}
+          post={post}
+          onSiderbar
+          link={paths.post.details(post?.slug)}
+        />
       ))}
     </Stack>
   );
@@ -116,18 +132,15 @@ export default function PostSidebar({
       {mdUp && renderAuthor}
 
       {mdUp && (
-        <TextField
-          fullWidth
-          hiddenLabel
-          placeholder="Search..."
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Iconify icon="carbon:search" width={24} sx={{ color: 'text.disabled' }} />
-              </InputAdornment>
-            ),
-          }}
-        />
+        <>
+          <PostSearch
+            query={debouncedQuery}
+            results={searchResults}
+            onSearch={handleSearch}
+            loading={searchLoading}
+            hrefItem={(slug: string) => paths.post.details(slug)}
+          />
+        </>
       )}
 
       <Stack

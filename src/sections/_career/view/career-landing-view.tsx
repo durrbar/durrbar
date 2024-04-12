@@ -16,16 +16,19 @@ import CareerDownloadApp from '../career-download-app';
 import CareerLandingStep from '../landing/career-landing-step';
 import CareerLandingHero from '../landing/career-landing-hero';
 import CareerTestimonial from '../testimonial/career-testimonial';
-import CareerLatestPosts from '../../blog/career/career-latest-posts';
+import CardLatestPosts from 'src/sections/blog/card/card-latest-posts';
 import CareerLandingConnections from '../landing/career-landing-connections';
 import CareerLandingTopCompanies from '../landing/career-landing-top-companies';
 import CareerLandingFeaturedJobs from '../landing/career-landing-featured-jobs';
 import CareerLandingForRecruiters from '../landing/career-landing-for-recruiters';
 import CareerLandingHotCategories from '../landing/career-landing-hot-categories';
 
+import { useGetLatestPosts } from 'src/api/blog';
+
 // ----------------------------------------------------------------------
 
 export default function CareerLandingView() {
+  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
   return (
     <>
       <CareerLandingHero />
@@ -46,7 +49,9 @@ export default function CareerLandingView() {
 
       <CareerOurClients brands={_brandsColor} />
 
-      <CareerLatestPosts posts={_careerPosts.slice(0, 5)} />
+      {!latestPostsLoading && !latestPostsEmpty && latestPosts && (
+        <CardLatestPosts posts={latestPosts} />
+      )}
 
       <CareerDownloadApp />
 

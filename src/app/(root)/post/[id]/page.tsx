@@ -1,5 +1,5 @@
 // import { Metadata, ResolvingMetadata } from 'next';
-import PostView from 'src/sections/root/view/post-view';
+import { PostDetailsHomeView } from 'src/sections/blog/view';
 
 // type Props = {
 //   params: { id: string };
@@ -38,5 +38,5 @@ export const metadata = {
 };
 
 export default async function PostPage() {
-  return <PostView />;
+  return <PostDetailsHomeView />;
 }

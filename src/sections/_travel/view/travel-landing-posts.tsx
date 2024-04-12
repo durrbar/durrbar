@@ -10,16 +10,14 @@ import { RouterLink } from 'src/routes/components';
 import { useResponsive } from 'src/hooks/use-responsive';
 import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
-import PostItem from '../../blog/travel/travel-landing-post-item';
-import PostItemCarousel from '../../blog/travel/travel-landing-post-item-carousel';
+import SimpleLandingPostItem from 'src/sections/blog/carousel/simple-landing-post-item';
+import CarouselLandingPostItem from 'src/sections/blog/carousel/carousel-landing-post-item';
 
+import { useGetLatestPosts } from 'src/api/blog';
 // ----------------------------------------------------------------------
 
-type Props = {
-  posts: IBlogPostProps[];
-};
-
-export default function TravelLandingPosts({ posts }: Props) {
+export default function TravelLandingPosts() {
+  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
@@ -56,9 +54,9 @@ export default function TravelLandingPosts({ posts }: Props) {
             rightButtonProps={{ sx: { color: 'common.white' } }}
           >
             <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
-              {posts.map((post) => (
-                <PostItemCarousel key={post.id} post={post} />
-              ))}
+              {!latestPostsLoading &&
+                !latestPostsEmpty &&
+                latestPosts.map((post) => <CarouselLandingPostItem key={post.id} post={post} />)}
             </Carousel>
           </CarouselArrows>
         </Box>
@@ -75,9 +73,11 @@ export default function TravelLandingPosts({ posts }: Props) {
           )}
 
           <Stack spacing={3}>
-            {posts.slice(0, 3).map((post) => (
-              <PostItem key={post.id} post={post} />
-            ))}
+            {!latestPostsLoading &&
+              !latestPostsEmpty &&
+              latestPosts
+                .slice(0, 3)
+                .map((post) => <SimpleLandingPostItem key={post.id} post={post} />)}
           </Stack>
 
           <Box
@@ -90,7 +90,7 @@ export default function TravelLandingPosts({ posts }: Props) {
             <Button
               color="primary"
               component={RouterLink}
-              href={paths.travel.posts}
+              href={paths.post.root}
               endIcon={<Iconify icon="carbon:chevron-right" />}
             >
               View All

@@ -3,19 +3,26 @@ import Stack from '@mui/material/Stack';
 
 import Image from 'src/components/image';
 import { fDate } from 'src/utils/format-time';
-import { IBlogPostProps } from 'src/types/zone/blog';
+import { RouterLink } from 'src/routes/components';
 import TextMaxLine from 'src/components/text-max-line';
 
 import PostTimeBlock from './post-time-block';
+import { IPostItem } from 'src/types/blog';
+import { paths } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  post: IBlogPostProps;
+  post: IPostItem;
   onSiderbar?: boolean;
+  link?: string;
 };
 
-export default function PostItemMobile({ post, onSiderbar }: Props) {
+export default function PostItemMobile({
+  post,
+  onSiderbar,
+  link = `${paths.post.details(post.id)}`,
+}: Props) {
   return (
     <Stack
       spacing={2}
@@ -25,7 +32,7 @@ export default function PostItemMobile({ post, onSiderbar }: Props) {
     >
       <Image
         alt={post.title}
-        src={post.coverUrl}
+        src={post.cover.url}
         sx={{
           width: 80,
           height: 80,
@@ -35,11 +42,11 @@ export default function PostItemMobile({ post, onSiderbar }: Props) {
       />
 
       <Stack spacing={onSiderbar ? 0.5 : 1}>
-        <Link color="inherit">
+        <Link component={RouterLink} color="inherit" href={link}>
           <TextMaxLine variant={onSiderbar ? 'subtitle2' : 'h6'}>{post.title}</TextMaxLine>
         </Link>
 
-        <PostTimeBlock createdAt={fDate(post.createdAt)} duration={post.duration} />
+        <PostTimeBlock createdAt={fDate(post.created_at)} duration={post.duration} />
       </Stack>
     </Stack>
   );

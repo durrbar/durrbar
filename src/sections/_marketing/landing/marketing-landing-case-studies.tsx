@@ -105,7 +105,7 @@ export default function MarketingLandingCaseStudies({ caseStudies }: Props) {
       <Stack alignItems={{ xs: 'center', md: 'flex-end' }}>
         <Button
           component={RouterLink}
-          href={paths.marketing.caseStudies}
+          href={paths.marketing.caseStudy.root}
           size="large"
           color="inherit"
           endIcon={<Iconify icon="carbon:chevron-right" />}
@@ -157,7 +157,7 @@ function LargeItem({ caseStudy }: LargeItemProps) {
 
         <Button
           component={RouterLink}
-          href={paths.marketing.caseStudy}
+          href={paths.marketing.caseStudy.details(caseStudy.id)}
           size="small"
           color="inherit"
           endIcon={<Iconify icon="carbon:chevron-right" />}
@@ -182,7 +182,7 @@ function SmallItem({ caseStudy, square }: SmallItemProps) {
   const mdUp = useResponsive('up', 'md');
 
   return (
-    <Link component={RouterLink} href={paths.marketing.caseStudy}>
+    <Link component={RouterLink} href={paths.marketing.caseStudy.details(caseStudy.id)}>
       <Paper
         component={m.div}
         whileHover="hover"

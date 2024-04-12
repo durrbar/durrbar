@@ -36,7 +36,7 @@ export default function MarketingCaseStudyView() {
           sx={{ my: 5 }}
           links={[
             { name: 'Home', href: '/' },
-            { name: 'Case Studies', href: paths.marketing.caseStudies },
+            { name: 'Case Studies', href: paths.marketing.caseStudy.root },
             { name: _mockCaseStudy.title },
           ]}
         />

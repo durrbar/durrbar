@@ -1,6 +1,5 @@
 'use client';
 
-import orderBy from 'lodash/orderBy';
 import { useCallback, useState } from 'react';
 // @mui
 import Tab from '@mui/material/Tab';
@@ -12,27 +11,29 @@ import Container from '@mui/material/Container';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 // hooks
+import { endpoints } from 'src/utils/axios';
 import { useDebounce } from 'src/hooks/use-debounce';
-// _mock
-import { POST_SORT_OPTIONS } from 'src/_mock';
+import { useSearchParams, useRouter } from 'src/routes/hooks';
+import { formUrlQuery, removeKeysFromQuery } from 'src/utils/query-string';
 // api
 import { useGetPosts, useSearchPosts } from 'src/api/blog';
-// components
-import Label from 'src/components/label';
+// components;
 import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 // types
-import { IPostItem, IPostFilters, IPostFilterValue } from 'src/types/blog';
+import { IPostFilters, IPostFilterValue } from 'src/types/blog';
 //
 import PostSort from '../post-sort';
-import PostSearch from '../post-search';
+import PostSearch from '../common/post-search';
 import PostListHorizontal from '../post-list-horizontal';
+//
+import { POST_SORT_OPTIONS } from 'src/constants/_blog';
 
 // ----------------------------------------------------------------------
 
 const defaultFilters: IPostFilters = {
-  publish: 'all',
+  'filter[publish]': '',
 };
 
 // ----------------------------------------------------------------------
@@ -40,7 +41,9 @@ const defaultFilters: IPostFilters = {
 export default function PostListView() {
   const settings = useSettingsContext();
 
-  const [sortBy, setSortBy] = useState('latest');
+  const [sortBy, setSortBy] = useState({ value: 'created_at', label: 'Latest' });
+
+  const [filterBy, setFilterBy] = useState({ publish: 'all' });
 
   const [filters, setFilters] = useState(defaultFilters);
 
@@ -48,26 +51,82 @@ export default function PostListView() {
 
   const debouncedQuery = useDebounce(searchQuery);
 
-  const { posts, postsLoading } = useGetPosts();
+  const router = useRouter();
+
+  const searchParams = useSearchParams();
+
+  // Construct the URL with query parameters
+  const queryString = new URLSearchParams(searchParams).toString();
+
+  const URL = endpoints.post.dashboard.concat('?', queryString);
+
+  const { posts, postsLoading } = useGetPosts(URL);
 
   const { searchResults, searchLoading } = useSearchPosts(debouncedQuery);
 
-  const dataFiltered = applyFilter({
-    inputData: posts.data,
-    filters,
-    sortBy,
-  });
+  const handleChangePage = useCallback(
+    (event: React.ChangeEvent<unknown>, newPage: number) => {
+      if (newPage === 1) {
+        const newUrl = removeKeysFromQuery({
+          params: searchParams.toString(),
+          keysToRemove: ['page'],
+        });
 
-  const handleSortBy = useCallback((newValue: string) => {
-    setSortBy(newValue);
-  }, []);
+        router.push(newUrl, { scroll: false });
+      } else {
+        const newUrl = formUrlQuery({
+          params: searchParams.toString(),
+          key: 'page',
+          value: newPage as unknown as string,
+        });
 
-  const handleFilters = useCallback((name: string, value: IPostFilterValue) => {
-    setFilters((prevState) => ({
-      ...prevState,
-      [name]: value,
-    }));
-  }, []);
+        router.push(newUrl, { scroll: false });
+      }
+    },
+    [router, searchParams]
+  );
+
+  const handleSortBy = useCallback(
+    (newValue: string, label: string) => {
+      if (label === 'Latest') {
+        const newUrl = removeKeysFromQuery({
+          params: searchParams.toString(),
+          keysToRemove: ['sort'],
+        });
+
+        router.push(newUrl, { scroll: false });
+      } else {
+        const newUrl = formUrlQuery({
+          params: searchParams.toString(),
+          key: 'sort',
+          value: newValue,
+        });
+
+        router.push(newUrl, { scroll: false });
+      }
+
+      setSortBy({ value: newValue, label });
+    },
+    [router, searchParams]
+  );
+
+  const handleFilters = useCallback(
+    (name: string, value: IPostFilterValue) => {
+      setFilters((prevState) => ({
+        ...prevState,
+        [name]: value,
+      }));
+
+      const newUrl = formUrlQuery({
+        params: searchParams.toString(),
+        key: name,
+        value,
+      });
+
+      router.push(newUrl, { scroll: false });
+    },
+    [router, searchParams]
+  );
 
   const handleSearch = useCallback((inputValue: string) => {
     setSearchQuery(inputValue);
@@ -75,9 +134,26 @@ export default function PostListView() {
 
   const handleFilterPublish = useCallback(
     (event: React.SyntheticEvent, newValue: string) => {
-      handleFilters('publish', newValue);
+      if (newValue === 'all') {
+        const newUrl = removeKeysFromQuery({
+          params: searchParams.toString(),
+          keysToRemove: ['filter[publish]'],
+        });
+
+        router.push(newUrl, { scroll: false });
+      } else {
+        const newUrl = formUrlQuery({
+          params: searchParams.toString(),
+          key: 'filter[publish]',
+          value: newValue,
+        });
+
+        router.push(newUrl, { scroll: false });
+      }
+
+      setFilterBy({ publish: newValue });
     },
-    [handleFilters]
+    [router, searchParams]
   );
 
   return (
@@ -121,81 +197,32 @@ export default function PostListView() {
           mb: { xs: 3, md: 5 },
         }}
       >
-        <PostSearch
-          query={debouncedQuery}
-          results={searchResults}
-          onSearch={handleSearch}
-          loading={searchLoading}
-          hrefItem={(title: string) => paths.dashboard.post.details(title)}
-        />
+        <Stack sx={{ width: { xs: 1, sm: 260 } }}>
+          <PostSearch
+            query={debouncedQuery}
+            results={searchResults}
+            onSearch={handleSearch}
+            loading={searchLoading}
+            hrefItem={(title: string) => paths.dashboard.post.details(title)}
+          />
+        </Stack>
 
         <PostSort sort={sortBy} onSort={handleSortBy} sortOptions={POST_SORT_OPTIONS} />
       </Stack>
 
       <Tabs
-        value={filters.publish}
+        value={filterBy.publish}
         onChange={handleFilterPublish}
         sx={{
           mb: { xs: 3, md: 5 },
         }}
       >
         {['all', 'published', 'draft'].map((tab) => (
-          <Tab
-            key={tab}
-            iconPosition="end"
-            value={tab}
-            label={tab}
-            icon={
-              <Label
-                variant={((tab === 'all' || tab === filters.publish) && 'filled') || 'soft'}
-                color={(tab === 'published' && 'info') || 'default'}
-              >
-                {tab === 'all' && posts.data.length}
-
-                {tab === 'published' &&
-                  posts.data.filter((post) => post.publish === 'published').length}
-
-                {tab === 'draft' && posts.data.filter((post) => post.publish === 'draft').length}
-              </Label>
-            }
-            sx={{ textTransform: 'capitalize' }}
-          />
+          <Tab key={tab} value={tab} label={tab} sx={{ textTransform: 'capitalize' }} />
         ))}
       </Tabs>
 
-      <PostListHorizontal posts={dataFiltered} loading={postsLoading} />
+      <PostListHorizontal posts={posts} loading={postsLoading} onChangePage={handleChangePage} />
     </Container>
   );
 }
-
-// ----------------------------------------------------------------------
-
-const applyFilter = ({
-  inputData,
-  filters,
-  sortBy,
-}: {
-  inputData: IPostItem[];
-  filters: IPostFilters;
-  sortBy: string;
-}) => {
-  const { publish } = filters;
-
-  if (sortBy === 'latest') {
-    inputData = orderBy(inputData, ['createdAt'], ['desc']);
-  }
-
-  if (sortBy === 'oldest') {
-    inputData = orderBy(inputData, ['createdAt'], ['asc']);
-  }
-
-  if (sortBy === 'popular') {
-    inputData = orderBy(inputData, ['totalViews'], ['desc']);
-  }
-
-  if (publish !== 'all') {
-    inputData = inputData.filter((post) => post.publish === publish);
-  }
-
-  return inputData;
-};

@@ -2,7 +2,7 @@
 import Box from '@mui/material/Box';
 import Pagination from '@mui/material/Pagination';
 // types
-import { IPostCommentPagination } from 'src/types/blog';
+import { ICommentItem, ICommentPagination } from 'src/types/comment';
 //
 import PostCommentItem from './comment-item';
 import { Stack } from '@mui/material';
@@ -10,40 +10,64 @@ import { Stack } from '@mui/material';
 // ----------------------------------------------------------------------
 
 type Props = {
-  comments: IPostCommentPagination;
+  comments: ICommentPagination;
   onChangePage?: (event: React.ChangeEvent<unknown>, newPage: number) => void;
+  onCreate: (data: Partial<ICommentItem>, commentId?: string) => void;
+  onDelete: (commentId: string) => void;
 };
 
-export default function CommentList({ comments, onChangePage }: Props) {
-  // const { current_page, last_page } = comments;
+export default function CommentList({ comments, onChangePage, onCreate, onDelete }: Props) {
+  const { current_page, last_page } = comments;
 
   return (
     <>
       <>
         {comments?.data?.map((comment) => {
-          const { id, children, user, content, created_at } = comment;
+          const {
+            id,
+            replies,
+            user_id,
+            user: { name, photo_url },
+            content,
+            created_at,
+          } = comment;
 
-          const hasReply = !!children?.length;
+          const hasReply = !!replies?.length;
 
           return (
             <Box key={id}>
               <PostCommentItem
-                name={user?.name}
+                id={id}
+                name={name}
                 message={content}
-                postedAt={created_at}
-                avatarUrl={user?.photo_url}
+                created_at={created_at}
+                avatar_url={photo_url}
+                user_id={user_id}
+                onCreate={onCreate}
+                onDelete={onDelete}
               />
               {hasReply &&
-                children.map((reply) => {
+                replies.map((reply) => {
+                  const {
+                    id,
+                    user_id,
+                    user: { name, photo_url },
+                    content,
+                    created_at,
+                  } = reply;
                   return (
                     <PostCommentItem
-                      key={reply.id}
-                      name={user?.name || ''}
-                      message={reply.content}
-                      postedAt={reply.created_at}
-                      avatarUrl={user?.photo_url || ''}
-                      tagUser={reply.tag_user}
+                      key={id}
+                      id={id}
+                      name={name}
+                      message={content}
+                      created_at={created_at}
+                      avatar_url={photo_url}
+                      user_id={user_id}
+                      tagUser={reply?.tag_user}
                       hasReply
+                      onCreate={onCreate}
+                      onDelete={onDelete}
                     />
                   );
                 })}
@@ -52,10 +76,12 @@ export default function CommentList({ comments, onChangePage }: Props) {
         })}
       </>
       <Stack sx={{ my: 5, mx: 'auto' }}>
-        {comments?.last_page > 1 && (
+        {last_page > 1 && (
           <Pagination
-            count={comments?.last_page}
-            page={comments?.current_page}
+            showFirstButton
+            showLastButton
+            count={last_page}
+            page={current_page}
             onChange={onChangePage}
           />
         )}

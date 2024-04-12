@@ -20,12 +20,15 @@ import PricingMarketing from '../../pricing/marketing/pricing-marketing';
 import MarketingLandingProcess from '../landing/marketing-landing-process';
 import MarketingLandingFreeSEO from '../landing/marketing-landing-free-seo';
 import MarketingLandingServices from '../landing/marketing-landing-services';
-import BlogMarketingLatestPosts from '../../blog/marketing/marketing-latest-posts';
 import MarketingLandingCaseStudies from '../landing/marketing-landing-case-studies';
+import MinimalLatestPosts from 'src/sections/blog/minimal/minimal-latest-posts';
+
+import { useGetLatestPosts } from 'src/api/blog';
 
 // ----------------------------------------------------------------------
 
 export default function MarketingLandingView() {
+  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
   return (
     <>
       <MarketingLandingHero />
@@ -48,7 +51,9 @@ export default function MarketingLandingView() {
 
       <MarketingTestimonial testimonials={_testimonials} />
 
-      <BlogMarketingLatestPosts posts={_marketingPosts.slice(0, 4)} />
+      {!latestPostsLoading && latestPosts && latestPostsEmpty && (
+        <MinimalLatestPosts posts={latestPosts} />
+      )}
 
       <MarketingLandingFreeSEO />
 

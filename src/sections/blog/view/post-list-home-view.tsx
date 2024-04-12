@@ -1,105 +1,100 @@
 'use client';
 
-import orderBy from 'lodash/orderBy';
-import { useCallback, useState } from 'react';
-// @mui
-import Stack from '@mui/material/Stack';
+import { useCallback } from 'react';
+
+import { usePathname, useRouter, useSearchParams } from 'src/routes/hooks';
+import { formUrlQuery, removeKeysFromQuery } from 'src/utils/query-string';
+
+import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-// routes
-import { paths } from 'src/routes/paths';
-// hooks
-import { useDebounce } from 'src/hooks/use-debounce';
-// _mock
-import { POST_SORT_OPTIONS } from 'src/_mock';
-// api
-import { useGetPosts, useSearchPosts } from 'src/api/blog';
-// components
-import { useSettingsContext } from 'src/components/settings';
-// types
-import { IPostItem } from 'src/types/blog';
-//
-import PostList from '../post-list';
-import PostSort from '../post-sort';
-import PostSearch from '../post-search';
+
+import { _tags, _categories } from 'src/_mock/zone';
+import { useGetFeaturedPosts, useGetLatestPosts, useGetPosts } from 'src/api/blog';
+
+import { PostSearchMobile } from '../common';
+import PostSidebar from '../common/post-sidebar';
+import { ZoomFeaturedPosts, ZoomTrendingTopics, ZoomPosts } from '../zoom';
+import TravelNewsletter from '../../_travel/travel-newsletter';
+
+import { endpoints } from 'src/utils/axios';
 
 // ----------------------------------------------------------------------
 
-export default function PostListHomeView() {
-  const settings = useSettingsContext();
+export default function PostsView() {
+  const searchParams = useSearchParams();
 
-  const [sortBy, setSortBy] = useState('latest');
+  const router = useRouter();
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const pathname = usePathname();
 
-  const debouncedQuery = useDebounce(searchQuery);
+  const { latestPosts } = useGetLatestPosts();
 
-  const { posts, postsLoading } = useGetPosts();
-  console.log('posts', posts);
+  // Construct the URL with query parameters
+  const queryString = new URLSearchParams(searchParams).toString();
 
-  const { searchResults, searchLoading } = useSearchPosts(debouncedQuery);
+  const URL = endpoints.post.list.concat('?', queryString);
 
-  const dataFiltered = applyFilter({
-    inputData: posts?.data,
-    sortBy,
-  });
+  const { posts, postsLoading } = useGetPosts(URL);
 
-  const handleSortBy = useCallback((newValue: string) => {
-    setSortBy(newValue);
-  }, []);
+  const { featuredPosts, featuredPostsLoading } = useGetFeaturedPosts();
 
-  const handleSearch = useCallback((inputValue: string) => {
-    setSearchQuery(inputValue);
-  }, []);
+  const handleChangePage = useCallback(
+    (event: React.ChangeEvent<unknown>, newPage: number) => {
+      if (newPage === 1) {
+        const newUrl = removeKeysFromQuery({
+          params: searchParams.toString(),
+          keysToRemove: ['page'],
+        });
+
+        router.push(newUrl, { scroll: false });
+      } else {
+        const newUrl = formUrlQuery({
+          params: searchParams.toString(),
+          key: 'page',
+          value: newPage as unknown as string,
+        });
+
+        router.push(newUrl, { scroll: false });
+      }
+    },
+    [router, searchParams]
+  );
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
-      <Typography
-        variant="h4"
+    <>
+      <PostSearchMobile />
+
+      <ZoomFeaturedPosts posts={featuredPosts} loading={featuredPostsLoading} />
+
+      <ZoomTrendingTopics />
+
+      <Container
         sx={{
-          my: { xs: 3, md: 5 },
+          mt: { xs: 4, md: 10 },
         }}
       >
-        Blog
-      </Typography>
+        <Grid container spacing={{ md: 8 }}>
+          <Grid xs={12} md={8}>
+            <ZoomPosts posts={posts} loading={postsLoading} onChangePage={handleChangePage} />
+          </Grid>
 
-      <Stack
-        spacing={3}
-        justifyContent="space-between"
-        alignItems={{ xs: 'flex-end', sm: 'center' }}
-        direction={{ xs: 'column', sm: 'row' }}
-        sx={{ mb: { xs: 3, md: 5 } }}
-      >
-        <PostSearch
-          query={debouncedQuery}
-          results={searchResults}
-          onSearch={handleSearch}
-          loading={searchLoading}
-          hrefItem={(title: string) => paths.post.details(title)}
-        />
+          <Grid xs={12} md={4}>
+            <PostSidebar
+              popularTags={_tags}
+              categories={_categories}
+              recentPosts={latestPosts?.slice(0, 4)}
+              advertisement={{
+                title: 'Advertisement',
+                description: 'Duis leo. Donec orci lectus, aliquam ut, faucibus non',
+                imageUrl: '/assets/images/travel/travel_10.jpg',
+                path: '',
+              }}
+            />
+          </Grid>
+        </Grid>
+      </Container>
 
-        <PostSort sort={sortBy} onSort={handleSortBy} sortOptions={POST_SORT_OPTIONS} />
-      </Stack>
-
-      <PostList posts={dataFiltered} loading={postsLoading} />
-    </Container>
+      <TravelNewsletter />
+    </>
   );
 }
-
-// ----------------------------------------------------------------------
-
-const applyFilter = ({ inputData, sortBy }: { inputData: IPostItem[]; sortBy: string }) => {
-  if (sortBy === 'latest') {
-    return orderBy(inputData, ['createdAt'], ['desc']);
-  }
-
-  if (sortBy === 'oldest') {
-    return orderBy(inputData, ['createdAt'], ['asc']);
-  }
-
-  if (sortBy === 'popular') {
-    return orderBy(inputData, ['totalViews'], ['desc']);
-  }
-
-  return inputData;
-};

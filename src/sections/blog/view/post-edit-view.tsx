@@ -13,6 +13,7 @@ import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 //
 import PostNewEditForm from '../post-new-edit-form';
+import { endpoints } from 'src/utils/axios';
 
 // ----------------------------------------------------------------------
 
@@ -23,7 +24,9 @@ export default function PostEditView() {
 
   const { title } = params;
 
-  const { post: currentPost } = useGetPost(`${title}`);
+  const URL = endpoints.post.dashboard.concat('/', `${title}`);
+
+  const { post: currentPost } = useGetPost(URL);
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>

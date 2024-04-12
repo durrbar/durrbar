@@ -2,7 +2,6 @@
 
 import { useEffect, useCallback, useState } from 'react';
 // @mui
-import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Avatar from '@mui/material/Avatar';
@@ -27,11 +26,11 @@ import Iconify from 'src/components/iconify';
 import Markdown from 'src/components/markdown';
 import EmptyContent from 'src/components/empty-content';
 //
+import PostTags from '../common/post-tags';
 import PostDetailsHero from '../post-details-hero';
-import PostCommentList from '../post-comment-list';
-import PostCommentForm from '../post-comment-form';
 import { PostDetailsSkeleton } from '../post-skeleton';
 import PostDetailsToolbar from '../post-details-toolbar';
+import { endpoints } from 'src/utils/axios';
 
 // ----------------------------------------------------------------------
 
@@ -42,7 +41,9 @@ export default function PostDetailsView() {
 
   const [publish, setPublish] = useState('');
 
-  const { post, postLoading, postError } = useGetPost(`${title}`);
+  const URL = endpoints.post.dashboard.concat('/', `${title}`);
+
+  const { post, postLoading, postError } = useGetPost(URL);
 
   const handleChangePublish = useCallback((newValue: string) => {
     setPublish(newValue);
@@ -87,7 +88,7 @@ export default function PostDetailsView() {
         publishOptions={POST_PUBLISH_OPTIONS}
       />
 
-      <PostDetailsHero title={post.title} coverUrl={post.cover_url} />
+      <PostDetailsHero title={post.title} coverUrl={post.cover.url} />
 
       <Stack
         sx={{
@@ -111,9 +112,7 @@ export default function PostDetailsView() {
           }}
         >
           <Stack direction="row" flexWrap="wrap" spacing={1}>
-            {post.tags.map((tag) => (
-              <Chip key={tag} label={tag} variant="soft" />
-            ))}
+            <PostTags tags={post?.tags} />
           </Stack>
 
           <Stack direction="row" alignItems="center">
@@ -139,9 +138,9 @@ export default function PostDetailsView() {
                 },
               }}
             >
-              {post.favoritePerson.map((person) => (
+              {/* {post.favoritePerson.map((person) => (
                 <Avatar key={person.name} alt={person.name} src={person.photo_url} />
-              ))}
+              ))} */}
             </AvatarGroup>
           </Stack>
         </Stack>
@@ -154,11 +153,7 @@ export default function PostDetailsView() {
           </Typography>
         </Stack>
 
-        <PostCommentForm />
-
         <Divider sx={{ mt: 5, mb: 2 }} />
-
-        <PostCommentList comments={post.comments} />
       </Stack>
     </>
   );

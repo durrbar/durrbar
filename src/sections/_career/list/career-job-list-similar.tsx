@@ -24,7 +24,7 @@ export default function CareerJobListSimilar({ jobs }: Props) {
   const viewAllBtn = (
     <Button
       component={RouterLink}
-      href={paths.career.jobs}
+      href={paths.career.job.root}
       color="inherit"
       endIcon={<Iconify icon="carbon:chevron-right" />}
     >

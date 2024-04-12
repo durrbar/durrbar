@@ -26,7 +26,7 @@ export const paths = {
 
   post: {
     root: `/posts`,
-    details: (id: string) => `/post/${paramCase(id)}`,
+    details: (slug: string) => `/post/${slug}`,
   },
 
   // ACCOUNT
@@ -50,7 +50,7 @@ export const paths = {
     confirmPassword: `${ROOTS.AUTH}/confirm-password`,
   },
 
-  // Common
+  // ROOT
   cart: '/cart',
   checkout: '/checkout',
   compare: '/compare',
@@ -71,37 +71,13 @@ export const paths = {
   TermsNConditions: '/terms-n-conditions',
   wishlist: '/wishlist',
 
-  // Others
-  license: 'https://material-ui.com/store/license/#i-standard-license',
-
   // Career
   career: {
     root: ROOTS.CAREER,
-    jobs: `${ROOTS.CAREER}/jobs`,
-    job: `${ROOTS.CAREER}/job`,
-    posts: `${ROOTS.CAREER}/posts`,
-    post: `${ROOTS.CAREER}/post`,
-    about: `${ROOTS.CAREER}/about`,
-    contact: `${ROOTS.CAREER}/contact`,
-  },
-
-  // Components
-  components: {
-    root: '/components',
-    animate: '/components/animate',
-    carousel: '/components/carousel',
-    countUp: '/components/count-up',
-    form: '/components/form-validation',
-    icons: '/components/icons',
-    image: '/components/image',
-    label: '/components/label',
-    lightbox: '/components/lightbox',
-    markdown: '/components/markdown',
-    megaMenu: '/components/mega-menu',
-    navigation: '/components/navigation-bar',
-    scroll: '/components/scroll',
-    player: '/components/player',
-    textMaxLine: '/components/text-max-line',
+    job: {
+      root: `${ROOTS.CAREER}/jobs`,
+      details: (id: string) => `${ROOTS.CAREER}/job/${paramCase(id)}`,
+    },
   },
 
   // DASHBOARD
@@ -157,12 +133,8 @@ export const paths = {
     post: {
       root: `${ROOTS.DASHBOARD}/post`,
       new: `${ROOTS.DASHBOARD}/post/new`,
-      details: (title: string) => `${ROOTS.DASHBOARD}/post/${paramCase(title)}`,
-      edit: (title: string) => `${ROOTS.DASHBOARD}/post/${paramCase(title)}/edit`,
-      demo: {
-        details: `${ROOTS.DASHBOARD}/post/${paramCase(MOCK_TITLE)}`,
-        edit: `${ROOTS.DASHBOARD}/post/${paramCase(MOCK_TITLE)}/edit`,
-      },
+      details: (id: string) => `${ROOTS.DASHBOARD}/post/${paramCase(id)}`,
+      edit: (id: string) => `${ROOTS.DASHBOARD}/post/${paramCase(id)}/edit`,
     },
     order: {
       root: `${ROOTS.DASHBOARD}/order`,
@@ -210,31 +182,27 @@ export const paths = {
     root: ROOTS.ECOMMERCE,
     product: {
       root: `${ROOTS.ECOMMERCE}/products`,
-      details: (id: string) => `${ROOTS.ECOMMERCE}/product/${id}`,
-    },
+      details: (id: string) => `${ROOTS.ECOMMERCE}/product/${paramCase(id)}`,
+    }
   },
 
   // E-learning
   eLearning: {
     root: ROOTS.ELEARNING,
-    courses: `${ROOTS.ELEARNING}/courses`,
-    course: `${ROOTS.ELEARNING}/course`,
-    posts: `${ROOTS.ELEARNING}/posts`,
-    post: `${ROOTS.ELEARNING}/post`,
-    about: `${ROOTS.ELEARNING}/about`,
-    contact: `${ROOTS.ELEARNING}/contact`,
+    course: {
+      root: `${ROOTS.ELEARNING}/courses`,
+      details: (id: string) => `${ROOTS.ELEARNING}/course/${paramCase(id)}`,
+    }
   },
 
   // Marketing
   marketing: {
     root: ROOTS.MARKETING,
     services: `${ROOTS.MARKETING}/services`,
-    caseStudies: `${ROOTS.MARKETING}/case-studies`,
-    caseStudy: `${ROOTS.MARKETING}/case-study`,
-    posts: `${ROOTS.MARKETING}/posts`,
-    post: `${ROOTS.MARKETING}/post`,
-    about: `${ROOTS.MARKETING}/about`,
-    contact: `${ROOTS.MARKETING}/contact`,
+    caseStudy: {
+      root: `${ROOTS.MARKETING}/case-studies`,
+      details: (id: string) => `${ROOTS.MARKETING}/case-studie/${paramCase(id)}`,
+    }
   },
 
   // Support
@@ -247,13 +215,9 @@ export const paths = {
   // Travel
   travel: {
     root: ROOTS.TRAVEL,
-    tours: `${ROOTS.TRAVEL}/tours`,
-    tour: `${ROOTS.TRAVEL}/tour`,
-    checkout: `${ROOTS.TRAVEL}/checkout`,
-    orderCompleted: `${ROOTS.TRAVEL}/order-completed`,
-    posts: `${ROOTS.TRAVEL}/posts`,
-    post: `${ROOTS.TRAVEL}/post`,
-    about: `${ROOTS.TRAVEL}/about`,
-    contact: `${ROOTS.TRAVEL}/contact`,
+    tour: {
+      root: `${ROOTS.TRAVEL}/tours`,
+      details: (id: string) => `${ROOTS.TRAVEL}/tours/${paramCase(id)}`,
+    }
   },
 };

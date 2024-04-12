@@ -51,7 +51,7 @@ export default function TravelLandingTourFeatured({ tours }: Props) {
       <Box sx={{ textAlign: 'center' }}>
         <Button
           component={RouterLink}
-          href={paths.travel.tours}
+          href={paths.travel.tour.root}
           size="large"
           variant="outlined"
           color="inherit"

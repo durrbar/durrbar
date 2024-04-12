@@ -10,11 +10,14 @@ import MarketingNewsletter from '../marketing-newsletter';
 import MarketingCaseStudyList from '../list/marketing-case-study-list';
 import MarketingTestimonial from '../testimonial/marketing-testimonial';
 import MarketingLandingFreeSEO from '../landing/marketing-landing-free-seo';
-import BlogMarketingLatestPosts from '../../blog/marketing/marketing-latest-posts';
+import MinimalLatestPosts from 'src/sections/blog/minimal/minimal-latest-posts';
+
+import { useGetLatestPosts } from 'src/api/blog';
 
 // ----------------------------------------------------------------------
 
 export default function MarketingCaseStudiesView() {
+  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
   return (
     <>
       <Container>
@@ -38,7 +41,9 @@ export default function MarketingCaseStudiesView() {
 
       <MarketingTestimonial testimonials={_testimonials} />
 
-      <BlogMarketingLatestPosts posts={_marketingPosts.slice(0, 4)} />
+      {!latestPostsLoading && latestPosts && latestPostsEmpty && (
+        <MinimalLatestPosts posts={latestPosts} />
+      )}
 
       <MarketingLandingFreeSEO />
 

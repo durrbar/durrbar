@@ -87,7 +87,7 @@ type CompanyItemProps = {
 
 function CompanyItem({ company }: CompanyItemProps) {
   return (
-    <Link component={RouterLink} href={paths.career.jobs} color="inherit" underline="none">
+    <Link component={RouterLink} href={paths.career.job.root} color="inherit" underline="none">
       <Box
         sx={{
           py: 5,

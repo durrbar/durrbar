@@ -130,9 +130,7 @@ export function useNavData() {
             icon: ICONS.blog,
             children: [
               { title: t('list'), path: paths.dashboard.post.root },
-              { title: t('details'), path: paths.dashboard.post.demo.details },
               { title: t('create'), path: paths.dashboard.post.new },
-              { title: t('edit'), path: paths.dashboard.post.demo.edit },
             ],
           },
 

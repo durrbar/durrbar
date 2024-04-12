@@ -7,8 +7,6 @@ import Box from '@mui/material/Box';
 import MainLayout from 'src/layouts/main';
 // components
 import ScrollProgress from 'src/components/scroll-progress';
-// mock
-import { _coursePosts } from 'src/_mock/zone';
 //
 import HomeHero from '../home/home-hero';
 import HomeVideo from '../home/home-video';
@@ -19,7 +17,7 @@ import HomeBestExperience from '../home/home-best-experience';
 import AboutTestimonials from 'src/sections/root/about/about-testimonials';
 import EcommerceLandingFeaturedProducts from 'src/sections/_ecommerce/landing/ecommerce-landing-featured-products';
 import { useGetLatestPosts } from 'src/api/blog';
-import MinimalLatestPosts from 'src/sections/root/blog/minimal/minimal-latest-posts';
+import MinimalLatestPosts from 'src/sections/blog/minimal/minimal-latest-posts';
 
 // ----------------------------------------------------------------------
 

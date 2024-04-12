@@ -121,7 +121,7 @@ export default function PricingHomeCard({ plan }: Props) {
             target="_blank"
             rel="noopener"
             variant="body2"
-            href={paths.license}
+            href={paths.about}
             sx={{ display: 'flex', alignItems: 'center' }}
           >
             Read license
