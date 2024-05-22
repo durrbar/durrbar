@@ -46,7 +46,7 @@ export default function PostsView() {
           keysToRemove: ['page'],
         });
 
-        router.push(newUrl, { scroll: false });
+        router.push(newUrl);
       } else {
         const newUrl = formUrlQuery({
           params: searchParams.toString(),
@@ -54,7 +54,7 @@ export default function PostsView() {
           value: newPage as unknown as string,
         });
 
-        router.push(newUrl, { scroll: false });
+        router.push(newUrl);
       }
     },
     [router, searchParams]
