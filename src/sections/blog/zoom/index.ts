@@ -8,3 +8,4 @@ export { default as ZoomPostSkeleton } from './zoom-post-skeleton';
 export { default as ZoomPosts } from './zoom-posts';
 export { default as ZoomTrendingTopicItem } from './zoom-trending-topic-item';
 export { default as ZoomTrendingTopics } from './zoom-trending-topics';
+export { default as ZoomLatestPostsSkeleton } from './zoom-latest-posts-skeleton'

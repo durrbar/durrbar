@@ -1,4 +1,5 @@
 export { default as PostAuthor } from './post-author';
+export { default as PostAuthorSkeleton } from './post-author-skeleton';
 export { default as PostItemMobile } from './post-item-mobile';
 export { default as PostPrevAndNext } from './post-prev-and-next';
 export { default as PostSearchMobile } from './post-search-mobile';
