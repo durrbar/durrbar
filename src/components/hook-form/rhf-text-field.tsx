@@ -1,6 +1,8 @@
-import { useFormContext, Controller } from 'react-hook-form';
-// @mui
-import TextField, { TextFieldProps } from '@mui/material/TextField';
+import type { TextFieldProps } from '@mui/material/TextField';
+
+import { Controller, useFormContext } from 'react-hook-form';
+
+import TextField from '@mui/material/TextField';
 
 // ----------------------------------------------------------------------
 

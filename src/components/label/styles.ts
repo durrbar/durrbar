@@ -1,8 +1,11 @@
-// @mui
-import { alpha, Theme, styled } from '@mui/material/styles';
+
+import type { Theme } from '@mui/material/styles';
+
 import Box from '@mui/material/Box';
-//
-import { LabelColor, LabelVariant } from './types';
+import { alpha, styled } from '@mui/material/styles';
+
+import type { LabelColor, LabelVariant } from './types';
+
 
 // ----------------------------------------------------------------------
 

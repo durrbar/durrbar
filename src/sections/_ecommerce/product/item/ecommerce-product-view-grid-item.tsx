@@ -1,20 +1,24 @@
+import type { StackProps } from '@mui/material/Stack';
+import type { IProductItem } from 'src/types/product';
+
 import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
 import Link from '@mui/material/Link';
-import Stack, { StackProps } from '@mui/material/Stack';
+import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 
 import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
 import Label from 'src/components/label';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
-import { RouterLink } from 'src/routes/components';
 import TextMaxLine from 'src/components/text-max-line';
+
+import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
 import ProductPrice from '../../common/product-price';
 import ProductRating from '../../common/product-rating';
-import { useCheckoutContext } from 'src/sections/root/checkout/context';
-import { IProductItem } from 'src/types/product';
 
 // ----------------------------------------------------------------------
 

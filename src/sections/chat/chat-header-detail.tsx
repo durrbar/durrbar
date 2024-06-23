@@ -1,14 +1,17 @@
 // @mui
+// types
+import type { IChatParticipant } from 'src/types/chat';
+
 import Stack from '@mui/material/Stack';
 import Badge from '@mui/material/Badge';
 import Avatar from '@mui/material/Avatar';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
+
 // utils
 import { fToNow } from 'src/utils/format-time';
-// types
-import { IChatParticipant } from 'src/types/chat';
+
 // components
 import Iconify from 'src/components/iconify';
 

@@ -1,8 +1,10 @@
 'use client';
-import { Container, Divider, Grid, Skeleton, Stack, Typography } from '@mui/material';
-import { PostAuthorSkeleton, PostDetailsSkeleton } from 'src/sections/blog/common';
-import { MinimalPostHeroSkeleton } from 'src/sections/blog/minimal';
+
+import { Grid, Stack, Divider, Skeleton, Container, Typography } from '@mui/material';
+
 import { ZoomLatestPostsSkeleton } from 'src/sections/blog/zoom';
+import { MinimalPostHeroSkeleton } from 'src/sections/blog/minimal';
+import { PostAuthorSkeleton, PostDetailsSkeleton } from 'src/sections/blog/common';
 
 export default function Loading() {
   return (

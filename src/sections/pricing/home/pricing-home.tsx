@@ -1,10 +1,11 @@
+import type { IPricingHomeProps } from 'src/types/zone/pricing';
+
 import { m } from 'framer-motion';
 
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { IPricingHomeProps } from 'src/types/zone/pricing';
 import { varFade, MotionViewport } from 'src/components/animate';
 
 import PlanCard from './pricing-home-card';

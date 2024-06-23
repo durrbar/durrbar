@@ -1,5 +1,4 @@
-// @mui
-import { DialogProps } from '@mui/material/Dialog';
+import type { DialogProps } from '@mui/material/Dialog';
 
 // ----------------------------------------------------------------------
 

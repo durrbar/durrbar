@@ -1,10 +1,13 @@
+import type { StackProps } from '@mui/material/Stack';
+import type { IProductItem } from 'src/types/product';
+
 import Link from '@mui/material/Link';
-import Stack, { StackProps } from '@mui/material/Stack';
+import Stack from '@mui/material/Stack';
 
 import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
 import { RouterLink } from 'src/routes/components';
-import { IProductItem } from 'src/types/product';
+
+import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
 
 import ProductPrice from '../../common/product-price';

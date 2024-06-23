@@ -1,6 +1,8 @@
-import Carousel, { Settings } from 'react-slick';
-import { useRef, useCallback, useState } from 'react';
-// @mui
+import type Carousel from 'react-slick';
+import type { Settings } from 'react-slick';
+
+import { useRef, useState, useCallback } from 'react';
+
 import { useTheme } from '@mui/material/styles';
 
 // ----------------------------------------------------------------------

@@ -1,11 +1,12 @@
-// @mui
-import { alpha } from '@mui/material/styles';
-import Stack from '@mui/material/Stack';
+import type { CardProps } from '@mui/material/Card';
+
 import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import Stack from '@mui/material/Stack';
+import { alpha } from '@mui/material/styles';
 import CardHeader from '@mui/material/CardHeader';
-import Card, { CardProps } from '@mui/material/Card';
 import LinearProgress from '@mui/material/LinearProgress';
-// utils
+
 import { fShortenNumber } from 'src/utils/format-number';
 
 // ----------------------------------------------------------------------

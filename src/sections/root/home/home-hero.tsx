@@ -1,24 +1,23 @@
+import Image from 'next/image';
 import { m, useScroll } from 'framer-motion';
-import { useEffect, useRef, useState, useCallback } from 'react';
-// @mui
-import { styled, alpha } from '@mui/material/styles';
+import { useRef, useState, useEffect, useCallback } from 'react';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Grid from '@mui/material/Unstable_Grid2';
-import Divider from '@mui/material/Divider';
 import Rating from '@mui/material/Rating';
-// hooks
+import Divider from '@mui/material/Divider';
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Unstable_Grid2';
+import Typography from '@mui/material/Typography';
+import { alpha, styled } from '@mui/material/styles';
+
 import { useResponsive } from 'src/hooks/use-responsive';
-// theme
-import { secondaryFont } from 'src/theme/typography';
-import { textGradient, bgGradient, bgBlur } from 'src/theme/css';
-// layouts
+
 import { HEADER } from 'src/layouts/config-layout';
-// components
-import { MotionContainer, varFade } from 'src/components/animate';
-import Image from 'next/image';
+import { secondaryFont } from 'src/theme/typography';
+import { bgBlur, bgGradient, textGradient } from 'src/theme/css';
+
+import { varFade, MotionContainer } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
@@ -240,7 +239,7 @@ export default function HomeHero() {
         },
       }}
     >
-      <Image priority alt="Logo" width={'500'} height={'500'} src={`/logo/durrbar-icon.svg`} />
+      <Image priority alt="Logo" width="500" height="500" src="/logo/durrbar-icon.svg" />
     </Stack>
   );
 

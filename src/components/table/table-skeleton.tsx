@@ -1,8 +1,10 @@
 // @mui
+import type { TableRowProps } from '@mui/material/TableRow';
+
 import Stack from '@mui/material/Stack';
 import Skeleton from '@mui/material/Skeleton';
+import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import TableRow, { TableRowProps } from '@mui/material/TableRow';
 
 // ----------------------------------------------------------------------
 

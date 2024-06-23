@@ -1,8 +1,10 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import { useState, useCallback } from 'react';
 
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import Stack, { StackProps } from '@mui/material/Stack';
 
 import Iconify from 'src/components/iconify';
 

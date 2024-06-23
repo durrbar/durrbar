@@ -1,7 +1,7 @@
+import type { IProductItem } from 'src/types/product';
+
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-
-import { IProductItem } from 'src/types/product';
 
 import EcommerceProductItemBestSellers from '../item/ecommerce-product-item-best-sellers';
 

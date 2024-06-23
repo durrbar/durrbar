@@ -1,30 +1,25 @@
 'use client';
 
+import type { ThemeOptions } from '@mui/material/styles';
+
 import { useMemo } from 'react';
 import merge from 'lodash/merge';
 
 import CssBaseline from '@mui/material/CssBaseline';
-import {
-  alpha,
-  createTheme,
-  ThemeOptions,
-  ThemeProvider as MuiThemeProvider,
-} from '@mui/material/styles';
+import { GlobalStyles, darkScrollbar, useMediaQuery } from '@mui/material';
+import { alpha, createTheme, ThemeProvider as MuiThemeProvider } from '@mui/material/styles';
 
 import { useLocales } from 'src/locales';
 
 import { useSettingsContext } from 'src/components/settings';
 
-// system
 import { palette } from './palette';
 import { shadows } from './shadows';
 import { typography } from './typography';
-// options
 import { customShadows } from './custom-shadows';
 import { componentsOverrides } from './overrides';
 import { createContrast } from './options/contrast';
 import NextAppDirEmotionCacheProvider from './next-emotion-cache';
-import { GlobalStyles, darkScrollbar, useMediaQuery } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -43,12 +38,10 @@ export default function ThemeProvider({ children }: Props) {
     if (settings.themeMode === 'system') {
       if (prefersDarkMode) {
         return 'dark';
-      } else {
-        return 'light';
       }
-    } else {
-      return settings.themeMode;
+      return 'light';
     }
+    return settings.themeMode;
   }
 
   const presets = {

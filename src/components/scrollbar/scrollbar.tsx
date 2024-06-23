@@ -1,9 +1,10 @@
 import { memo, forwardRef } from 'react';
-// @mui
+
 import Box from '@mui/material/Box';
-//
-import { StyledRootScrollbar, StyledScrollbar } from './styles';
-import { ScrollbarProps } from './types';
+
+import { StyledScrollbar, StyledRootScrollbar } from './styles';
+
+import type { ScrollbarProps } from './types';
 
 // ----------------------------------------------------------------------
 

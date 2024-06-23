@@ -1,14 +1,17 @@
 // @mui
-import { alpha } from '@mui/material/styles';
+import type { CardProps } from '@mui/material/Card';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import { CardProps } from '@mui/material/Card';
+import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
+
 // assets
 import { PlanFreeIcon, PlanStarterIcon, PlanPremiumIcon } from 'src/assets/icons';
+
 // components
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';

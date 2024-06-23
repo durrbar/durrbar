@@ -1,14 +1,14 @@
-import { useState, useCallback, useMemo } from 'react';
-// @mui
+import type { IKanbanTask } from 'src/types/kanban';
+
+import { useMemo, useState, useCallback } from 'react';
+
 import Paper from '@mui/material/Paper';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
 import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
-// _mock
-import { _mock } from 'src/_mock';
-// utils
+
 import uuidv4 from 'src/utils/uuidv4';
-// types
-import { IKanbanTask } from 'src/types/kanban';
+
+import { _mock } from 'src/_mock';
 
 // ----------------------------------------------------------------------
 

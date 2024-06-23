@@ -6,13 +6,14 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
+import { usePathname } from 'src/routes/hooks';
+import { RouterLink } from 'src/routes/components';
+
+import { useResponsive } from 'src/hooks/use-responsive';
+
 import { _products } from 'src/_mock/zone';
 
 import Iconify from 'src/components/iconify';
-import { RouterLink } from 'src/routes/components';
-
-import { usePathname } from 'src/routes/hooks';
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import EcommerceProductItemHot from '../product/item/ecommerce-product-item-hot';
 import EcommerceProductItemCountDown from '../product/item/ecommerce-product-item-count-down';

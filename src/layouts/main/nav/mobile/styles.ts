@@ -1,7 +1,7 @@
 import { alpha, styled } from '@mui/material/styles';
 import ListItemButton from '@mui/material/ListItemButton';
 
-import { NavItemProps } from '../types';
+import type { NavItemProps } from '../types';
 
 // ----------------------------------------------------------------------
 

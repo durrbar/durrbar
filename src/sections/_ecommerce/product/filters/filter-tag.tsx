@@ -1,5 +1,7 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import Chip from '@mui/material/Chip';
-import Stack, { StackProps } from '@mui/material/Stack';
+import Stack from '@mui/material/Stack';
 
 // ----------------------------------------------------------------------
 

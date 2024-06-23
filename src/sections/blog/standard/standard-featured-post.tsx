@@ -1,3 +1,5 @@
+import type { IPostItem } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -5,13 +7,14 @@ import Avatar from '@mui/material/Avatar';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
 import { paths } from 'src/routes/paths';
-import { fDate } from 'src/utils/format-time';
 import { RouterLink } from 'src/routes/components';
 
+import { fDate } from 'src/utils/format-time';
+
+import Image from 'src/components/image';
+
 import PostTimeBlock from '../common/post-time-block';
-import { IPostItem } from 'src/types/blog';
 
 // ----------------------------------------------------------------------
 

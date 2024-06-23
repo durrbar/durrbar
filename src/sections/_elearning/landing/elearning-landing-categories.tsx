@@ -1,3 +1,5 @@
+import type { ICourseByCategoryProps } from 'src/types/zone/course';
+
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
@@ -7,7 +9,6 @@ import Typography from '@mui/material/Typography';
 
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
-import { ICourseByCategoryProps } from 'src/types/zone/course';
 
 // ----------------------------------------------------------------------
 

@@ -1,6 +1,9 @@
 'use client';
 
-import { _testimonials, _marketingPosts } from 'src/_mock/zone';
+import { _testimonials } from 'src/_mock/zone';
+import { useGetLatestPosts } from 'src/api/blog';
+
+import MinimalLatestPosts from 'src/sections/blog/minimal/minimal-latest-posts';
 
 import MarketingNewsletter from '../marketing-newsletter';
 import MarketingServices from '../services/marketing-services';
@@ -10,9 +13,6 @@ import MarketingLandingFreeSEO from '../landing/marketing-landing-free-seo';
 import MarketingServicesInclude from '../services/marketing-services-include';
 import MarketingServicesBenefits from '../services/marketing-services-benefits';
 import MarketingServicesHowItWork from '../services/marketing-services-how-it-work';
-import MinimalLatestPosts from 'src/sections/blog/minimal/minimal-latest-posts';
-
-import { useGetLatestPosts } from 'src/api/blog';
 
 // ----------------------------------------------------------------------
 

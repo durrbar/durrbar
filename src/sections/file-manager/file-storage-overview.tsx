@@ -1,12 +1,16 @@
-import { ApexOptions } from 'apexcharts';
+import type { ApexOptions } from 'apexcharts';
+import type { CardProps } from '@mui/material/Card';
+
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import Stack from '@mui/material/Stack';
 // @mui
 import { useTheme } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import Card, { CardProps } from '@mui/material/Card';
 import ListItemText from '@mui/material/ListItemText';
+
 // utils
 import { fData } from 'src/utils/format-number';
+
 // components
 import Chart, { useChart } from 'src/components/chart';
 

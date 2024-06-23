@@ -1,6 +1,6 @@
 //
-import { ISocialLinks } from './socials';
-import { ICountriesProps } from './contact';
+import type { ISocialLinks } from './socials';
+import type { ICountriesProps } from './contact';
 
 // ----------------------------------------------------------------------
 

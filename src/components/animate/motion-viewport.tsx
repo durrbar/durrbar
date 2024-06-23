@@ -1,9 +1,12 @@
-import { m, MotionProps } from 'framer-motion';
-// @mui
-import Box, { BoxProps } from '@mui/material/Box';
-// hooks
+import type { MotionProps } from 'framer-motion';
+import type { BoxProps } from '@mui/material/Box';
+
+import { m } from 'framer-motion';
+
+import Box from '@mui/material/Box';
+
 import { useResponsive } from 'src/hooks/use-responsive';
-//
+
 import { varContainer } from './variants';
 
 // ----------------------------------------------------------------------

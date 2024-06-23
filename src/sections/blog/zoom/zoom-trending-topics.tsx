@@ -4,8 +4,10 @@ import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import { _mock } from 'src/_mock/zone';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { _mock } from 'src/_mock/zone';
+
 import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 import TopicItem from './zoom-trending-topic-item';

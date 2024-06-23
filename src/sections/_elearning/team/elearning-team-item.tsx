@@ -1,3 +1,5 @@
+import type { ITeamMemberProps } from 'src/types/zone/team';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -7,9 +9,9 @@ import { alpha, styled } from '@mui/material/styles';
 
 import { _socials } from 'src/_mock/zone';
 import { bgGradient } from 'src/theme/css';
+
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
-import { ITeamMemberProps } from 'src/types/zone/team';
 
 // ----------------------------------------------------------------------
 

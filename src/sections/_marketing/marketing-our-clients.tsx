@@ -1,7 +1,8 @@
+import type { IBrandProps } from 'src/types/zone/brand';
+
 import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
 
-import { IBrandProps } from 'src/types/zone/brand';
 import SvgColor from 'src/components/svg-color';
 import Carousel, { useCarousel } from 'src/components/carousel';
 

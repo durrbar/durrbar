@@ -1,21 +1,27 @@
-import * as Yup from 'yup';
+import type { IAddressItem } from 'src/types/address';
+
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { isValidPhoneNumber } from 'react-phone-number-input/input';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
+// @mui
+import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-// types
-import { IAddressItem } from 'src/types/address';
+
 // assets
 import { countries } from 'src/assets/data';
+
 // components
 import Iconify from 'src/components/iconify';
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
 import FormProvider, {
   RHFCheckbox,
   RHFTextField,
@@ -32,18 +38,23 @@ type Props = {
 };
 
 export default function AddressNewForm({ open, onClose, onCreate }: Props) {
-  const NewAddressSchema = Yup.object().shape({
-    name: Yup.string().required('Fullname is required'),
-    email: Yup.string().required('Email address is requires'),
-    phone: Yup.string().required('Phone number is required'),
-    address: Yup.string().required('Address is required'),
-    city: Yup.string().required('City is required'),
-    state: Yup.string(),
-    country: Yup.string().required('Country is required'),
-    zip_code: Yup.string().required('Zip code is required'),
+  const NewAddressSchema = zod.object({
+    name: zod.string().min(1, { message: 'Fullname is required' }),
+    email: zod
+      .string()
+      .min(1, { message: 'Email is required!' })
+      .email({ message: 'Email must be a valid email address!' }),
+    phone: schemaHelper.phoneNumber({ isValidPhoneNumber }),
+    address: zod.string().min(1, { message: 'Address is required!' }),
+    city: zod.string().min(1, { message: 'City is required!' }),
+    state: zod.string(),
+    country: schemaHelper.objectOrNull<string | null>({
+      message: { required_error: 'Country is required!' },
+    }),
+    zip_code: zod.string().min(1, { message: 'Zip code is required!' }),
     // not required
-    address_type: Yup.string(),
-    primary: Yup.boolean(),
+    address_type: zod.string(),
+    primary: zod.boolean(),
   });
 
   const defaultValues = {
@@ -60,7 +71,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
   };
 
   const methods = useForm({
-    resolver: yupResolver(NewAddressSchema),
+    resolver: zodResolver(NewAddressSchema),
     defaultValues,
   });
 

@@ -1,3 +1,5 @@
+import type { IJobByCountryProps } from 'src/types/zone/job';
+
 import { useRef } from 'react';
 import { m } from 'framer-motion';
 
@@ -12,14 +14,15 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
+import { useResponsive } from 'src/hooks/use-responsive';
+import { useBoundingClientRect } from 'src/hooks/use-bounding-client-rect';
+
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import SvgColor from 'src/components/svg-color';
-import { RouterLink } from 'src/routes/components';
-import { IJobByCountryProps } from 'src/types/zone/job';
-import { useResponsive } from 'src/hooks/use-responsive';
 import { varHover, varTranHover } from 'src/components/animate';
-import { useBoundingClientRect } from 'src/hooks/use-bounding-client-rect';
 import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------

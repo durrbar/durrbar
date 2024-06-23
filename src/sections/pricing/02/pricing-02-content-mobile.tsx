@@ -1,12 +1,14 @@
+import type { IPricing02Props } from 'src/types/zone/pricing';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Collapse from '@mui/material/Collapse';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
-import { IPricing02Props } from 'src/types/zone/pricing';
+
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

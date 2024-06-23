@@ -1,12 +1,14 @@
+import type { BoxProps } from '@mui/material/Box';
+
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import Box, { BoxProps } from '@mui/material/Box';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import Image from 'src/components/image';
 
-import { AdvertisementProps } from './types';
+import type { AdvertisementProps } from './types';
 
 // ----------------------------------------------------------------------
 

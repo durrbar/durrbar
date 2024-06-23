@@ -1,17 +1,19 @@
-import * as Yup from 'yup';
+import type { DialogProps } from '@mui/material/Dialog';
+
+import { z as zod } from 'zod';
 import { useForm, Controller } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
 import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import FormHelperText from '@mui/material/FormHelperText';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
@@ -31,15 +33,18 @@ export default function ReviewNewForm({ onClose, ...other }: Props) {
     email: '',
   };
 
-  const NewReviewSchema = Yup.object().shape({
-    name: Yup.string().required('Name is required'),
-    rating: Yup.number().min(1, 'Rating must be greater than or equal to 1'),
-    review: Yup.string().required('Review is required'),
-    email: Yup.string().required('Email is required').email('That is not an email'),
+  const NewReviewSchema = zod.object({
+    name: zod.string().min(1, { message: 'Name is required!' }),
+    rating: zod.number().min(1, 'Rating must be greater than or equal to 1'),
+    review: zod.string().min(1, { message: 'Review is required!' }),
+    email: zod
+      .string()
+      .min(1, { message: 'Email is required!' })
+      .email({ message: 'Email must be a valid email address!' }),
   });
 
   const methods = useForm({
-    resolver: yupResolver(NewReviewSchema),
+    resolver: zodResolver(NewReviewSchema),
     defaultValues,
   });
 

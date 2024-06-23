@@ -1,15 +1,16 @@
-import { ApexOptions } from 'apexcharts';
-// @mui
-import { useTheme } from '@mui/material/styles';
+import type { ApexOptions } from 'apexcharts';
+import type { CardProps } from '@mui/material/Card';
+
 import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import Card, { CardProps } from '@mui/material/Card';
-// utils
+
 import { fNumber, fPercent } from 'src/utils/format-number';
-// components
-import Iconify from 'src/components/iconify';
+
 import Chart from 'src/components/chart';
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

@@ -1,15 +1,14 @@
-import Header from './header';
-import NavDocs from './navigation';
-
-import { HEADER, NAV } from '../config-layout';
-
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import { ThemeMode } from '../_common';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import Header from './header';
+import NavDocs from './navigation';
+import { ThemeMode } from '../_common';
+import { NAV, HEADER } from '../config-layout';
 // ----------------------------------------------------------------------
 
 type Props = {

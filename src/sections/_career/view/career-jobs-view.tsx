@@ -4,8 +4,9 @@ import { useEffect } from 'react';
 
 import Container from '@mui/material/Container';
 
-import { _jobs } from 'src/_mock/zone';
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { _jobs } from 'src/_mock/zone';
 
 import CareerNewsletter from '../career-newsletter';
 import CareerJobList from '../list/career-job-list';

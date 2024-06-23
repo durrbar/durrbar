@@ -1,6 +1,8 @@
+import type { Theme } from '@mui/material/styles';
+
+import { alpha } from '@mui/material/styles';
 import { listClasses } from '@mui/material/List';
 import { paperClasses } from '@mui/material/Paper';
-import { Theme, alpha } from '@mui/material/styles';
 import { buttonClasses } from '@mui/material/Button';
 import { listItemIconClasses } from '@mui/material/ListItemIcon';
 import { tablePaginationClasses } from '@mui/material/TablePagination';

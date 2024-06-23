@@ -1,28 +1,33 @@
+// types
+import type { ICalendarDate, ICalendarEvent } from 'src/types/calendar';
+
+import { z as zod } from 'zod';
 import { useCallback } from 'react';
-import * as Yup from 'yup';
 import { useForm, Controller } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import { MobileDateTimePicker } from '@mui/x-date-pickers/MobileDateTimePicker';
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
+import LoadingButton from '@mui/lab/LoadingButton';
 import DialogActions from '@mui/material/DialogActions';
+// @mui
+import { MobileDateTimePicker } from '@mui/x-date-pickers/MobileDateTimePicker';
+
 // utils
 import uuidv4 from 'src/utils/uuidv4';
 import { fTimestamp } from 'src/utils/format-time';
+
 // api
 import { createEvent, updateEvent, deleteEvent } from 'src/api/calendar';
+
 // components
 import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
 import { ColorPicker } from 'src/components/color-utils';
-import FormProvider, { RHFTextField, RHFSwitch } from 'src/components/hook-form';
-// types
-import { ICalendarEvent, ICalendarDate } from 'src/types/calendar';
+import FormProvider, { RHFSwitch, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -35,18 +40,24 @@ type Props = {
 export default function CalendarForm({ currentEvent, colorOptions, onClose }: Props) {
   const { enqueueSnackbar } = useSnackbar();
 
-  const EventSchema = Yup.object().shape({
-    title: Yup.string().max(255).required('Title is required'),
-    description: Yup.string().max(5000, 'Description must be at most 5000 characters'),
-    // not required
-    color: Yup.string(),
-    allDay: Yup.boolean(),
-    start: Yup.mixed(),
-    end: Yup.mixed(),
+  const EventSchema = zod.object({
+    title: zod
+      .string()
+      .min(1, { message: 'Title is required!' })
+      .max(100, { message: 'Title must be less than 100 characters' }),
+    description: zod
+      .string()
+      .min(1, { message: 'Description is required!' })
+      .min(50, { message: 'Description must be at least 50 characters' }),
+    // Not required
+    color: zod.string(),
+    allDay: zod.boolean(),
+    start: zod.union([zod.string(), zod.number()]),
+    end: zod.union([zod.string(), zod.number()]),
   });
 
   const methods = useForm({
-    resolver: yupResolver(EventSchema),
+    resolver: zodResolver(EventSchema),
     defaultValues: currentEvent,
   });
 

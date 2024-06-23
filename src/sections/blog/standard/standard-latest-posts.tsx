@@ -1,3 +1,5 @@
+import type { IPostItem } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -5,14 +7,14 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
-import { IPostItem } from 'src/types/blog';
+
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import PostItemMobile from '../common/post-item-mobile';
+import Iconify from 'src/components/iconify';
 
 import StandardPostItem from './standard-post-item';
+import PostItemMobile from '../common/post-item-mobile';
 
 // ----------------------------------------------------------------------
 

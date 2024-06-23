@@ -4,16 +4,18 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
-import { IBlogPostProps } from 'src/types/zone/blog';
 import { RouterLink } from 'src/routes/components';
+
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { useGetLatestPosts } from 'src/api/blog';
+
+import Iconify from 'src/components/iconify';
 import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
 import SimpleLandingPostItem from 'src/sections/blog/carousel/simple-landing-post-item';
 import CarouselLandingPostItem from 'src/sections/blog/carousel/carousel-landing-post-item';
 
-import { useGetLatestPosts } from 'src/api/blog';
 // ----------------------------------------------------------------------
 
 export default function TravelLandingPosts() {

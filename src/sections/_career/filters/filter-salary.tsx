@@ -6,8 +6,9 @@ import Popover from '@mui/material/Popover';
 import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
 
-import { fCurrency } from 'src/utils/format-number';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { fCurrency } from 'src/utils/format-number';
 
 // ----------------------------------------------------------------------
 

@@ -1,23 +1,23 @@
 'use client';
 
 import { useEffect, useCallback } from 'react';
-// @mui
+
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-// hooks
-import { useBoolean } from 'src/hooks/use-boolean';
-import { useResponsive } from 'src/hooks/use-responsive';
-// routes
+
 import { paths } from 'src/routes/paths';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
-// api
-import { useGetLabels, useGetMails, useGetMail } from 'src/api/mail';
-// components
+
+import { useBoolean } from 'src/hooks/use-boolean';
+import { useResponsive } from 'src/hooks/use-responsive';
+
+import { useGetMail, useGetMails, useGetLabels } from 'src/api/mail';
+
 import EmptyContent from 'src/components/empty-content';
-import { LoadingScreen } from 'src/components/loading-screen';
 import { useSettingsContext } from 'src/components/settings';
-//
+import { LoadingScreen } from 'src/components/loading-screen';
+
 import MailNav from '../mail-nav';
 import MailList from '../mail-list';
 import MailHeader from '../mail-header';

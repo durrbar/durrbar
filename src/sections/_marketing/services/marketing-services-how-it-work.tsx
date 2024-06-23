@@ -9,8 +9,9 @@ import { alpha, useTheme } from '@mui/material/styles';
 import TimelineConnector from '@mui/lab/TimelineConnector';
 import TimelineSeparator from '@mui/lab/TimelineSeparator';
 
-import { bgGradient } from 'src/theme/css';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { bgGradient } from 'src/theme/css';
 
 // ----------------------------------------------------------------------
 

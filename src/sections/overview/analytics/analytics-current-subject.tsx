@@ -1,9 +1,10 @@
-import { ApexOptions } from 'apexcharts';
-// @mui
-import { styled, useTheme } from '@mui/material/styles';
+import type { ApexOptions } from 'apexcharts';
+import type { CardProps } from '@mui/material/Card';
+
+import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
-import Card, { CardProps } from '@mui/material/Card';
-// components
+import { styled, useTheme } from '@mui/material/styles';
+
 import Chart, { useChart } from 'src/components/chart';
 
 // ----------------------------------------------------------------------

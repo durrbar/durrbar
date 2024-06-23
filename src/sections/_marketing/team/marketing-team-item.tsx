@@ -1,16 +1,19 @@
+import type { StackProps } from '@mui/material/Stack';
+import type { ITeamMemberProps } from 'src/types/zone/team';
+
 import { m } from 'framer-motion';
 
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import { alpha, styled } from '@mui/material/styles';
-import Stack, { StackProps } from '@mui/material/Stack';
 
 import { _socials } from 'src/_mock/zone';
 import { bgGradient } from 'src/theme/css';
+
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
-import { ITeamMemberProps } from 'src/types/zone/team';
 import { varHover, varTranHover } from 'src/components/animate';
 
 // ----------------------------------------------------------------------

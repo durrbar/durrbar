@@ -1,4 +1,4 @@
-import { IAddressItem } from './address';
+import type { IAddressItem } from './address';
 
 // ----------------------------------------------------------------------
 

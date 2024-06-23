@@ -1,16 +1,21 @@
+// types
+import type { IChatMessage, IChatParticipant } from 'src/types/chat';
+
 import { formatDistanceToNowStrict } from 'date-fns';
+
 // @mui
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+
 // hooks
 import { useMockedUser } from 'src/hooks/use-mocked-user';
-// types
-import { IChatParticipant, IChatMessage } from 'src/types/chat';
+
 // components
 import Iconify from 'src/components/iconify';
+
 //
 import { useGetMessage } from './hooks';
 

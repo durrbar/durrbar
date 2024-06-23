@@ -1,13 +1,17 @@
 // @mui
-import { Theme, SxProps } from '@mui/material/styles';
+import type { Theme, SxProps } from '@mui/material/styles';
+
 import Button from '@mui/material/Button';
+
+import { paths } from 'src/routes/paths';
 // routes
 import { RouterLink } from 'src/routes/components';
+
 // config
 import { PATH_AFTER_LOGIN } from 'src/config-global';
+
 //
 import { useAuthContext } from '../../auth/hooks';
-import { paths } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------
 

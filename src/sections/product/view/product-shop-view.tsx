@@ -1,18 +1,21 @@
 'use client';
 
+import type { IProductItem, IProductFilters, IProductFilterValue } from 'src/types/product';
+
 import orderBy from 'lodash/orderBy';
 import isEqual from 'lodash/isEqual';
-import { useCallback, useEffect, useState } from 'react';
-// @mui
+import { useState, useCallback } from 'react';
+
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-// hooks
+
+import { paths } from 'src/routes/paths';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useDebounce } from 'src/hooks/use-debounce';
-// routes
-import { paths } from 'src/routes/paths';
-// _mock
+
+import { useGetProducts, useSearchProducts } from 'src/api/product';
 import {
   PRODUCT_SORT_OPTIONS,
   PRODUCT_COLOR_OPTIONS,
@@ -20,21 +23,17 @@ import {
   PRODUCT_RATING_OPTIONS,
   PRODUCT_CATEGORY_OPTIONS,
 } from 'src/_mock';
-// api
-import { useGetProducts, useSearchProducts } from 'src/api/product';
-// components
+
 import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
-// types
-import { IProductItem, IProductFilters, IProductFilterValue } from 'src/types/product';
-//
-import { useCheckoutContext } from '../../root/checkout/context';
-import CartIcon from '../common/cart-icon';
+
 import ProductList from '../product-list';
 import ProductSort from '../product-sort';
+import CartIcon from '../common/cart-icon';
 import ProductSearch from '../product-search';
 import ProductFilters from '../product-filters';
 import ProductFiltersResult from '../product-filters-result';
+import { useCheckoutContext } from '../../root/checkout/context';
 
 // ----------------------------------------------------------------------
 
@@ -63,7 +62,7 @@ export default function ProductShopView() {
 
   const [filters, setFilters] = useState(defaultFilters);
 
-  const { products, productsLoading, productsError, productsEmpty } = useGetProducts();
+  const { products, productsLoading, productsEmpty } = useGetProducts();
 
   const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
 

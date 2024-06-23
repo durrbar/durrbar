@@ -1,11 +1,12 @@
 import { forwardRef } from 'react';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
-// @mui
+
 import Box from '@mui/material/Box';
 import { alpha, useTheme } from '@mui/material/styles';
-//
+
 import { getRatio } from './utils';
-import { ImageProps } from './types';
+
+import type { ImageProps } from './types';
 
 // ----------------------------------------------------------------------
 

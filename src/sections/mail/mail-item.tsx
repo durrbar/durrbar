@@ -1,13 +1,14 @@
+import type { IMail } from 'src/types/mail';
+import type { ListItemButtonProps } from '@mui/material/ListItemButton';
+
 import { formatDistanceToNowStrict } from 'date-fns';
-// @mui
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
-import ListItemButton, { ListItemButtonProps } from '@mui/material/ListItemButton';
-// types
-import { IMail } from 'src/types/mail';
+import ListItemButton from '@mui/material/ListItemButton';
 
 // ----------------------------------------------------------------------
 

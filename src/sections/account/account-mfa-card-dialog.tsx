@@ -1,20 +1,24 @@
-import * as Yup from 'yup';
+import type { DialogProps } from '@mui/material/Dialog';
+
+import { z as zod } from 'zod';
+import { QRCodeSVG } from 'qrcode.react';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 // @mui
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
-import LoadingButton from '@mui/lab/LoadingButton';
+
+import { useSnackbar } from 'src/components/snackbar';
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
 // components
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { useSnackbar } from 'src/components/snackbar';
-import { QRCodeSVG } from 'qrcode.react';
 
 // ----------------------------------------------------------------------
 
@@ -49,12 +53,12 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const MFASchema = Yup.object().shape({
-    code: Yup.string().required('Code is required'),
+  const MFASchema = zod.object({
+    code: zod.string().min(1, { message: 'Code is required' }),
   });
 
   const methods = useForm({
-    resolver: yupResolver(MFASchema),
+    resolver: zodResolver(MFASchema),
   });
 
   const {

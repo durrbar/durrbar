@@ -1,8 +1,11 @@
 // @mui
+import type { PaperProps } from '@mui/material/Paper';
+import type { Grid2Props } from '@mui/material/Unstable_Grid2';
+
 import Stack from '@mui/material/Stack';
+import Paper from '@mui/material/Paper';
 import Skeleton from '@mui/material/Skeleton';
-import Paper, { PaperProps } from '@mui/material/Paper';
-import Grid, { Grid2Props } from '@mui/material/Unstable_Grid2';
+import Grid from '@mui/material/Unstable_Grid2';
 
 // ----------------------------------------------------------------------
 

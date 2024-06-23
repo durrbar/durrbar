@@ -1,15 +1,16 @@
-import { ApexOptions } from 'apexcharts';
-// @mui
-import { useTheme } from '@mui/material/styles';
+import type { ApexOptions } from 'apexcharts';
+import type { CardProps } from '@mui/material/Card';
+
+import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import Card, { CardProps } from '@mui/material/Card';
-// hooks
-import { fNumber } from 'src/utils/format-number';
+
 import { useResponsive } from 'src/hooks/use-responsive';
-// utils
-// components
+
+import { fNumber } from 'src/utils/format-number';
+
 import Chart, { useChart } from 'src/components/chart';
 
 // ----------------------------------------------------------------------

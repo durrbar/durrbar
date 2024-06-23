@@ -1,26 +1,28 @@
-import * as Yup from 'yup';
+/* eslint-disable import/no-extraneous-dependencies */
+import type { IUserItem } from 'src/types/user';
+
+import { z as zod } from 'zod';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { isValidPhoneNumber } from 'react-phone-number-input/input';
+
 import Box from '@mui/material/Box';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import MenuItem from '@mui/material/MenuItem';
+import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-// _mock
-import { USER_STATUS_OPTIONS } from 'src/_mock';
-// types
-import { IUserItem } from 'src/types/user';
-// assets
+
 import { countries } from 'src/assets/data';
-// components
+import { USER_STATUS_OPTIONS } from 'src/_mock';
+
 import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
 import FormProvider, { RHFSelect, RHFTextField, RHFAutocomplete } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
@@ -34,16 +36,24 @@ type Props = {
 export default function UserQuickEditForm({ currentUser, open, onClose }: Props) {
   const { enqueueSnackbar } = useSnackbar();
 
-  const NewUserSchema = Yup.object().shape({
-    name: Yup.string().required('Name is required'),
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-    phoneNumber: Yup.string().required('Phone number is required'),
-    address: Yup.string().required('Address is required'),
-    country: Yup.string().required('Country is required'),
-    company: Yup.string().required('Company is required'),
-    state: Yup.string().required('State is required'),
-    city: Yup.string().required('City is required'),
-    role: Yup.string().required('Role is required'),
+  const NewUserSchema = zod.object({
+    name: zod.string().min(1, { message: 'Name is required!' }),
+    email: zod
+      .string()
+      .min(1, { message: 'Email is required!' })
+      .email({ message: 'Email must be a valid email address!' }),
+    phoneNumber: schemaHelper.phoneNumber({ isValidPhoneNumber }),
+    country: schemaHelper.objectOrNull<string | null>({
+      message: { required_error: 'Country is required!' },
+    }),
+    state: zod.string().min(1, { message: 'State is required!' }),
+    city: zod.string().min(1, { message: 'City is required!' }),
+    address: zod.string().min(1, { message: 'Address is required!' }),
+    zipCode: zod.string().min(1, { message: 'Zip code is required!' }),
+    company: zod.string().min(1, { message: 'Company is required!' }),
+    role: zod.string().min(1, { message: 'Role is required!' }),
+    // Not required
+    status: zod.string(),
   });
 
   const defaultValues = useMemo(
@@ -64,7 +74,7 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewUserSchema),
+    resolver: zodResolver(NewUserSchema),
     defaultValues,
   });
 

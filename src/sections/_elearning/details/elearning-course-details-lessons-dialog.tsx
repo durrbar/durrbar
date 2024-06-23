@@ -1,3 +1,5 @@
+import type { ICourseLessonProp } from 'src/types/zone/course';
+
 import Stack from '@mui/material/Stack';
 import Dialog from '@mui/material/Dialog';
 import IconButton from '@mui/material/IconButton';
@@ -6,7 +8,6 @@ import ListItemButton from '@mui/material/ListItemButton';
 
 import Player from 'src/components/player';
 import Iconify from 'src/components/iconify';
-import { ICourseLessonProp } from 'src/types/zone/course';
 
 // ----------------------------------------------------------------------
 

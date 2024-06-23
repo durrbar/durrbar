@@ -1,4 +1,4 @@
-import { ReactPlayerProps } from 'react-player';
+import type { ReactPlayerProps } from 'react-player';
 
 import Dialog from '@mui/material/Dialog';
 import { alpha } from '@mui/material/styles';
@@ -8,7 +8,6 @@ import CircularProgress from '@mui/material/CircularProgress';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import Iconify from '../iconify';
-
 import { StyledReactPlayer } from './styles';
 
 // ----------------------------------------------------------------------

@@ -1,10 +1,11 @@
+import type { ICountriesProps } from 'src/types/zone/contact';
+
 import Chip from '@mui/material/Chip';
 import TextField from '@mui/material/TextField';
 import Checkbox, { checkboxClasses } from '@mui/material/Checkbox';
 import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 
 import { countries } from 'src/assets/zone/data';
-import { ICountriesProps } from 'src/types/zone/contact';
 
 // ----------------------------------------------------------------------
 

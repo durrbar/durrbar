@@ -1,11 +1,11 @@
 'use client';
 
-import { Button, Container, alpha } from '@mui/material';
+import { Button, Container } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
 
 import Iconify from 'src/components/iconify';
-import { RouterLink } from 'src/routes/components';
 import EmptyContent from 'src/components/empty-content';
 
 export default function Error({

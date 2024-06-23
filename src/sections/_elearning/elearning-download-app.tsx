@@ -1,9 +1,11 @@
+import type { StackProps } from '@mui/material/Stack';
+
+import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
-import Stack, { StackProps } from '@mui/material/Stack';
 import Button, { buttonClasses } from '@mui/material/Button';
 
 import Image from 'src/components/image';

@@ -1,26 +1,34 @@
+import type { BadgeProps } from '@mui/material';
+
 import { m } from 'framer-motion';
-// @mui
-import { alpha, styled } from '@mui/material/styles';
+
 import Box from '@mui/material/Box';
+import { Badge } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+// @mui
+import { alpha, styled } from '@mui/material/styles';
+
 // routes
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
-// auth
-import { useAuthContext } from 'src/auth/hooks';
+
+import { useLocales } from 'src/locales';
+
+import Iconify from 'src/components/iconify';
 // components
 import { varHover } from 'src/components/animate';
 import { useSnackbar } from 'src/components/snackbar';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { useLocales } from 'src/locales';
-import { Badge, BadgeProps } from '@mui/material';
-import Iconify from 'src/components/iconify';
+
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
+
+// auth
+import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 

@@ -1,3 +1,5 @@
+import type { IProductOrderProps } from 'src/types/zone/product';
+
 import { useState, useCallback } from 'react';
 
 import Divider from '@mui/material/Divider';
@@ -9,12 +11,12 @@ import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
 import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
 
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
 //  utils
 import { fDate } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
-import { IProductOrderProps } from 'src/types/zone/product';
+
+import Label from 'src/components/label';
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

@@ -1,9 +1,11 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
 import { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
+
 // utils
 import { localStorageGetItem } from 'src/utils/storage-available';
+
 //
 import { allLangs, defaultLang } from './config-lang';
 

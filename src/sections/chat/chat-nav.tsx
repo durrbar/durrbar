@@ -1,23 +1,29 @@
+// types
+import type { IChatParticipant, IChatConversations } from 'src/types/chat';
+
 import { useState, useEffect, useCallback } from 'react';
-// @mui
-import { useTheme } from '@mui/material/styles';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
-import IconButton from '@mui/material/IconButton';
+// @mui
+import { useTheme } from '@mui/material/styles';
 import TextField from '@mui/material/TextField';
+import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
-// hooks
-import { useResponsive } from 'src/hooks/use-responsive';
+
 // routes
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
-// types
-import { IChatParticipant, IChatConversations } from 'src/types/chat';
+
+// hooks
+import { useResponsive } from 'src/hooks/use-responsive';
+
 // components
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
+
 //
 import { useCollapseNav } from './hooks';
 import ChatNavItem from './chat-nav-item';

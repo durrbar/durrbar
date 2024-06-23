@@ -10,13 +10,16 @@ import ThemeProvider from 'src/theme';
 // locales
 import { LocalizationProvider } from 'src/locales';
 import { primaryFont } from 'src/theme/typography';
+
 // components
 import ProgressBar from 'src/components/progress-bar';
 import MotionLazy from 'src/components/animate/motion-lazy';
 import SnackbarProvider from 'src/components/snackbar/snackbar-provider';
-import { SettingsProvider, SettingsDrawer } from 'src/components/settings';
+import { SettingsDrawer, SettingsProvider } from 'src/components/settings';
+
 // sections
 import { CheckoutProvider } from 'src/sections/root/checkout/context';
+
 // auth
 import { AuthProvider, AuthConsumer } from 'src/auth/context';
 

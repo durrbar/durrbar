@@ -1,8 +1,9 @@
+import type { StackProps } from '@mui/material/Stack';
+import type { ITestimonialProps } from 'src/types/zone/testimonial';
+
+import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
 import Typography from '@mui/material/Typography';
-import Stack, { StackProps } from '@mui/material/Stack';
-
-import { ITestimonialProps } from 'src/types/zone/testimonial';
 
 // ----------------------------------------------------------------------
 

@@ -1,22 +1,28 @@
 'use client';
 
 import { useEffect } from 'react';
+
 // @mui
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
+
+import { usePathname } from 'src/routes/hooks';
+
 // hooks
 import { useResponsive } from 'src/hooks/use-responsive';
-// hooks
-import { useAuthContext } from 'src/auth/hooks';
+
+import Logo from 'src/components/logo';
 // components
 import Scrollbar from 'src/components/scrollbar';
-import { usePathname } from 'src/routes/hooks';
 import { NavSectionVertical } from 'src/components/nav-section';
+
+// hooks
+import { useAuthContext } from 'src/auth/hooks';
+
 //
-import { HEADER, NAV } from '../config-layout';
+import { NAV, HEADER } from '../config-layout';
 import { useNavData } from '../../constants/navigation/docs-config-navigation';
-import Logo from 'src/components/logo';
 
 // ----------------------------------------------------------------------
 

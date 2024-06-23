@@ -1,10 +1,11 @@
+import type { ITestimonialProps } from 'src/types/zone/testimonial';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { ITestimonialProps } from 'src/types/zone/testimonial';
 import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
 import TestimonialItem from './marketing-testimonial-item';

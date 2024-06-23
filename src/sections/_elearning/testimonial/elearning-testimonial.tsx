@@ -1,3 +1,5 @@
+import type { ITestimonialProps } from 'src/types/zone/testimonial';
+
 import { useEffect } from 'react';
 
 import Box from '@mui/material/Box';
@@ -7,7 +9,6 @@ import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import { ITestimonialProps } from 'src/types/zone/testimonial';
 import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 import { TestimonialItemContent, TestimonialItemThumbnail } from './testimonial-item';

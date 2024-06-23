@@ -1,22 +1,26 @@
-import * as Yup from 'yup';
+import type { DialogProps } from '@mui/material/Dialog';
+
+import { z as zod } from 'zod';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
+
+import { Alert } from '@mui/material';
 // @mui
 import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
+import Dialog from '@mui/material/Dialog';
 import LoadingButton from '@mui/lab/LoadingButton';
-// components
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { useEffect, useState } from 'react';
-import { useAuthContext } from 'src/auth/hooks';
-import { Alert } from '@mui/material';
+import DialogContent from '@mui/material/DialogContent';
+
 import { useRouter, useSearchParams } from 'src/routes/hooks';
+
 // config
 import { PATH_AFTER_LOGIN } from 'src/config-global';
+
+// components
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
+
+import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -34,14 +38,14 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
 
   const returnTo = searchParams.get('returnTo');
 
-  const [code, setCode] = useState<string>('');
+  // const [code, setCode] = useState<string>('');
 
   const [errorMsg, setErrorMsg] = useState('');
 
   const { loginWithMFA } = useAuthContext();
 
-  const MFASchema = Yup.object().shape({
-    code: Yup.string().required('OTP is required'),
+  const MFASchema = zod.object({
+    code: zod.string().min(1, { message: 'OTP is required' }),
   });
 
   const defaultValues = {
@@ -49,7 +53,7 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
   };
 
   const methods = useForm({
-    resolver: yupResolver(MFASchema),
+    resolver: zodResolver(MFASchema),
     defaultValues,
   });
 
@@ -72,26 +76,24 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
   });
 
   return (
-    <>
-      <Dialog onClose={onClose} {...other}>
-        <DialogContent sx={{ overflow: 'unset', my: 4 }}>
-          <FormProvider methods={methods} onSubmit={onSubmit}>
-            <Stack spacing={2.5}>
-              {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
-              <RHFTextField fullWidth name="code" label="TOTP Code" />
-              <LoadingButton
-                color="inherit"
-                sx={{ ml: 'auto' }}
-                type="submit"
-                variant="contained"
-                loading={isSubmitting}
-              >
-                Submit
-              </LoadingButton>
-            </Stack>
-          </FormProvider>
-        </DialogContent>
-      </Dialog>
-    </>
+    <Dialog onClose={onClose} {...other}>
+      <DialogContent sx={{ overflow: 'unset', my: 4 }}>
+        <FormProvider methods={methods} onSubmit={onSubmit}>
+          <Stack spacing={2.5}>
+            {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
+            <RHFTextField fullWidth name="code" label="TOTP Code" />
+            <LoadingButton
+              color="inherit"
+              sx={{ ml: 'auto' }}
+              type="submit"
+              variant="contained"
+              loading={isSubmitting}
+            >
+              Submit
+            </LoadingButton>
+          </Stack>
+        </FormProvider>
+      </DialogContent>
+    </Dialog>
   );
 }

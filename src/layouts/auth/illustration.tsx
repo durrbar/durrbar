@@ -1,10 +1,11 @@
 'use client';
 
+import Image from 'next/image';
+
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 
-import Image from 'next/image';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import Header from '../_common/header-simple';

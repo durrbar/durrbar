@@ -1,9 +1,11 @@
 import { memo } from 'react';
+
 import Stack from '@mui/material/Stack';
-//
-import { NavSectionProps, NavListProps, NavConfigProps } from '../types';
-import { navMiniConfig } from '../config';
+
 import NavList from './nav-list';
+import { navMiniConfig } from '../config';
+
+import type { NavListProps, NavConfigProps, NavSectionProps } from '../types';
 
 // ----------------------------------------------------------------------
 

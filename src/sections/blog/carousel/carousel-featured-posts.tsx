@@ -1,9 +1,10 @@
+import type { IPostItemsPagination } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import Image from 'src/components/image';
-import { IPostItemsPagination } from 'src/types/blog';
 import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
 import CarouselFeaturedPostItem from './carousel-featured-post-item';

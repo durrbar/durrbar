@@ -1,18 +1,17 @@
-import { ApexOptions } from 'apexcharts';
-// @mui
-import { useTheme, alpha } from '@mui/material/styles';
+import type { ApexOptions } from 'apexcharts';
+import type { CardProps } from '@mui/material/Card';
+import type { ColorSchema } from 'src/theme/palette';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { CardProps } from '@mui/material/Card';
-// utils
-import { fCurrency, fPercent } from 'src/utils/format-number';
-// theme
+import { alpha, useTheme } from '@mui/material/styles';
+
+import { fPercent, fCurrency } from 'src/utils/format-number';
+
 import { bgGradient } from 'src/theme/css';
-// components
+
 import Iconify from 'src/components/iconify';
 import Chart, { useChart } from 'src/components/chart';
-// theme
-import { ColorSchema } from 'src/theme/palette';
 
 // ----------------------------------------------------------------------
 

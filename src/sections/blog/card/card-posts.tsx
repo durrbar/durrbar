@@ -1,9 +1,10 @@
+import type { IPostItemsPagination } from 'src/types/blog';
+
 import Masonry from '@mui/lab/Masonry';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
 import Iconify from 'src/components/iconify';
-import { IPostItemsPagination } from 'src/types/blog';
 
 import CardPostItem from './card-post-item';
 

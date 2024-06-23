@@ -1,15 +1,15 @@
 'use client';
 
-// @mui
 import Container from '@mui/material/Container';
-// routes
+
 import { paths } from 'src/routes/paths';
-// _mock
-import { _tours } from 'src/_mock';
-// components
 import { useParams } from 'src/routes/hooks';
+
+import { _tours } from 'src/_mock';
+
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+
 //
 import TourNewEditForm from '../tour-new-edit-form';
 

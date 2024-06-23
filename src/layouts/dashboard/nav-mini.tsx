@@ -1,17 +1,21 @@
 // @mui
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+
 // theme
 import { hideScroll } from 'src/theme/css';
-// auth
-import { useAuthContext } from 'src/auth/hooks';
+
 // components
 import Logo from 'src/components/logo';
 import { NavSectionMini } from 'src/components/nav-section';
+
+// auth
+import { useAuthContext } from 'src/auth/hooks';
+
 //
 import { NAV } from '../config-layout';
-import { useNavData } from '../../constants/navigation/dashboard-config-navigation';
 import { NavToggleButton } from '../_common';
+import { useNavData } from '../../constants/navigation/dashboard-config-navigation';
 
 // ----------------------------------------------------------------------
 

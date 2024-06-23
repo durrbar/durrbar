@@ -1,30 +1,36 @@
 'use client';
 
-import * as Yup from 'yup';
-import { useForm } from 'react-hook-form';
+import { z as zod } from 'zod';
 import { useState } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
+import { Button, Divider } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+// @mui
+import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
-// hooks
-import { useBoolean } from 'src/hooks/use-boolean';
+
 // routes
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
-// auth
-import { useAuthContext } from 'src/auth/hooks';
+
+// hooks
+import { useBoolean } from 'src/hooks/use-boolean';
+
+import { useLocales } from 'src/locales';
+
 // components
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { useLocales } from 'src/locales';
-import { Button, Divider } from '@mui/material';
+
+// auth
+import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -39,11 +45,17 @@ export default function RegisterView() {
 
   const password = useBoolean();
 
-  const RegisterSchema = Yup.object().shape({
-    firstName: Yup.string().required(t('auth.firstName.required')),
-    lastName: Yup.string().required(t('auth.lastName.required')),
-    email: Yup.string().required(t('auth.email.required')).email(t('auth.email.invalid')),
-    password: Yup.string().required(t('auth.password.required')),
+  const RegisterSchema = zod.object({
+    firstName: zod.string().min(1, { message: t('auth.firstName.required') }),
+    lastName: zod.string().min(1, { message: t('auth.lastName.required') }),
+    email: zod
+      .string()
+      .min(1, { message: t('auth.email.required') })
+      .email({ message: t('auth.email.invalid') }),
+    password: zod
+      .string()
+      .min(1, { message: t('auth.password.required') })
+      .min(6, { message: 'Password must be at least 6 characters!' }),
   });
 
   const defaultValues = {
@@ -54,7 +66,7 @@ export default function RegisterView() {
   };
 
   const methods = useForm({
-    resolver: yupResolver(RegisterSchema),
+    resolver: zodResolver(RegisterSchema),
     defaultValues,
   });
 

@@ -1,4 +1,5 @@
 import axios, { type AxiosRequestConfig } from 'axios';
+
 // config
 import { HOST_API, BACKEND_URL } from 'src/config-global';
 
@@ -8,7 +9,7 @@ const axiosInstanceB = axios.create({ baseURL: HOST_API });
 
 axiosInstanceB.interceptors.response.use(
   (res) => res,
-  (error) => Promise.reject(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong')
+  (error) => Promise.reject(new Error(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong'))
 );
 
 export { axiosInstanceB };
@@ -36,7 +37,7 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.response.use(
   (res) => res,
-  (error) => Promise.reject(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong')
+  (error) => Promise.reject(new Error(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong'))
 );
 
 export default axiosInstance;

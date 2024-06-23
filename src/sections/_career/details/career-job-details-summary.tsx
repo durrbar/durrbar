@@ -1,11 +1,12 @@
+import type { IJobProps } from 'src/types/zone/job';
+
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import { IJobProps } from 'src/types/zone/job';
-import ContactMap from 'src/components/zone/map';
 import Iconify from 'src/components/iconify';
+import ContactMap from 'src/components/zone/map';
 import Markdown from 'src/components/zone/markdown';
 
 // ----------------------------------------------------------------------

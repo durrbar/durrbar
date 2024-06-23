@@ -1,4 +1,7 @@
 // @mui
+// types
+import type { IPostItem } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
@@ -6,17 +9,19 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
+
 // routes
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
+
 // hooks
 import { useResponsive } from 'src/hooks/use-responsive';
+
 // utils
 import { fDate } from 'src/utils/format-time';
 import { fShortenNumber } from 'src/utils/format-number';
-// types
-import { IPostItem } from 'src/types/blog';
+
 // components
 import Label from 'src/components/label';
 import Image from 'src/components/image';

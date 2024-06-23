@@ -1,9 +1,12 @@
+import type { IRatingItem } from 'src/types/product';
+import type { StackProps } from '@mui/material/Stack';
+
+import { forwardRef } from 'react';
+
+import Stack from '@mui/material/Stack';
 import RadioGroup from '@mui/material/RadioGroup';
-import Stack, { StackProps } from '@mui/material/Stack';
 
 import ReviewProgressItem from './review-progress-item';
-import { IRatingItem } from 'src/types/product';
-import { forwardRef } from 'react';
 
 // ----------------------------------------------------------------------
 

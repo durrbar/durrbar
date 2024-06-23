@@ -1,6 +1,7 @@
-'use client'
- 
+'use client';
+
 import { useRouter } from 'next/navigation';
+
 // router
 import { paths } from 'src/routes/paths';
 
@@ -9,5 +10,5 @@ import { paths } from 'src/routes/paths';
 export default function AccountPage() {
   const router = useRouter();
 
-  router.push(paths.account.personal)
+  router.push(paths.account.personal);
 }

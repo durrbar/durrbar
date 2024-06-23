@@ -1,4 +1,7 @@
 // @mui
+// types
+import type { IJobItem } from 'src/types/job';
+
 import Chip from '@mui/material/Chip';
 import Card from '@mui/material/Card';
 import Paper from '@mui/material/Paper';
@@ -7,11 +10,11 @@ import Avatar from '@mui/material/Avatar';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
+
 // utils
 import { fDate } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
-// types
-import { IJobItem } from 'src/types/job';
+
 // components
 import Iconify from 'src/components/iconify';
 import Markdown from 'src/components/markdown';

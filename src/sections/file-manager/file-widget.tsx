@@ -1,9 +1,12 @@
+import type { CardProps } from '@mui/material/Card';
+
 // @mui
 import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Card, { CardProps } from '@mui/material/Card';
 import LinearProgress from '@mui/material/LinearProgress';
+
 // utils
 import { fData } from 'src/utils/format-number';
 

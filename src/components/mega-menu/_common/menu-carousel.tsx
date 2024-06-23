@@ -1,15 +1,14 @@
-// @mui
-import { useTheme } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
-// routes
+import { useTheme } from '@mui/material/styles';
+
 import { RouterLink } from 'src/routes/components';
-//
+
 import Image from '../../image';
 import TextMaxLine from '../../text-max-line';
-import Carousel, { CarouselDots, CarouselArrows, useCarousel } from '../../carousel';
-//
-import { MenuCarouselProps } from '../types';
+import Carousel, { useCarousel, CarouselDots, CarouselArrows } from '../../carousel';
+
+import type { MenuCarouselProps } from '../types';
 
 // ----------------------------------------------------------------------
 

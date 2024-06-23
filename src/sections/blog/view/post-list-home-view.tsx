@@ -2,21 +2,21 @@
 
 import { useCallback } from 'react';
 
-import { usePathname, useRouter, useSearchParams } from 'src/routes/hooks';
-import { formUrlQuery, removeKeysFromQuery } from 'src/utils/query-string';
-
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 
+import { useRouter, useSearchParams } from 'src/routes/hooks';
+
+import { endpoints } from 'src/utils/axios';
+import { formUrlQuery, removeKeysFromQuery } from 'src/utils/query-string';
+
 import { _tags, _categories } from 'src/_mock/zone';
-import { useGetFeaturedPosts, useGetLatestPosts, useGetPosts } from 'src/api/blog';
+import { useGetPosts, useGetLatestPosts, useGetFeaturedPosts } from 'src/api/blog';
 
 import { PostSearchMobile } from '../common';
 import PostSidebar from '../common/post-sidebar';
-import { ZoomFeaturedPosts, ZoomTrendingTopics, ZoomPosts } from '../zoom';
 import TravelNewsletter from '../../_travel/travel-newsletter';
-
-import { endpoints } from 'src/utils/axios';
+import { ZoomPosts, ZoomFeaturedPosts, ZoomTrendingTopics } from '../zoom';
 
 // ----------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ export default function PostsView() {
 
   const router = useRouter();
 
-  const pathname = usePathname();
+  // const pathname = usePathname();
 
   const { latestPosts } = useGetLatestPosts();
 

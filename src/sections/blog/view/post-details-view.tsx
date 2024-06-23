@@ -1,36 +1,41 @@
 'use client';
 
-import { useEffect, useCallback, useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+
 // @mui
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import Checkbox from '@mui/material/Checkbox';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
+
 // routes
 import { paths } from 'src/routes/paths';
 import { useParams } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
+
+import { endpoints } from 'src/utils/axios';
 // utils
 import { fShortenNumber } from 'src/utils/format-number';
-// _mock
-import { POST_PUBLISH_OPTIONS } from 'src/_mock';
+
 // api
 import { useGetPost } from 'src/api/blog';
+// _mock
+import { POST_PUBLISH_OPTIONS } from 'src/_mock';
+
 // components
 import Iconify from 'src/components/iconify';
 import Markdown from 'src/components/markdown';
 import EmptyContent from 'src/components/empty-content';
+
 //
 import PostTags from '../common/post-tags';
 import PostDetailsHero from '../post-details-hero';
 import { PostDetailsSkeleton } from '../post-skeleton';
 import PostDetailsToolbar from '../post-details-toolbar';
-import { endpoints } from 'src/utils/axios';
 
 // ----------------------------------------------------------------------
 

@@ -1,14 +1,17 @@
-import * as Yup from 'yup';
+import type { ICommentItem } from 'src/types/comment';
+
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
+// @mui
+import LoadingButton from '@mui/lab/LoadingButton';
+
 // components
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { ICommentItem } from 'src/types/comment';
 
 // ----------------------------------------------------------------------
 
@@ -17,8 +20,8 @@ type Props = {
 };
 
 export default function CommentForm({ onCreate }: Props) {
-  const CommentSchema = Yup.object().shape({
-    content: Yup.string().required('Comment is required'),
+  const CommentSchema = zod.object({
+    content: zod.string().min(1, { message: 'Comment is required' }),
   });
 
   const defaultValues = {
@@ -26,7 +29,7 @@ export default function CommentForm({ onCreate }: Props) {
   };
 
   const methods = useForm({
-    resolver: yupResolver(CommentSchema),
+    resolver: zodResolver(CommentSchema),
     defaultValues,
   });
 

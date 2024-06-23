@@ -1,7 +1,11 @@
+import type { SelectChangeEvent } from '@mui/material/Select';
+
 import { useState, useCallback } from 'react';
+
 // @mui
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
+import Select from '@mui/material/Select';
 import Divider from '@mui/material/Divider';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
@@ -9,9 +13,10 @@ import InputBase from '@mui/material/InputBase';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import Badge, { badgeClasses } from '@mui/material/Badge';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
+
 // hooks
 import { useMockedUser } from 'src/hooks/use-mocked-user';
+
 // components
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';

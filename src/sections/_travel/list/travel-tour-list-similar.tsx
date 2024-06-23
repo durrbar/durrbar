@@ -1,3 +1,5 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -5,10 +7,11 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
-import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
+
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import Iconify from 'src/components/iconify';
 
 import TravelTourItem from './travel-tour-item';
 

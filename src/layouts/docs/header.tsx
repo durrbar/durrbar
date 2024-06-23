@@ -1,27 +1,32 @@
 // @mui
-import { useTheme } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import AppBar from '@mui/material/AppBar';
 import Button from '@mui/material/Button';
+import { IconButton } from '@mui/material';
 import Toolbar from '@mui/material/Toolbar';
-// hooks
-import { useOffSetTop } from 'src/hooks/use-off-set-top';
-import { useResponsive } from 'src/hooks/use-responsive';
-// theme
-import { bgBlur } from 'src/theme/css';
+import { useTheme } from '@mui/material/styles';
+
 // routes
 import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
+// hooks
+// import { useOffSetTop } from 'src/hooks/use-off-set-top';
+import { useResponsive } from 'src/hooks/use-responsive';
+
+// theme
+import { bgBlur } from 'src/theme/css';
+
 // components
 import Logo from 'src/components/logo';
+import SvgColor from 'src/components/svg-color';
+import Iconify from 'src/components/iconify/iconify';
+
 //
 import { HEADER } from '../config-layout';
 //
 import { HeaderShadow, AccountPopover } from '../_common';
-import { IconButton } from '@mui/material';
-import SvgColor from 'src/components/svg-color';
-import { RouterLink } from 'src/routes/components';
-import Iconify from 'src/components/iconify/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -32,11 +37,11 @@ type Props = {
 export default function Header({ onOpenNav }: Props) {
   const theme = useTheme();
 
-  const mdUp = useResponsive('up', 'md');
+  // const mdUp = useResponsive('up', 'md');
 
   const lgUp = useResponsive('up', 'lg');
 
-  const offsetTop = useOffSetTop(HEADER.H_DESKTOP);
+  // const offsetTop = useOffSetTop(HEADER.H_DESKTOP);
 
   return (
     <AppBar>
@@ -54,7 +59,7 @@ export default function Header({ onOpenNav }: Props) {
           }),
           color: 'text.primary',
           ...bgBlur({ color: theme.palette.background.default }),
-          borderBottom: (theme) => `dashed 1px ${theme.palette.divider}`,
+          borderBottom: () => `dashed 1px ${theme.palette.divider}`,
         }}
       >
         <Logo />
@@ -77,7 +82,7 @@ export default function Header({ onOpenNav }: Props) {
 
           {!lgUp && (
             <IconButton onClick={onOpenNav}>
-              <SvgColor src={`/assets/icons/navbar/ic_menu_item.svg`} />
+              <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" />
             </IconButton>
           )}
 
@@ -87,8 +92,8 @@ export default function Header({ onOpenNav }: Props) {
 
       <HeaderShadow
         sx={{
-          borderBottom: (theme) => `solid 10px ${theme.palette.primary.darker}`,
-          borderTop: (theme) => `solid 10px ${theme.palette.error.darker}`,
+          borderBottom: () => `solid 10px ${theme.palette.primary.darker}`,
+          borderTop: () => `solid 10px ${theme.palette.error.darker}`,
         }}
       />
     </AppBar>

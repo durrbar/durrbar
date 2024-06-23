@@ -1,7 +1,7 @@
+import type { IJobProps } from 'src/types/zone/job';
+
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
-
-import { IJobProps } from 'src/types/zone/job';
 
 import CareerJobItem from './career-job-item';
 import CareerJobItemSkeleton from './career-job-item-skeleton';

@@ -1,3 +1,6 @@
+import type { IJobFiltersProps } from 'src/types/zone/job';
+import type { ICountriesProps } from 'src/types/zone/contact';
+
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
@@ -10,15 +13,16 @@ import Typography from '@mui/material/Typography';
 import { inputClasses } from '@mui/material/Input';
 import { alpha, useTheme } from '@mui/material/styles';
 
+import { useResponsive } from 'src/hooks/use-responsive';
+
+import { fShortenNumber } from 'src/utils/format-number';
+
 import { _brands } from 'src/_mock/zone';
 import { bgGradient } from 'src/theme/css';
+import CareerHeroIllustration from 'src/assets/zone/illustrations/career-hero-illustration';
+
 import Iconify from 'src/components/iconify';
 import SvgColor from 'src/components/svg-color';
-import { IJobFiltersProps } from 'src/types/zone/job';
-import { ICountriesProps } from 'src/types/zone/contact';
-import { fShortenNumber } from 'src/utils/format-number';
-import { useResponsive } from 'src/hooks/use-responsive';
-import CareerHeroIllustration from 'src/assets/zone/illustrations/career-hero-illustration';
 
 import FilterKeyword from '../filters/filter-keyword';
 import FilterLocation from '../filters/filter-location';

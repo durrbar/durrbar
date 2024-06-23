@@ -6,8 +6,10 @@ import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import { _products } from 'src/_mock/zone';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { _products } from 'src/_mock/zone';
+
 import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
 import ProductCountdownBlock from '../common/product-countdown-block';

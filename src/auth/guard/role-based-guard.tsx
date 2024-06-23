@@ -1,18 +1,22 @@
 'use client';
 
-import { m } from 'framer-motion';
 // @mui
-import { Theme, SxProps } from '@mui/material/styles';
+import type { Theme, SxProps } from '@mui/material/styles';
+
+import { m } from 'framer-motion';
+
+import { Box } from '@mui/material';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-// hooks
-import { useAuthContext } from '../hooks';
+
 // assets
 import { ForbiddenIllustration } from 'src/assets/illustrations';
+
 // components
-import { MotionContainer, varBounce } from 'src/components/animate';
-import { Box } from '@mui/material';
-import { useRouter } from 'src/routes/hooks';
+import { varBounce } from 'src/components/animate';
+
+// hooks
+import { useAuthContext } from '../hooks';
 
 // ----------------------------------------------------------------------
 
@@ -27,7 +31,7 @@ export default function RoleBasedGuard({ hasContent, roles, children, sx }: Role
   // Logic here to get current user role
   const { user } = useAuthContext();
 
-  const router = useRouter();
+  // const router = useRouter();
 
   const currentRole = user?.role; // admin;
 

@@ -1,7 +1,9 @@
+import type { StackProps } from '@mui/material/Stack';
+
 // @mui
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import Skeleton from '@mui/material/Skeleton';
-import Stack, { StackProps } from '@mui/material/Stack';
 
 // ----------------------------------------------------------------------
 

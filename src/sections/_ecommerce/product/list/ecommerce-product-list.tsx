@@ -1,3 +1,5 @@
+import type { IProductItem } from 'src/types/product';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
@@ -6,7 +8,6 @@ import EcommerceProductViewListItem from '../item/ecommerce-product-view-list-it
 import EcommerceProductViewGridItem from '../item/ecommerce-product-view-grid-item';
 import EcommerceProductViewListItemSkeleton from '../item/ecommerce-product-view-list-item-skeleton';
 import EcommerceProductViewGridItemSkeleton from '../item/ecommerce-product-view-grid-item-skeleton';
-import { IProductItem } from 'src/types/product';
 
 // ----------------------------------------------------------------------
 

@@ -1,9 +1,11 @@
 'use client';
 
 import axios from 'axios';
-import { useEffect, useState } from 'react';
-import Iconify from 'src/components/iconify';
+import { useState, useEffect } from 'react';
+
 import { Button, Typography } from '@mui/material';
+
+import Iconify from 'src/components/iconify';
 
 type IStatus = {
   indicator?: string;
@@ -43,26 +45,24 @@ export default function AtlassianStatus() {
   }
 
   return (
-    <>
-      <Button variant="text" href="https://durrbar.statuspage.io/" target="_blank">
-        <Typography
-          color={color}
-          display="flex"
-          fontWeight="800"
-          variant="subtitle2"
-          alignItems="center"
-          sx={{ px: 1 }}
-        >
-          {status === undefined ? (
-            'Loading status...'
-          ) : (
-            <>
-              <Iconify icon="material-symbols:circle" width={'8'} />
-              &nbsp;&nbsp;{status?.description}
-            </>
-          )}
-        </Typography>
-      </Button>
-    </>
+    <Button variant="text" href="https://durrbar.statuspage.io/" target="_blank">
+      <Typography
+        color={color}
+        display="flex"
+        fontWeight="800"
+        variant="subtitle2"
+        alignItems="center"
+        sx={{ px: 1 }}
+      >
+        {status === undefined ? (
+          'Loading status...'
+        ) : (
+          <>
+            <Iconify icon="material-symbols:circle" width="8" />
+            &nbsp;&nbsp;{status?.description}
+          </>
+        )}
+      </Typography>
+    </Button>
   );
 }

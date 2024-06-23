@@ -1,9 +1,14 @@
+import type { PaperProps } from '@mui/material/Paper';
+import type { IAddressItem } from 'src/types/address';
+
+import { useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import Box from '@mui/material/Box';
 import Radio from '@mui/material/Radio';
 import Stack from '@mui/material/Stack';
-import Paper, { PaperProps } from '@mui/material/Paper';
+import Paper from '@mui/material/Paper';
+import { Skeleton } from '@mui/material';
 import Switch from '@mui/material/Switch';
 import { alpha } from '@mui/material/styles';
 import Collapse from '@mui/material/Collapse';
@@ -11,13 +16,13 @@ import Typography from '@mui/material/Typography';
 import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormControlLabel';
 
-import Iconify from 'src/components/iconify';
 import { useGetAddresses } from 'src/api/user';
-import { IAddressItem } from 'src/types/address';
+
+import Iconify from 'src/components/iconify';
+
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
-import { useEffect } from 'react';
+
 import { AddressEmpty } from '../../_account/address/account-address-item';
-import { Skeleton } from '@mui/material';
 
 // ----------------------------------------------------------------------
 type Props = {

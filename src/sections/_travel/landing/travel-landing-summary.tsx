@@ -3,9 +3,10 @@ import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
+import { fShortenNumber } from 'src/utils/format-number';
+
 import Image from 'src/components/image';
 import CountUp from 'src/components/count-up';
-import { fShortenNumber } from 'src/utils/format-number';
 
 // ----------------------------------------------------------------------
 

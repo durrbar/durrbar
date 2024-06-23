@@ -1,7 +1,7 @@
+import type { ICourseProps } from 'src/types/zone/course';
+
 import Stack from '@mui/material/Stack';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
-
-import { ICourseProps } from 'src/types/zone/course';
 
 import ElearningCourseItem from './elearning-course-item';
 import ElearningCourseItemSkeleton from './elearning-course-item-skeleton';

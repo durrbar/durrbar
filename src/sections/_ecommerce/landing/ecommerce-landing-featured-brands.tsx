@@ -1,14 +1,18 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-import Stack, { StackProps } from '@mui/material/Stack';
+
+import { RouterLink } from 'src/routes/components';
 
 import { _products } from 'src/_mock/zone';
+
 import Iconify from 'src/components/iconify';
-import { RouterLink } from 'src/routes/components';
 
 import EcommerceProductItemFeaturedByBrand from '../product/item/ecommerce-product-item-featured-by-brand';
 

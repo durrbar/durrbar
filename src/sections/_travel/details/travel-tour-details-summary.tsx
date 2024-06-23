@@ -1,12 +1,16 @@
+import type { ITourProps } from 'src/types/zone/tour';
+import type { IconifyProps } from 'src/components/iconify';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
-import { ITourProps } from 'src/types/zone/tour';
 import { fDate } from 'src/utils/format-time';
+
 import { TOUR_SERVICE_OPTIONS } from 'src/_mock/zone';
-import Iconify, { IconifyProps } from 'src/components/iconify';
+
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

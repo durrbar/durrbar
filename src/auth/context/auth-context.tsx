@@ -2,7 +2,7 @@
 
 import { createContext } from 'react';
 
-import { AuthContextType } from '../types';
+import type { AuthContextType } from '../types';
 
 // ----------------------------------------------------------------------
 

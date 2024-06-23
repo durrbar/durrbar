@@ -8,9 +8,11 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { _courses } from 'src/_mock/zone';
-import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { _courses } from 'src/_mock/zone';
+
+import Iconify from 'src/components/iconify';
 
 import ElearningNewsletter from '../elearning-newsletter';
 import ElearningFilters from '../filters/elearning-filters';

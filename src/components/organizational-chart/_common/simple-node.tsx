@@ -1,9 +1,10 @@
-// @mui
-import { alpha, Theme, SxProps } from '@mui/material/styles';
+import type { Theme, SxProps } from '@mui/material/styles';
+
 import Card from '@mui/material/Card';
+import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-//
-import { ItemProps } from '../types';
+
+import type { ItemProps } from '../types';
 
 // ----------------------------------------------------------------------
 

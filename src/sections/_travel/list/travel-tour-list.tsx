@@ -1,7 +1,7 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
-
-import { ITourProps } from 'src/types/zone/tour';
 
 import TravelTourItem from './travel-tour-item';
 import TravelTourItemSkeleton from './travel-tour-item-skeleton';

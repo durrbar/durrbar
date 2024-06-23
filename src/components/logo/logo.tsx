@@ -1,9 +1,10 @@
-/* eslint-disable react/display-name */
+import type { BoxProps } from '@mui/material/Box';
+
 import { forwardRef } from 'react';
-// @mui
+
+import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
-import Box, { BoxProps } from '@mui/material/Box';
-// routes
+
 import { RouterLink } from 'src/routes/components';
 
 // ----------------------------------------------------------------------
@@ -26,7 +27,7 @@ const Logo = forwardRef<HTMLDivElement, LogoProps>(
             ref={ref}
             component="img"
             alt="TasfiaShopping Icon"
-            src={`/logo/tasfiashopping-icon.svg`}
+            src="/logo/tasfiashopping-icon.svg"
             sx={{ width: 40, height: 40, cursor: 'pointer', ...sx }}
           />
         );
@@ -36,7 +37,7 @@ const Logo = forwardRef<HTMLDivElement, LogoProps>(
             ref={ref}
             component="img"
             alt="TasfiaShopping Logo"
-            src={`/logo/tasfiashopping-full-logo.svg`}
+            src="/logo/tasfiashopping-full-logo.svg"
             sx={{ width: 160, height: 40, cursor: 'pointer', ...sx }}
           />
         );
@@ -48,7 +49,7 @@ const Logo = forwardRef<HTMLDivElement, LogoProps>(
             ref={ref}
             component="img"
             alt="Nandonic Choya Icon"
-            src={`/logo/nandonic-9-png.png`}
+            src="/logo/nandonic-9-png.png"
             sx={{ width: 40, height: 40, cursor: 'pointer', ...sx }}
           />
         );
@@ -58,7 +59,7 @@ const Logo = forwardRef<HTMLDivElement, LogoProps>(
             ref={ref}
             component="img"
             alt="Nandonic Choya Logo"
-            src={`/logo/nandonicchoya-logo.png`}
+            src="/logo/nandonicchoya-logo.png"
             sx={{ width: 122, height: 30, cursor: 'pointer', ...sx }}
           />
         );
@@ -70,7 +71,7 @@ const Logo = forwardRef<HTMLDivElement, LogoProps>(
             ref={ref}
             component="img"
             alt="Durrbar Icon"
-            src={`/logo/durrbar-icon.svg`}
+            src="/logo/durrbar-icon.svg"
             sx={{ width: 40, height: 40, cursor: 'pointer', ...sx }}
           />
         );
@@ -80,7 +81,7 @@ const Logo = forwardRef<HTMLDivElement, LogoProps>(
             ref={ref}
             component="img"
             alt="Durrbar Logo"
-            src={`/logo/durrbar-full-logo.svg`}
+            src="/logo/durrbar-full-logo.svg"
             sx={{ width: 134, height: 25, cursor: 'pointer', ...sx }}
           />
         );

@@ -1,20 +1,24 @@
-import * as Yup from 'yup';
+// types
+import type { IAddressItem } from 'src/types/address';
+
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useEffect, useMemo } from 'react';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { useMemo, useEffect } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
+// @mui
+import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-// types
-import { IAddressItem } from 'src/types/address';
+
 // assets
 import { countries } from 'src/assets/data';
+
 // components
 import Iconify from 'src/components/iconify';
 import FormProvider, {
@@ -34,19 +38,19 @@ type Props = {
 };
 
 export default function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
-  const NewAddressSchema = Yup.object().shape({
-    id: Yup.string(),
-    name: Yup.string().required('Fullname is required'),
-    email: Yup.string().required('Email address is requires'),
-    phone: Yup.string().required('Phone number is required'),
-    address: Yup.string().required('Address is required'),
-    city: Yup.string().required('City is required'),
-    state: Yup.string(),
-    country: Yup.string().required('Country is required'),
-    zip_code: Yup.string().required('Zip code is required'),
+  const NewAddressSchema = zod.object({
+    id: zod.string().uuid(),
+    name: zod.string().min(1, { message: 'Fullname is required' }),
+    email: zod.string().min(1, { message: 'Email address is requires' }),
+    phone: zod.string().min(1, { message: 'Phone number is required' }),
+    address: zod.string().min(1, { message: 'Address is required' }),
+    city: zod.string().min(1, { message: 'City is required' }),
+    state: zod.string(),
+    country: zod.string().min(1, { message: 'Country is required' }),
+    zip_code: zod.string().min(1, { message: 'Zip code is required' }),
     // not required
-    address_type: Yup.string(),
-    primary: Yup.boolean(),
+    address_type: zod.string(),
+    primary: zod.boolean(),
   });
 
   const defaultValues = useMemo(
@@ -67,7 +71,8 @@ export default function AddressEditForm({ open, onClose, onUpdate, address }: Pr
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewAddressSchema),
+    mode: 'onChange',
+    resolver: zodResolver(NewAddressSchema),
     defaultValues,
   });
 
@@ -84,33 +89,21 @@ export default function AddressEditForm({ open, onClose, onUpdate, address }: Pr
   }, [address, defaultValues, reset]);
 
   const onSubmit = handleSubmit(async (data) => {
-    const {
-      id,
-      name,
-      email,
-      city,
-      state,
-      address,
-      zip_code,
-      country,
-      address_type,
-      phone,
-      primary,
-    } = data;
+    // const {
+    //   id,
+    //   name,
+    //   email,
+    //   city,
+    //   state,
+    //   address,
+    //   zip_code,
+    //   country,
+    //   address_type,
+    //   phone,
+    //   primary,
+    // } = data;
     try {
-      onUpdate({
-        id,
-        name,
-        email,
-        address,
-        city,
-        state,
-        country,
-        zip_code,
-        address_type,
-        phone,
-        primary,
-      });
+      onUpdate(data);
       onClose();
     } catch (error) {
       console.error(error);

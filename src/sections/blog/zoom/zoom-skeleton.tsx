@@ -1,10 +1,12 @@
-import { Box, Button, Container, Skeleton, Stack, Typography, useTheme } from '@mui/material';
+import { Box, Stack, Button, Skeleton, useTheme, Container, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/text-max-line';
+
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
@@ -97,7 +99,7 @@ export function ZoomLatestPostsSkeleton() {
 export function ZoomPostSkeleton() {
   return (
     <Stack sx={{ borderRadius: 2, overflow: 'hidden', position: 'relative' }}>
-      <Skeleton variant="rounded" width={'100%'} height={520} />
+      <Skeleton variant="rounded" width="100%" height={520} />
 
       <Stack
         justifyContent="space-between"
@@ -140,7 +142,7 @@ type FeaturedPostProps = {
 export function ZoomFeaturedPostSkeleton({ largePost }: FeaturedPostProps) {
   return (
     <Stack sx={{ borderRadius: 2, overflow: 'hidden', position: 'relative' }}>
-      <Skeleton variant="rounded" width={'100%'} height={largePost ? 520 : 250} />
+      <Skeleton variant="rounded" width="100%" height={largePost ? 520 : 250} />
 
       <Stack
         spacing={1}

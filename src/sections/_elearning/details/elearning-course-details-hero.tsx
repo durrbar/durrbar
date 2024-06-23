@@ -1,3 +1,5 @@
+import type { ICourseProps } from 'src/types/zone/course';
+
 import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
 import Link from '@mui/material/Link';
@@ -9,16 +11,19 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import { _mock } from 'src/_mock/zone';
 import { paths } from 'src/routes/paths';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+import { useResponsive } from 'src/hooks/use-responsive';
+
+import { fShortenNumber } from 'src/utils/format-number';
+
+import { _mock } from 'src/_mock/zone';
+
 import Image from 'src/components/image';
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
-import { ICourseProps } from 'src/types/zone/course';
-import { useBoolean } from 'src/hooks/use-boolean';
 import { PlayerDialog } from 'src/components/player';
-import { useResponsive } from 'src/hooks/use-responsive';
-import { fShortenNumber } from 'src/utils/format-number';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 // ----------------------------------------------------------------------

@@ -1,13 +1,15 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useMemo, useEffect, useReducer, useCallback } from 'react';
+
+import { paths } from 'src/routes/paths';
 
 import axios, { endpoints } from 'src/utils/axios';
 
 import { AuthContext } from './auth-context';
-import { AuthUserType, ActionMapType, AuthStateType } from '../types';
-import { useRouter } from 'next/navigation';
-import { paths } from 'src/routes/paths';
+
+import type { AuthUserType, ActionMapType, AuthStateType } from '../types';
 
 // ----------------------------------------------------------------------
 
@@ -16,6 +18,10 @@ import { paths } from 'src/routes/paths';
 // Customer will need to do some extra handling yourself if you want to extend the logic and other features...
 
 // ----------------------------------------------------------------------
+
+const passwordConfirm = paths.auth.confirmPassword;
+
+const passwordConfirmAPI = endpoints.user.confirmPassword;
 
 enum Types {
   INITIAL = 'INITIAL',
@@ -157,7 +163,7 @@ export function AuthProvider({ children }: Props) {
         email,
         password,
         password_confirmation: password,
-        name: firstName + ' ' + lastName,
+        name: `${firstName} ${lastName}`,
         first_name: firstName,
         last_name: lastName,
       };
@@ -286,7 +292,7 @@ export function AuthProvider({ children }: Props) {
     // await csrf();
     const res = await axios
       .post(endpoints.auth.login, data)
-      .then((res) => res.data)
+      .then((response) => response.data)
       .catch((error) => {
         console.log(error);
       });
@@ -315,12 +321,8 @@ export function AuthProvider({ children }: Props) {
         .catch((error) => {
           console.error(error);
           if (error?.message === 'Password confirmation required.') {
-            const {
-              auth: { confirmPassword },
-            } = paths;
-
             if (returnTo) {
-              const href = `${confirmPassword}?${returnTo}`;
+              const href = `${passwordConfirm}?${returnTo}`;
               router.push(href);
             }
           }
@@ -335,16 +337,12 @@ export function AuthProvider({ children }: Props) {
       // await csrf();
       const res = await axios
         .delete(endpoints.user.twoFactorAuthentication)
-        .then((res) => res.data)
+        .then((response) => response.data)
         .catch((error) => {
           console.error(error);
           if (error?.message === 'Password confirmation required.') {
-            const {
-              auth: { confirmPassword },
-            } = paths;
-
             if (returnTo) {
-              const href = `${confirmPassword}?${returnTo}`;
+              const href = `${passwordConfirm}?${returnTo}`;
               router.push(href);
             }
           }
@@ -362,16 +360,12 @@ export function AuthProvider({ children }: Props) {
       // await csrf();
       const res = await axios
         .post(endpoints.user.confirmedTwoFactorAuthentication, code)
-        .then((res) => res.data)
+        .then((response) => response.data)
         .catch((error) => {
           console.error(error);
           if (error?.message === 'Password confirmation required.') {
-            const {
-              user: { confirmPassword },
-            } = endpoints;
-
             if (returnTo) {
-              const href = `${confirmPassword}?${returnTo}`;
+              const href = `${passwordConfirm}?${returnTo}`;
               router.push(href);
             }
           }
@@ -387,16 +381,12 @@ export function AuthProvider({ children }: Props) {
     async (returnTo?: string) => {
       const res = await axios
         .get(endpoints.user.twoFactorQrCode)
-        .then((res) => res.data)
+        .then((response) => response.data)
         .catch((error) => {
           console.error(error);
           if (error?.message === 'Password confirmation required.') {
-            const {
-              user: { confirmPassword },
-            } = endpoints;
-
             if (returnTo) {
-              const href = `${confirmPassword}?${returnTo}`;
+              const href = `${passwordConfirmAPI}?${returnTo}`;
               router.push(href);
             }
           }
@@ -411,16 +401,12 @@ export function AuthProvider({ children }: Props) {
     async (returnTo?: string) => {
       const res = await axios
         .get(endpoints.user.twoFactorQrCode)
-        .then((res) => res.data)
+        .then((response) => response.data)
         .catch((error) => {
           console.error(error);
           if (error?.message === 'Password confirmation required.') {
-            const {
-              user: { confirmPassword },
-            } = endpoints;
-
             if (returnTo) {
-              const href = `${confirmPassword}?${returnTo}`;
+              const href = `${passwordConfirmAPI}?${returnTo}`;
               router.push(href);
             }
           }

@@ -1,7 +1,7 @@
+import type { IPostItem } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
-
-import { IPostItem } from 'src/types/blog';
 
 import PostItem from './zoom-featured-post-item';
 import ZoomFeaturedPostSkeleton from './zoom-featured-post-skeleton';

@@ -1,9 +1,10 @@
+import type { IReviewItem, IReviewReplyComment } from 'src/types/review';
+
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import { IReviewItem, IReviewReplyComment } from 'src/types/review';
-
 import ReviewItem from './review-item';
+import ReviewReply from './review-reply';
 
 // ----------------------------------------------------------------------
 
@@ -15,8 +16,15 @@ export default function ReviewList({ reviews }: Props) {
   return (
     <>
       {reviews.map((review) => {
-        const { id, rating, helpful, comment, createdAt, replyComments,
-           user: { avatarUrl, family_name, given_name } } = review;
+        const {
+          id,
+          rating,
+          helpful,
+          comment,
+          createdAt,
+          replyComments,
+          user: { avatarUrl, family_name, given_name },
+        } = review;
 
         const name = `${given_name} ${family_name}`;
 
@@ -34,25 +42,9 @@ export default function ReviewList({ reviews }: Props) {
             />
 
             {hasReply &&
-              replyComments.items.map((reply: IReviewReplyComment) => {
-
-                const { id, tagUser, createdAt, comment,
-                   user : { family_name, given_name, avatarUrl } } = reply;
-
-                const name = `${given_name} ${family_name}`;
-
-                return (
-                  <ReviewItem
-                    key={id}
-                    tagUser={tagUser}
-                    createdAt={createdAt}
-                    comment={comment}
-                    name={name}
-                    avatarUrl={avatarUrl}
-                    hasReply
-                  />
-                );
-              })}
+              replyComments.items.map((reply: IReviewReplyComment) => (
+                <ReviewReply reply={reply} key={reply.id} />
+              ))}
           </Box>
         );
       })}

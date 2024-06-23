@@ -1,16 +1,20 @@
+import type { ColorSchema } from 'src/theme/palette';
+import type { Theme, SxProps } from '@mui/material/styles';
+import type { IProductItemProps } from 'src/types/zone/product';
+
 import { add } from 'date-fns';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { Theme, alpha, SxProps, useTheme } from '@mui/material/styles';
+import { alpha, useTheme } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
-import { ColorSchema } from 'src/theme/palette';
 import { RouterLink } from 'src/routes/components';
+
 import { fCurrency } from 'src/utils/format-number';
-import { IProductItemProps } from 'src/types/zone/product';
+
+import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
 
 import ProductCountdownBlock from '../../common/product-countdown-block';

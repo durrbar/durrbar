@@ -1,10 +1,13 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import type { SelectChangeEvent } from '@mui/material/Select';
+
+import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import Select from '@mui/material/Select';
 import Divider from '@mui/material/Divider';
 import MenuItem from '@mui/material/MenuItem';
 import Container from '@mui/material/Container';
@@ -12,15 +15,16 @@ import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+
+import { useGetProducts } from 'src/api/product';
 
 import Iconify from 'src/components/iconify';
-import { useBoolean } from 'src/hooks/use-boolean';
 
 import EcommerceFilters from '../product/filters/ecommerce-filters';
 import EcommerceProductList from '../product/list/ecommerce-product-list';
 import EcommerceProductListBestSellers from '../product/list/ecommerce-product-list-best-sellers';
-import { useGetProducts } from 'src/api/product';
 
 // ----------------------------------------------------------------------
 

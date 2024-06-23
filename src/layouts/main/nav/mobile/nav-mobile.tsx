@@ -6,17 +6,19 @@ import Button from '@mui/material/Button';
 import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
 
-import Logo from 'src/components/logo';
-import SvgColor from 'src/components/svg-color';
+import { paths } from 'src/routes/paths';
 import { usePathname } from 'src/routes/hooks';
-import Scrollbar from 'src/components/scrollbar';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { NavProps } from '../types';
-import { NAV } from '../../../config-layout';
+import Logo from 'src/components/logo';
+import SvgColor from 'src/components/svg-color';
+import Scrollbar from 'src/components/scrollbar';
 
 import NavList from './nav-list';
-import { paths } from 'src/routes/paths';
+import { NAV } from '../../../config-layout';
+
+import type { NavProps } from '../types';
 
 // ----------------------------------------------------------------------
 

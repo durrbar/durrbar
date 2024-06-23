@@ -1,5 +1,8 @@
-import { alpha, Theme } from '@mui/material/styles';
-import { DrawerProps, drawerClasses } from '@mui/material/Drawer';
+import type { Theme } from '@mui/material/styles';
+import type { DrawerProps } from '@mui/material/Drawer';
+
+import { alpha } from '@mui/material/styles';
+import { drawerClasses } from '@mui/material/Drawer';
 
 import { paper } from '../../css';
 

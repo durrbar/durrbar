@@ -1,20 +1,24 @@
 import { useFormContext } from 'react-hook-form';
+
 // @mui
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+
 // hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
+
 // _mock
-import { _addressBooks } from 'src/_mock';
+import { useGetAddresses } from 'src/api/user/address';
+
 // components
 import Iconify from 'src/components/iconify';
+
 //
 import { AddressListDialog } from '../address';
-import { useGetAddresses } from 'src/api/user/address';
 
 // ----------------------------------------------------------------------
 

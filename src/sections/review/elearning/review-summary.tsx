@@ -5,8 +5,9 @@ import Button from '@mui/material/Button';
 import RadioGroup from '@mui/material/RadioGroup';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
 import { fShortenNumber } from 'src/utils/format-number';
+
+import Iconify from 'src/components/iconify';
 
 import ReviewProgress from '../common/review-progress';
 

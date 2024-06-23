@@ -1,5 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useSpring, MotionValue, useTransform } from 'framer-motion';
+import type { MotionValue } from 'framer-motion';
+
+import { useSpring, useTransform } from 'framer-motion';
 
 // ----------------------------------------------------------------------
 

@@ -4,10 +4,12 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
+import { _offices } from 'src/constants/offices';
+
+import ContactMap from 'src/components/zone/map';
+
 import ContactInfo from '../contact/contact-info';
 import ContactForm from '../contact/contact-form';
-import ContactMap from 'src/components/zone/map';
-import { _offices } from 'src/constants/offices';
 
 // ----------------------------------------------------------------------
 

@@ -1,5 +1,5 @@
-import { IAuthorProps } from './author';
-import { ISocialLinks } from './socials';
+import type { IAuthorProps } from './author';
+import type { ISocialLinks } from './socials';
 
 // ----------------------------------------------------------------------
 

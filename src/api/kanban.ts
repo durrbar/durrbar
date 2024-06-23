@@ -1,10 +1,13 @@
+
+
+// types
+import type { IKanban, IKanbanTask, IKanbanColumn } from 'src/types/kanban';
+
 import { useMemo } from 'react';
 import useSWR, { mutate } from 'swr';
+
 // utils
 import { fetcher, endpoints } from 'src/utils/axios';
-// types
-import type { IKanbanColumn, IKanbanTask, IKanban } from 'src/types/kanban';
-
 // ----------------------------------------------------------------------
 
 const URL = endpoints.kanban;

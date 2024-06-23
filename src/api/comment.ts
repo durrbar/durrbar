@@ -1,9 +1,12 @@
-import { useMemo } from 'react';
-import useSWR, { mutate } from 'swr';
-// utils
-import axios, { fetcher } from 'src/utils/axios';
+
 // types
 import type { ICommentItem, ICommentPagination } from 'src/types/comment';
+
+import { useMemo } from 'react';
+import useSWR, { mutate } from 'swr';
+
+// utils
+import axios, { fetcher } from 'src/utils/axios';
 
 const options = {
     revalidateIfStale: false,
@@ -55,7 +58,8 @@ export async function createComment(URL: string, mutateURL: string, commentData:
     /**
      * Work on server
      */
-    const response = await axios.post(URL, commentData);
+    // const response = 
+    await axios.post(URL, commentData);
 
     /**
      * Work in local
@@ -82,7 +86,8 @@ export async function updateComment(URL: string, mutateURL: string, commentData:
     /**
      * Work on server
      */
-    const response = await axios.put(URL, commentData);
+    // const response = 
+    await axios.put(URL, commentData);
     /**
      * Work in local
      */

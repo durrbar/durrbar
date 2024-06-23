@@ -1,11 +1,13 @@
+import type { ICourseProps } from 'src/types/zone/course';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import { ICourseProps } from 'src/types/zone/course';
 import { useResponsive } from 'src/hooks/use-responsive';
+
 import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 import ElearningCourseItem from '../list/elearning-course-item';

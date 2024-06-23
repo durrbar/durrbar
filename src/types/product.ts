@@ -1,6 +1,5 @@
-import { IErrorType } from './error';
+import type { IErrorType } from './error';
 import type { IAddressItem } from './address';
-import { IUserItem } from './user';
 
 // ----------------------------------------------------------------------
 

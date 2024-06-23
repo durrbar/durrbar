@@ -1,9 +1,9 @@
-// @mui
-import { useTheme, alpha } from '@mui/material/styles';
+import type { CardProps } from '@mui/material/Card';
+
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { CardProps } from '@mui/material/Card';
-// theme
+import { alpha, useTheme } from '@mui/material/styles';
+
 import { bgGradient } from 'src/theme/css';
 
 // ----------------------------------------------------------------------

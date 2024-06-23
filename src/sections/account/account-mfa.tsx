@@ -1,17 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
+
 // @mui
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import CardHeader from '@mui/material/CardHeader';
-import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import SecurityIcon from '@mui/icons-material/Security';
+
+// import { useRouter } from 'src/routes/hooks';
+
 // hooks
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useRouter } from 'src/routes/hooks';
-import { useAuthContext } from 'src/auth/hooks';
+
 import { useSnackbar } from 'src/components/snackbar';
+
+import { useAuthContext } from 'src/auth/hooks';
+
 //
 import AccountMFACardDialog from './account-mfa-card-dialog';
 //
@@ -29,7 +34,7 @@ export default function AccountMFA() {
 
   console.log('AccountMFA [mfa, setMfa]', mfa);
 
-  const router = useRouter();
+  // const router = useRouter();
 
   const searchParams = new URLSearchParams({ returnTo: window.location.pathname }).toString();
 
@@ -40,15 +45,15 @@ export default function AccountMFA() {
     }
   }, [user?.has2FA]);
 
-  async function enableSmsType() {
-    try {
-      setMfa(true);
-      enqueueSnackbar('Update success!');
-    } catch (error) {
-      console.log('error setting up MFA type', error);
-      enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: 'error' });
-    }
-  }
+  // async function enableSmsType() {
+  //   try {
+  //     setMfa(true);
+  //     enqueueSnackbar('Update success!');
+  //   } catch (error) {
+  //     console.log('error setting up MFA type', error);
+  //     enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: 'error' });
+  //   }
+  // }
 
   async function handleEnableMFA() {
     await enableMFA(searchParams);
@@ -84,13 +89,16 @@ export default function AccountMFA() {
             addition you&apos;ll need to provide a 6 digit code.
           </Typography>
           {mfa === false ? (
-            <>
-              <Button type="button" onClick={handleEnableMFA} variant="outlined" color="primary">
-                Enable MFA
-              </Button>
-            </>
+            <Button
+              type="button"
+              onClick={() => handleEnableMFA()}
+              variant="outlined"
+              color="primary"
+            >
+              Enable MFA
+            </Button>
           ) : (
-            <Button type="button" onClick={disableMFAType} variant="outlined" color="error">
+            <Button type="button" onClick={() => disableMFAType()} variant="outlined" color="error">
               Disable
             </Button>
           )}

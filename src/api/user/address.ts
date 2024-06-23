@@ -1,17 +1,18 @@
-//
+// types
+import type { IAddressItem } from 'src/types/address';
+
 import { useMemo } from 'react';
 import useSWR, { mutate } from 'swr';
+
 // utils
 import axios, { fetcher, endpoints } from 'src/utils/axios';
-// types
-import { IAddressItem } from 'src/types/address';
 
 // ----------------------------------------------------------------------
 
 export function useGetAddresses() {
     const URL = endpoints.user.address;
 
-    const { data, isLoading, error, isValidating, mutate } = useSWR(URL, fetcher);
+    const { data, isLoading, error, isValidating } = useSWR(URL, fetcher);
 
     const memoizedValue = useMemo(
         () => ({
@@ -22,7 +23,7 @@ export function useGetAddresses() {
             addressesEmpty: !isLoading && !data?.addresses.length,
             mutate,
         }),
-        [data?.addresses, error, isLoading, isValidating, mutate]
+        [data?.addresses, error, isLoading, isValidating]
     );
 
     return memoizedValue;
@@ -100,7 +101,7 @@ export async function createAddress(addressData: IAddressItem) {
     mutate(
         URL,
         (currentData: any) => {
-            const addresses: IAddressItem[] = [...currentData?.addresses, response?.data?.address];
+            const addresses: IAddressItem[] = [...currentData.addresses, response?.data?.address];
 
             return {
                 ...currentData,

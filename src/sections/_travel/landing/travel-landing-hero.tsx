@@ -1,3 +1,5 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import { useEffect } from 'react';
 
 import Box from '@mui/material/Box';
@@ -7,13 +9,15 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import Image from 'src/components/image';
-import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/iconify';
-import { bgBlur, bgGradient } from 'src/theme/css';
-import { fCurrency } from 'src/utils/format-number';
-import TextMaxLine from 'src/components/text-max-line';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { fCurrency } from 'src/utils/format-number';
+
+import { bgBlur, bgGradient } from 'src/theme/css';
+
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 import Carousel, { useCarousel, CarouselDots } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------

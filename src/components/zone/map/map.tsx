@@ -1,14 +1,17 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import GoogleMapReact from 'google-map-react';
 import { useState, useCallback } from 'react';
 
-import Box, { BoxProps } from '@mui/material/Box';
+import Box from '@mui/material/Box';
 
 import { GOOGLE_MAP_API } from 'src/config-global';
 
 import MapPopup from './map-popup';
 import { mapStyle } from './styles';
 import MapMarker from './map-marker';
-import { MapOfficeProps } from './types';
+
+import type { MapOfficeProps } from './types';
 
 // ----------------------------------------------------------------------
 

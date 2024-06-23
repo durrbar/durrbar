@@ -1,9 +1,11 @@
+import type { StackProps } from '@mui/material/Stack';
+import type { ITestimonialProps } from 'src/types/zone/testimonial';
+
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Stack, { StackProps } from '@mui/material/Stack';
 
 import Iconify from 'src/components/iconify';
-import { ITestimonialProps } from 'src/types/zone/testimonial';
 
 // ----------------------------------------------------------------------
 

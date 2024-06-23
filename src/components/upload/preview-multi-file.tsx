@@ -1,17 +1,21 @@
 import { m, AnimatePresence } from 'framer-motion';
+
+import Stack from '@mui/material/Stack';
 // @mui
 import { alpha } from '@mui/material/styles';
-import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
+
 // utils
 import { fData } from 'src/utils/format-number';
+
 //
 import Iconify from '../iconify';
 import { varFade } from '../animate';
 import FileThumbnail, { fileData } from '../file-thumbnail';
+
 //
-import { UploadProps } from './types';
+import type { UploadProps } from './types';
 
 // ----------------------------------------------------------------------
 

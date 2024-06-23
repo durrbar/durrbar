@@ -1,10 +1,10 @@
+import type { ITeamMemberProps } from 'src/types/zone/team';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-
-import { ITeamMemberProps } from 'src/types/zone/team';
 
 import ElearningTeamItem from './elearning-team-item';
 

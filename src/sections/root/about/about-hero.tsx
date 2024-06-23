@@ -1,3 +1,5 @@
+import type { ColorSchema } from 'src/theme/palette';
+
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
@@ -5,14 +7,16 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
 
+import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
+import { useResponsive } from 'src/hooks/use-responsive';
+
+import { fShortenNumber } from 'src/utils/format-number';
+
 import Image from 'src/components/image';
-import { ColorSchema } from 'src/theme/palette';
 import Iconify from 'src/components/iconify';
 import CountUp from 'src/components/count-up';
-import { useResponsive } from 'src/hooks/use-responsive';
-import { fShortenNumber } from 'src/utils/format-number';
-import { RouterLink } from 'src/routes/components';
-import { paths } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------
 

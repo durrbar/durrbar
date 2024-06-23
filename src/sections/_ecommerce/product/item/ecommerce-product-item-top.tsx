@@ -1,16 +1,19 @@
+import type { Theme, SxProps } from '@mui/material/styles';
+import type { IProductItemProps } from 'src/types/zone/product';
+
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import { Theme, SxProps } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
+import { useResponsive } from 'src/hooks/use-responsive';
+
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
-import { RouterLink } from 'src/routes/components';
-import { IProductItemProps } from 'src/types/zone/product';
 import TextMaxLine from 'src/components/text-max-line';
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import ProductPrice from '../../common/product-price';
 

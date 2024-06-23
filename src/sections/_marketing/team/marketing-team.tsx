@@ -1,3 +1,5 @@
+import type { ITeamMemberProps } from 'src/types/zone/team';
+
 import { useRef } from 'react';
 
 import Box from '@mui/material/Box';
@@ -7,10 +9,11 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import { bgGradient } from 'src/theme/css';
-import { ITeamMemberProps } from 'src/types/zone/team';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { useBoundingClientRect } from 'src/hooks/use-bounding-client-rect';
+
+import { bgGradient } from 'src/theme/css';
+
 import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
 import MarketingTeamItem from './marketing-team-item';

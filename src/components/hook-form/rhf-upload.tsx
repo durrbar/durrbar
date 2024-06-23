@@ -1,8 +1,10 @@
-import { useFormContext, Controller } from 'react-hook-form';
-// @mui
+import { Controller, useFormContext } from 'react-hook-form';
+
 import FormHelperText from '@mui/material/FormHelperText';
-//
-import { UploadAvatar, Upload, UploadBox, UploadProps } from '../upload';
+
+import { Upload, UploadBox, UploadAvatar } from '../upload';
+
+import type { UploadProps } from '../upload';
 
 // ----------------------------------------------------------------------
 

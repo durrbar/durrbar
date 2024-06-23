@@ -1,6 +1,5 @@
-import { Props } from 'simplebar-react';
-// @mui
-import { Theme, SxProps } from '@mui/material/styles';
+import type { Props } from 'simplebar-react';
+import type { Theme, SxProps } from '@mui/material/styles';
 
 // ----------------------------------------------------------------------
 

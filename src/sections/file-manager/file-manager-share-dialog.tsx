@@ -1,17 +1,21 @@
+// types
+import type { IFileShared } from 'src/types/file';
+import type { DialogProps } from '@mui/material/Dialog';
+
 // @mui
 import List from '@mui/material/List';
 import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
 import TextField from '@mui/material/TextField';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import InputAdornment from '@mui/material/InputAdornment';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
-// types
-import { IFileShared } from 'src/types/file';
+
 // components
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
+
 //
 import FileManagerInvitedItem from './file-manager-invited-item';
 

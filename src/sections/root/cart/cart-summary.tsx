@@ -1,19 +1,23 @@
+import type { StackProps } from '@mui/material/Stack';
+
+import { useState } from 'react';
+
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import { useTheme } from '@mui/material';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import { alpha } from '@mui/material/styles';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import Stack, { StackProps } from '@mui/material/Stack';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-import { fPercent, fCurrency } from 'src/utils/format-number';
-import { customShadows } from 'src/theme/custom-shadows';
 
-import { useTheme } from '@mui/material';
-import { useState } from 'react';
+import { fPercent, fCurrency } from 'src/utils/format-number';
+
+import { customShadows } from 'src/theme/custom-shadows';
 
 // ----------------------------------------------------------------------
 
@@ -48,7 +52,7 @@ export default function CartSummary({
       sx={{
         p: 5,
         borderRadius: 2,
-        border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+        border: () => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
         boxShadow: customShadows(theme.palette.mode).z1,
       }}
     >

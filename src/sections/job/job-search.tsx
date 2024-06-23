@@ -1,16 +1,20 @@
+// types
+import type { IJobItem } from 'src/types/job';
+
 import parse from 'autosuggest-highlight/parse';
 import match from 'autosuggest-highlight/match';
+
 // @mui
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
-// types
-import { IJobItem } from 'src/types/job';
+
+import { useRouter } from 'src/routes/hooks';
+
 // components
 import Iconify from 'src/components/iconify';
-import { useRouter } from 'src/routes/hooks';
 import SearchNotFound from 'src/components/search-not-found';
 
 // ----------------------------------------------------------------------

@@ -1,8 +1,12 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import { forwardRef } from 'react';
+
+import Stack from '@mui/material/Stack';
 // @mui
 import { alpha } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
-import Stack, { StackProps } from '@mui/material/Stack';
+
 // components
 import Iconify from 'src/components/iconify';
 

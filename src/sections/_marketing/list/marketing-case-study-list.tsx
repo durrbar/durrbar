@@ -1,11 +1,11 @@
+import type { ICaseStudyProps } from 'src/types/zone/case-study';
+
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
-
-import { ICaseStudyProps } from 'src/types/zone/case-study';
 
 import MarketingCaseStudyItem from './marketing-case-study-item';
 

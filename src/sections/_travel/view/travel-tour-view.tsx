@@ -11,9 +11,12 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
-import { _tours, _socials } from 'src/_mock/zone';
+
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { _tours, _socials } from 'src/_mock/zone';
+
+import Iconify from 'src/components/iconify';
 import { SplashScreen } from 'src/components/loading-screen';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 

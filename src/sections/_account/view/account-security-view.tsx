@@ -1,6 +1,7 @@
 'use client';
 
-import { Box, Divider, Typography } from '@mui/material';
+import { Divider } from '@mui/material';
+
 import AccountChangePassword from '../security/account-change-password';
 import AccountTwoFactorAuthentication from '../security/account-two-factor-authentication';
 

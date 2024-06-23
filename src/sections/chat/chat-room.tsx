@@ -1,18 +1,23 @@
+// types
+import type { IChatParticipant, IChatConversation } from 'src/types/chat';
+
 import uniq from 'lodash/uniq';
 import flatten from 'lodash/flatten';
 import { useEffect, useCallback } from 'react';
-// @mui
-import { useTheme } from '@mui/material/styles';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
+// @mui
+import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
+
 // hooks
 import { useResponsive } from 'src/hooks/use-responsive';
-// types
-import { IChatConversation, IChatParticipant } from 'src/types/chat';
+
 // components
 import Iconify from 'src/components/iconify';
+
 //
 import { useCollapseNav } from './hooks';
 import ChatRoomGroup from './chat-room-group';

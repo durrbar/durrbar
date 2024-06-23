@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { LazyMotion, m } from 'framer-motion';
+import { m, LazyMotion } from 'framer-motion';
 
 // ----------------------------------------------------------------------
 

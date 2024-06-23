@@ -1,12 +1,12 @@
-// @mui
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
-//
-import { CustomBreadcrumbsProps } from './types';
+
 import LinkItem from './link-item';
+
+import type { CustomBreadcrumbsProps } from './types';
 
 // ----------------------------------------------------------------------
 

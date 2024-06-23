@@ -1,7 +1,8 @@
 // utils
-import { flattenArray } from 'src/utils/flatten-array';
 // components
-import { NavListProps, NavSectionProps } from 'src/components/nav-section';
+import type { NavListProps, NavSectionProps } from 'src/components/nav-section';
+
+import { flattenArray } from 'src/utils/flatten-array';
 
 // ----------------------------------------------------------------------
 

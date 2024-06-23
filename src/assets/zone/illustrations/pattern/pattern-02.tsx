@@ -1,7 +1,9 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import { memo } from 'react';
 import { m } from 'framer-motion';
 
-import Box, { BoxProps } from '@mui/material/Box';
+import Box from '@mui/material/Box';
 
 import Dot from './dots';
 import Circle from './circle';

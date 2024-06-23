@@ -1,23 +1,24 @@
 'use client';
 
 import { useScroll } from 'framer-motion';
-// @mui
+
 import Box from '@mui/material/Box';
-// layouts
+
 import MainLayout from 'src/layouts/main';
-// components
+import { useGetLatestPosts } from 'src/api/blog';
+
 import ScrollProgress from 'src/components/scroll-progress';
-//
+
+import AboutTestimonials from 'src/sections/root/about/about-testimonials';
+import MinimalLatestPosts from 'src/sections/blog/minimal/minimal-latest-posts';
+import EcommerceLandingFeaturedProducts from 'src/sections/_ecommerce/landing/ecommerce-landing-featured-products';
+
 import HomeHero from '../home/home-hero';
 import HomeVideo from '../home/home-video';
 import HomeMinimal from '../home/home-minimal';
 import HomeSubscribe from '../home/home-subscribe';
 import HomeLookingFor from '../home/home-looking-for';
 import HomeBestExperience from '../home/home-best-experience';
-import AboutTestimonials from 'src/sections/root/about/about-testimonials';
-import EcommerceLandingFeaturedProducts from 'src/sections/_ecommerce/landing/ecommerce-landing-featured-products';
-import { useGetLatestPosts } from 'src/api/blog';
-import MinimalLatestPosts from 'src/sections/blog/minimal/minimal-latest-posts';
 
 // ----------------------------------------------------------------------
 

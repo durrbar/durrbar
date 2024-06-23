@@ -1,9 +1,10 @@
 'use client';
 
-// auth
-import { AuthGuard } from 'src/auth/guard';
 // components
 import CompactLayout from 'src/layouts/auth/modern-compact';
+
+// auth
+import { AuthGuard } from 'src/auth/guard';
 
 // ----------------------------------------------------------------------
 

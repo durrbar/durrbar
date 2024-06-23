@@ -4,8 +4,9 @@ import { useEffect } from 'react';
 
 import Container from '@mui/material/Container';
 
-import { _tours } from 'src/_mock/zone';
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { _tours } from 'src/_mock/zone';
 
 import TravelNewsletter from '../travel-newsletter';
 import TravelTourList from '../list/travel-tour-list';

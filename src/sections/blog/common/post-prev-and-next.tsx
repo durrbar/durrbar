@@ -1,3 +1,5 @@
+import type { IBlogPostProps } from 'src/types/zone/blog';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
@@ -6,7 +8,6 @@ import Typography from '@mui/material/Typography';
 import CardActionArea from '@mui/material/CardActionArea';
 
 import Iconify from 'src/components/iconify';
-import { IBlogPostProps } from 'src/types/zone/blog';
 
 // ----------------------------------------------------------------------
 

@@ -1,9 +1,8 @@
-// @mui
-import { alpha } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-//
-import { ColorPreviewProps } from './types';
+import { alpha } from '@mui/material/styles';
+
+import type { ColorPreviewProps } from './types';
 
 // ----------------------------------------------------------------------
 

@@ -1,4 +1,8 @@
+// types
+import type { IKanbanAssignee } from 'src/types/kanban';
+
 import { useState, useCallback } from 'react';
+
 // @mui
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -12,10 +16,10 @@ import ListItemText from '@mui/material/ListItemText';
 import DialogContent from '@mui/material/DialogContent';
 import InputAdornment from '@mui/material/InputAdornment';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
+
 // _mock
 import { _contacts } from 'src/_mock';
-// types
-import { IKanbanAssignee } from 'src/types/kanban';
+
 // components
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';

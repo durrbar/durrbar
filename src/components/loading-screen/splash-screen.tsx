@@ -1,8 +1,10 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import { m } from 'framer-motion';
-// @mui
+
+import Box from '@mui/material/Box';
 import { alpha } from '@mui/material/styles';
-import Box, { BoxProps } from '@mui/material/Box';
-//
+
 import Logo from '../logo';
 
 // ----------------------------------------------------------------------

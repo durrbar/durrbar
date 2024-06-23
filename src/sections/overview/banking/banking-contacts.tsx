@@ -1,12 +1,15 @@
 // @mui
+import type { CardProps } from '@mui/material/Card';
+
+import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Avatar from '@mui/material/Avatar';
 import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
 import CardHeader from '@mui/material/CardHeader';
-import Card, { CardProps } from '@mui/material/Card';
 import ListItemText from '@mui/material/ListItemText';
+
 // components
 import Iconify from 'src/components/iconify';
 

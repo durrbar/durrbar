@@ -1,11 +1,13 @@
+import type { InputBaseProps } from '@mui/material/InputBase';
+
 import { useState, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Popover from '@mui/material/Popover';
+import InputBase from '@mui/material/InputBase';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
-import InputBase, { InputBaseProps } from '@mui/material/InputBase';
 import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
 
 import Iconify from 'src/components/iconify';

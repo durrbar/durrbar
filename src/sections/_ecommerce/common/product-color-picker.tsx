@@ -1,6 +1,8 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import Radio from '@mui/material/Radio';
+import Stack from '@mui/material/Stack';
 import RadioGroup from '@mui/material/RadioGroup';
-import Stack, { StackProps } from '@mui/material/Stack';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
 import Iconify from 'src/components/iconify';

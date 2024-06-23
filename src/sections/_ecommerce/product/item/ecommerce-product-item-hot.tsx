@@ -1,14 +1,16 @@
+import type { Theme, SxProps } from '@mui/material/styles';
+import type { IProductItemProps } from 'src/types/zone/product';
+
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { Theme, SxProps } from '@mui/material/styles';
 import LinearProgress from '@mui/material/LinearProgress';
 
 import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
 import { RouterLink } from 'src/routes/components';
-import { IProductItemProps } from 'src/types/zone/product';
+
+import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
 
 import ProductPrice from '../../common/product-price';

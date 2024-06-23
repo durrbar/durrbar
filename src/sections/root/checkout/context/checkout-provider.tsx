@@ -1,18 +1,18 @@
 'use client';
 
+import type { IAddressItem } from 'src/types/address';
+import type { ICheckoutItem, ICheckoutValue } from 'src/types/checkout';
+
 import uniq from 'lodash/uniq';
-import { useEffect, useMemo, useCallback } from 'react';
-// hooks
-import { useLocalStorage } from 'src/hooks/use-local-storage';
-// routes
+import { useMemo, useEffect, useCallback } from 'react';
+
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
-// _mock
+
+import { useLocalStorage } from 'src/hooks/use-local-storage';
+
 import { PRODUCT_CHECKOUT_STEPS } from 'src/_mock/_product';
-// types
-import { IAddressItem } from 'src/types/address';
-import { ICheckoutValue, ICheckoutItem } from 'src/types/checkout';
-//
+
 import { CheckoutContext } from './checkout-context';
 
 // ----------------------------------------------------------------------
@@ -190,18 +190,17 @@ export function CheckoutProvider({ children }: Props) {
   );
 
   const findDis = (dis: IDiscount, code: string) => {
-    if (dis.code === code) {
-      return dis;
+    if (dis.code !== code) {
+      return null;
     }
+    return dis;
   };
 
-  const calculatePercentage = (value: number, percentage: number) => {
-    return (value * percentage) / 100;
-  };
+  const calculatePercentage = (value: number, percentage: number) => (value * percentage) / 100;
 
   const onApplyDiscount = useCallback(
     (code: string) => {
-      const dis = discountS.find((dis) => findDis(dis, code));
+      const dis = discountS.find((disc) => findDis(disc, code));
       if (dis) {
         if (dis?.type === 'persent') {
           setValue('discount', calculatePercentage(values.subTotal, dis.amount));

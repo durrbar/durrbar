@@ -1,5 +1,7 @@
 // @mui
-import Box, { BoxProps } from '@mui/material/Box';
+import type { BoxProps } from '@mui/material/Box';
+
+import Box from '@mui/material/Box';
 
 // ----------------------------------------------------------------------
 

@@ -1,15 +1,17 @@
+import type { IProductItemHeroProps } from 'src/types/zone/product';
+
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import Image from 'src/components/image';
 import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
+import Image from 'src/components/image';
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
-import { RouterLink } from 'src/routes/components';
 import TextMaxLine from 'src/components/text-max-line';
-import { IProductItemHeroProps } from 'src/types/zone/product';
 
 // ----------------------------------------------------------------------
 

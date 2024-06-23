@@ -1,10 +1,8 @@
-// @mui
+import type { IProductReview } from 'src/types/product';
+
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
-// types
-import { IReviewItem } from 'src/types/review';
-//
+
 import ProductReviewItem from './product-review-item';
-import { IProductReview } from 'src/types/product';
 
 // ----------------------------------------------------------------------
 

@@ -1,9 +1,10 @@
+import type { IPricing02Props } from 'src/types/zone/pricing';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
 import Iconify from 'src/components/iconify';
-import { IPricing02Props } from 'src/types/zone/pricing';
 
 // ----------------------------------------------------------------------
 

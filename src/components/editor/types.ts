@@ -1,6 +1,5 @@
-import { ReactQuillProps } from 'react-quill';
-// @mui
-import { Theme, SxProps } from '@mui/material/styles';
+import type { ReactQuillProps } from 'react-quill';
+import type { Theme, SxProps } from '@mui/material/styles';
 
 // ----------------------------------------------------------------------
 

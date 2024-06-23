@@ -1,9 +1,10 @@
+import type { ICourseLessonProp } from 'src/types/zone/course';
+
 import { useState, useCallback } from 'react';
 
 import Typography from '@mui/material/Typography';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { ICourseLessonProp } from 'src/types/zone/course';
 
 import ElearningCourseDetailsLessonItem from './elearning-course-details-lesson-item';
 import ElearningCourseDetailsLessonsDialog from './elearning-course-details-lessons-dialog';

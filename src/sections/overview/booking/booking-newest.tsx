@@ -1,18 +1,19 @@
-// @mui
-import { useTheme } from '@mui/material/styles';
+import type { BoxProps } from '@mui/material/Box';
+
+import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
-import Box, { BoxProps } from '@mui/material/Box';
+import { useTheme } from '@mui/material/styles';
 import CardHeader from '@mui/material/CardHeader';
 import ListItemText from '@mui/material/ListItemText';
-// utils
+
 import { fDateTime } from 'src/utils/format-time';
-// components
+
 import Label from 'src/components/label';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
-import Carousel, { CarouselArrows, useCarousel } from 'src/components/carousel';
+import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 

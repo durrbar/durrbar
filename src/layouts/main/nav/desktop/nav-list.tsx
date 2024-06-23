@@ -7,17 +7,19 @@ import Stack from '@mui/material/Stack';
 import Portal from '@mui/material/Portal';
 import Grid from '@mui/material/Unstable_Grid2';
 
-import Label from 'src/components/label';
-import Image from 'src/components/image';
 import { usePathname } from 'src/routes/hooks';
-import { useBoolean } from 'src/hooks/use-boolean';
 import { RouterLink } from 'src/routes/components';
 import { useActiveLink } from 'src/routes/hooks/use-active-link';
 
-import { NavListProps, NavItemBaseProps } from '../types';
+import { useBoolean } from 'src/hooks/use-boolean';
+
+import Label from 'src/components/label';
+import Image from 'src/components/image';
 
 import { NavItem } from './nav-item';
 import { StyledMenu, StyledSubheader } from './styles';
+
+import type { NavListProps, NavItemBaseProps } from '../types';
 
 // ----------------------------------------------------------------------
 

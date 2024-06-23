@@ -1,9 +1,10 @@
 'use client';
 
-// auth
-import { AuthGuard, RoleBasedGuard } from 'src/auth/guard';
 // components
 import DashboardLayout from 'src/layouts/dashboard';
+
+// auth
+import { AuthGuard, RoleBasedGuard } from 'src/auth/guard';
 
 // ----------------------------------------------------------------------
 
@@ -12,7 +13,7 @@ type Props = {
 };
 
 export default function Layout({ children }: Props) {
-  const role = 'admin'
+  const role = 'admin';
   return (
     <AuthGuard>
       <RoleBasedGuard roles={[role]}>

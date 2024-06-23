@@ -2,12 +2,13 @@ import Link from '@mui/material/Link';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 
-import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 
-import { NavItemProps } from '../types';
+import Iconify from 'src/components/iconify';
 
 import { StyledNavItem } from './styles';
+
+import type { NavItemProps } from '../types';
 
 // ----------------------------------------------------------------------
 

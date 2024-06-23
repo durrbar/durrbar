@@ -1,26 +1,31 @@
 'use client';
 
 import { useState, useCallback } from 'react';
+
 // @mui
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Container from '@mui/material/Container';
+
 // routes
 import { paths } from 'src/routes/paths';
+
+//
+import { useGetAddresses } from 'src/api/user/address';
 // _mock
 import { _userAbout, _userPlans, _userPayment, _userInvoices } from 'src/_mock';
+
 // components
 import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+
 //
 import AccountGeneral from '../account-general';
 import AccountBilling from '../account-billing';
+import AccountSecurity from '../account-security';
 import AccountSocialLinks from '../account-social-links';
 import AccountNotifications from '../account-notifications';
-import AccountSecurity from '../account-security';
-//
-import { useGetAddresses } from 'src/api/user/address';
 
 // ----------------------------------------------------------------------
 

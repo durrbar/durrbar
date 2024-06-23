@@ -1,3 +1,5 @@
+import type { IPostItem } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -6,14 +8,15 @@ import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
-import { IPostItem } from 'src/types/blog';
 import { RouterLink } from 'src/routes/components';
+
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import Iconify from 'src/components/iconify';
 import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
-import ZoomLatestPostItem from './zoom-latest-post-item';
 import ZoomPostSkeleton from './zoom-post-skeleton';
+import ZoomLatestPostItem from './zoom-latest-post-item';
 
 // ----------------------------------------------------------------------
 

@@ -5,13 +5,16 @@ import { m } from 'framer-motion';
 // @mui
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
+
+// components
+import { RouterLink } from 'src/routes/components';
+
 // layouts
 import CompactLayout from 'src/layouts/compact';
 // assets
 import { SeverErrorIllustration } from 'src/assets/illustrations';
-// components
-import { RouterLink } from 'src/routes/components';
-import { MotionContainer, varBounce } from 'src/components/animate';
+
+import { varBounce, MotionContainer } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 

@@ -1,18 +1,23 @@
 import { memo } from 'react';
-// @mui
-import { useTheme } from '@mui/material/styles';
+
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
+// @mui
+import { useTheme } from '@mui/material/styles';
+
 // theme
 import { bgBlur } from 'src/theme/css';
-// auth
-import { useAuthContext } from 'src/auth/hooks';
+
 // components
 import { NavSectionHorizontal } from 'src/components/nav-section';
+
+// auth
+import { useAuthContext } from 'src/auth/hooks';
+
 //
 import { HEADER } from '../config-layout';
-import { useNavData } from '../../constants/navigation/dashboard-config-navigation';
 import { HeaderShadow } from '../_common';
+import { useNavData } from '../../constants/navigation/dashboard-config-navigation';
 
 // ----------------------------------------------------------------------
 

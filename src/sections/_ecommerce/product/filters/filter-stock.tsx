@@ -1,5 +1,6 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import Switch from '@mui/material/Switch';
-import { StackProps } from '@mui/material/Stack';
 import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormControlLabel';
 
 // ----------------------------------------------------------------------

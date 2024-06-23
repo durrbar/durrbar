@@ -1,6 +1,8 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import { memo } from 'react';
 
-import Box, { BoxProps } from '@mui/material/Box';
+import Box from '@mui/material/Box';
 import { alpha, styled } from '@mui/material/styles';
 
 // ----------------------------------------------------------------------

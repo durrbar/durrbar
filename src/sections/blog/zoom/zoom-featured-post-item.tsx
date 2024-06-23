@@ -1,18 +1,22 @@
+import type { IPostItem } from 'src/types/blog';
+
 import { m } from 'framer-motion';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
-import { IPostItem } from 'src/types/blog';
-import { fDate } from 'src/utils/format-time';
 import { RouterLink } from 'src/routes/components';
+
+import { fDate } from 'src/utils/format-time';
+
+import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
+import { varHover, varTranHover } from 'src/components/animate';
 
 import PostTimeBlock from '../common/post-time-block';
-import { varHover, varTranHover } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 

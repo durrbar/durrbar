@@ -1,3 +1,5 @@
+import type { ICaseStudyProps } from 'src/types/zone/case-study';
+
 import { m } from 'framer-motion';
 
 import Box from '@mui/material/Box';
@@ -10,13 +12,14 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import Image from 'src/components/image';
 import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
-import { ICaseStudyProps } from 'src/types/zone/case-study';
-import TextMaxLine from 'src/components/text-max-line';
+
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 import { varHover, varTranHover } from 'src/components/animate';
 
 // ----------------------------------------------------------------------

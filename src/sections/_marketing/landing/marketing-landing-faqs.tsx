@@ -8,10 +8,12 @@ import Typography from '@mui/material/Typography';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary, { accordionSummaryClasses } from '@mui/material/AccordionSummary';
 
+import { useResponsive } from 'src/hooks/use-responsive';
+
 import { _faqs } from 'src/_mock/zone';
+
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
-import { useResponsive } from 'src/hooks/use-responsive';
 
 // ----------------------------------------------------------------------
 

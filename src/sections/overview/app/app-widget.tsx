@@ -1,15 +1,15 @@
-import { ApexOptions } from 'apexcharts';
-// @mui
+import type { ApexOptions } from 'apexcharts';
+import type { ColorSchema } from 'src/theme/palette';
+import type { StackProps } from '@mui/material/Stack';
+
+import Stack from '@mui/material/Stack';
 import { useTheme } from '@mui/material/styles';
 import ListItemText from '@mui/material/ListItemText';
-import Stack, { StackProps } from '@mui/material/Stack';
-// utils
+
 import { fNumber } from 'src/utils/format-number';
-// components
+
 import Iconify from 'src/components/iconify';
 import Chart, { useChart } from 'src/components/chart';
-// theme
-import { ColorSchema } from 'src/theme/palette';
 
 // ----------------------------------------------------------------------
 

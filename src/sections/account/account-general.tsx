@@ -1,30 +1,37 @@
-import * as Yup from 'yup';
-import { useCallback, useState } from 'react';
+import { z as zod } from 'zod';
+import { useCallback } from 'react';
 import { useForm, Controller } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+import imageCompression from 'browser-image-compression';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { isValidPhoneNumber } from 'react-phone-number-input/input';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
+// @mui
+import LoadingButton from '@mui/lab/LoadingButton';
+import { MenuItem, InputAdornment } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { InputAdornment, LinearProgress, MenuItem } from '@mui/material';
-// locales
-import { useLocales } from 'src/locales';
-// hooks
-import { useAuthContext } from 'src/auth/hooks';
+
+import axios from 'src/utils/axios';
 // utils
 import { fData } from 'src/utils/format-number';
-import axios from 'src/utils/axios';
+import { fFullDateTime } from 'src/utils/format-time';
+
+// locales
+import { useLocales } from 'src/locales';
+
+import Iconify from 'src/components/iconify';
 // components
 import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, { RHFTextField, RHFUploadAvatar, RHFSelect } from 'src/components/hook-form';
-//
-import imageCompression from 'browser-image-compression';
-import Iconify from 'src/components/iconify';
-import { fFullDateTime } from 'src/utils/format-time';
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
+import FormProvider, { RHFSelect, RHFTextField, RHFUploadAvatar } from 'src/components/hook-form';
+
+// hooks
+import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -35,21 +42,24 @@ export default function AccountGeneral() {
 
   const locales = useLocales();
 
-  const [progress, setProgress] = useState<number>();
+  // const [progress, setProgress] = useState<number>();
 
-  const UpdateUserSchema = Yup.object().shape({
-    photo: Yup.mixed<any>().nullable(),
-    firstName: Yup.string().required('First Name is required'),
-    lastName: Yup.string().required('Last Name is required'),
-    displayName: Yup.string().required('Display Name is required'),
-    userName: Yup.string(),
-    birthdate: Yup.mixed<any>().nullable().required('Birth Date date is required'),
-    gender: Yup.string().required('Gender is required'),
-    website: Yup.string(),
-    locale: Yup.string(),
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-    phoneNumber: Yup.string().required('Phone number is required'),
-    address: Yup.string().required('Address is required'),
+  const UpdateUserSchema = zod.object({
+    // photo: zod.mixed<any>().nullable(),
+    firstName: zod.string().min(1, { message: 'First Name is required!' }),
+    lastName: zod.string().min(1, { message: 'Last Name is required!' }),
+    displayName: zod.string().min(1, { message: 'Display Name is required!' }),
+    userName: zod.string(),
+    // birthdate: zod.mixed<any>().nullable().required('Birth Date date is required'),
+    gender: zod.string().min(1, { message: 'Gender is required' }),
+    website: zod.string(),
+    locale: zod.string(),
+    email: zod
+      .string()
+      .min(1, { message: 'Email is required!' })
+      .email({ message: 'Email must be a valid email address!' }),
+    phoneNumber: schemaHelper.phoneNumber({ isValidPhoneNumber }),
+    address: zod.string().min(1, { message: 'Address is required!' }),
   });
 
   const defaultValues = {
@@ -68,8 +78,7 @@ export default function AccountGeneral() {
   };
 
   const methods = useForm({
-    // @ts-ignore
-    resolver: yupResolver(UpdateUserSchema),
+    resolver: zodResolver(UpdateUserSchema),
     defaultValues,
   });
 
@@ -166,9 +175,9 @@ export default function AccountGeneral() {
                     Allowed *.jpeg, *.jpg, *.png, *.gif
                     <br /> max size of {fData(3145728)}
                   </Typography>
-                  {!!progress && progress > 0 && (
+                  {/* {!!progress && progress > 0 && (
                     <LinearProgress sx={{ my: 1, mx: 3 }} variant="determinate" value={progress} />
-                  )}
+                  )} */}
                 </div>
               }
             />

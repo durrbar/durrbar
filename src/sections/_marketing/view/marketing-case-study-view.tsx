@@ -3,10 +3,12 @@
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 
-import Image from 'src/components/image';
 import { paths } from 'src/routes/paths';
-import Markdown from 'src/components/zone/markdown';
+
 import { _caseStudies, _testimonials } from 'src/_mock/zone';
+
+import Image from 'src/components/image';
+import Markdown from 'src/components/zone/markdown';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 import MarketingNewsletter from '../marketing-newsletter';

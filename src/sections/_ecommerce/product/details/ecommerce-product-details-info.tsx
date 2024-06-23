@@ -8,10 +8,12 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
+import { useResponsive } from 'src/hooks/use-responsive';
+
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
-import { RouterLink } from 'src/routes/components';
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import ProductPrice from '../../common/product-price';
 import ProductColorPicker from '../../common/product-color-picker';

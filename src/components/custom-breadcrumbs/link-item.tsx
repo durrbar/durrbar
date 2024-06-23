@@ -1,10 +1,9 @@
-// @mui
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
-// routes
+
 import { RouterLink } from 'src/routes/components';
-//
-import { BreadcrumbsLinkProps } from './types';
+
+import type { BreadcrumbsLinkProps } from './types';
 
 // ----------------------------------------------------------------------
 

@@ -1,3 +1,5 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
@@ -8,12 +10,13 @@ import Divider from '@mui/material/Divider';
 import Checkbox from '@mui/material/Checkbox';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
 import { paths } from 'src/routes/paths';
-import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
+
 import { fCurrency } from 'src/utils/format-number';
+
+import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------

@@ -1,20 +1,20 @@
 import { m } from 'framer-motion';
-// @mui
-import { alpha } from '@mui/material/styles';
+
+import { Box } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Unstable_Grid2';
-// hooks
-import { useResponsive } from 'src/hooks/use-responsive';
-// routes
+import Typography from '@mui/material/Typography';
+
 import { paths } from 'src/routes/paths';
-// components
+
+import { useResponsive } from 'src/hooks/use-responsive';
+
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
-import { MotionViewport, varFade } from 'src/components/animate';
-import { Box } from '@mui/material';
+import { varFade, MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
@@ -98,7 +98,7 @@ export default function HomeLookingFor() {
               <Image
                 disabledEffect
                 alt="Delivery By Truck"
-                src={`/assets/illustrations/delivery/transportation_delivery_by_truck.png`}
+                src="/assets/illustrations/delivery/transportation_delivery_by_truck.png"
               />
             </m.div>
           </Grid>

@@ -1,10 +1,14 @@
 // @mui
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import Paper, { PaperProps } from '@mui/material/Paper';
-import Stack, { StackProps } from '@mui/material/Stack';
+import type { PaperProps } from '@mui/material/Paper';
+import type { StackProps } from '@mui/material/Stack';
 // types
-import { IAddressItem } from 'src/types/address';
+import type { IAddressItem } from 'src/types/address';
+
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+
 // components
 import Label from 'src/components/label';
 

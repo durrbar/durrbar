@@ -1,5 +1,9 @@
+import type { StackProps } from '@mui/material/Stack';
+
+import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Masonry from '@mui/lab/Masonry';
+import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Collapse from '@mui/material/Collapse';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -8,23 +12,24 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import { alpha, styled } from '@mui/material/styles';
-import Stack, { StackProps } from '@mui/material/Stack';
 import InputAdornment from '@mui/material/InputAdornment';
 import Button, { buttonClasses } from '@mui/material/Button';
-import Box from '@mui/material/Box';
+
+import { usePathname } from 'src/routes/hooks';
+import { RouterLink } from 'src/routes/components';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+import { useResponsive } from 'src/hooks/use-responsive';
+
+import { ThemeMode } from 'src/layouts/_common';
+import { _socialsDurrbar } from 'src/constants/socials';
 
 import Logo from 'src/components/logo';
 import Iconify from 'src/components/iconify';
-import { usePathname } from 'src/routes/hooks';
-import { useBoolean } from 'src/hooks/use-boolean';
-import { RouterLink } from 'src/routes/components';
-import { useResponsive } from 'src/hooks/use-responsive';
 
-import { NavListProps } from './nav/types';
-import AtlassianStatus from 'src/layouts/_common/atlassian-status';
-import { ThemeMode } from 'src/layouts/_common';
 import { pageLinks, navConfig } from '../../constants/navigation/main-config-navigation';
-import { _socialsDurrbar } from 'src/constants/socials';
+
+import type { NavListProps } from './nav/types';
 
 // ----------------------------------------------------------------------
 
@@ -51,154 +56,147 @@ export default function Footer() {
   const renderLists = mdUp ? desktopList : mobileList;
 
   const mainFooter = (
-    <>
-      <Box
-        component="footer"
+    <Box
+      component="footer"
+      sx={{
+        position: 'relative',
+        bgcolor: 'background.default',
+      }}
+    >
+      <Divider />
+
+      <Container
         sx={{
-          position: 'relative',
-          bgcolor: 'background.default',
+          overflow: 'hidden',
+          py: { xs: 8, md: 10 },
         }}
       >
-        <Divider />
+        <Grid container spacing={3} justifyContent={{ md: 'space-between' }}>
+          <Grid xs={12} md={4}>
+            <Stack spacing={{ xs: 3, md: 5 }}>
+              <Stack alignItems="flex-start" spacing={3}>
+                <Logo />
 
-        <Container
-          sx={{
-            overflow: 'hidden',
-            py: { xs: 8, md: 10 },
-          }}
-        >
-          <Grid container spacing={3} justifyContent={{ md: 'space-between' }}>
-            <Grid xs={12} md={4}>
-              <Stack spacing={{ xs: 3, md: 5 }}>
-                <Stack alignItems="flex-start" spacing={3}>
-                  <Logo />
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                  The Company of Solution. To provide you the best experiance in life.
+                  <br />
+                  The best home delivery service in town. We provide delivery service for Clothes,
+                  Grocery, Cosmetics, Foods, Pastry Cake etc.
+                </Typography>
+              </Stack>
 
-                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                    The Company of Solution. To provide you the best experiance in life.
-                    <br />
-                    The best home delivery service in town. We provide delivery service for Clothes,
-                    Grocery, Cosmetics, Foods, Pastry Cake etc.
+              <Stack spacing={2}>
+                <Stack spacing={1}>
+                  <Typography variant="h6">Let’s stay in touch</Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                    Subscribe to our newsletter to receive latest articles to your inbox weekly.
                   </Typography>
                 </Stack>
 
-                <Stack spacing={2}>
-                  <Stack spacing={1}>
-                    <Typography variant="h6">Let’s stay in touch</Typography>
-                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                      Subscribe to our newsletter to receive latest articles to your inbox weekly.
-                    </Typography>
-                  </Stack>
+                <TextField
+                  fullWidth
+                  hiddenLabel
+                  placeholder="Email address"
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <Button variant="contained" color="inherit" size="large" sx={{ mr: -1.25 }}>
+                          Subscribe
+                        </Button>
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </Stack>
 
-                  <TextField
-                    fullWidth
-                    hiddenLabel
-                    placeholder="Email address"
-                    InputProps={{
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <Button
-                            variant="contained"
-                            color="inherit"
-                            size="large"
-                            sx={{ mr: -1.25 }}
-                          >
-                            Subscribe
-                          </Button>
-                        </InputAdornment>
-                      ),
-                    }}
-                  />
-                </Stack>
-
-                <Stack spacing={2}>
-                  <Typography variant="h6">Social</Typography>
-                  <Stack direction="row" alignItems="center" spacing={1}>
-                    {_socialsDurrbar.map((social) => (
-                      <IconButton
-                        key={social.name}
-                        sx={{
-                          bgcolor: alpha(social.color, 0.05),
-                          '&:hover': {
-                            bgcolor: alpha(social.color, 0.08),
-                          },
-                        }}
-                        target="_blank"
-                        href={social.path}
-                      >
-                        <Iconify color={social.color} icon={social.icon} />
-                      </IconButton>
-                    ))}
-                  </Stack>
-                </Stack>
-
-                <Stack spacing={2}>
-                  <Typography variant="h6">Theme Mode</Typography>
-                  <ThemeMode />
-                </Stack>
-
-                <Stack spacing={2}>
-                  <Typography variant="h6">Apps</Typography>
-                  <AppStoreButton />
+              <Stack spacing={2}>
+                <Typography variant="h6">Social</Typography>
+                <Stack direction="row" alignItems="center" spacing={1}>
+                  {_socialsDurrbar.map((social) => (
+                    <IconButton
+                      key={social.name}
+                      sx={{
+                        bgcolor: alpha(social.color, 0.05),
+                        '&:hover': {
+                          bgcolor: alpha(social.color, 0.08),
+                        },
+                      }}
+                      target="_blank"
+                      href={social.path}
+                    >
+                      <Iconify color={social.color} icon={social.icon} />
+                    </IconButton>
+                  ))}
                 </Stack>
               </Stack>
-            </Grid>
 
-            <Grid xs={12} md={6}>
-              {mdUp ? (
-                <Masonry columns={4} spacing={2} defaultColumns={4} defaultSpacing={2}>
-                  {renderLists.map((list) => (
-                    <ListDesktop key={list.subheader} list={list} />
-                  ))}
-                </Masonry>
-              ) : (
-                <Stack spacing={1.5}>
-                  {renderLists.map((list) => (
-                    <ListMobile key={list.subheader} list={list} />
-                  ))}
-                </Stack>
-              )}
-            </Grid>
-          </Grid>
-        </Container>
+              <Stack spacing={2}>
+                <Typography variant="h6">Theme Mode</Typography>
+                <ThemeMode />
+              </Stack>
 
-        <Divider />
-
-        <Container>
-          <Stack
-            spacing={2.5}
-            direction={{ xs: 'column', md: 'row' }}
-            justifyContent="space-between"
-            sx={{ py: 3, textAlign: 'center', display: 'flex', alignItems: 'center' }}
-          >
-            <Stack direction="row" spacing={3} justifyContent="center">
-              <Link
-                component={RouterLink}
-                variant="caption"
-                href="/support"
-                sx={{ color: 'text.secondary' }}
-              >
-                Help Center
-              </Link>
-
-              <Link
-                component={RouterLink}
-                variant="caption"
-                href="/terms"
-                sx={{ color: 'text.secondary' }}
-              >
-                Terms of Service
-              </Link>
+              <Stack spacing={2}>
+                <Typography variant="h6">Apps</Typography>
+                <AppStoreButton />
+              </Stack>
             </Stack>
+          </Grid>
 
-            {/* <AtlassianStatus /> */}
+          <Grid xs={12} md={6}>
+            {mdUp ? (
+              <Masonry columns={4} spacing={2} defaultColumns={4} defaultSpacing={2}>
+                {renderLists.map((list) => (
+                  <ListDesktop key={list.subheader} list={list} />
+                ))}
+              </Masonry>
+            ) : (
+              <Stack spacing={1.5}>
+                {renderLists.map((list) => (
+                  <ListMobile key={list.subheader} list={list} />
+                ))}
+              </Stack>
+            )}
+          </Grid>
+        </Grid>
+      </Container>
 
-            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-              © 2020&nbsp;-&nbsp;{new Date().getFullYear()} All rights reserved
-            </Typography>
+      <Divider />
+
+      <Container>
+        <Stack
+          spacing={2.5}
+          direction={{ xs: 'column', md: 'row' }}
+          justifyContent="space-between"
+          sx={{ py: 3, textAlign: 'center', display: 'flex', alignItems: 'center' }}
+        >
+          <Stack direction="row" spacing={3} justifyContent="center">
+            <Link
+              component={RouterLink}
+              variant="caption"
+              href="/support"
+              sx={{ color: 'text.secondary' }}
+            >
+              Help Center
+            </Link>
+
+            <Link
+              component={RouterLink}
+              variant="caption"
+              href="/terms"
+              sx={{ color: 'text.secondary' }}
+            >
+              Terms of Service
+            </Link>
           </Stack>
-        </Container>
-      </Box>
-    </>
+
+          {/* <AtlassianStatus /> */}
+
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+            © 2020&nbsp;-&nbsp;{new Date().getFullYear()} All rights reserved
+          </Typography>
+        </Stack>
+      </Container>
+    </Box>
   );
 
   return <footer>{mainFooter}</footer>;

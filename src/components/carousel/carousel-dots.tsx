@@ -1,8 +1,9 @@
-/* eslint-disable react/jsx-no-useless-fragment */
-// @mui
-import { styled, Theme, SxProps } from '@mui/material/styles';
+import type { BoxProps } from '@mui/material/Box';
+import type { Theme, SxProps } from '@mui/material/styles';
+
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Box, { BoxProps } from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
 
 // ----------------------------------------------------------------------
 
@@ -64,11 +65,9 @@ export default function CarouselDots(props?: Props) {
 
   return {
     appendDots: (dots: React.ReactNode) => (
-      <>
-        <StyledRoot component="ul" rounded={rounded} sx={{ ...sx }} {...props}>
-          {dots}
-        </StyledRoot>
-      </>
+      <StyledRoot component="ul" rounded={rounded} sx={{ ...sx }} {...props}>
+        {dots}
+      </StyledRoot>
     ),
     customPaging: () => (
       <Stack

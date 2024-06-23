@@ -1,19 +1,21 @@
 'use client';
 
+import type { IRatingItem, IProductItem, IProductReview } from 'src/types/product';
+
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import { Box, Button, Typography } from '@mui/material';
 
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths';
+import { useParams } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
+
+import { useGetProduct } from 'src/api/product';
+
+import Iconify from 'src/components/iconify';
 import EmptyContent from 'src/components/empty-content';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
-import { IProductItem, IProductReview, IRatingItem } from 'src/types/product';
-
-import { paths } from 'src/routes/paths';
-import { useParams } from 'src/routes/hooks';
-import { useGetProduct } from 'src/api/product';
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
 import { ProductDetailsSkeleton } from '../common/product-skeleton';

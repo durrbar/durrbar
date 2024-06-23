@@ -1,3 +1,5 @@
+import type { IJobByCategoryProps } from 'src/types/zone/job';
+
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
@@ -7,7 +9,6 @@ import Typography from '@mui/material/Typography';
 
 import Iconify from 'src/components/iconify';
 import SvgColor from 'src/components/svg-color';
-import { IJobByCategoryProps } from 'src/types/zone/job';
 import TextMaxLine from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------

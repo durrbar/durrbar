@@ -1,27 +1,32 @@
 // @mui
-import { useTheme } from '@mui/material/styles';
 import Box from '@mui/material/Box';
+import { Button } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
+import { useTheme } from '@mui/material/styles';
 import Container from '@mui/material/Container';
+
+import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
 // hooks
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useResponsive } from 'src/hooks/use-responsive';
+
 // theme
 import { bgBlur } from 'src/theme/css';
+
 // components
 import Logo from 'src/components/logo';
-//
-import { HEADER } from '../config-layout';
-import { navConfig } from '../../constants/navigation/main-config-navigation';
+
 import NavMobile from './nav/mobile';
 import NavDesktop from './nav/desktop';
 //
+import { HEADER } from '../config-layout';
+//
 import { HeaderShadow, AccountPopover } from '../_common';
-import { Button } from '@mui/material';
-import { paths } from 'src/routes/paths';
-import { RouterLink } from 'src/routes/components';
+import { navConfig } from '../../constants/navigation/main-config-navigation';
 
 type Props = {
   headerOnDark: boolean;
@@ -93,8 +98,8 @@ export default function Header({ headerOnDark }: Props) {
       {offsetTop && (
         <HeaderShadow
           sx={{
-            borderBottom: (theme) => `solid 10px ${theme.palette.primary.darker}`,
-            borderTop: (theme) => `solid 10px ${theme.palette.error.darker}`,
+            borderBottom: () => `solid 10px ${theme.palette.primary.darker}`,
+            borderTop: () => `solid 10px ${theme.palette.error.darker}`,
           }}
         />
       )}

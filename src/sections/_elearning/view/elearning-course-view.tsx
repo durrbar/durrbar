@@ -10,10 +10,12 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
-import { _mock, _socials, _courses } from 'src/_mock/zone';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { _mock, _socials, _courses } from 'src/_mock/zone';
+
+import Iconify from 'src/components/iconify';
 import { SplashScreen } from 'src/components/loading-screen';
 
 import Advertisement from '../../advertisement';

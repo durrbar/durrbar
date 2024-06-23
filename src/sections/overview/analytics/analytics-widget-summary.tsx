@@ -1,15 +1,14 @@
-// @mui
-import { alpha, useTheme } from '@mui/material/styles';
+import type { CardProps } from '@mui/material/Card';
+import type { ColorSchema } from 'src/theme/palette';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { CardProps } from '@mui/material/Card';
-// theme
-import { bgGradient } from 'src/theme/css';
-// utils
+import { alpha, useTheme } from '@mui/material/styles';
+
 import { fShortenNumber } from 'src/utils/format-number';
-// theme
-import { ColorSchema } from 'src/theme/palette';
+
+import { bgGradient } from 'src/theme/css';
 
 // ----------------------------------------------------------------------
 

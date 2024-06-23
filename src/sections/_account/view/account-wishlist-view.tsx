@@ -6,11 +6,13 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
 
-import EcommerceCartList from '../../root/cart/cart-list';
+import Iconify from 'src/components/iconify';
+
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
+
+import EcommerceCartList from '../../root/cart/cart-list';
 
 // ----------------------------------------------------------------------
 

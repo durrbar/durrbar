@@ -1,12 +1,15 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import { memo } from 'react';
 import { m } from 'framer-motion';
 
+import Box from '@mui/material/Box';
 import { useTheme } from '@mui/material/styles';
-import Box, { BoxProps } from '@mui/material/Box';
+
+import { useHoverParallax } from 'src/hooks/use-hover-parallax';
 
 import Image from 'src/components/image';
 import SvgColor from 'src/components/svg-color';
-import { useHoverParallax } from 'src/hooks/use-hover-parallax';
 
 import Icon from './pattern/icon';
 import Label from './pattern/label';

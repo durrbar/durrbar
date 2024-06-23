@@ -1,13 +1,19 @@
 // @mui
+import type { IconButtonProps } from '@mui/material/IconButton';
+
 import { useTheme } from '@mui/material/styles';
-import IconButton, { IconButtonProps } from '@mui/material/IconButton';
+import IconButton from '@mui/material/IconButton';
+
 // hooks
 import { useResponsive } from 'src/hooks/use-responsive';
+
 // theme
 import { bgBlur } from 'src/theme/css';
+
 // components
 import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';
+
 //
 import { NAV } from '../config-layout';
 

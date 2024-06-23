@@ -1,7 +1,8 @@
-// @mui
+import type { CardProps } from '@mui/material/Card';
+
 import Box from '@mui/material/Box';
-import Card, { CardProps } from '@mui/material/Card';
-// utils
+import Card from '@mui/material/Card';
+
 import { fShortenNumber } from 'src/utils/format-number';
 
 // ----------------------------------------------------------------------

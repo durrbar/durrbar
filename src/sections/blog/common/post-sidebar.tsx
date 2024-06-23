@@ -1,25 +1,32 @@
+import type { StackProps } from '@mui/material/Stack';
+import type { IPostItem, IPostAuthor } from 'src/types/blog';
+import type { IBlogCategoryProps } from 'src/types/zone/blog';
+
+import { useState, useCallback } from 'react';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
-import Stack, { StackProps } from '@mui/material/Stack';
+
+import { paths } from 'src/routes/paths';
+
+import { useDebounce } from 'src/hooks/use-debounce';
+import { useResponsive } from 'src/hooks/use-responsive';
 
 import { _socials } from 'src/_mock/zone';
-import Iconify from 'src/components/iconify';
-import { useResponsive } from 'src/hooks/use-responsive';
-import { IBlogCategoryProps } from 'src/types/zone/blog';
-
-import Advertisement, { AdvertisementProps } from '../../advertisement';
-
-import PostItemMobile from './post-item-mobile';
-import { IPostAuthor, IPostItem } from 'src/types/blog';
-import { paths } from 'src/routes/paths';
-import { useCallback, useState } from 'react';
-import { useDebounce } from 'src/hooks/use-debounce';
 import { useSearchPosts } from 'src/api/blog';
+
+import Iconify from 'src/components/iconify';
+
 import PostSearch from './post-search';
+import PostItemMobile from './post-item-mobile';
+import Advertisement from '../../advertisement';
+
+import type { AdvertisementProps } from '../../advertisement';
 
 // ----------------------------------------------------------------------
 
@@ -132,15 +139,13 @@ export default function PostSidebar({
       {mdUp && renderAuthor}
 
       {mdUp && (
-        <>
-          <PostSearch
-            query={debouncedQuery}
-            results={searchResults}
-            onSearch={handleSearch}
-            loading={searchLoading}
-            hrefItem={(slug: string) => paths.post.details(slug)}
-          />
-        </>
+        <PostSearch
+          query={debouncedQuery}
+          results={searchResults}
+          onSearch={handleSearch}
+          loading={searchLoading}
+          hrefItem={(slug: string) => paths.post.details(slug)}
+        />
       )}
 
       <Stack

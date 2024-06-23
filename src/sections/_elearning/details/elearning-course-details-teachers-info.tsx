@@ -1,3 +1,5 @@
+import type { ICourseTeacherProp } from 'src/types/zone/course';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
@@ -5,9 +7,9 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
-import { ICourseTeacherProp } from 'src/types/zone/course';
 import { fShortenNumber } from 'src/utils/format-number';
+
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

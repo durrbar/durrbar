@@ -1,8 +1,10 @@
+import type { SelectChangeEvent } from '@mui/material/Select';
+
 import Stack from '@mui/material/Stack';
+import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
 
 // ----------------------------------------------------------------------
 

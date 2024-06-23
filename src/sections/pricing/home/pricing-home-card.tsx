@@ -1,3 +1,5 @@
+import type { IPricingHomeProps } from 'src/types/zone/pricing';
+
 import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -6,10 +8,10 @@ import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
+
 import Label from 'src/components/label';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
-import { IPricingHomeProps } from 'src/types/zone/pricing';
 
 // ----------------------------------------------------------------------
 

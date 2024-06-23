@@ -1,9 +1,8 @@
-// @mui
-import { styled, alpha } from '@mui/material/styles';
-// theme
+import { alpha, styled } from '@mui/material/styles';
+
 import { bgBlur } from 'src/theme/css';
-//
-import { MenuPopoverArrowValue } from './types';
+
+import type { MenuPopoverArrowValue } from './types';
 
 // ----------------------------------------------------------------------
 

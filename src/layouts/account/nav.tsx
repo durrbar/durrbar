@@ -8,16 +8,18 @@ import ListItemText from '@mui/material/ListItemText';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemButton from '@mui/material/ListItemButton';
 
-import { _mock } from 'src/_mock/zone';
 import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
-import { useActiveLink, useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/text-max-line';
+import { useRouter, useActiveLink } from 'src/routes/hooks';
+
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import Iconify from 'src/components/iconify';
+import { useSnackbar } from 'src/components/snackbar';
+import TextMaxLine from 'src/components/text-max-line';
+
 // auth
 import { useAuthContext } from 'src/auth/hooks';
-import { useSnackbar } from 'src/components/snackbar';
 
 // ----------------------------------------------------------------------
 

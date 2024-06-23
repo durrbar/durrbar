@@ -1,23 +1,23 @@
-import * as Yup from 'yup';
-import { useCallback, useMemo } from 'react';
+import type { DialogProps } from '@mui/material/Dialog';
+// import type { IProductReview } from 'src/types/product';
+
+import { z as zod } from 'zod';
+import { useMemo, useCallback } from 'react';
 import { useForm, Controller } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
 import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import FormHelperText from '@mui/material/FormHelperText';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
-// types
-// components
+
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-//
-import { IProductReview } from 'src/types/product';
 
 // ----------------------------------------------------------------------
 
@@ -38,22 +38,22 @@ export default function ProductReviewNewEditForm({
   productID,
   ...other
 }: Props) {
-  const ReviewSchema = Yup.object().shape({
-    rating: Yup.number().min(1, 'Rating must be greater than or equal to 1'),
-    comment: Yup.string().required('Review is required'),
+  const ReviewSchema = zod.object({
+    rating: zod.number().min(1, 'Rating must be greater than or equal to 1'),
+    comment: zod.string().min(1, { message: 'Review is required' }),
   });
 
   const defaultValues = useMemo(
     () => ({
       rating: currentReview?.rating || 0,
       comment: currentReview?.comment || '',
-      productID: productID,
+      productID,
     }),
     [productID, currentReview]
   );
 
   const methods = useForm({
-    resolver: yupResolver(ReviewSchema),
+    resolver: zodResolver(ReviewSchema),
     defaultValues,
   });
 
@@ -64,19 +64,19 @@ export default function ProductReviewNewEditForm({
     formState: { errors, isSubmitting },
   } = methods;
 
-  const onCreate = useCallback(async (data: IProductReview) => {
-    console.log('onCreate', data);
-  }, []);
+  // const onCreate = useCallback(async (data: IProductReview) => {
+  //   console.log('onCreate', data);
+  // }, []);
 
-  const onUpdate = useCallback(async (data: IProductReview) => {
-    console.log('onUpdate', data);
-  }, []);
+  // const onUpdate = useCallback(async (data: IProductReview) => {
+  //   console.log('onUpdate', data);
+  // }, []);
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      currentReview
-        ? await onUpdate(data as IProductReview)
-        : await onCreate(data as IProductReview);
+      // currentReview
+      //   ? await onUpdate(data as IProductReview)
+      //   : await onCreate(data as IProductReview);
 
       reset();
       onClose();

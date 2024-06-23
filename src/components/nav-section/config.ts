@@ -1,4 +1,4 @@
-import { NavConfigProps } from './types';
+import type { NavConfigProps } from './types';
 
 // ----------------------------------------------------------------------
 

@@ -1,15 +1,17 @@
 import { m } from 'framer-motion';
-// @mui
-import { useTheme, alpha } from '@mui/material/styles';
+
 import Fab from '@mui/material/Fab';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+// @mui
+import { alpha, useTheme } from '@mui/material/styles';
+
 // components
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
-import { MotionViewport, varFade } from 'src/components/animate';
+import { varFade, MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +20,7 @@ export default function AboutOurVision() {
 
   const renderImg = (
     <Image
-      src={`/assets/images/about/vision.jpg`}
+      src="/assets/images/about/vision.jpg"
       alt="about-vision"
       overlay={alpha(theme.palette.grey[900], 0.48)}
     />

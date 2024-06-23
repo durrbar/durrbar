@@ -1,11 +1,11 @@
-// @mui
+import type { IMailLabel } from 'src/types/mail';
+import type { IconifyProps } from 'src/components/iconify';
+
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
-// types
-import { IMailLabel } from 'src/types/mail';
-// components
-import Iconify, { IconifyProps } from 'src/components/iconify';
+
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

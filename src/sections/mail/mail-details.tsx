@@ -1,5 +1,5 @@
-// @mui
-import { darken, lighten, alpha } from '@mui/material/styles';
+import type { IMail, IMailLabel } from 'src/types/mail';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -13,11 +13,12 @@ import IconButton from '@mui/material/IconButton';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
-// utils
-import { fDateTime } from 'src/utils/format-time';
-// hooks
+import { alpha, darken, lighten } from '@mui/material/styles';
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// components
+
+import { fDateTime } from 'src/utils/format-time';
+
 import Label from 'src/components/label';
 import Editor from 'src/components/editor';
 import Iconify from 'src/components/iconify';
@@ -26,8 +27,6 @@ import Scrollbar from 'src/components/scrollbar';
 import TextMaxLine from 'src/components/text-max-line';
 import EmptyContent from 'src/components/empty-content';
 import FileThumbnail from 'src/components/file-thumbnail';
-// types
-import { IMail, IMailLabel } from 'src/types/mail';
 
 // ----------------------------------------------------------------------
 

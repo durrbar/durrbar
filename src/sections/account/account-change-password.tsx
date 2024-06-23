@@ -1,19 +1,23 @@
-import * as Yup from 'yup';
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
+
+import Card from '@mui/material/Card';
+import Stack from '@mui/material/Stack';
+import { CardHeader } from '@mui/material';
+import IconButton from '@mui/material/IconButton';
 // @mui
 import LoadingButton from '@mui/lab/LoadingButton';
-import Card from '@mui/material/Card';
-import { CardHeader } from '@mui/material';
-import Stack from '@mui/material/Stack';
-import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
+
 // hooks
 import { useBoolean } from 'src/hooks/use-boolean';
+
 // components
 import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+
 // auth
 import { useAuthContext } from 'src/auth/hooks';
 
@@ -26,18 +30,23 @@ export default function AccountChangePassword() {
 
   const { changePassword } = useAuthContext();
 
-  const ChangePassWordSchema = Yup.object().shape({
-    oldPassword: Yup.string().required('Old Password is required'),
-    newPassword: Yup.string()
-      .required('New Password is required')
-      .min(8, 'Password must be at least 8 characters')
-      .test(
-        'no-match',
-        'New password must be different than old password',
-        (value, { parent }) => value !== parent.oldPassword
-      ),
-    confirmNewPassword: Yup.string().oneOf([Yup.ref('newPassword')], 'Passwords must match'),
-  });
+  const ChangePassWordSchema = zod
+    .object({
+      oldPassword: zod
+        .string()
+        .min(1, { message: 'Password is required!' })
+        .min(6, { message: 'Password must be at least 6 characters!' }),
+      newPassword: zod.string().min(1, { message: 'New password is required!' }),
+      confirmNewPassword: zod.string().min(1, { message: 'Confirm password is required!' }),
+    })
+    .refine((data) => data.oldPassword !== data.newPassword, {
+      message: 'New password must be different than old password',
+      path: ['newPassword'],
+    })
+    .refine((data) => data.newPassword === data.confirmNewPassword, {
+      message: 'Passwords do not match!',
+      path: ['confirmNewPassword'],
+    });
 
   const defaultValues = {
     oldPassword: '',
@@ -46,7 +55,7 @@ export default function AccountChangePassword() {
   };
 
   const methods = useForm({
-    resolver: yupResolver(ChangePassWordSchema),
+    resolver: zodResolver(ChangePassWordSchema),
     defaultValues,
   });
 

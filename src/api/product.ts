@@ -1,9 +1,9 @@
+import type { IProductItem } from 'src/types/product';
+
 import useSWR from 'swr';
 import { useMemo } from 'react';
 
-import { fetcherB as fetcher, endpoints } from 'src/utils/axios';
-
-import { IProductItem } from 'src/types/product';
+import { endpoints, fetcherB as fetcher } from 'src/utils/axios';
 
 // ----------------------------------------------------------------------
 

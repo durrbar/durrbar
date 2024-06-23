@@ -1,13 +1,13 @@
-// @mui
+import type { StackProps } from '@mui/material/Stack';
+import type { ITourGuide, ITourFilters, ITourFilterValue } from 'src/types/tour';
+
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Avatar from '@mui/material/Avatar';
-import Stack, { StackProps } from '@mui/material/Stack';
-// types
-import { ITourFilters, ITourFilterValue, ITourGuide } from 'src/types/tour';
-// components
+
 import Iconify from 'src/components/iconify';
 import { shortDateLabel } from 'src/components/custom-date-range-picker';
 

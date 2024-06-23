@@ -1,8 +1,10 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import { m } from 'framer-motion';
-// @mui
-import Masonry from '@mui/lab/Masonry';
-import { alpha, useTheme } from '@mui/material/styles';
+
 import Box from '@mui/material/Box';
+import Masonry from '@mui/lab/Masonry';
+import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
 import Button from '@mui/material/Button';
 import Avatar from '@mui/material/Avatar';
@@ -10,18 +12,17 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
-import Stack, { StackProps } from '@mui/material/Stack';
-// hooks
+import { alpha, useTheme } from '@mui/material/styles';
+
 import { useResponsive } from 'src/hooks/use-responsive';
-// utils
+
 import { fDate } from 'src/utils/format-time';
-// _mock
+
 import { _testimonials } from 'src/_mock';
-// theme
 import { bgBlur, bgGradient, hideScroll } from 'src/theme/css';
-// components
+
 import Iconify from 'src/components/iconify';
-import { MotionViewport, varFade } from 'src/components/animate';
+import { varFade, MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 

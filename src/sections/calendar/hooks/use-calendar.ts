@@ -1,13 +1,16 @@
-import FullCalendar from '@fullcalendar/react';
-import { DateSelectArg, EventClickArg, EventDropArg } from '@fullcalendar/core';
-import { EventResizeDoneArg } from '@fullcalendar/interaction';
-import { useState, useCallback, useRef } from 'react';
+import type FullCalendar from '@fullcalendar/react';
+import type { EventResizeDoneArg } from '@fullcalendar/interaction';
+import type { EventDropArg, DateSelectArg, EventClickArg } from '@fullcalendar/core';
+// types
+import type { ICalendarView, ICalendarRange, ICalendarEvent } from 'src/types/calendar';
+
+import { useRef, useState, useCallback } from 'react';
+
 // hooks
 import { useResponsive } from 'src/hooks/use-responsive';
+
 // utils
 import { fTimestamp } from 'src/utils/format-time';
-// types
-import { ICalendarView, ICalendarRange, ICalendarEvent } from 'src/types/calendar';
 
 // ----------------------------------------------------------------------
 

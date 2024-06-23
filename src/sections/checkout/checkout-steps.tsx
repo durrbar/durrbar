@@ -1,11 +1,14 @@
 // @mui
-import { styled } from '@mui/material/styles';
+import type { StepperProps } from '@mui/material/Stepper';
+
 import Box from '@mui/material/Box';
 import Step from '@mui/material/Step';
 import Stack from '@mui/material/Stack';
-import Stepper, { StepperProps } from '@mui/material/Stepper';
+import Stepper from '@mui/material/Stepper';
+import { styled } from '@mui/material/styles';
 import StepLabel, { stepLabelClasses } from '@mui/material/StepLabel';
 import MuiStepConnector, { stepConnectorClasses } from '@mui/material/StepConnector';
+
 // components
 import Iconify from 'src/components/iconify';
 

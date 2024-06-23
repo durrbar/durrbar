@@ -1,42 +1,44 @@
 'use client';
 
-import { useCallback, useState } from 'react';
-import { notFound } from 'next/navigation';
+import type { ICommentItem } from 'src/types/comment';
 
+import { notFound } from 'next/navigation';
+import { useState, useCallback } from 'react';
+
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
 import { useParams } from 'src/routes/hooks';
+import { RouterLink } from 'src/routes/components';
+
+import { endpoints } from 'src/utils/axios';
+
+import { _tags, _categories } from 'src/_mock/zone';
+import { useGetPost, useGetLatestPosts } from 'src/api/blog';
+import { createComment, deleteComment, useGetComments } from 'src/api/comment';
+
 import Iconify from 'src/components/iconify';
 import Markdown from 'src/components/markdown';
-import { RouterLink } from 'src/routes/components';
 import EmptyContent from 'src/components/empty-content';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
-import { endpoints } from 'src/utils/axios';
-import { _tags, _categories } from 'src/_mock/zone';
-import { useGetComments, createComment, deleteComment } from 'src/api/comment';
-import { useGetLatestPosts, useGetPost } from 'src/api/blog';
-
-import { ICommentItem } from 'src/types/comment';
-
-import { MinimalPostHero } from '../minimal';
-import { ZoomLatestPosts } from '../zoom';
 import { CommentForm, CommentList } from 'src/sections/comment';
+
+import { ZoomLatestPosts } from '../zoom';
+import { MinimalPostHero } from '../minimal';
+import TravelNewsletter from '../../_travel/travel-newsletter';
 import {
-  PostAuthor,
   PostTags,
+  PostAuthor,
   PostSidebar,
   PostSocialsShare,
   PostDetailsSkeleton,
 } from '../common';
-
-import TravelNewsletter from '../../_travel/travel-newsletter';
 
 // ----------------------------------------------------------------------
 
@@ -153,31 +155,29 @@ export default function PostView() {
               <PostAuthor author={post?.author} loading={postLoading} />
 
               {!postLoading && post?.total_comments && (
-                <>
-                  <Stack sx={{ mx: 'auto' }} width={1}>
-                    <Divider />
-                    <Stack direction="row" sx={{ mb: 3, mt: 5 }}>
-                      <Typography variant="h4">Comments</Typography>
+                <Stack sx={{ mx: 'auto' }} width={1}>
+                  <Divider />
+                  <Stack direction="row" sx={{ mb: 3, mt: 5 }}>
+                    <Typography variant="h4">Comments</Typography>
 
-                      <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
-                        ({comments?.total})
-                      </Typography>
-                    </Stack>
-                    <Stack spacing={5}>
-                      <CommentForm onCreate={handleCreateComment} />
-
-                      <Divider />
-                      {!commentsLoading && !commentsError && !!comments && (
-                        <CommentList
-                          comments={comments}
-                          onChangePage={handleChangePage}
-                          onCreate={handleCreateComment}
-                          onDelete={handleDeleteComment}
-                        />
-                      )}
-                    </Stack>
+                    <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
+                      ({comments?.total})
+                    </Typography>
                   </Stack>
-                </>
+                  <Stack spacing={5}>
+                    <CommentForm onCreate={handleCreateComment} />
+
+                    <Divider />
+                    {!commentsLoading && !commentsError && !!comments && (
+                      <CommentList
+                        comments={comments}
+                        onChangePage={handleChangePage}
+                        onCreate={handleCreateComment}
+                        onDelete={handleDeleteComment}
+                      />
+                    )}
+                  </Stack>
+                </Stack>
               )}
             </Stack>
           </Grid>

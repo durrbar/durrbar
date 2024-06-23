@@ -1,40 +1,38 @@
 'use client';
 
-import * as Yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useForm, Controller } from 'react-hook-form';
+import { z as zod } from 'zod';
+import { useForm } from 'react-hook-form';
+import { useMemo, useEffect } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 // @mui
 import Box from '@mui/material/Box';
+import { alpha } from '@mui/system';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
-import InputAdornment from '@mui/material/InputAdornment';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
-import Iconify from 'src/components/iconify';
-import { useBoolean } from 'src/hooks/use-boolean';
-import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
+// import { useBoolean } from 'src/hooks/use-boolean';
+
+import FormProvider from 'src/components/hook-form';
+
 import { useAuthContext } from 'src/auth/hooks';
-import { useEffect, useMemo } from 'react';
-import { alpha } from '@mui/system';
-import Label from 'src/components/label';
 
 // ----------------------------------------------------------------------
 
-const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
+// const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
 
 // ----------------------------------------------------------------------
 
 export default function AccountTwoFactorAuthentication() {
-  const passwordShow = useBoolean();
+  // const passwordShow = useBoolean();
 
   const { user, changePassword } = useAuthContext();
 
-  const AccountPersonalSchema = Yup.object().shape({
-    current_password: Yup.string().required('Current password is required'),
-    password: Yup.string().required('New password is required'),
-    password_confirmation: Yup.string().required('Confirm password is required'),
+  const AccountPersonalSchema = zod.object({
+    current_password: zod.string().min(1, { message: 'Current password is required' }),
+    password: zod.string().min(1, { message: 'New password is required' }),
+    password_confirmation: zod.string().min(1, { message: 'Confirm password is required' }),
   });
 
   const defaultValues = useMemo(
@@ -47,7 +45,7 @@ export default function AccountTwoFactorAuthentication() {
   );
 
   const methods = useForm({
-    resolver: yupResolver(AccountPersonalSchema),
+    resolver: zodResolver(AccountPersonalSchema),
     defaultValues,
   });
 

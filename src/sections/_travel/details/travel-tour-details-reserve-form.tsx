@@ -1,3 +1,5 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
@@ -9,8 +11,8 @@ import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
-import { ITourProps } from 'src/types/zone/tour';
 import { useRouter } from 'src/routes/hooks';
+
 import { fCurrency } from 'src/utils/format-number';
 
 import FilterTime from '../filters/filter-time';

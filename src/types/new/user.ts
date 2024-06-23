@@ -1,5 +1,6 @@
-import { CustomFile } from 'src/components/upload';
-import { IErrorType } from './error';
+import type { CustomFile } from 'src/components/upload';
+
+import type { IErrorType } from './error';
 
 // ----------------------------------------------------------------------
 

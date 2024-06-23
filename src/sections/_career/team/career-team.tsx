@@ -1,8 +1,8 @@
+import type { ITeamMemberProps } from 'src/types/zone/team';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-
-import { ITeamMemberProps } from 'src/types/zone/team';
 
 import CareerTeamItem from './career-team-item';
 

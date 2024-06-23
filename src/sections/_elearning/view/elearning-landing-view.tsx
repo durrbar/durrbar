@@ -1,13 +1,15 @@
 'use client';
 
+import { useGetLatestPosts } from 'src/api/blog';
 import {
   _courses,
   _members,
-  _coursePosts,
   _brandsColor,
   _testimonials,
   _coursesByCategories,
 } from 'src/_mock/zone';
+
+import StandardLatestPosts from 'src/sections/blog/standard/standard-latest-posts';
 
 import ElearningTeam from '../team/elearning-team';
 import ElearningNewsletter from '../elearning-newsletter';
@@ -17,10 +19,7 @@ import ElearningLandingHero from '../landing/elearning-landing-hero';
 import ElearningTestimonial from '../testimonial/elearning-testimonial';
 import ElearningLandingIntroduce from '../landing/elearning-landing-introduce';
 import ElearningLandingCategories from '../landing/elearning-landing-categories';
-import StandardLatestPosts from 'src/sections/blog/standard/standard-latest-posts';
 import ElearningLandingFeaturedCourses from '../landing/elearning-landing-featured-courses';
-
-import { useGetLatestPosts } from 'src/api/blog';
 
 // ----------------------------------------------------------------------
 

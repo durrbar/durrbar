@@ -1,22 +1,29 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+// types
+import type { IChatParticipant } from 'src/types/chat';
+
+import { useState, useEffect, useCallback } from 'react';
+
 // @mui
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+
 // routes
 import { paths } from 'src/routes/paths';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
+
 // hooks
 import { useMockedUser } from 'src/hooks/use-mocked-user';
+
 // api
 import { useGetContacts, useGetConversation, useGetConversations } from 'src/api/chat';
+
 // components
 import { useSettingsContext } from 'src/components/settings';
-// types
-import { IChatParticipant } from 'src/types/chat';
+
 //
 import ChatNav from '../chat-nav';
 import ChatRoom from '../chat-room';

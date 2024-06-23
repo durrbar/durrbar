@@ -6,16 +6,20 @@ import Container from '@mui/material/Container';
 import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import { bgGradient } from 'src/theme/css';
 import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { bgGradient } from 'src/theme/css';
+
+import Iconify from 'src/components/iconify';
 import { MegaMenuMobile, MegaMenuDesktopHorizon } from 'src/components/mega-menu';
 
-import { data } from '../../constants/navigation/ecommerce-config-navigation';
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
+
+import { data } from '../../constants/navigation/ecommerce-config-navigation';
 
 // ----------------------------------------------------------------------
 

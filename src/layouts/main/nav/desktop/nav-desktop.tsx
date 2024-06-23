@@ -1,8 +1,8 @@
 import Stack from '@mui/material/Stack';
 
-import { NavProps } from '../types';
-
 import NavList from './nav-list';
+
+import type { NavProps } from '../types';
 
 // ----------------------------------------------------------------------
 

@@ -1,11 +1,14 @@
+/* eslint-disable @typescript-eslint/no-shadow */
 // @mui
-import Box from '@mui/material/Box';
-import Pagination from '@mui/material/Pagination';
 // types
-import { ICommentItem, ICommentPagination } from 'src/types/comment';
+import type { ICommentItem, ICommentPagination } from 'src/types/comment';
+
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Pagination from '@mui/material/Pagination';
+
 //
 import PostCommentItem from './comment-item';
-import { Stack } from '@mui/material';
 
 // ----------------------------------------------------------------------
 

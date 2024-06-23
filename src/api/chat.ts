@@ -1,15 +1,18 @@
-import { useMemo } from 'react';
-import keyBy from 'lodash/keyBy';
-import useSWR, { mutate } from 'swr';
-// utils
-import axios, { endpoints, fetcher } from 'src/utils/axios';
+
 // types
 import type {
   IChatMessage,
   IChatParticipant,
-  IChatConversations,
   IChatConversation,
+  IChatConversations,
 } from 'src/types/chat';
+
+import { useMemo } from 'react';
+import keyBy from 'lodash/keyBy';
+import useSWR, { mutate } from 'swr';
+
+// utils
+import axios, { fetcher, endpoints } from 'src/utils/axios';
 
 // ----------------------------------------------------------------------
 
@@ -136,9 +139,9 @@ export async function sendMessage(conversationId: string, messageData: IChatMess
         (conversation: IChatConversation) =>
           conversation.id === conversationId
             ? {
-                ...conversation,
-                messages: [...conversation.messages, messageData],
-              }
+              ...conversation,
+              messages: [...conversation.messages, messageData],
+            }
             : conversation
       );
 

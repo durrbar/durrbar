@@ -1,9 +1,10 @@
+import type { IBrandProps } from 'src/types/zone/brand';
+
 import Stack from '@mui/material/Stack';
 import { useTheme } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { IBrandProps } from 'src/types/zone/brand';
 import SvgColor from 'src/components/svg-color';
 import Carousel, { useCarousel } from 'src/components/carousel';
 

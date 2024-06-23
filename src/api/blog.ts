@@ -1,10 +1,12 @@
 
-import { useMemo } from 'react';
-import useSWR, { mutate } from 'swr';
-// utils
-import axios, { fetcher, endpoints } from 'src/utils/axios';
 // types
 import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
+
+import { useMemo } from 'react';
+import useSWR, { mutate } from 'swr';
+
+// utils
+import axios, { fetcher, endpoints } from 'src/utils/axios';
 
 const options = {
   revalidateIfStale: false,
@@ -128,7 +130,7 @@ export async function createPost(postData: IPostItem) {
   mutate(
     URL,
     (currentData: any) => {
-      const posts: IPostItem[] = [...currentData?.posts, response?.data?.post];
+      const posts: IPostItem[] = [...currentData.posts, response?.data?.post];
 
       return {
         ...currentData,
@@ -145,7 +147,8 @@ export async function updatePost(postData: Partial<IPostItem>, id: string) {
   /**
    * Work on server
    */
-  const response = await axios.put(URL.concat('/', id), postData);
+  // const response = 
+  await axios.put(URL.concat('/', id), postData);
   /**
    * Work in local
    */

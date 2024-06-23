@@ -1,8 +1,7 @@
-// @mui
+import type { IUserCard } from 'src/types/user';
+
 import Box from '@mui/material/Box';
-// types
-import { IUserCard } from 'src/types/user';
-//
+
 import UserCard from './user-card';
 
 // ----------------------------------------------------------------------

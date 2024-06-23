@@ -4,12 +4,12 @@ import Box from '@mui/material/Box';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 
+import { PostSearchMobile } from 'src/sections/blog/common';
 import {
   ZoomPostSkeleton,
   ZoomTrendingTopics,
   ZoomFeaturedPostSkeleton,
 } from 'src/sections/blog/zoom';
-import { PostSearchMobile } from 'src/sections/blog/common';
 
 // ----------------------------------------------------------------------
 

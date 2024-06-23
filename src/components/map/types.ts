@@ -1,4 +1,4 @@
-import { MapProps } from 'react-map-gl';
+import type { MapProps } from 'react-map-gl';
 
 // ----------------------------------------------------------------------
 

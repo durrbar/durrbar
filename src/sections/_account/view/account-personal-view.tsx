@@ -1,18 +1,21 @@
 'use client';
 
-import * as Yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { z as zod } from 'zod';
+import { useMemo, useEffect } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, Controller } from 'react-hook-form';
+
 // @mui
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
-import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
-import { useAuthContext } from 'src/auth/hooks';
-import { useEffect, useMemo } from 'react';
 import { fDate, fFullDateTime } from 'src/utils/format-time';
+
+import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
+
+import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -23,13 +26,13 @@ const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
 export default function AccountPersonalView() {
   const { user, updateProfileInfo } = useAuthContext();
 
-  const AccountPersonalSchema = Yup.object().shape({
-    first_name: Yup.string().required('First name is required'),
-    last_name: Yup.string().required('Last name is required'),
-    email: Yup.string().required('Email address is required'),
-    phone: Yup.string().required('Phone number is required'),
-    birthday: Yup.mixed<any>().nullable().required('Birthday is required'),
-    gender: Yup.string().required('Gender is required'),
+  const AccountPersonalSchema = zod.object({
+    first_name: zod.string().min(1, { message: 'First name is required' }),
+    last_name: zod.string().min(1, { message: 'Last name is required' }),
+    email: zod.string().min(1, { message: 'Email address is required' }),
+    phone: zod.string().min(1, { message: 'Phone number is required' }),
+    birthday: zod.date({ message: 'Birthday is required' }),
+    gender: zod.string().min(1, { message: 'Gender is required' }),
   });
 
   const defaultValues = useMemo(
@@ -46,7 +49,7 @@ export default function AccountPersonalView() {
   );
 
   const methods = useForm({
-    resolver: yupResolver(AccountPersonalSchema),
+    resolver: zodResolver(AccountPersonalSchema),
     defaultValues,
   });
 
@@ -63,7 +66,7 @@ export default function AccountPersonalView() {
   }, [defaultValues, reset, user]);
   const onSubmit = handleSubmit(async (data) => {
     try {
-      data.birthday = fDate(data.birthday, 'yyyy-MM-dd');
+      data.birthday = fDate(data.birthday, 'yyyy-MM-dd') as unknown as Date;
       await updateProfileInfo(data);
       reset();
       console.log('DATA', data);

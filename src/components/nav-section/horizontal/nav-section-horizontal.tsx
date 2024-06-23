@@ -1,12 +1,13 @@
 import { memo } from 'react';
-// @mui
+
 import Stack from '@mui/material/Stack';
-// theme
+
 import { hideScroll } from 'src/theme/css';
-//
-import { NavSectionProps, NavListProps, NavConfigProps } from '../types';
-import { navHorizontalConfig } from '../config';
+
 import NavList from './nav-list';
+import { navHorizontalConfig } from '../config';
+
+import type { NavListProps, NavConfigProps, NavSectionProps } from '../types';
 
 // ----------------------------------------------------------------------
 

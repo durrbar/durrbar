@@ -1,4 +1,8 @@
+// types
+import type { IAddressItem } from 'src/types/address';
+
 import { useState, useCallback } from 'react';
+
 // @mui
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -7,8 +11,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 import ListItemButton, { listItemButtonClasses } from '@mui/material/ListItemButton';
-// types
-import { IAddressItem } from 'src/types/address';
+
 // components
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';

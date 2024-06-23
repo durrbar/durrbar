@@ -1,5 +1,6 @@
-// @mui
-import InputBase, { InputBaseProps, inputBaseClasses } from '@mui/material/InputBase';
+import type { InputBaseProps } from '@mui/material/InputBase';
+
+import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
 
 // ----------------------------------------------------------------------
 

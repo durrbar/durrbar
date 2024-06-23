@@ -1,9 +1,13 @@
-import * as Yup from 'yup';
-import { useCallback, useMemo, useEffect } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
+/* eslint-disable @typescript-eslint/no-unused-expressions */
+import type { IPostItem } from 'src/types/blog';
+import type { CustomFile } from 'src/components/upload';
+
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useMemo, useEffect, useCallback } from 'react';
+import imageCompression from 'browser-image-compression';
+
 import Chip from '@mui/material/Chip';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -12,30 +16,29 @@ import Switch from '@mui/material/Switch';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
 import FormControlLabel from '@mui/material/FormControlLabel';
-// hooks
+
+import { useRouter } from 'src/routes/hooks';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
-// routes
-import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks';
-// types
-import { IPostItem } from 'src/types/blog';
-// components
-import { CustomFile } from 'src/components/upload';
+
+import axios, { endpoints } from 'src/utils/axios';
+
+import { useGetTags } from 'src/api/tag';
+import { createPost, updatePost } from 'src/api/blog';
+
 import { useSnackbar } from 'src/components/snackbar';
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
 import FormProvider, {
   RHFEditor,
   RHFUpload,
   RHFTextField,
   RHFAutocomplete,
 } from 'src/components/hook-form';
-//
+
 import PostDetailsPreview from './post-details-preview';
-import { createPost, updatePost } from 'src/api/blog';
-import { useGetTags } from 'src/api/tag';
-import axios, { endpoints } from 'src/utils/axios';
-import imageCompression from 'browser-image-compression';
 
 // ----------------------------------------------------------------------
 
@@ -56,17 +59,17 @@ export default function PostNewEditForm({ currentPost }: Props) {
 
   const preview = useBoolean();
 
-  const NewBlogSchema = Yup.object().shape({
-    title: Yup.string().required('Title is required'),
-    description: Yup.string().required('Description is required'),
-    content: Yup.string().required('Content is required'),
-    cover_url: Yup.mixed<any>().nullable().required('Cover is required'),
-    tags: Yup.array().min(2, 'Must have at least 2 tags'),
-    meta_keywords: Yup.array().min(1, 'Meta keywords is required'),
-    duration: Yup.string().required('Duration is required'),
-    publish: Yup.string().required(),
-    meta_title: Yup.string().required(),
-    meta_description: Yup.string().required(),
+  const NewBlogSchema = zod.object({
+    title: zod.string().min(1, { message: 'Title is required!' }),
+    description: zod.string().min(1, { message: 'Description is required!' }),
+    content: schemaHelper.editor().min(100, { message: 'Content must be at least 100 characters' }),
+    cover_url: schemaHelper.file({ message: { required_error: 'Cover is required!' } }),
+    tags: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
+    meta_keywords: zod.string().array().nonempty({ message: 'Meta keywords is required!' }),
+    duration: zod.string().min(1, { message: 'Duration is required' }),
+    publish: zod.string().min(1),
+    meta_title: zod.string().min(1),
+    meta_description: zod.string(),
   });
 
   const defaultValues = useMemo(
@@ -88,7 +91,7 @@ export default function PostNewEditForm({ currentPost }: Props) {
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewBlogSchema),
+    resolver: zodResolver(NewBlogSchema),
     defaultValues,
   });
 
@@ -111,7 +114,7 @@ export default function PostNewEditForm({ currentPost }: Props) {
   const onSubmit = handleSubmit(async (data) => {
     try {
       currentPost
-        ? await updatePost(data as Partial<IPostItem>, currentPost?.id)
+        ? await updatePost(data as unknown as Partial<IPostItem>, currentPost?.id)
         : await createPost(data as unknown as IPostItem);
       reset();
       preview.onFalse();
@@ -156,7 +159,7 @@ export default function PostNewEditForm({ currentPost }: Props) {
           uploadKey: res?.data?.path,
         });
 
-        setValue('cover_url', newFile, { shouldValidate: true });
+        setValue('cover_url', newFile?.preview, { shouldValidate: true });
       }
     },
     [setValue]
@@ -305,7 +308,7 @@ export default function PostNewEditForm({ currentPost }: Props) {
         <FormControlLabel
           control={
             <Switch
-              checked={values.publish === 'published' ? true : false}
+              checked={values.publish === 'published'}
               onChange={(event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => {
                 checked ? setValue('publish', 'published') : setValue('publish', 'draft');
               }}
@@ -349,7 +352,7 @@ export default function PostNewEditForm({ currentPost }: Props) {
         coverUrl={
           typeof values.cover_url === 'string'
             ? values.cover_url
-            : `${(values.cover_url as CustomFile)?.preview}`
+            : `${(values.cover_url as unknown as CustomFile)?.preview}`
         }
         //
         open={preview.value}

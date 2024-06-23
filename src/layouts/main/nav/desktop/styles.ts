@@ -3,7 +3,7 @@ import { styled } from '@mui/material/styles';
 import ListSubheader from '@mui/material/ListSubheader';
 import ListItemButton from '@mui/material/ListItemButton';
 
-import { NavItemProps } from '../types';
+import type { NavItemProps } from '../types';
 
 // ----------------------------------------------------------------------
 
@@ -49,13 +49,13 @@ export const StyledNavItem = styled(ListItemButton, {
     // Active sub item
     ...(active &&
       subItem && {
-        color: theme.palette.text.primary,
-        fontWeight: theme.typography.fontWeightSemiBold,
-        '&::before': {
-          ...dotActiveStyle,
-          color: theme.palette.primary.main,
-        },
-      }),
+      color: theme.palette.text.primary,
+      fontWeight: theme.typography.fontWeightSemiBold,
+      '&::before': {
+        ...dotActiveStyle,
+        color: theme.palette.primary.main,
+      },
+    }),
     // Open
     ...(open && {
       opacity: 0.48,

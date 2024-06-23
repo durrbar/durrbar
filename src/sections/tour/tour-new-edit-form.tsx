@@ -1,10 +1,10 @@
-import * as Yup from 'yup';
-import { useCallback, useMemo, useEffect } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
+import type { ITourItem, ITourGuide } from 'src/types/tour';
+
+import { z as zod } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, Controller } from 'react-hook-form';
-// @mui
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import LoadingButton from '@mui/lab/LoadingButton';
+import { useMemo, useEffect, useCallback } from 'react';
+
 import Chip from '@mui/material/Chip';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -13,19 +13,23 @@ import Switch from '@mui/material/Switch';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import FormControlLabel from '@mui/material/FormControlLabel';
-// hooks
-import { useResponsive } from 'src/hooks/use-responsive';
-// routes
+
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
-// assets
+
+import { useResponsive } from 'src/hooks/use-responsive';
+
+import { fIsAfter } from 'src/utils/format-time-dayjs';
+
 import { countries } from 'src/assets/data';
-// _mock
-import { _tourGuides, TOUR_SERVICE_OPTIONS, _tags } from 'src/_mock';
-// components
+import { _tags, _tourGuides, TOUR_SERVICE_OPTIONS } from 'src/_mock';
+
 import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
 import FormProvider, {
   RHFEditor,
   RHFUpload,
@@ -33,8 +37,6 @@ import FormProvider, {
   RHFAutocomplete,
   RHFMultiCheckbox,
 } from 'src/components/hook-form';
-// types
-import { ITourGuide, ITourItem } from 'src/types/tour';
 
 // ----------------------------------------------------------------------
 
@@ -49,27 +51,36 @@ export default function TourNewEditForm({ currentTour }: Props) {
 
   const { enqueueSnackbar } = useSnackbar();
 
-  const NewTourSchema = Yup.object().shape({
-    name: Yup.string().required('Name is required'),
-    content: Yup.string().required('Content is required'),
-    images: Yup.array().min(1, 'Images is required'),
-    //
-    tourGuides: Yup.array().min(1, 'Must have at least 1 guide'),
-    durations: Yup.string().required('Duration is required'),
-    tags: Yup.array().min(2, 'Must have at least 2 tags'),
-    services: Yup.array().min(2, 'Must have at least 2 services'),
-    destination: Yup.string().required('Destination is required'),
-    available: Yup.object().shape({
-      startDate: Yup.mixed<any>().nullable().required('Start date is required'),
-      endDate: Yup.mixed<any>()
-        .required('End date is required')
-        .test(
-          'date-min',
-          'End date must be later than start date',
-          (value, { parent }) => value.getTime() > parent.startDate.getTime()
-        ),
-    }),
-  });
+  const NewTourSchema = zod
+    .object({
+      name: zod.string().min(1, { message: 'Name is required!' }),
+      content: schemaHelper.editor({ message: { required_error: 'Content is required!' } }),
+      images: schemaHelper.files({ message: { required_error: 'Images is required!' } }),
+      tourGuides: zod
+        .array(
+          zod.object({
+            id: zod.string(),
+            name: zod.string(),
+            avatarUrl: zod.string(),
+            phoneNumber: zod.string(),
+          })
+        )
+        .nonempty({ message: 'Must have at least 1 guide!' }),
+      available: zod.object({
+        startDate: schemaHelper.date({ message: { required_error: 'Start date is required!' } }),
+        endDate: schemaHelper.date({ message: { required_error: 'End date is required!' } }),
+      }),
+      durations: zod.string().min(1, { message: 'Durations is required!' }),
+      destination: schemaHelper.objectOrNull<string | null>({
+        message: { required_error: 'Destination is required!' },
+      }),
+      services: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
+      tags: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
+    })
+    .refine((data) => !fIsAfter(data.available.startDate, data.available.endDate), {
+      message: 'End date cannot be earlier than start date!',
+      path: ['available.endDate'],
+    });
 
   const defaultValues = useMemo(
     () => ({
@@ -91,7 +102,7 @@ export default function TourNewEditForm({ currentTour }: Props) {
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewTourSchema),
+    resolver: zodResolver(NewTourSchema),
     defaultValues,
   });
 
@@ -133,7 +144,7 @@ export default function TourNewEditForm({ currentTour }: Props) {
           preview: URL.createObjectURL(file),
         })
       );
-
+      // @ts-expect-error
       setValue('images', [...files, ...newFiles], { shouldValidate: true });
     },
     [setValue, values.images]

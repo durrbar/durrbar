@@ -1,6 +1,8 @@
+import type { MegaMenuItemProps } from 'src/components/mega-menu';
+
 import { _mock } from 'src/_mock/zone';
+
 import Iconify from 'src/components/iconify';
-import { MegaMenuItemProps } from 'src/components/mega-menu';
 
 // MOCK DATA
 // ----------------------------------------------------------------------

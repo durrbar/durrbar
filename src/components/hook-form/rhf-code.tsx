@@ -1,6 +1,8 @@
+import type { MuiOtpInputProps } from 'mui-one-time-password-input';
+
+import { MuiOtpInput } from 'mui-one-time-password-input';
 import { Controller, useFormContext } from 'react-hook-form';
-import { MuiOtpInput, MuiOtpInputProps } from 'mui-one-time-password-input';
-// @mui
+
 import FormHelperText from '@mui/material/FormHelperText';
 
 // ----------------------------------------------------------------------

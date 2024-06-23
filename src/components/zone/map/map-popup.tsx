@@ -9,7 +9,7 @@ import Typography from '@mui/material/Typography';
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 
-import { MapOfficeProps } from './types';
+import type { MapOfficeProps } from './types';
 
 // ----------------------------------------------------------------------
 

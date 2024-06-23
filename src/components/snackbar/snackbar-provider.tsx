@@ -1,12 +1,11 @@
 'use client';
 
 import { useRef } from 'react';
-import { SnackbarProvider as NotistackProvider, closeSnackbar } from 'notistack';
-// @mui
+import { closeSnackbar, SnackbarProvider as NotistackProvider } from 'notistack';
+
 import IconButton from '@mui/material/IconButton';
-//
+
 import Iconify from '../iconify';
-//
 import { StyledIcon, StyledNotistack } from './styles';
 
 // ----------------------------------------------------------------------

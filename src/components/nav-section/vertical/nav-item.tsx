@@ -1,15 +1,14 @@
-// @mui
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Tooltip from '@mui/material/Tooltip';
 import ListItemText from '@mui/material/ListItemText';
-// routes
+
 import { RouterLink } from 'src/routes/components';
-//
+
 import Iconify from '../../iconify';
-//
-import { NavItemProps, NavConfigProps } from '../types';
 import { StyledItem, StyledIcon, StyledDotIcon } from './styles';
+
+import type { NavItemProps, NavConfigProps } from '../types';
 
 // ----------------------------------------------------------------------
 

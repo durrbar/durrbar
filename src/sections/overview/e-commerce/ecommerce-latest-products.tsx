@@ -1,14 +1,15 @@
-// @mui
+import type { CardProps } from '@mui/material/Card';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
+import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import CardHeader from '@mui/material/CardHeader';
-import Card, { CardProps } from '@mui/material/Card';
 import ListItemText from '@mui/material/ListItemText';
-// utils
+
 import { fCurrency } from 'src/utils/format-number';
-//
+
 import Scrollbar from 'src/components/scrollbar';
 import { ColorPreview } from 'src/components/color-utils';
 

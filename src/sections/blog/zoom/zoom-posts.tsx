@@ -1,7 +1,7 @@
+import type { IPostItemsPagination } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
-
-import { IPostItemsPagination } from 'src/types/blog';
 
 import ZoomPostItem from './zoom-post-item';
 import ZoomPostSkeleton from './zoom-post-skeleton';

@@ -1,10 +1,10 @@
-import * as Yup from 'yup';
+import type { IJobItem } from 'src/types/job';
+
+import { z as zod } from 'zod';
 import { useMemo, useEffect } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, Controller } from 'react-hook-form';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Card from '@mui/material/Card';
@@ -15,14 +15,17 @@ import Grid from '@mui/material/Unstable_Grid2';
 import ButtonBase from '@mui/material/ButtonBase';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import FormControlLabel from '@mui/material/FormControlLabel';
-// hooks
-import { useResponsive } from 'src/hooks/use-responsive';
-// routes
+
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
-// _mock
+
+import { useResponsive } from 'src/hooks/use-responsive';
+
+import { countries } from 'src/assets/data';
 import {
   _roles,
   JOB_SKILL_OPTIONS,
@@ -31,11 +34,10 @@ import {
   JOB_EMPLOYMENT_TYPE_OPTIONS,
   JOB_WORKING_SCHEDULE_OPTIONS,
 } from 'src/_mock';
-// assets
-import { countries } from 'src/assets/data';
-// components
+
 import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
 import FormProvider, {
   RHFEditor,
   RHFSwitch,
@@ -44,8 +46,6 @@ import FormProvider, {
   RHFAutocomplete,
   RHFMultiCheckbox,
 } from 'src/components/hook-form';
-// types
-import { IJobItem } from 'src/types/job';
 
 // ----------------------------------------------------------------------
 
@@ -60,22 +60,26 @@ export default function JobNewEditForm({ currentJob }: Props) {
 
   const { enqueueSnackbar } = useSnackbar();
 
-  const NewJobSchema = Yup.object().shape({
-    title: Yup.string().required('Title is required'),
-    content: Yup.string().required('Content is required'),
-    employmentTypes: Yup.array().min(1, 'Choose at least one option'),
-    role: Yup.string().required('Role is required'),
-    skills: Yup.array().min(1, 'Choose at least one option'),
-    workingSchedule: Yup.array().min(1, 'Choose at least one option'),
-    benefits: Yup.array().min(1, 'Choose at least one option'),
-    locations: Yup.array().min(1, 'Choose at least one option'),
-    expiredDate: Yup.mixed<any>().nullable().required('Expired date is required'),
-    salary: Yup.object().shape({
-      type: Yup.string(),
-      price: Yup.number().min(1, 'Price is required'),
-      negotiable: Yup.boolean(),
+  const NewJobSchema = zod.object({
+    title: zod.string().min(1, { message: 'Title is required!' }),
+    content: zod.string().min(1, { message: 'Content is required!' }),
+    employmentTypes: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
+    role: schemaHelper.objectOrNull<string | null>({
+      message: { required_error: 'Role is required!' },
     }),
-    experience: Yup.string(),
+    skills: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
+    workingSchedule: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
+    locations: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
+    expiredDate: schemaHelper.date({ message: { required_error: 'Expired date is required!' } }),
+    salary: zod.object({
+      price: zod.number().min(1, { message: 'Price is required!' }),
+      // Not required
+      type: zod.string(),
+      negotiable: zod.boolean(),
+    }),
+    benefits: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
+    // Not required
+    experience: zod.string(),
   });
 
   const defaultValues = useMemo(
@@ -100,7 +104,7 @@ export default function JobNewEditForm({ currentJob }: Props) {
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewJobSchema),
+    resolver: zodResolver(NewJobSchema),
     defaultValues,
   });
 

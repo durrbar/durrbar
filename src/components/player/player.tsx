@@ -1,4 +1,4 @@
-import { ReactPlayerProps } from 'react-player';
+import type { ReactPlayerProps } from 'react-player';
 
 import { StyledReactPlayer } from './styles';
 

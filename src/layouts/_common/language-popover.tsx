@@ -1,10 +1,13 @@
-import { useCallback, useEffect } from 'react';
 import { m } from 'framer-motion';
+import { useCallback } from 'react';
+
 // @mui
 import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
+
 // locales
 import { useLocales } from 'src/locales';
+
 // components
 import Iconify from 'src/components/iconify';
 import { varHover } from 'src/components/animate';

@@ -1,8 +1,9 @@
-// @mui
-import { useTheme, alpha } from '@mui/material/styles';
+import type { StackProps } from '@mui/material/Stack';
+
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Stack, { StackProps } from '@mui/material/Stack';
-// theme
+import { alpha, useTheme } from '@mui/material/styles';
+
 import { bgGradient } from 'src/theme/css';
 
 // ----------------------------------------------------------------------

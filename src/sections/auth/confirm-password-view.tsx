@@ -1,28 +1,30 @@
 'use client';
 
-import * as Yup from 'yup';
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
-import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+// @mui
+import LoadingButton from '@mui/lab/LoadingButton';
+import { Button, IconButton, InputAdornment } from '@mui/material';
+
 // routes
-import { paths } from 'src/routes/paths';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
-import { RouterLink } from 'src/routes/components';
-// auth
-import { useAuthContext } from 'src/auth/hooks';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+
+import { useLocales } from 'src/locales';
 // assets
 import { PasswordIcon } from 'src/assets/icons';
+
 // components
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { useLocales } from 'src/locales';
-import { useBoolean } from 'src/hooks/use-boolean';
-import { Button, IconButton, InputAdornment } from '@mui/material';
+
+// auth
+import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -39,8 +41,12 @@ export default function ConfirmPasswordView() {
 
   const returnTo = searchParams.get('returnTo');
 
-  const ConfirmPasswordSchema = Yup.object().shape({
-    password: Yup.string().required('Password is required'),
+  const ConfirmPasswordSchema = zod.object({
+    password: zod
+      .string()
+      .min(1, { message: 'Password is required!' })
+      .min(6, { message: 'Password must be at least 6 characters!' }),
+    newPassword: zod.string().min(1, { message: 'New password is required!' }),
   });
 
   const defaultValues = {
@@ -48,7 +54,7 @@ export default function ConfirmPasswordView() {
   };
 
   const methods = useForm({
-    resolver: yupResolver(ConfirmPasswordSchema),
+    resolver: zodResolver(ConfirmPasswordSchema),
     defaultValues,
   });
 

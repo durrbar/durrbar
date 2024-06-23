@@ -1,10 +1,13 @@
 // @mui
-import Box from '@mui/material/Box';
 // types
-import { IChatParticipant, IChatMessage } from 'src/types/chat';
+import type { IChatMessage, IChatParticipant } from 'src/types/chat';
+
+import Box from '@mui/material/Box';
+
 // components
 import Scrollbar from 'src/components/scrollbar';
 import Lightbox, { useLightBox } from 'src/components/lightbox';
+
 //
 import { useMessagesScroll } from './hooks';
 import ChatMessageItem from './chat-message-item';

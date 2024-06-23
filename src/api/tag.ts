@@ -1,10 +1,12 @@
 
-import { useMemo } from 'react';
-import useSWR, { mutate } from 'swr';
-// utils
-import axios, { fetcher, endpoints } from 'src/utils/axios';
 // types
 import type { ITagItem } from 'src/types/tag';
+
+import { useMemo } from 'react';
+import useSWR, { mutate } from 'swr';
+
+// utils
+import axios, { fetcher, endpoints } from 'src/utils/axios';
 
 const options = {
     revalidateIfStale: false,
@@ -86,7 +88,7 @@ export async function createTag(tagData: ITagItem) {
     mutate(
         URL,
         (currentData: any) => {
-            const tags: ITagItem[] = [...currentData?.tags, response?.data?.tag];
+            const tags: ITagItem[] = [...currentData.tags, response?.data?.tag];
 
             return {
                 ...currentData,

@@ -1,8 +1,8 @@
+import type { ITeamMemberProps } from 'src/types/zone/team';
+
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-
-import { ITeamMemberProps } from 'src/types/zone/team';
 
 import MarketingTeamItem from './marketing-team-item';
 

@@ -1,17 +1,16 @@
-// @mui
+import type { IMails } from 'src/types/mail';
+
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
-// hooks
+
 import { useResponsive } from 'src/hooks/use-responsive';
-// types
-import { IMails } from 'src/types/mail';
-// components
+
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
-//
+
 import MailItem from './mail-item';
 import { MailItemSkeleton } from './mail-skeleton';
 

@@ -1,4 +1,4 @@
-import { ISocialLinks } from './socials';
+import type { ISocialLinks } from './socials';
 
 // ----------------------------------------------------------------------
 

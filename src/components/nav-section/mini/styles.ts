@@ -2,8 +2,9 @@
 import { alpha, styled } from '@mui/material/styles';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemButton from '@mui/material/ListItemButton';
+
 //
-import { NavItemProps, NavConfigProps } from '../types';
+import type { NavItemProps, NavConfigProps } from '../types';
 
 // ----------------------------------------------------------------------
 
@@ -44,8 +45,8 @@ export const StyledItem = styled(ListItemButton, {
     margin: `0 ${config.itemGap}px ${config.itemGap}px ${config.itemGap}px`,
     ...(config.hiddenLabel &&
       !subItem && {
-        padding: config.itemPadding,
-      }),
+      padding: config.itemPadding,
+    }),
 
     // Active root item
     ...(active && {
@@ -67,9 +68,9 @@ export const StyledItem = styled(ListItemButton, {
     // Open
     ...(open &&
       !active && {
-        color: theme.palette.text.primary,
-        backgroundColor: theme.palette.action.hover,
-      }),
+      color: theme.palette.text.primary,
+      backgroundColor: theme.palette.action.hover,
+    }),
   };
 });
 

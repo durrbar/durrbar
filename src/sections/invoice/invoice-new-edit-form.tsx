@@ -1,23 +1,26 @@
+import type { IInvoice } from 'src/types/invoice';
+
+import { z as zod } from 'zod';
 import { useMemo } from 'react';
-import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-// routes
+import LoadingButton from '@mui/lab/LoadingButton';
+
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
-// types
-import { IInvoice } from 'src/types/invoice';
-// _mock
-import { _addressBooks } from 'src/_mock';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// components
+
+import { fIsAfter } from 'src/utils/format-time-dayjs';
+
+import { _addressBooks } from 'src/_mock';
+
 import FormProvider from 'src/components/hook-form';
-//
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
+
 import InvoiceNewEditDetails from './invoice-new-edit-details';
 import InvoiceNewEditAddress from './invoice-new-edit-address';
 import InvoiceNewEditStatusDate from './invoice-new-edit-status-date';
@@ -35,25 +38,37 @@ export default function InvoiceNewEditForm({ currentInvoice }: Props) {
 
   const loadingSend = useBoolean();
 
-  const NewInvoiceSchema = Yup.object().shape({
-    invoiceTo: Yup.mixed<any>().nullable().required('Invoice to is required'),
-    createDate: Yup.mixed<any>().nullable().required('Create date is required'),
-    dueDate: Yup.mixed<any>()
-      .required('Due date is required')
-      .test(
-        'date-min',
-        'Due date must be later than create date',
-        (value, { parent }) => value.getTime() > parent.createDate.getTime()
+  const NewInvoiceSchema = zod
+    .object({
+      invoiceTo: zod
+        .custom<IInvoice['invoiceTo'] | null>()
+        .refine((data) => data !== null, { message: 'Invoice to is required!' }),
+      createDate: schemaHelper.date({ message: { required_error: 'Create date is required!' } }),
+      dueDate: schemaHelper.date({ message: { required_error: 'Due date is required!' } }),
+      items: zod.array(
+        zod.object({
+          title: zod.string().min(1, { message: 'Title is required!' }),
+          service: zod.string().min(1, { message: 'Service is required!' }),
+          quantity: zod.number().min(1, { message: 'Quantity must be more than 0' }),
+          // Not required
+          price: zod.number(),
+          total: zod.number(),
+          description: zod.string(),
+        })
       ),
-    // not required
-    taxes: Yup.number(),
-    status: Yup.string(),
-    discount: Yup.number(),
-    shipping: Yup.number(),
-    invoiceFrom: Yup.mixed(),
-    totalAmount: Yup.number(),
-    invoiceNumber: Yup.string(),
-  });
+      // Not required
+      taxes: zod.number(),
+      status: zod.string(),
+      discount: zod.number(),
+      shipping: zod.number(),
+      totalAmount: zod.number(),
+      invoiceNumber: zod.string(),
+      invoiceFrom: zod.custom<IInvoice['invoiceFrom']>().nullable(),
+    })
+    .refine((data) => !fIsAfter(data.createDate, data.dueDate), {
+      message: 'Due date cannot be earlier than create date!',
+      path: ['dueDate'],
+    });
 
   const defaultValues = useMemo(
     () => ({
@@ -75,7 +90,7 @@ export default function InvoiceNewEditForm({ currentInvoice }: Props) {
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewInvoiceSchema),
+    resolver: zodResolver(NewInvoiceSchema),
     defaultValues,
   });
 

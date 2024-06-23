@@ -1,8 +1,9 @@
+import type { BoxProps } from '@mui/material/Box';
+import type { ColorSchema } from 'src/theme/palette';
+
 import { memo } from 'react';
 
-import Box, { BoxProps } from '@mui/material/Box';
-
-import { ColorSchema } from 'src/theme/palette';
+import Box from '@mui/material/Box';
 
 // ----------------------------------------------------------------------
 

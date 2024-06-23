@@ -1,3 +1,5 @@
+import type { IJobProps } from 'src/types/zone/job';
+
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
@@ -9,11 +11,13 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import { bgGradient } from 'src/theme/css';
 import { paths } from 'src/routes/paths';
-import { IJobProps } from 'src/types/zone/job';
-import Iconify from 'src/components/iconify';
+
 import { fDate } from 'src/utils/format-time';
+
+import { bgGradient } from 'src/theme/css';
+
+import Iconify from 'src/components/iconify';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 // ----------------------------------------------------------------------

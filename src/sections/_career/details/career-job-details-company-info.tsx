@@ -1,10 +1,11 @@
+import type { IJobProps } from 'src/types/zone/job';
+
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import Image from 'src/components/image';
-import { IJobProps } from 'src/types/zone/job';
 
 // ----------------------------------------------------------------------
 

@@ -1,13 +1,16 @@
+import type { IPostAuthor } from 'src/types/blog';
+
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Skeleton from '@mui/material/Skeleton';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 
-import { _socials } from 'src/_mock/zone';
-import Iconify from 'src/components/iconify';
-import { IPostAuthor } from 'src/types/blog';
 import { fDate } from 'src/utils/format-time';
+
+import { _socials } from 'src/_mock/zone';
+
+import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

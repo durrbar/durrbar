@@ -1,7 +1,6 @@
-import { PopupProps } from 'react-map-gl';
-// @mui
-import { Theme, SxProps } from '@mui/material/styles';
-//
+import type { PopupProps } from 'react-map-gl';
+import type { Theme, SxProps } from '@mui/material/styles';
+
 import { StyledPopup } from './styles';
 
 // ----------------------------------------------------------------------

@@ -1,12 +1,13 @@
-// @mui
+import type { CardProps } from '@mui/material/Card';
+
 import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
 import Paper from '@mui/material/Paper';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
-import Card, { CardProps } from '@mui/material/Card';
-// utils
+
 import { fShortenNumber } from 'src/utils/format-number';
-// components
+
 import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------

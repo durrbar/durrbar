@@ -1,6 +1,9 @@
-import { Box, Paper, PaperProps, Skeleton, Stack, StackProps, Typography } from '@mui/material';
+import type { IAddressItem } from 'src/types/address';
+import type { PaperProps, StackProps } from '@mui/material';
+
+import { Box, Paper, Stack, Skeleton, Typography } from '@mui/material';
+
 import Label from 'src/components/label';
-import { IAddressItem } from 'src/types/address';
 
 // ----------------------------------------------------------------------
 type AddressItemProps = PaperProps &
