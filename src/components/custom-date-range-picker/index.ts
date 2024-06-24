@@ -1,4 +1,3 @@
-export * from './utils';
 export * from './types';
 
 export { default } from './custom-date-range-picker';

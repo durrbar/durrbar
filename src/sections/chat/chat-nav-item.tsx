@@ -1,10 +1,7 @@
-// types
 import type { IChatConversation } from 'src/types/chat';
 
 import { useCallback } from 'react';
-import { formatDistanceToNowStrict } from 'date-fns';
 
-// @mui
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Badge from '@mui/material/Badge';
@@ -14,18 +11,16 @@ import AvatarGroup from '@mui/material/AvatarGroup';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
 
-// routes
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
 import { useResponsive } from 'src/hooks/use-responsive';
-// hooks
 import { useMockedUser } from 'src/hooks/use-mocked-user';
 
-// api
+import { fToNow } from 'src/utils/format-time';
+
 import { clickConversation } from 'src/api/chat';
 
-//
 import { useGetNavItem } from './hooks';
 
 // ----------------------------------------------------------------------
@@ -136,9 +131,7 @@ export default function ChatNavItem({ selected, collapse, conversation, onCloseM
                 color: 'text.disabled',
               }}
             >
-              {formatDistanceToNowStrict(new Date(lastActivity), {
-                addSuffix: false,
-              })}
+              {fToNow(lastActivity)}
             </Typography>
 
             {!!conversation.unreadCount && (

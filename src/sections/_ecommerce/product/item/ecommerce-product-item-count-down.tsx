@@ -2,8 +2,6 @@ import type { ColorSchema } from 'src/theme/palette';
 import type { Theme, SxProps } from '@mui/material/styles';
 import type { IProductItemProps } from 'src/types/zone/product';
 
-import { add } from 'date-fns';
-
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -12,6 +10,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
+import { fAdd } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 
 import Image from 'src/components/image';
@@ -70,7 +69,7 @@ export default function EcommerceProductItemCountDown({ product, color = 'primar
           <Typography variant="h5">{`From ${fCurrency(product.price)}`}</Typography>
         </Stack>
 
-        <ProductCountdownBlock expired={add(new Date(), { days: 1, hours: 8 })} />
+        <ProductCountdownBlock expired={new Date(fAdd({ days: 1, hours: 8 }))} />
       </Stack>
     </Link>
   );

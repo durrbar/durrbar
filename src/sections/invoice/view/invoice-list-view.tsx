@@ -3,7 +3,6 @@
 // types
 import type { IInvoice, IInvoiceTableFilters, IInvoiceTableFilterValue } from 'src/types/invoice';
 
-import sumBy from 'lodash/sumBy';
 import { useState, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
@@ -29,7 +28,7 @@ import { RouterLink } from 'src/routes/components';
 // hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 
-// utils
+import { sumBy } from 'src/utils/helper';
 import { fTimestamp } from 'src/utils/format-time';
 
 // _mock
@@ -129,7 +128,7 @@ export default function InvoiceListView() {
   const getTotalAmount = (status: string) =>
     sumBy(
       tableData.filter((item) => item.status === status),
-      'totalAmount'
+      (invoice) => invoice.totalAmount
     );
 
   const getPercentByStatus = (status: string) =>
@@ -248,7 +247,7 @@ export default function InvoiceListView() {
                 title="Total"
                 total={tableData.length}
                 percent={100}
-                price={sumBy(tableData, 'totalAmount')}
+                price={sumBy(tableData, (invoice) => invoice.totalAmount)}
                 icon="solar:bill-list-bold-duotone"
                 color={theme.palette.info.main}
               />
@@ -513,8 +512,8 @@ function applyFilter({
     if (startDate && endDate) {
       inputData = inputData.filter(
         (invoice) =>
-          fTimestamp(invoice.createDate) >= fTimestamp(startDate) &&
-          fTimestamp(invoice.createDate) <= fTimestamp(endDate)
+          (fTimestamp(invoice.createDate) as string) >= (fTimestamp(startDate) as string) &&
+          (fTimestamp(invoice.createDate) as string) <= (fTimestamp(endDate) as string)
       );
     }
   }

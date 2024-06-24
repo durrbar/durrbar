@@ -61,7 +61,7 @@ export default function ZoomFeaturedPostItem({ post, largePost }: Props) {
         }}
       >
         <PostTimeBlock
-          createdAt={fDate(post.created_at)}
+          createdAt={new Date(fDate(post.created_at) as string)}
           duration={post.duration}
           sx={{ color: 'inherit', opacity: 0.72 }}
         />

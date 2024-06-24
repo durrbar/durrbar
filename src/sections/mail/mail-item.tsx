@@ -1,14 +1,14 @@
 import type { IMail } from 'src/types/mail';
 import type { ListItemButtonProps } from '@mui/material/ListItemButton';
 
-import { formatDistanceToNowStrict } from 'date-fns';
-
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
+
+import { fToNow } from 'src/utils/format-time';
 
 // ----------------------------------------------------------------------
 
@@ -64,9 +64,7 @@ export default function MailItem({ mail, selected, onClickMail, sx, ...other }: 
               color: 'text.disabled',
             }}
           >
-            {formatDistanceToNowStrict(new Date(mail.createdAt), {
-              addSuffix: false,
-            })}
+            {fToNow(mail.createdAt)}
           </Typography>
 
           {!!mail.isUnread && (

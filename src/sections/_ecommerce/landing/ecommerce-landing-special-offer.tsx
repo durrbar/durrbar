@@ -1,6 +1,5 @@
 import type { StackProps } from '@mui/material/Stack';
 
-import { add } from 'date-fns';
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
@@ -10,6 +9,8 @@ import Divider from '@mui/material/Divider';
 import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+
+import { fAdd } from 'src/utils/format-time';
 
 import Image from 'src/components/image';
 
@@ -73,7 +74,7 @@ export default function EcommerceLandingSpecialOffer() {
           label="New 2022"
           name="Apple iPhone 14"
           price="From $999"
-          expired={add(new Date(), { days: 1, hours: 8 })}
+          expired={new Date(fAdd({ days: 1, hours: 8 }))}
         />
 
         <Box sx={{ borderRadius: 1.5, bgcolor: 'background.neutral' }}>

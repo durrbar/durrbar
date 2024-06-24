@@ -99,8 +99,8 @@ export default function useCalendar() {
       }
       onOpenForm();
       setSelectedRange({
-        start: fTimestamp(arg.start),
-        end: fTimestamp(arg.end),
+        start: fTimestamp(arg.start) as string,
+        end: fTimestamp(arg.end) as string,
       });
     },
     [calendarEl, onOpenForm]
@@ -123,8 +123,8 @@ export default function useCalendar() {
       updateEvent({
         id: event.id,
         allDay: event.allDay,
-        start: fTimestamp(event.start),
-        end: fTimestamp(event.end),
+        start: fTimestamp(event.start) as string,
+        end: fTimestamp(event.end) as string,
       });
     },
     []
@@ -137,8 +137,8 @@ export default function useCalendar() {
       updateEvent({
         id: event.id,
         allDay: event.allDay,
-        start: fTimestamp(event.start),
-        end: fTimestamp(event.end),
+        start: fTimestamp(event.start) as string,
+        end: fTimestamp(event.end) as string,
       });
     },
     []

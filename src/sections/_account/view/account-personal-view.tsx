@@ -5,13 +5,12 @@ import { useMemo, useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, Controller } from 'react-hook-form';
 
-// @mui
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
-import { fDate, fFullDateTime } from 'src/utils/format-time';
+import { fDate, fDateTime } from 'src/utils/format-time';
 
 import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
@@ -42,7 +41,7 @@ export default function AccountPersonalView() {
       name: `${user?.first_name as string} ${user?.last_name as string}`,
       email: (user?.email as string) || '',
       phone: (user?.phone as string) || '',
-      birthday: fFullDateTime(user?.birthday) || null,
+      birthday: new Date(fDateTime(user?.birthday) as string) || null,
       gender: (user?.gender as string) || 'Male',
     }),
     [user]
@@ -66,7 +65,7 @@ export default function AccountPersonalView() {
   }, [defaultValues, reset, user]);
   const onSubmit = handleSubmit(async (data) => {
     try {
-      data.birthday = fDate(data.birthday, 'yyyy-MM-dd') as unknown as Date;
+      data.birthday = new Date(fDate(data.birthday) as string);
       await updateProfileInfo(data);
       reset();
       console.log('DATA', data);

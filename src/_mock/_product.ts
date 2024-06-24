@@ -77,7 +77,7 @@ export const PRODUCT_CATEGORY_GROUP_OPTIONS = [
 ];
 
 export const PRODUCT_CHECKOUT_STEPS = ['Cart', 'Billing & address', 'Payment'];
-const ratings = [
+export const ratings = [
   {
     "name": "1 Star",
     "starCount": 9911,

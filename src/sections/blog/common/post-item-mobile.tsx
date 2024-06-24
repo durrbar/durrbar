@@ -49,7 +49,10 @@ export default function PostItemMobile({
           <TextMaxLine variant={onSiderbar ? 'subtitle2' : 'h6'}>{post.title}</TextMaxLine>
         </Link>
 
-        <PostTimeBlock createdAt={fDate(post.created_at)} duration={post.duration} />
+        <PostTimeBlock
+          createdAt={new Date(fDate(post.created_at) as string)}
+          duration={post.duration}
+        />
       </Stack>
     </Stack>
   );

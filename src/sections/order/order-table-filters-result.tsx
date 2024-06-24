@@ -7,8 +7,9 @@ import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
+import { fDateRangeShortLabel } from 'src/utils/format-time';
+
 import Iconify from 'src/components/iconify';
-import { shortDateLabel } from 'src/components/custom-date-range-picker';
 
 // ----------------------------------------------------------------------
 
@@ -30,8 +31,6 @@ export default function OrderTableFiltersResult({
   results,
   ...other
 }: Props) {
-  const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
-
   const handleRemoveStatus = () => {
     onFilters('status', 'all');
   };
@@ -59,7 +58,11 @@ export default function OrderTableFiltersResult({
 
         {filters.startDate && filters.endDate && (
           <Block label="Date:">
-            <Chip size="small" label={shortLabel} onDelete={handleRemoveDate} />
+            <Chip
+              size="small"
+              label={fDateRangeShortLabel(filters.startDate, filters.endDate)}
+              onDelete={handleRemoveDate}
+            />
           </Block>
         )}
 

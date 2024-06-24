@@ -22,7 +22,7 @@ import { useRouter } from 'src/routes/hooks';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { fIsAfter } from 'src/utils/format-time-dayjs';
+import { fIsAfter } from 'src/utils/format-time';
 
 import { countries } from 'src/assets/data';
 import { _tags, _tourGuides, TOUR_SERVICE_OPTIONS } from 'src/_mock';

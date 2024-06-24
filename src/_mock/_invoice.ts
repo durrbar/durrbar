@@ -1,4 +1,4 @@
-import { add, subDays } from 'date-fns';
+import { fSub, fAdd } from 'src/utils/format-time';
 
 //
 import { _mock } from './_mock';
@@ -60,7 +60,8 @@ export const _invoices = [...Array(20)].map((_, index) => {
     invoiceFrom: _addressBooks[index],
     invoiceTo: _addressBooks[index + 1],
     sent: _mock.number.nativeS(index),
-    createDate: subDays(new Date(), index),
-    dueDate: add(new Date(), { days: index + 15, hours: index }),
+    createDate: new Date(fSub({ days: index })),
+    dueDate: new Date(fAdd({ days: index + 15, hours: index })),
+
   };
 });

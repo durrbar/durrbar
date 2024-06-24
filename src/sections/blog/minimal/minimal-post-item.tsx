@@ -26,7 +26,10 @@ export default function MinimalPostItem({ post }: Props) {
       <Image src={post.cover.url} alt={post.title} ratio="1/1" sx={{ borderRadius: 2 }} />
 
       <Stack spacing={1}>
-        <PostTimeBlock createdAt={fDate(post.created_at)} duration={post.duration} />
+        <PostTimeBlock
+          createdAt={new Date(fDate(post.created_at) as string)}
+          duration={post.duration}
+        />
 
         <Link component={RouterLink} href={paths.post.details(post.slug)} color="inherit">
           <TextMaxLine variant="h5" persistent>

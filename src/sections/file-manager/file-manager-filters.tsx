@@ -1,4 +1,3 @@
-// types
 import type { IFileFilters, IFileFilterValue } from 'src/types/file';
 
 import { useCallback } from 'react';
@@ -6,19 +5,19 @@ import { useCallback } from 'react';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-// @mui
 import { alpha } from '@mui/material/styles';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import CardActionArea from '@mui/material/CardActionArea';
 import InputAdornment from '@mui/material/InputAdornment';
 
-// components
+import { fDateRangeShortLabel } from 'src/utils/format-time';
+
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import FileThumbnail from 'src/components/file-thumbnail';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import CustomDateRangePicker, { shortDateLabel } from 'src/components/custom-date-range-picker';
+import CustomDateRangePicker from 'src/components/custom-date-range-picker';
 
 // ----------------------------------------------------------------------
 
@@ -186,7 +185,7 @@ export default function FileManagerFilters({
         }
       >
         {!!filters.startDate && !!filters.endDate
-          ? shortDateLabel(filters.startDate, filters.endDate)
+          ? fDateRangeShortLabel(filters.startDate, filters.endDate)
           : 'Select Date'}
       </Button>
 

@@ -49,7 +49,7 @@ export default function CardPostItem({ post, index }: Props) {
         }}
       >
         <PostTimeBlock
-          createdAt={fDate(post.created_at)}
+          createdAt={new Date(fDate(post.created_at) as string)}
           // duration={post.duration}
           sx={{
             ...(noImage && { color: 'grey.500' }),

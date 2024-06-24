@@ -386,8 +386,8 @@ function applyFilter({
     if (startDate && endDate) {
       inputData = inputData.filter(
         (order) =>
-          fTimestamp(order.createdAt) >= fTimestamp(startDate) &&
-          fTimestamp(order.createdAt) <= fTimestamp(endDate)
+          (fTimestamp(order.createdAt) as string) >= (fTimestamp(startDate) as string) &&
+          (fTimestamp(order.createdAt) as string) <= (fTimestamp(endDate) as string)
       );
     }
   }

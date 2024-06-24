@@ -1,4 +1,4 @@
-import { add } from 'date-fns';
+import { fSub } from 'src/utils/format-time';
 
 import { countries } from 'src/assets/zone/data';
 
@@ -101,7 +101,7 @@ export const _jobs = [...Array(12)].map((_, index) => {
     urgent: [1, 3].includes(index),
     favorited: [2, 4].includes(index),
     totalViews: _mock.number.nativeL(index),
-    deadline: add(new Date(), { months: index }),
+    deadline: new Date(fSub({ months: index })),
     salary: (index % 3 && 12000) || 'competitive',
     shareLinks: {
       facebook: `facebook/user-name`,

@@ -11,12 +11,11 @@ import ListItemText from '@mui/material/ListItemText';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import { fDateTime } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
+import { fDateTime, fDateRangeShortLabel } from 'src/utils/format-time';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
-import { shortDateLabel } from 'src/components/custom-date-range-picker';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
@@ -43,8 +42,6 @@ export default function TourItem({ tour, onView, onEdit, onDelete }: Props) {
     destination,
     ratingNumber,
   } = tour;
-
-  const shortLabel = shortDateLabel(available.startDate, available.endDate);
 
   const renderRating = (
     <Stack
@@ -153,7 +150,7 @@ export default function TourItem({ tour, onView, onEdit, onDelete }: Props) {
           icon: <Iconify icon="mingcute:location-fill" sx={{ color: 'error.main' }} />,
         },
         {
-          label: shortLabel,
+          label: fDateRangeShortLabel(available.startDate, available.endDate),
           icon: <Iconify icon="solar:clock-circle-bold" sx={{ color: 'info.main' }} />,
         },
         {

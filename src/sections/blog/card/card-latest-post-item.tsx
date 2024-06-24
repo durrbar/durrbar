@@ -64,7 +64,7 @@ export default function CardLatestPostItem({ post, order, largePost }: Props) {
         }}
       >
         <PostTimeBlock
-          createdAt={fDate(post.created_at)}
+          createdAt={new Date(fDate(post.created_at) as string)}
           // duration={post.duration}
           sx={{
             ...(largePost && {

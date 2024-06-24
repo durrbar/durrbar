@@ -3,7 +3,6 @@ import { useCallback } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import imageCompression from 'browser-image-compression';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { isValidPhoneNumber } from 'react-phone-number-input/input';
 
 import Box from '@mui/material/Box';
@@ -11,26 +10,21 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-// @mui
 import LoadingButton from '@mui/lab/LoadingButton';
 import { MenuItem, InputAdornment } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
 import axios from 'src/utils/axios';
-// utils
 import { fData } from 'src/utils/format-number';
-import { fFullDateTime } from 'src/utils/format-time';
+import { fDateTime } from 'src/utils/format-time';
 
-// locales
 import { useLocales } from 'src/locales';
 
 import Iconify from 'src/components/iconify';
-// components
 import { useSnackbar } from 'src/components/snackbar';
 import { schemaHelper } from 'src/components/hook-form/schema-helper';
 import FormProvider, { RHFSelect, RHFTextField, RHFUploadAvatar } from 'src/components/hook-form';
 
-// hooks
 import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
@@ -68,7 +62,7 @@ export default function AccountGeneral() {
     lastName: user?.attributes?.family_name || '',
     displayName: user?.displayName || '',
     userName: user?.attributes?.preferred_username || '',
-    birthdate: (fFullDateTime(user?.attributes?.birthdate) as any) || '',
+    birthdate: (fDateTime(user?.attributes?.birthdate) as any) || '',
     gender: user?.attributes?.gender || '',
     website: user?.attributes?.website || '',
     locale: user?.attributes?.locale || '',

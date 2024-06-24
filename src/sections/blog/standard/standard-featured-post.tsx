@@ -47,7 +47,10 @@ export default function StandardFeaturedPost({ post }: Props) {
               maxWidth: { md: 408 },
             }}
           >
-            <PostTimeBlock createdAt={fDate(post.created_at)} duration={post.duration} />
+            <PostTimeBlock
+              createdAt={new Date(fDate(post.created_at) as string)}
+              duration={post.duration}
+            />
 
             <Link
               component={RouterLink}

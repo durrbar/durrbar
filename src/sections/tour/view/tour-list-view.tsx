@@ -2,7 +2,6 @@
 
 import type { ITourItem, ITourFilters, ITourFilterValue } from 'src/types/tour';
 
-import orderBy from 'lodash/orderBy';
 import { useState, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
@@ -14,6 +13,7 @@ import { RouterLink } from 'src/routes/components';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import { orderBy } from 'src/utils/helper';
 import { fTimestamp } from 'src/utils/format-time';
 
 import { countries } from 'src/assets/data';
@@ -242,8 +242,8 @@ const applyFilter = ({
     if (startDate && endDate) {
       inputData = inputData.filter(
         (tour) =>
-          fTimestamp(tour.available.startDate) >= fTimestamp(startDate) &&
-          fTimestamp(tour.available.endDate) <= fTimestamp(endDate)
+          (fTimestamp(tour.available.startDate) as string) >= (fTimestamp(startDate) as string) &&
+          (fTimestamp(tour.available.endDate) as string) <= (fTimestamp(endDate) as string)
       );
     }
   }

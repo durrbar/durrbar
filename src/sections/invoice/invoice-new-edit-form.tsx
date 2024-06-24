@@ -14,7 +14,7 @@ import { useRouter } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { fIsAfter } from 'src/utils/format-time-dayjs';
+import { fIsAfter } from 'src/utils/format-time';
 
 import { _addressBooks } from 'src/_mock';
 

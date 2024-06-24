@@ -8,7 +8,7 @@ import { fDate } from 'src/utils/format-time';
 // ----------------------------------------------------------------------
 
 interface Props extends StackProps {
-  createdAt: string;
+  createdAt: Date;
   duration?: string;
 }
 

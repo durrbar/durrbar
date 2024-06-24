@@ -1,6 +1,4 @@
-// @mui
 import type { StackProps } from '@mui/material/Stack';
-// types
 import type { IInvoiceTableFilters, IInvoiceTableFilterValue } from 'src/types/invoice';
 
 import Box from '@mui/material/Box';
@@ -9,9 +7,9 @@ import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
-// components
+import { fDateRangeShortLabel } from 'src/utils/format-time';
+
 import Iconify from 'src/components/iconify';
-import { shortDateLabel } from 'src/components/custom-date-range-picker';
 
 // ----------------------------------------------------------------------
 
@@ -33,8 +31,6 @@ export default function InvoiceTableFiltersResult({
   results,
   ...other
 }: Props) {
-  const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
-
   const handleRemoveService = (inputValue: string) => {
     const newValue = filters.service.filter((item) => item !== inputValue);
     onFilters('service', newValue);
@@ -80,7 +76,11 @@ export default function InvoiceTableFiltersResult({
 
         {filters.startDate && filters.endDate && (
           <Block label="Date:">
-            <Chip size="small" label={shortLabel} onDelete={handleRemoveDate} />
+            <Chip
+              size="small"
+              label={fDateRangeShortLabel(filters.startDate, filters.endDate)}
+              onDelete={handleRemoveDate}
+            />
           </Block>
         )}
 

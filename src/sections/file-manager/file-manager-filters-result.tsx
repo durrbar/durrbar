@@ -1,6 +1,4 @@
-// @mui
 import type { StackProps } from '@mui/material/Stack';
-// types
 import type { IFileFilters, IFileFilterValue } from 'src/types/file';
 
 import Box from '@mui/material/Box';
@@ -9,10 +7,9 @@ import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
-// components
-import Iconify from 'src/components/iconify';
-import { shortDateLabel } from 'src/components/custom-date-range-picker';
+import { fDateRangeShortLabel } from 'src/utils/format-time';
 
+import Iconify from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 type Props = StackProps & {
@@ -35,8 +32,6 @@ export default function FileManagerFiltersResult({
   results,
   ...other
 }: Props) {
-  const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
-
   const handleRemoveTypes = (inputValue: string) => {
     const newValue = filters.type.filter((item) => item !== inputValue);
     onFilters('type', newValue);
@@ -67,7 +62,11 @@ export default function FileManagerFiltersResult({
 
         {filters.startDate && filters.endDate && (
           <Block label="Date:">
-            <Chip size="small" label={shortLabel} onDelete={handleRemoveDate} />
+            <Chip
+              size="small"
+              label={fDateRangeShortLabel(filters.startDate, filters.endDate)}
+              onDelete={handleRemoveDate}
+            />
           </Block>
         )}
 

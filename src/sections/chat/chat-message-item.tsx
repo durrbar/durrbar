@@ -1,22 +1,17 @@
-// types
 import type { IChatMessage, IChatParticipant } from 'src/types/chat';
 
-import { formatDistanceToNowStrict } from 'date-fns';
-
-// @mui
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-// hooks
 import { useMockedUser } from 'src/hooks/use-mocked-user';
 
-// components
+import { fToNow } from 'src/utils/format-time';
+
 import Iconify from 'src/components/iconify';
 
-//
 import { useGetMessage } from './hooks';
 
 // ----------------------------------------------------------------------
@@ -53,9 +48,7 @@ export default function ChatMessageItem({ message, participants, onOpenLightbox 
       }}
     >
       {!me && `${firstName},`} &nbsp;
-      {formatDistanceToNowStrict(new Date(createdAt), {
-        addSuffix: true,
-      })}
+      {fToNow(createdAt)}
     </Typography>
   );
 

@@ -1,6 +1,4 @@
-// @mui
 import type { StackProps } from '@mui/material/Stack';
-// types
 import type { ICalendarFilters, ICalendarFilterValue } from 'src/types/calendar';
 
 import Box from '@mui/material/Box';
@@ -10,9 +8,9 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import { alpha } from '@mui/material/styles';
 
-// components
+import { fDateRangeShortLabel } from 'src/utils/format-time';
+
 import Iconify from 'src/components/iconify';
-import { shortDateLabel } from 'src/components/custom-date-range-picker';
 
 // ----------------------------------------------------------------------
 
@@ -36,8 +34,6 @@ export default function CalendarFiltersResult({
   results,
   ...other
 }: Props) {
-  const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
-
   const handleRemoveColor = (inputValue: string) => {
     const newValue = filters.colors.filter((item) => item !== inputValue);
     onFilters('colors', newValue);
@@ -84,7 +80,11 @@ export default function CalendarFiltersResult({
 
         {filters.startDate && filters.endDate && (
           <Block label="Date:">
-            <Chip size="small" label={shortLabel} onDelete={handleRemoveDate} />
+            <Chip
+              size="small"
+              label={fDateRangeShortLabel(filters.startDate, filters.endDate)}
+              onDelete={handleRemoveDate}
+            />
           </Block>
         )}
 

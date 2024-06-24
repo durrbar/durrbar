@@ -8,8 +8,9 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Avatar from '@mui/material/Avatar';
 
+import { fDateRangeShortLabel } from 'src/utils/format-time';
+
 import Iconify from 'src/components/iconify';
-import { shortDateLabel } from 'src/components/custom-date-range-picker';
 
 // ----------------------------------------------------------------------
 
@@ -33,8 +34,6 @@ export default function TourFiltersResult({
   results,
   ...other
 }: Props) {
-  const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
-
   const handleRemoveServices = (inputValue: string) => {
     const newValue = filters.services.filter((item) => item !== inputValue);
     onFilters('services', newValue);
@@ -67,7 +66,11 @@ export default function TourFiltersResult({
       <Stack flexGrow={1} spacing={1} direction="row" flexWrap="wrap" alignItems="center">
         {filters.startDate && filters.endDate && (
           <Block label="Available:">
-            <Chip size="small" label={shortLabel} onDelete={handleRemoveAvailable} />
+            <Chip
+              size="small"
+              label={fDateRangeShortLabel(filters.startDate, filters.endDate)}
+              onDelete={handleRemoveAvailable}
+            />
           </Block>
         )}
 

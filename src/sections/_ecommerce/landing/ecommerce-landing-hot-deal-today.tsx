@@ -1,5 +1,3 @@
-import { add } from 'date-fns';
-
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
@@ -7,6 +5,8 @@ import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { fAdd } from 'src/utils/format-time';
 
 import { _products } from 'src/_mock/zone';
 
@@ -70,7 +70,7 @@ export default function EcommerceLandingHotDealToday() {
 
         <ProductCountdownBlock
           hiddenLabel
-          expired={add(new Date(), { hours: 1, minutes: 30 })}
+          expired={fAdd({ hours: 1, minutes: 30 }) as unknown as Date}
           sx={{
             '& .value': {
               width: 36,

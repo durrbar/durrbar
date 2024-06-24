@@ -298,8 +298,8 @@ function applyFilter({
     if (startDate && endDate) {
       inputData = inputData.filter(
         (file) =>
-          fTimestamp(file.createdAt) >= fTimestamp(startDate) &&
-          fTimestamp(file.createdAt) <= fTimestamp(endDate)
+          (fTimestamp(file.createdAt) as string) >= (fTimestamp(startDate) as string) &&
+          (fTimestamp(file.createdAt) as string) <= (fTimestamp(endDate) as string)
       );
     }
   }

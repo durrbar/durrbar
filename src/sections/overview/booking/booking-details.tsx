@@ -1,7 +1,5 @@
 import type { CardProps } from '@mui/material/Card';
 
-import { format } from 'date-fns';
-
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
@@ -17,6 +15,8 @@ import IconButton from '@mui/material/IconButton';
 import CardHeader from '@mui/material/CardHeader';
 import ListItemText from '@mui/material/ListItemText';
 import TableContainer from '@mui/material/TableContainer';
+
+import { fDate, fTime } from 'src/utils/format-time';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -150,8 +150,8 @@ function BookingDetailsRow({ row }: BookingDetailsRowProps) {
 
         <TableCell>
           <ListItemText
-            primary={format(new Date(row.checkIn), 'dd MMM yyyy')}
-            secondary={format(new Date(row.checkIn), 'p')}
+            primary={fDate(row.checkIn)}
+            secondary={fTime(row.checkIn)}
             primaryTypographyProps={{ typography: 'body2', noWrap: true }}
             secondaryTypographyProps={{
               mt: 0.5,
@@ -163,8 +163,8 @@ function BookingDetailsRow({ row }: BookingDetailsRowProps) {
 
         <TableCell>
           <ListItemText
-            primary={format(new Date(row.checkOut), 'dd MMM yyyy')}
-            secondary={format(new Date(row.checkOut), 'p')}
+            primary={fDate(row.checkOut)}
+            secondary={fTime(row.checkOut)}
             primaryTypographyProps={{ typography: 'body2', noWrap: true }}
             secondaryTypographyProps={{
               mt: 0.5,

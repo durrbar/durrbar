@@ -59,7 +59,7 @@ export default function ZoomPostItem({ post }: Props) {
         <Stack spacing={2}>
           <PostTimeBlock
             duration={post.duration}
-            createdAt={fDate(post.created_at)}
+            createdAt={new Date(fDate(post.created_at) as string)}
             sx={{ color: 'inherit', opacity: 0.72 }}
           />
 

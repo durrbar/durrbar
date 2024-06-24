@@ -1,10 +1,10 @@
-// types
+
 import type { ICalendarRange, ICalendarEvent } from 'src/types/calendar';
 
 import { useMemo } from 'react';
-import merge from 'lodash/merge';
 
-// _mock
+import { merge } from 'src/utils/helper';
+
 import { CALENDAR_COLOR_OPTIONS } from 'src/_mock/_calendar';
 
 // ----------------------------------------------------------------------

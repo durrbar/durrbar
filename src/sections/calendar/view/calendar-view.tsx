@@ -276,8 +276,8 @@ function applyFilter({
     if (startDate && endDate) {
       inputData = inputData.filter(
         (event) =>
-          fTimestamp(event.start) >= fTimestamp(startDate) &&
-          fTimestamp(event.end) <= fTimestamp(endDate)
+          (fTimestamp(event.start) as string) >= (fTimestamp(startDate) as string) &&
+          (fTimestamp(event.end) as string) <= (fTimestamp(endDate) as string)
       );
     }
   }

@@ -1,28 +1,21 @@
-// types
 import type { IChatParticipant } from 'src/types/chat';
 
-import { sub } from 'date-fns';
 import { useRef, useMemo, useState, useCallback } from 'react';
 
-// @mui
 import Stack from '@mui/material/Stack';
 import InputBase from '@mui/material/InputBase';
 import IconButton from '@mui/material/IconButton';
 
-// routes
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
-// hooks
 import { useMockedUser } from 'src/hooks/use-mocked-user';
 
-// utils
 import uuidv4 from 'src/utils/uuidv4';
+import { fSub } from 'src/utils/format-time';
 
-// api
 import { sendMessage, createConversation } from 'src/api/chat';
 
-// components
 import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
@@ -71,7 +64,7 @@ export default function ChatMessageInput({
       attachments: [],
       body: message,
       contentType: 'text',
-      createdAt: sub(new Date(), { minutes: 1 }),
+      createdAt: new Date(fSub({ minutes: 1 })),
       senderId: myContact.id,
     }),
     [message, myContact.id]

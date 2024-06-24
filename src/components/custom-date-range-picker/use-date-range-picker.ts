@@ -1,8 +1,6 @@
 import { useState, useCallback } from 'react';
 
-import { fDate } from 'src/utils/format-time';
-
-import { shortDateLabel } from './utils';
+import { fIsAfter, fDateRangeShortLabel } from 'src/utils/format-time';
 
 import type { DateRangePickerProps } from './types';
 
@@ -17,7 +15,7 @@ export default function useDateRangePicker(start: Date | null, end: Date | null)
 
   const [startDate, setStartDate] = useState(start);
 
-  const error = start && end ? new Date(start).getTime() > new Date(end).getTime() : false;
+  const error = fIsAfter(startDate, endDate);
 
   const onOpen = useCallback(() => {
     setOpen(true);
@@ -60,8 +58,8 @@ export default function useDateRangePicker(start: Date | null, end: Date | null)
     selected: !!startDate && !!endDate,
     error,
     //
-    label: `${fDate(startDate)} - ${fDate(endDate)}`,
-    shortLabel: shortDateLabel(startDate, endDate),
+    label: fDateRangeShortLabel(startDate, endDate, true),
+    shortLabel: fDateRangeShortLabel(startDate, endDate),
     //
     setStartDate,
     setEndDate,
