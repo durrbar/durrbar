@@ -17,7 +17,7 @@ import { MegaMenuMobile, MegaMenuHorizontal } from 'src/components/mega-menu';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
-import { data } from '../../constants/navigation/ecommerce-config-navigation';
+import { data } from '../ecommerce-config-navigation';
 
 // ----------------------------------------------------------------------
 

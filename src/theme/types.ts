@@ -12,7 +12,7 @@ export type ThemeUpdateOptions = Omit<CssVarsThemeOptions, 'typography'> & {
 
 export type ThemeComponents = CssVarsThemeOptions['components'];
 
-export type ThemeColorScheme = 'light' | 'dark';
+export type ThemeColorScheme = 'light' | 'dark' | 'system';
 
 export type ThemeDirection = 'ltr' | 'rtl';
 

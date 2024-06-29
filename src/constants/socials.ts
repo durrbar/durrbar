@@ -21,8 +21,8 @@ export const _socialsDurrbar = [
         path: 'https://www.linkedin.com/company/officialdurrbar',
     },
     {
-        value: 'x',
-        name: 'X',
+        value: 'twitter',
+        name: 'twitter',
         icon: 'simple-icons:x',
         color: '#637381',
         path: 'https://x.com/OfficialDurrbar',

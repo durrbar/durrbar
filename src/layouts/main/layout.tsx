@@ -12,7 +12,7 @@ import { allLangs } from 'src/locales';
 import { useAuthContext } from 'src/auth/hooks';
 
 import { Main } from './main';
-import { Footer } from './footer';
+import OldFooter from './footer';
 import { NavMobile } from './nav/mobile';
 import { HeaderBase } from '../core/header-base';
 import { _account } from '../config-nav-account';
@@ -101,7 +101,7 @@ export function MainLayout({ sx, data, navDesktopFull = true, children }: MainLa
         /** **************************************
          * Footer
          *************************************** */
-        footerSection={<Footer layoutQuery={layoutQuery} />}
+        footerSection={<OldFooter />}
         /** **************************************
          * Style
          *************************************** */

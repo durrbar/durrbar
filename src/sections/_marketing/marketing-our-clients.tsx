@@ -20,7 +20,7 @@ export function MarketingOurClients({ brands }: Props) {
       slidesToScroll: 1,
       loop: true,
     },
-    [AutoScroll({ playOnInit: true, speed: 5000 })]
+    [AutoScroll({ playOnInit: true })]
   );
 
   return (

@@ -88,3 +88,39 @@ input[type='number']::-webkit-inner-spin-button {
   margin: 0;
   -webkit-appearance: none;
 }
+
+::-webkit-scrollbar {
+  width: 0.5rem;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 1rem;
+}
+
+[data-mui-color-scheme='light'] {
+  ::-webkit-scrollbar-track {
+    background: #ffffff;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #0c68e9;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #063ba7;
+  }
+}
+
+[data-mui-color-scheme='dark'] {
+  ::-webkit-scrollbar-track {
+    background: #1c252e;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #063ba7;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0c68e9;
+  }
+}
