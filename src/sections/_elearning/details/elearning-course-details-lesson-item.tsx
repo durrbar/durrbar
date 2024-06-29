@@ -5,7 +5,7 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import Accordion, { accordionClasses } from '@mui/material/Accordion';
 import AccordionSummary, { accordionSummaryClasses } from '@mui/material/AccordionSummary';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ type LessonItemProps = {
   onExpanded: (event: React.SyntheticEvent, isExpanded: boolean) => void;
 };
 
-export default function ElearningCourseDetailsLessonItem({
+export function ElearningCourseDetailsLessonItem({
   lesson,
   expanded,
   selected,

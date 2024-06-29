@@ -3,7 +3,7 @@ import type { PaperProps, StackProps } from '@mui/material';
 
 import { Box, Paper, Stack, Skeleton, Typography } from '@mui/material';
 
-import Label from 'src/components/label';
+import { Label } from 'src/components/label';
 
 // ----------------------------------------------------------------------
 type AddressItemProps = PaperProps &

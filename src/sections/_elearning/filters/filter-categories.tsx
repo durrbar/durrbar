@@ -12,7 +12,7 @@ type Props = {
   onChangeCategory: (newValue: string[]) => void;
 };
 
-export default function FilterCategories({ filterCategories, onChangeCategory }: Props) {
+export function FilterCategories({ filterCategories, onChangeCategory }: Props) {
   return (
     <Autocomplete
       multiple

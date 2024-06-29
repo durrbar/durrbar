@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 
-// @mui
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -10,14 +9,12 @@ import SecurityIcon from '@mui/icons-material/Security';
 
 // import { useRouter } from 'src/routes/hooks';
 
-// hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { useSnackbar } from 'src/components/snackbar';
+import { toast } from 'src/components/snackbar';
 
 import { useAuthContext } from 'src/auth/hooks';
 
-//
 import AccountMFACardDialog from './account-mfa-card-dialog';
 //
 
@@ -27,8 +24,6 @@ export default function AccountMFA() {
   const newCard = useBoolean();
 
   const { user, enableMFA, disableMFA } = useAuthContext();
-
-  const { enqueueSnackbar } = useSnackbar();
 
   const [mfa, setMfa] = useState<boolean>(false);
 
@@ -58,7 +53,7 @@ export default function AccountMFA() {
   async function handleEnableMFA() {
     await enableMFA(searchParams);
     setMfa(true);
-    enqueueSnackbar('Update success!');
+    toast('Update success!');
   }
 
   async function disableMFAType() {
@@ -67,10 +62,10 @@ export default function AccountMFA() {
       // const user = await Auth.currentAuthenticatedUser();
       await disableMFA(searchParams);
       setMfa(false);
-      enqueueSnackbar('Update success!');
+      toast('Update success!');
     } catch (error) {
       console.log('error setting up MFA type', error);
-      enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: 'error' });
+      toast.error(typeof error === 'string' ? error : error.message);
     }
   }
 

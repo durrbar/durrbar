@@ -2,7 +2,7 @@ import Stack from '@mui/material/Stack';
 import Skeleton from '@mui/material/Skeleton';
 // ----------------------------------------------------------------------
 
-export default function EcommerceProductViewListItemSkeleton() {
+export function EcommerceProductViewListItemSkeleton() {
   return (
     <Stack spacing={2} direction="row">
       <Skeleton

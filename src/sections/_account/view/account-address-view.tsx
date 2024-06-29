@@ -1,26 +1,21 @@
 'use client';
 
-// @mui
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import IconButton from '@mui/material/IconButton';
-
-import { useBoolean } from 'src/hooks/use-boolean';
-
-import Iconify from 'src/components/iconify';
-//
-
 import type { IAddressItem } from 'src/types/address';
 
 import { useState, useCallback } from 'react';
 
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import IconButton from '@mui/material/IconButton';
 import { alpha, Button, Divider, MenuItem, Typography } from '@mui/material';
 
-// api
+import { useBoolean } from 'src/hooks/use-boolean';
+
 import { createAddress, updateAddress, deleteAddress, useGetAddresses } from 'src/api/user/address';
 
+import { Iconify } from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 import { AddressEditForm } from 'src/sections/address';
 

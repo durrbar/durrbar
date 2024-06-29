@@ -11,7 +11,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { _faqsSupport } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 import SupportNav from '../support-nav';
 import SupportHero from '../support-hero';

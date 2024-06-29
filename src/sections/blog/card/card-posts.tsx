@@ -4,9 +4,9 @@ import Masonry from '@mui/lab/Masonry';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import CardPostItem from './card-post-item';
+import { CardPostItem } from './card-post-item';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ type Props = {
   posts: IPostItemsPagination;
 };
 
-export default function CardPosts({ posts }: Props) {
+export function CardPosts({ posts }: Props) {
   return (
     <>
       <Masonry

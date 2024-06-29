@@ -6,8 +6,8 @@ import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
 
-import Player from 'src/components/player';
-import Iconify from 'src/components/iconify';
+import { Player } from 'src/components/player';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ type Props = {
   onPause: VoidFunction;
 };
 
-export default function ElearningCourseDetailsLessonsDialog({
+export function ElearningCourseDetailsLessonsDialog({
   lessons,
   selectedLesson,
   onSelectedLesson,

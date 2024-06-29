@@ -7,12 +7,7 @@ export const varBgColor = (props?: BackgroundType) => {
   const duration = props?.duration || 5;
   const ease = props?.ease || 'linear';
 
-  return {
-    animate: {
-      background: colors,
-      transition: { duration, ease },
-    },
-  };
+  return { animate: { background: colors, transition: { duration, ease } } };
 };
 
 // ----------------------------------------------------------------------

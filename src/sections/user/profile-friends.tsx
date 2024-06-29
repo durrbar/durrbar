@@ -14,9 +14,9 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { _socials } from 'src/_mock';
 
-import Iconify from 'src/components/iconify';
-import SearchNotFound from 'src/components/search-not-found';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { Iconify } from 'src/components/iconify';
+import { SearchNotFound } from 'src/components/search-not-found';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -150,7 +150,7 @@ function FriendCard({ friend }: FriendCardProps) {
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
-        arrow="right-top"
+        slotProps={{ arrow: { placement: 'right-top' } }}
         sx={{ width: 140 }}
       >
         <MenuItem onClick={handleDelete} sx={{ color: 'error.main' }}>

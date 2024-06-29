@@ -20,11 +20,11 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { useGetProducts } from 'src/api/product';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import EcommerceFilters from '../product/filters/ecommerce-filters';
-import EcommerceProductList from '../product/list/ecommerce-product-list';
-import EcommerceProductListBestSellers from '../product/list/ecommerce-product-list-best-sellers';
+import { EcommerceFilters } from '../product/filters/ecommerce-filters';
+import { EcommerceProductList } from '../product/list/ecommerce-product-list';
+import { EcommerceProductListBestSellers } from '../product/list/ecommerce-product-list-best-sellers';
 
 // ----------------------------------------------------------------------
 

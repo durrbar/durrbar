@@ -1,7 +1,7 @@
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 
-import TextMaxLine from 'src/components/text-max-line';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 import { useAuthContext } from 'src/auth/hooks';
 

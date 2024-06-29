@@ -3,7 +3,7 @@ import type { IPostItemsPagination } from 'src/types/blog';
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import PostItem from './minimal-post-item';
+import { MinimalPostItem as PostItem } from './minimal-post-item';
 
 // ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ type Props = {
   posts: IPostItemsPagination;
 };
 
-export default function MinimalPosts({ posts }: Props) {
+export function MinimalPosts({ posts }: Props) {
   return (
     <>
       <Box

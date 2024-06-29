@@ -31,9 +31,10 @@ import {
   PRODUCT_CATEGORY_GROUP_OPTIONS,
 } from 'src/_mock';
 
-import { useSnackbar } from 'src/components/snackbar';
+import { toast } from 'src/components/snackbar';
 import { schemaHelper } from 'src/components/hook-form/schema-helper';
-import FormProvider, {
+import {
+  Form,
   RHFSelect,
   RHFEditor,
   RHFUpload,
@@ -50,12 +51,10 @@ type Props = {
   currentProduct?: IProductItem;
 };
 
-export default function ProductNewEditForm({ currentProduct }: Props) {
+export function ProductNewEditForm({ currentProduct }: Props) {
   const router = useRouter();
 
   const mdUp = useResponsive('up', 'md');
-
-  const { enqueueSnackbar } = useSnackbar();
 
   const [includeTaxes, setIncludeTaxes] = useState(false);
 
@@ -189,7 +188,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
-      enqueueSnackbar(currentProduct ? 'Update success!' : 'Create success!');
+      toast.success(currentProduct ? 'Update success!' : 'Create success!');
       router.push(paths.dashboard.product.root);
       console.info('DATA', data);
     } catch (error) {
@@ -252,7 +251,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
 
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Content</Typography>
-              <RHFEditor simple name="description" />
+              <RHFEditor name="description" />
             </Stack>
 
             <Stack spacing={1.5}>
@@ -364,7 +363,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
 
             <Stack spacing={1}>
               <Typography variant="subtitle2">Gender</Typography>
-              <RHFMultiCheckbox row name="gender" spacing={2} options={PRODUCT_GENDER_OPTIONS} />
+              <RHFMultiCheckbox row name="gender" options={PRODUCT_GENDER_OPTIONS} />
             </Stack>
 
             <Divider sx={{ borderStyle: 'dashed' }} />
@@ -493,7 +492,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
         {renderDetails}
 
@@ -503,6 +502,6 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
 
         {renderActions}
       </Grid>
-    </FormProvider>
+    </Form>
   );
 }

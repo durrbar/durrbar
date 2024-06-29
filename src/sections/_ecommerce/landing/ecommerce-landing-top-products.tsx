@@ -4,12 +4,11 @@ import Typography from '@mui/material/Typography';
 
 import { _products } from 'src/_mock/zone';
 
-import EcommerceProductItemTop from '../product/item/ecommerce-product-item-top';
-import EcommerceProductItemHot from '../product/item/ecommerce-product-item-hot';
+import { EcommerceProductItemTop, EcommerceProductItemHot } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingTopProducts() {
+export function EcommerceLandingTopProducts() {
   return (
     <Container
       sx={{

@@ -1,3 +1,4 @@
+import type { Dayjs } from 'dayjs';
 import type { ITourProps } from 'src/types/zone/tour';
 
 import Box from '@mui/material/Box';
@@ -14,12 +15,12 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fCurrency, fShortenNumber } from 'src/utils/format-number';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
-import FilterTime from '../filters/filter-time';
-import FilterGuests from '../filters/filter-guests';
+import { FilterTime } from '../filters/filter-time';
+import { FilterGuests } from '../filters/filter-guests';
 
 // ----------------------------------------------------------------------
 
@@ -30,13 +31,13 @@ type Props = {
     children: number;
   };
   isSubmitting: boolean;
-  departureDay: Date | null;
+  departureDay: Dayjs | null;
   onDecreaseGuests: (guest?: string) => void;
   onIncrementGuests: (guest?: string) => void;
-  onChangeDepartureDay: (newValue: Date | null) => void;
+  onChangeDepartureDay: (newValue: Dayjs | null) => void;
 };
 
-export default function TravelCheckOutSummary({
+export function TravelCheckOutSummary({
   tour,
   guests,
   departureDay,

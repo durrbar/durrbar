@@ -8,17 +8,16 @@ import IconButton from '@mui/material/IconButton';
 import { alpha, styled } from '@mui/material/styles';
 
 import { _socials } from 'src/_mock/zone';
-import { bgGradient } from 'src/theme/css';
+import { bgGradient } from 'src/theme/styles';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 const StyledOverlay = styled('div')(({ theme }) => ({
   ...bgGradient({
-    startColor: `${alpha(theme.palette.common.black, 0)} 0%`,
-    endColor: `${theme.palette.common.black} 75%`,
+    color: ` 0% ${alpha(theme.palette.common.black, 0)} 75% ${theme.palette.common.black}`,
   }),
   top: 0,
   left: 0,
@@ -40,7 +39,7 @@ type Props = {
   member: ITeamMemberProps;
 };
 
-export default function ElearningTeamItem({ member }: Props) {
+export function ElearningTeamItem({ member }: Props) {
   const { name, role, photo } = member;
 
   return (

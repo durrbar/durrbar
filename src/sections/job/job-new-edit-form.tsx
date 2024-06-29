@@ -8,24 +8,20 @@ import { useForm, Controller } from 'react-hook-form';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Card from '@mui/material/Card';
-import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
+import Paper from '@mui/material/Paper';
 import Switch from '@mui/material/Switch';
-import Grid from '@mui/material/Unstable_Grid2';
+import Divider from '@mui/material/Divider';
 import ButtonBase from '@mui/material/ButtonBase';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
-import { countries } from 'src/assets/data';
 import {
   _roles,
   JOB_SKILL_OPTIONS,
@@ -35,17 +31,35 @@ import {
   JOB_WORKING_SCHEDULE_OPTIONS,
 } from 'src/_mock';
 
-import Iconify from 'src/components/iconify';
-import { useSnackbar } from 'src/components/snackbar';
-import { schemaHelper } from 'src/components/hook-form/schema-helper';
-import FormProvider, {
-  RHFEditor,
-  RHFSwitch,
-  RHFTextField,
-  RHFRadioGroup,
-  RHFAutocomplete,
-  RHFMultiCheckbox,
-} from 'src/components/hook-form';
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+import { Form, Field, schemaHelper } from 'src/components/hook-form';
+
+// ----------------------------------------------------------------------
+
+export type NewJobSchemaType = zod.infer<typeof NewJobSchema>;
+
+export const NewJobSchema = zod.object({
+  title: zod.string().min(1, { message: 'Title is required!' }),
+  content: zod.string().min(1, { message: 'Content is required!' }),
+  employmentTypes: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
+  role: schemaHelper.objectOrNull<string | null>({
+    message: { required_error: 'Role is required!' },
+  }),
+  skills: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
+  workingSchedule: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
+  locations: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
+  expiredDate: schemaHelper.date({ message: { required_error: 'Expired date is required!' } }),
+  salary: zod.object({
+    price: zod.number().min(1, { message: 'Price is required!' }),
+    // Not required
+    type: zod.string(),
+    negotiable: zod.boolean(),
+  }),
+  benefits: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
+  // Not required
+  experience: zod.string(),
+});
 
 // ----------------------------------------------------------------------
 
@@ -53,34 +67,8 @@ type Props = {
   currentJob?: IJobItem;
 };
 
-export default function JobNewEditForm({ currentJob }: Props) {
+export function JobNewEditForm({ currentJob }: Props) {
   const router = useRouter();
-
-  const mdUp = useResponsive('up', 'md');
-
-  const { enqueueSnackbar } = useSnackbar();
-
-  const NewJobSchema = zod.object({
-    title: zod.string().min(1, { message: 'Title is required!' }),
-    content: zod.string().min(1, { message: 'Content is required!' }),
-    employmentTypes: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
-    role: schemaHelper.objectOrNull<string | null>({
-      message: { required_error: 'Role is required!' },
-    }),
-    skills: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
-    workingSchedule: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
-    locations: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
-    expiredDate: schemaHelper.date({ message: { required_error: 'Expired date is required!' } }),
-    salary: zod.object({
-      price: zod.number().min(1, { message: 'Price is required!' }),
-      // Not required
-      type: zod.string(),
-      negotiable: zod.boolean(),
-    }),
-    benefits: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
-    // Not required
-    experience: zod.string(),
-  });
 
   const defaultValues = useMemo(
     () => ({
@@ -92,18 +80,15 @@ export default function JobNewEditForm({ currentJob }: Props) {
       skills: currentJob?.skills || [],
       workingSchedule: currentJob?.workingSchedule || [],
       locations: currentJob?.locations || [],
-      benefits: currentJob?.benefits || [],
       expiredDate: currentJob?.expiredDate || null,
-      salary: currentJob?.salary || {
-        type: 'Hourly',
-        price: 0,
-        negotiable: false,
-      },
+      salary: currentJob?.salary || { type: 'Hourly', price: 0, negotiable: false },
+      benefits: currentJob?.benefits || [],
     }),
     [currentJob]
   );
 
-  const methods = useForm({
+  const methods = useForm<NewJobSchemaType>({
+    mode: 'all',
     resolver: zodResolver(NewJobSchema),
     defaultValues,
   });
@@ -125,7 +110,7 @@ export default function JobNewEditForm({ currentJob }: Props) {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
-      enqueueSnackbar(currentJob ? 'Update success!' : 'Create success!');
+      toast.success(currentJob ? 'Update success!' : 'Create success!');
       router.push(paths.dashboard.job.root);
       console.info('DATA', data);
     } catch (error) {
@@ -134,316 +119,238 @@ export default function JobNewEditForm({ currentJob }: Props) {
   });
 
   const renderDetails = (
-    <>
-      {mdUp && (
-        <Grid md={4}>
-          <Typography variant="h6" sx={{ mb: 0.5 }}>
-            Details
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Title, short description, image...
-          </Typography>
-        </Grid>
-      )}
+    <Card>
+      <CardHeader title="Details" subheader="Title, short description, image..." sx={{ mb: 3 }} />
 
-      <Grid xs={12} md={8}>
-        <Card>
-          {!mdUp && <CardHeader title="Details" />}
+      <Divider />
 
-          <Stack spacing={3} sx={{ p: 3 }}>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Title</Typography>
-              <RHFTextField name="title" placeholder="Ex: Software Engineer..." />
-            </Stack>
+      <Stack spacing={3} sx={{ p: 3 }}>
+        <Stack spacing={1.5}>
+          <Typography variant="subtitle2">Title</Typography>
+          <Field.Text name="title" placeholder="Ex: Software Engineer..." />
+        </Stack>
 
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Content</Typography>
-              <RHFEditor simple name="content" />
-            </Stack>
-          </Stack>
-        </Card>
-      </Grid>
-    </>
+        <Stack spacing={1.5}>
+          <Typography variant="subtitle2">Content</Typography>
+          <Field.Editor name="content" sx={{ maxHeight: 480 }} />
+        </Stack>
+      </Stack>
+    </Card>
   );
 
   const renderProperties = (
-    <>
-      {mdUp && (
-        <Grid md={4}>
-          <Typography variant="h6" sx={{ mb: 0.5 }}>
-            Properties
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Additional functions and attributes...
-          </Typography>
-        </Grid>
-      )}
+    <Card>
+      <CardHeader
+        title="Properties"
+        subheader="Additional functions and attributes..."
+        sx={{ mb: 3 }}
+      />
 
-      <Grid xs={12} md={8}>
-        <Card>
-          {!mdUp && <CardHeader title="Properties" />}
+      <Divider />
 
-          <Stack spacing={3} sx={{ p: 3 }}>
-            <Stack spacing={1}>
-              <Typography variant="subtitle2">Employment type</Typography>
-              <RHFMultiCheckbox
-                row
-                spacing={4}
-                name="employmentTypes"
-                options={JOB_EMPLOYMENT_TYPE_OPTIONS}
-              />
-            </Stack>
+      <Stack spacing={3} sx={{ p: 3 }}>
+        <Stack spacing={1}>
+          <Typography variant="subtitle2">Employment type</Typography>
+          <Field.MultiCheckbox
+            row
+            name="employmentTypes"
+            options={JOB_EMPLOYMENT_TYPE_OPTIONS}
+            sx={{ gap: 4 }}
+          />
+        </Stack>
 
-            <Stack spacing={1}>
-              <Typography variant="subtitle2">Experience</Typography>
-              <RHFRadioGroup row spacing={4} name="experience" options={JOB_EXPERIENCE_OPTIONS} />
-            </Stack>
+        <Stack spacing={1}>
+          <Typography variant="subtitle2">Experience</Typography>
+          <Field.RadioGroup
+            row
+            name="experience"
+            options={JOB_EXPERIENCE_OPTIONS}
+            sx={{ gap: 4 }}
+          />
+        </Stack>
 
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Role</Typography>
-              <RHFAutocomplete
-                name="role"
-                autoHighlight
-                options={_roles.map((option) => option)}
-                getOptionLabel={(option) => option}
-                renderOption={(props, option) => (
-                  <li {...props} key={option}>
-                    {option}
-                  </li>
-                )}
-              />
-            </Stack>
+        <Stack spacing={1.5}>
+          <Typography variant="subtitle2">Role</Typography>
+          <Field.Autocomplete
+            name="role"
+            autoHighlight
+            options={_roles.map((option) => option)}
+            getOptionLabel={(option) => option}
+            renderOption={(props, option) => (
+              <li {...props} key={option}>
+                {option}
+              </li>
+            )}
+          />
+        </Stack>
 
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Skills</Typography>
-              <RHFAutocomplete
-                name="skills"
-                placeholder="+ Skills"
-                multiple
-                disableCloseOnSelect
-                options={JOB_SKILL_OPTIONS.map((option) => option)}
-                getOptionLabel={(option) => option}
-                renderOption={(props, option) => (
-                  <li {...props} key={option}>
-                    {option}
-                  </li>
-                )}
-                renderTags={(selected, getTagProps) =>
-                  selected.map((option, index) => (
-                    <Chip
-                      {...getTagProps({ index })}
-                      key={option}
-                      label={option}
-                      size="small"
-                      color="info"
-                      variant="soft"
-                    />
-                  ))
-                }
-              />
-            </Stack>
+        <Stack spacing={1.5}>
+          <Typography variant="subtitle2">Skills</Typography>
+          <Field.Autocomplete
+            name="skills"
+            placeholder="+ Skills"
+            multiple
+            disableCloseOnSelect
+            options={JOB_SKILL_OPTIONS.map((option) => option)}
+            getOptionLabel={(option) => option}
+            renderOption={(props, option) => (
+              <li {...props} key={option}>
+                {option}
+              </li>
+            )}
+            renderTags={(selected, getTagProps) =>
+              selected.map((option, index) => (
+                <Chip
+                  {...getTagProps({ index })}
+                  key={option}
+                  label={option}
+                  size="small"
+                  color="info"
+                  variant="soft"
+                />
+              ))
+            }
+          />
+        </Stack>
 
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Working schedule</Typography>
-              <RHFAutocomplete
-                name="workingSchedule"
-                placeholder="+ Schedule"
-                multiple
-                disableCloseOnSelect
-                options={JOB_WORKING_SCHEDULE_OPTIONS.map((option) => option)}
-                getOptionLabel={(option) => option}
-                renderOption={(props, option) => (
-                  <li {...props} key={option}>
-                    {option}
-                  </li>
-                )}
-                renderTags={(selected, getTagProps) =>
-                  selected.map((option, index) => (
-                    <Chip
-                      {...getTagProps({ index })}
-                      key={option}
-                      label={option}
-                      size="small"
-                      color="info"
-                      variant="soft"
-                    />
-                  ))
-                }
-              />
-            </Stack>
+        <Stack spacing={1.5}>
+          <Typography variant="subtitle2">Working schedule</Typography>
+          <Field.Autocomplete
+            name="workingSchedule"
+            placeholder="+ Schedule"
+            multiple
+            disableCloseOnSelect
+            options={JOB_WORKING_SCHEDULE_OPTIONS.map((option) => option)}
+            getOptionLabel={(option) => option}
+            renderOption={(props, option) => (
+              <li {...props} key={option}>
+                {option}
+              </li>
+            )}
+            renderTags={(selected, getTagProps) =>
+              selected.map((option, index) => (
+                <Chip
+                  {...getTagProps({ index })}
+                  key={option}
+                  label={option}
+                  size="small"
+                  color="info"
+                  variant="soft"
+                />
+              ))
+            }
+          />
+        </Stack>
 
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Locations</Typography>
-              <RHFAutocomplete
-                name="locations"
-                placeholder="+ Locations"
-                multiple
-                disableCloseOnSelect
-                options={countries.map((option) => option.label)}
-                getOptionLabel={(option) => option}
-                renderOption={(props, option) => {
-                  const { code, label, phone } = countries.filter(
-                    (country) => country.label === option
-                  )[0];
+        <Stack spacing={1.5}>
+          <Typography variant="subtitle2">Locations</Typography>
+          <Field.CountrySelect multiple name="locations" placeholder="+ Locations" />
+        </Stack>
 
-                  if (!label) {
-                    return null;
-                  }
+        <Stack spacing={1.5}>
+          <Typography variant="subtitle2">Expired</Typography>
 
-                  return (
-                    <li {...props} key={label}>
-                      <Iconify
-                        key={label}
-                        icon={`circle-flags:${code.toLowerCase()}`}
-                        width={28}
-                        sx={{ mr: 1 }}
-                      />
-                      {label} ({code}) +{phone}
-                    </li>
-                  );
-                }}
-                renderTags={(selected, getTagProps) =>
-                  selected.map((option, index) => (
-                    <Chip
-                      {...getTagProps({ index })}
-                      key={option}
-                      label={option}
-                      size="small"
-                      color="info"
-                      variant="soft"
-                    />
-                  ))
-                }
-              />
-            </Stack>
+          <Field.DatePicker name="expiredDate" />
+        </Stack>
 
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Expired</Typography>
-              <Controller
-                name="expiredDate"
-                control={control}
-                render={({ field, fieldState: { error } }) => (
-                  <DatePicker
-                    {...field}
-                    format="dd/MM/yyyy"
-                    slotProps={{
-                      textField: {
-                        fullWidth: true,
-                        error: !!error,
-                        helperText: error?.message,
-                      },
+        <Stack spacing={2}>
+          <Typography variant="subtitle2">Salary</Typography>
+
+          <Controller
+            name="salary.type"
+            control={control}
+            render={({ field }) => (
+              <Box gap={2} display="grid" gridTemplateColumns="repeat(2, 1fr)">
+                {[
+                  {
+                    label: 'Hourly',
+                    icon: <Iconify icon="solar:clock-circle-bold" width={32} sx={{ mb: 2 }} />,
+                  },
+                  {
+                    label: 'Custom',
+                    icon: <Iconify icon="solar:wad-of-money-bold" width={32} sx={{ mb: 2 }} />,
+                  },
+                ].map((item) => (
+                  <Paper
+                    component={ButtonBase}
+                    variant="outlined"
+                    key={item.label}
+                    onClick={() => field.onChange(item.label)}
+                    sx={{
+                      p: 2.5,
+                      borderRadius: 1,
+                      typography: 'subtitle2',
+                      flexDirection: 'column',
+                      ...(item.label === field.value && {
+                        borderWidth: 2,
+                        borderColor: 'text.primary',
+                      }),
                     }}
-                  />
-                )}
-              />
-            </Stack>
+                  >
+                    {item.icon}
+                    {item.label}
+                  </Paper>
+                ))}
+              </Box>
+            )}
+          />
 
-            <Stack spacing={2}>
-              <Typography variant="subtitle2">Salary</Typography>
+          <Field.Text
+            name="salary.price"
+            placeholder="0.00"
+            type="number"
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Box sx={{ typography: 'subtitle2', color: 'text.disabled' }}>$</Box>
+                </InputAdornment>
+              ),
+            }}
+          />
+          <Field.Switch name="salary.negotiable" label="Salary is negotiable" />
+        </Stack>
 
-              <Controller
-                name="salary.type"
-                control={control}
-                render={({ field }) => (
-                  <Box gap={2} display="grid" gridTemplateColumns="repeat(2, 1fr)">
-                    {[
-                      {
-                        label: 'Hourly',
-                        icon: <Iconify icon="solar:clock-circle-bold" width={32} sx={{ mb: 2 }} />,
-                      },
-                      {
-                        label: 'Custom',
-                        icon: <Iconify icon="solar:wad-of-money-bold" width={32} sx={{ mb: 2 }} />,
-                      },
-                    ].map((item) => (
-                      <Paper
-                        component={ButtonBase}
-                        variant="outlined"
-                        key={item.label}
-                        onClick={() => field.onChange(item.label)}
-                        sx={{
-                          p: 2.5,
-                          borderRadius: 1,
-                          typography: 'subtitle2',
-                          flexDirection: 'column',
-                          ...(item.label === field.value && {
-                            borderWidth: 2,
-                            borderColor: 'text.primary',
-                          }),
-                        }}
-                      >
-                        {item.icon}
-                        {item.label}
-                      </Paper>
-                    ))}
-                  </Box>
-                )}
-              />
-
-              <RHFTextField
-                name="salary.price"
-                placeholder="0.00"
-                type="number"
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <Box sx={{ typography: 'subtitle2', color: 'text.disabled' }}>$</Box>
-                    </InputAdornment>
-                  ),
-                }}
-              />
-              <RHFSwitch name="salary.negotiable" label="Salary is negotiable" />
-            </Stack>
-
-            <Stack spacing={1}>
-              <Typography variant="subtitle2">Benefits</Typography>
-              <RHFMultiCheckbox
-                name="benefits"
-                options={JOB_BENEFIT_OPTIONS}
-                sx={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(2, 1fr)',
-                }}
-              />
-            </Stack>
-          </Stack>
-        </Card>
-      </Grid>
-    </>
+        <Stack spacing={1}>
+          <Typography variant="subtitle2">Benefits</Typography>
+          <Field.MultiCheckbox
+            name="benefits"
+            options={JOB_BENEFIT_OPTIONS}
+            sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)' }}
+          />
+        </Stack>
+      </Stack>
+    </Card>
   );
 
   const renderActions = (
-    <>
-      {mdUp && <Grid md={4} />}
-      <Grid xs={12} md={8} sx={{ display: 'flex', alignItems: 'center' }}>
-        <FormControlLabel
-          control={<Switch defaultChecked />}
-          label="Publish"
-          sx={{ flexGrow: 1, pl: 3 }}
-        />
+    <Box display="flex" alignItems="center" flexWrap="wrap">
+      <FormControlLabel
+        control={<Switch defaultChecked inputProps={{ id: 'publish-switch' }} />}
+        label="Publish"
+        sx={{ flexGrow: 1, pl: 3 }}
+      />
 
-        <LoadingButton
-          type="submit"
-          variant="contained"
-          size="large"
-          loading={isSubmitting}
-          sx={{ ml: 2 }}
-        >
-          {!currentJob ? 'Create Job' : 'Save Changes'}
-        </LoadingButton>
-      </Grid>
-    </>
+      <LoadingButton
+        type="submit"
+        variant="contained"
+        size="large"
+        loading={isSubmitting}
+        sx={{ ml: 2 }}
+      >
+        {!currentJob ? 'Create job' : 'Save changes'}
+      </LoadingButton>
+    </Box>
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
-      <Grid container spacing={3}>
+    <Form methods={methods} onSubmit={onSubmit}>
+      <Stack spacing={{ xs: 3, md: 5 }} sx={{ mx: 'auto', maxWidth: { xs: 720, xl: 880 } }}>
         {renderDetails}
 
         {renderProperties}
 
         {renderActions}
-      </Grid>
-    </FormProvider>
+      </Stack>
+    </Form>
   );
 }

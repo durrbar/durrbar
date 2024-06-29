@@ -1,115 +1,93 @@
+'use client';
+
 import type { BoxProps } from '@mui/material/Box';
 
 import { forwardRef } from 'react';
 
 import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
+import NoSsr from '@mui/material/NoSsr';
 
 import { RouterLink } from 'src/routes/components';
 
+import { logoClasses } from './classes';
+
 // ----------------------------------------------------------------------
 
-export interface LogoProps extends BoxProps {
-  disabledLink?: boolean;
+export type LogoProps = BoxProps & {
+  href?: string;
   iconOnly?: boolean;
-  siteName?: 'TasfiaShopping' | 'NandonicChoya' | 'Durrbar';
-}
+  disableLink?: boolean;
+};
 
-const Logo = forwardRef<HTMLDivElement, LogoProps>(
-  ({ disabledLink = false, iconOnly = false, siteName, sx }, ref) => {
-    let logo;
-    let logoFull;
+export const Logo = forwardRef<HTMLDivElement, LogoProps>(
+  (
+    {
+      width = 134,
+      height = 25,
+      iconOnly = false,
+      disableLink = false,
+      className,
+      href = '/',
+      sx,
+      ...other
+    },
+    ref
+  ) => {
+    const logo = (
+      <Box
+        ref={ref}
+        component="img"
+        alt="Durrbar Icon"
+        src="/logo/durrbar-icon.svg"
+        width={width}
+        height={height}
+        // sx={{ width: 40, height: 40, cursor: 'pointer', ...sx }}
+      />
+    );
 
-    switch (siteName) {
-      case 'TasfiaShopping':
-        logo = (
-          <Box
-            ref={ref}
-            component="img"
-            alt="TasfiaShopping Icon"
-            src="/logo/tasfiashopping-icon.svg"
-            sx={{ width: 40, height: 40, cursor: 'pointer', ...sx }}
-          />
-        );
-
-        logoFull = (
-          <Box
-            ref={ref}
-            component="img"
-            alt="TasfiaShopping Logo"
-            src="/logo/tasfiashopping-full-logo.svg"
-            sx={{ width: 160, height: 40, cursor: 'pointer', ...sx }}
-          />
-        );
-        break;
-
-      case 'NandonicChoya':
-        logo = (
-          <Box
-            ref={ref}
-            component="img"
-            alt="Nandonic Choya Icon"
-            src="/logo/nandonic-9-png.png"
-            sx={{ width: 40, height: 40, cursor: 'pointer', ...sx }}
-          />
-        );
-
-        logoFull = (
-          <Box
-            ref={ref}
-            component="img"
-            alt="Nandonic Choya Logo"
-            src="/logo/nandonicchoya-logo.png"
-            sx={{ width: 122, height: 30, cursor: 'pointer', ...sx }}
-          />
-        );
-        break;
-
-      default:
-        logo = (
-          <Box
-            ref={ref}
-            component="img"
-            alt="Durrbar Icon"
-            src="/logo/durrbar-icon.svg"
-            sx={{ width: 40, height: 40, cursor: 'pointer', ...sx }}
-          />
-        );
-
-        logoFull = (
-          <Box
-            ref={ref}
-            component="img"
-            alt="Durrbar Logo"
-            src="/logo/durrbar-full-logo.svg"
-            sx={{ width: 134, height: 25, cursor: 'pointer', ...sx }}
-          />
-        );
-        break;
-    }
-
-    if (disabledLink && iconOnly) {
-      return logo;
-    }
-
-    if (iconOnly) {
-      return (
-        <Link component={RouterLink} href="/" sx={{ display: 'contents' }}>
-          {logo}
-        </Link>
-      );
-    }
-
-    if (disabledLink) {
-      return logo;
-    }
+    const logoFull = (
+      <Box
+        ref={ref}
+        component="img"
+        alt="Durrbar Logo"
+        src="/logo/durrbar-full-logo.svg"
+        width={width}
+        height={height}
+        // sx={{ width: 134, height: 25, cursor: 'pointer', ...sx }}
+      />
+    );
 
     return (
-      <Link component={RouterLink} href="/" sx={{ display: 'contents' }}>
-        {logoFull}
-      </Link>
+      <NoSsr
+        fallback={
+          <Box
+            width={width}
+            height={height}
+            className={logoClasses.root.concat(className ? ` ${className}` : '')}
+            sx={{ flexShrink: 0, display: 'inline-flex', verticalAlign: 'middle', ...sx }}
+          />
+        }
+      >
+        <Box
+          ref={ref}
+          component={RouterLink}
+          href={href}
+          width={width}
+          height={height}
+          className={logoClasses.root.concat(className ? ` ${className}` : '')}
+          aria-label="logo"
+          sx={{
+            flexShrink: 0,
+            display: 'inline-flex',
+            verticalAlign: 'middle',
+            ...(disableLink && { pointerEvents: 'none' }),
+            ...sx,
+          }}
+          {...other}
+        >
+          {iconOnly ? logo : logoFull}
+        </Box>
+      </NoSsr>
     );
   }
 );
-
-export default Logo;

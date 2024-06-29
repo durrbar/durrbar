@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 
 import { fCurrency } from 'src/utils/format-number';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ type Props = {
   course: ICourseProps;
 };
 
-export default function ElearningCourseDetailsInfo({ course }: Props) {
+export function ElearningCourseDetailsInfo({ course }: Props) {
   return (
     <Card sx={{ p: 3, borderRadius: 2 }}>
       <Stack spacing={3}>

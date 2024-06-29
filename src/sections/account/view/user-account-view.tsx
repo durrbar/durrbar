@@ -2,25 +2,18 @@
 
 import { useState, useCallback } from 'react';
 
-// @mui
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
-import Container from '@mui/material/Container';
 
-// routes
 import { paths } from 'src/routes/paths';
 
-//
 import { useGetAddresses } from 'src/api/user/address';
-// _mock
+import { DashboardContent } from 'src/layouts/dashboard';
 import { _userAbout, _userPlans, _userPayment, _userInvoices } from 'src/_mock';
 
-// components
-import Iconify from 'src/components/iconify';
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { Iconify } from 'src/components/iconify';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
-//
 import AccountGeneral from '../account-general';
 import AccountBilling from '../account-billing';
 import AccountSecurity from '../account-security';
@@ -62,8 +55,6 @@ const TABS = [
 export default function AccountView() {
   const { addresses } = useGetAddresses();
 
-  const settings = useSettingsContext();
-
   const [currentTab, setCurrentTab] = useState('general');
 
   const handleChangeTab = useCallback((event: React.SyntheticEvent, newValue: string) => {
@@ -71,7 +62,7 @@ export default function AccountView() {
   }, []);
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="Account"
         links={[
@@ -112,6 +103,6 @@ export default function AccountView() {
       {currentTab === 'social' && <AccountSocialLinks socialLinks={_userAbout.socialLinks} />}
 
       {currentTab === 'security' && <AccountSecurity />}
-    </Container>
+    </DashboardContent>
   );
 }

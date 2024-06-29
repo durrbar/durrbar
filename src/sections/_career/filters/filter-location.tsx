@@ -7,7 +7,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { countries } from 'src/assets/zone/data';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ type Props = {
   sx?: SxProps<Theme>;
 };
 
-export default function FilterLocation({ filterLocation, onChangeLocation, sx }: Props) {
+export function FilterLocation({ filterLocation, onChangeLocation, sx }: Props) {
   return (
     <Autocomplete
       sx={{ width: 1 }}

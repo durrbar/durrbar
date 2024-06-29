@@ -1,8 +1,8 @@
 import type { IReviewReplyComment } from 'src/types/review';
 
-import ReviewItem from './review-item';
+import { ReviewItem } from './review-item';
 
-export default function ReviewReply({ reply }: { reply: IReviewReplyComment }) {
+export function ReviewReply({ reply }: { reply: IReviewReplyComment }) {
   const {
     id,
     tagUser,

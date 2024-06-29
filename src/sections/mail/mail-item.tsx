@@ -15,35 +15,29 @@ import { fToNow } from 'src/utils/format-time';
 type Props = ListItemButtonProps & {
   mail: IMail;
   selected: boolean;
-  onClickMail: VoidFunction;
 };
 
-export default function MailItem({ mail, selected, onClickMail, sx, ...other }: Props) {
+export function MailItem({ mail, selected, sx, ...other }: Props) {
   return (
-    <ListItemButton
-      onClick={onClickMail}
-      sx={{
-        p: 1,
-        mb: 0.5,
-        borderRadius: 1,
-        ...(selected && {
-          bgcolor: 'action.selected',
-        }),
-        ...sx,
-      }}
-      {...other}
-    >
-      <Avatar alt={mail.from.name} src={`${mail.from.avatarUrl}`} sx={{ mr: 2 }}>
-        {mail.from.name.charAt(0).toUpperCase()}
-      </Avatar>
+    <Box component="li" sx={{ display: 'flex' }}>
+      <ListItemButton
+        disableGutters
+        sx={{
+          p: 1,
+          gap: 2,
+          borderRadius: 1,
+          ...(selected && { bgcolor: 'action.selected' }),
+          ...sx,
+        }}
+        {...other}
+      >
+        <Avatar alt={mail.from.name} src={mail.from.avatarUrl ?? ''}>
+          {mail.from.name.charAt(0).toUpperCase()}
+        </Avatar>
 
-      <>
         <ListItemText
           primary={mail.from.name}
-          primaryTypographyProps={{
-            noWrap: true,
-            variant: 'subtitle2',
-          }}
+          primaryTypographyProps={{ noWrap: true, component: 'span', variant: 'subtitle2' }}
           secondary={mail.message}
           secondaryTypographyProps={{
             noWrap: true,
@@ -53,25 +47,28 @@ export default function MailItem({ mail, selected, onClickMail, sx, ...other }: 
           }}
         />
 
-        <Stack alignItems="flex-end" sx={{ ml: 2, height: 44 }}>
+        <Stack alignItems="flex-end" sx={{ alignSelf: 'stretch' }}>
           <Typography
             noWrap
             variant="body2"
             component="span"
-            sx={{
-              mb: 1.5,
-              fontSize: 12,
-              color: 'text.disabled',
-            }}
+            sx={{ mb: 1.5, fontSize: 12, color: 'text.disabled' }}
           >
             {fToNow(mail.createdAt)}
           </Typography>
 
           {!!mail.isUnread && (
-            <Box sx={{ bgcolor: 'info.main', width: 8, height: 8, borderRadius: '50%' }} />
+            <Box
+              sx={{
+                width: 8,
+                height: 8,
+                borderRadius: '50%',
+                bgcolor: 'info.main',
+              }}
+            />
           )}
         </Stack>
-      </>
-    </ListItemButton>
+      </ListItemButton>
+    </Box>
   );
 }

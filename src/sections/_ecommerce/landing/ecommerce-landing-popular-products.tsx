@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 
 import { useGetProducts } from 'src/api/product';
 
-import EcommerceProductItemBestSellers from '../product/item/ecommerce-product-item-best-sellers';
+import { EcommerceProductItemBestSellers } from '../product/item';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ const TABS = ['Featured Products', 'Top Rated Products', 'Onsale Products'];
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingPopularProducts() {
+export function EcommerceLandingPopularProducts() {
   const [tab, setTab] = useState('Featured Products');
 
   const { products } = useGetProducts();

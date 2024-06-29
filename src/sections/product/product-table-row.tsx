@@ -17,10 +17,10 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { fCurrency } from 'src/utils/format-number';
 import { fDate, fTime } from 'src/utils/format-time';
 
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -33,7 +33,7 @@ type Props = {
   onDeleteRow: VoidFunction;
 };
 
-export default function ProductTableRow({
+export function ProductTableRow({
   row,
   selected,
   onSelectRow,
@@ -138,7 +138,7 @@ export default function ProductTableRow({
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
-        arrow="right-top"
+        slotProps={{ arrow: { placement: 'right-top' } }}
         sx={{ width: 140 }}
       >
         <MenuItem

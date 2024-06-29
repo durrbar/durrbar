@@ -6,7 +6,6 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { Alert } from '@mui/material';
-// @mui
 import Stack from '@mui/material/Stack';
 import Dialog from '@mui/material/Dialog';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -14,11 +13,9 @@ import DialogContent from '@mui/material/DialogContent';
 
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
-// config
 import { PATH_AFTER_LOGIN } from 'src/config-global';
 
-// components
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { Form, RHFTextField } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
 
@@ -78,7 +75,7 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
   return (
     <Dialog onClose={onClose} {...other}>
       <DialogContent sx={{ overflow: 'unset', my: 4 }}>
-        <FormProvider methods={methods} onSubmit={onSubmit}>
+        <Form methods={methods} onSubmit={onSubmit}>
           <Stack spacing={2.5}>
             {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
             <RHFTextField fullWidth name="code" label="TOTP Code" />
@@ -92,7 +89,7 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
               Submit
             </LoadingButton>
           </Stack>
-        </FormProvider>
+        </Form>
       </DialogContent>
     </Dialog>
   );

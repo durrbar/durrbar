@@ -1,132 +1,213 @@
 import { forwardRef } from 'react';
 
 import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
 import Tooltip from '@mui/material/Tooltip';
-import ListItemText from '@mui/material/ListItemText';
+import { styled } from '@mui/material/styles';
+import ButtonBase from '@mui/material/ButtonBase';
 
-import { RouterLink } from 'src/routes/components';
+import { stylesMode } from 'src/theme/styles';
 
-import Iconify from '../../iconify';
-import { StyledItem, StyledIcon } from './styles';
+import { useNavItem } from '../hooks';
+import { Iconify } from '../../iconify';
+import { navSectionClasses } from '../classes';
+import { stateClasses, sharedStyles } from '../styles';
 
-import type { NavItemProps, NavConfigProps } from '../types';
+import type { NavItemProps, NavItemStateProps } from '../types';
 
 // ----------------------------------------------------------------------
 
-type Props = NavItemProps & {
-  config: NavConfigProps;
-};
+export const NavItem = forwardRef<HTMLButtonElement, NavItemProps>(
+  (
+    {
+      path,
+      icon,
+      info,
+      title,
+      caption,
+      //
+      open,
+      depth,
+      render,
+      active,
+      disabled,
+      hasChild,
+      slotProps,
+      externalLink,
+      enabledRootRedirect,
+      ...other
+    },
+    ref
+  ) => {
+    const navItem = useNavItem({
+      path,
+      icon,
+      info,
+      depth,
+      render,
+      hasChild,
+      externalLink,
+      enabledRootRedirect,
+    });
 
-const NavItem = forwardRef<HTMLDivElement, Props>(
-  ({ item, depth, open, active, externalLink, config, ...other }, ref) => {
-    const { title, path, icon, info, children, disabled, caption, roles } = item;
-
-    const subItem = depth !== 1;
-
-    const renderContent = (
-      <StyledItem
-        disableGutters
+    return (
+      <StyledNavItem
         ref={ref}
-        open={open}
+        aria-label={title}
         depth={depth}
         active={active}
         disabled={disabled}
-        config={config}
+        open={open && !active}
+        sx={{
+          ...slotProps?.sx,
+          [`& .${navSectionClasses.item.icon}`]: slotProps?.icon,
+          [`& .${navSectionClasses.item.title}`]: slotProps?.title,
+          [`& .${navSectionClasses.item.caption}`]: slotProps?.caption,
+          [`& .${navSectionClasses.item.info}`]: slotProps?.info,
+          [`& .${navSectionClasses.item.arrow}`]: slotProps?.arrow,
+        }}
+        className={stateClasses({ open: open && !active, active, disabled })}
+        {...navItem.baseProps}
         {...other}
       >
         {icon && (
-          <StyledIcon
-            size={config.iconSize}
-            sx={{
-              ...(subItem && { mr: 1.5 }),
-            }}
-          >
-            {icon}
-          </StyledIcon>
+          <Box component="span" className={navSectionClasses.item.icon}>
+            {navItem.renderIcon}
+          </Box>
         )}
 
-        {!(config.hiddenLabel && !subItem) && (
-          <ListItemText
-            sx={{
-              ...(!subItem && {
-                ml: 1,
-              }),
-            }}
-            primary={title}
-            primaryTypographyProps={{
-              noWrap: true,
-              typography: 'body2',
-              textTransform: 'capitalize',
-              fontWeight: active ? 'fontWeightBold' : 'fontWeightMedium',
-              ...(subItem && {
-                fontWeight: active ? 'fontWeightSemiBold' : 'fontWeightMedium',
-              }),
-            }}
-          />
-        )}
-
-        {info && (
-          <Box component="span" sx={{ ml: 0.5, lineHeight: 0 }}>
-            {info}
+        {title && (
+          <Box component="span" className={navSectionClasses.item.title}>
+            {title}
           </Box>
         )}
 
         {caption && (
           <Tooltip title={caption} arrow>
-            <Iconify width={16} icon="eva:info-outline" sx={{ ml: 0.5, color: 'text.disabled' }} />
+            <Iconify icon="eva:info-outline" className={navSectionClasses.item.caption} />
           </Tooltip>
         )}
 
-        {!!children && (
+        {info && (
+          <Box component="span" className={navSectionClasses.item.info}>
+            {navItem.renderInfo}
+          </Box>
+        )}
+
+        {hasChild && (
           <Iconify
-            icon={subItem ? 'eva:arrow-ios-forward-fill' : 'eva:arrow-ios-downward-fill'}
-            width={16}
-            sx={{ flexShrink: 0, ml: 0.5 }}
+            icon={navItem.subItem ? 'eva:arrow-ios-forward-fill' : 'eva:arrow-ios-downward-fill'}
+            className={navSectionClasses.item.arrow}
           />
         )}
-      </StyledItem>
-    );
-
-    // Hidden item by role
-    if (roles && !roles.includes(`${config.currentRole}`)) {
-      return null;
-    }
-
-    // External link
-    if (externalLink)
-      return (
-        <Link
-          href={path}
-          target="_blank"
-          rel="noopener"
-          underline="none"
-          sx={{
-            ...(disabled && {
-              cursor: 'default',
-            }),
-          }}
-        >
-          {renderContent}
-        </Link>
-      );
-
-    // Default
-    return (
-      <Link
-        component={RouterLink}
-        href={path}
-        underline="none"
-        sx={{
-          ...(disabled && {
-            cursor: 'default',
-          }),
-        }}
-      >
-        {renderContent}
-      </Link>
+      </StyledNavItem>
     );
   }
 );
 
-export default NavItem;
+// ----------------------------------------------------------------------
+
+const StyledNavItem = styled(ButtonBase, {
+  shouldForwardProp: (prop) =>
+    prop !== 'active' && prop !== 'open' && prop !== 'disabled' && prop !== 'depth',
+})<NavItemStateProps>(({ active, open, disabled, depth, theme }) => {
+  const rootItem = depth === 1;
+
+  const subItem = !rootItem;
+
+  const baseStyles = {
+    item: {
+      flexShrink: 0,
+      color: 'var(--nav-item-color)',
+      borderRadius: 'var(--nav-item-radius)',
+      '&:hover': {
+        backgroundColor: 'var(--nav-item-hover-bg)',
+      },
+    },
+    title: {
+      ...theme.typography.body2,
+      fontWeight: active ? theme.typography.fontWeightSemiBold : theme.typography.fontWeightMedium,
+    },
+    caption: {
+      width: 16,
+      height: 16,
+      color: 'var(--nav-item-caption-color)',
+    },
+    icon: {
+      ...sharedStyles.icon,
+      width: 'var(--nav-icon-size)',
+      height: 'var(--nav-icon-size)',
+    },
+    arrow: { ...sharedStyles.arrow },
+    info: { ...sharedStyles.info },
+  } as const;
+
+  return {
+    /**
+     * Root item
+     */
+    ...(rootItem && {
+      ...baseStyles.item,
+      padding: 'var(--nav-item-root-padding)',
+      minHeight: 'var(--nav-item-root-height)',
+      [`& .${navSectionClasses.item.icon}`]: {
+        ...baseStyles.icon,
+        margin: 'var(--nav-icon-root-margin)',
+      },
+      [`& .${navSectionClasses.item.title}`]: { ...baseStyles.title, whiteSpace: 'nowrap' },
+      [`& .${navSectionClasses.item.caption}`]: {
+        ...baseStyles.caption,
+        marginLeft: theme.spacing(0.75),
+      },
+      [`& .${navSectionClasses.item.arrow}`]: { ...baseStyles.arrow },
+      [`& .${navSectionClasses.item.info}`]: { ...baseStyles.info },
+      // State
+      ...(active && {
+        color: 'var(--nav-item-root-active-color)',
+        backgroundColor: 'var(--nav-item-root-active-bg)',
+        '&:hover': {
+          backgroundColor: 'var(--nav-item-root-active-hover-bg)',
+        },
+        [stylesMode.dark]: {
+          color: 'var(--nav-item-root-active-color-on-dark)',
+        },
+      }),
+      ...(open && {
+        color: 'var(--nav-item-root-open-color)',
+        backgroundColor: 'var(--nav-item-root-open-bg)',
+      }),
+    }),
+
+    /**
+     * Sub item
+     */
+    ...(subItem && {
+      ...baseStyles.item,
+      padding: 'var(--nav-item-sub-padding)',
+      minHeight: 'var(--nav-item-sub-height)',
+      color: theme.vars.palette.text.secondary,
+      [`& .${navSectionClasses.item.icon}`]: {
+        ...baseStyles.icon,
+        margin: 'var(--nav-icon-sub-margin)',
+      },
+      [`& .${navSectionClasses.item.title}`]: { ...baseStyles.title, flexGrow: 1 },
+      [`& .${navSectionClasses.item.caption}`]: { ...baseStyles.caption },
+      [`& .${navSectionClasses.item.arrow}`]: {
+        ...baseStyles.arrow,
+        marginRight: theme.spacing(-0.5),
+      },
+      [`& .${navSectionClasses.item.info}`]: { ...baseStyles.info },
+      // State
+      ...(active && {
+        color: 'var(--nav-item-sub-active-color)',
+        backgroundColor: 'var(--nav-item-sub-active-bg)',
+      }),
+      ...(open && {
+        color: 'var(--nav-item-sub-open-color)',
+        backgroundColor: 'var(--nav-item-sub-open-bg)',
+      }),
+    }),
+
+    /* Disabled */
+    ...(disabled && sharedStyles.disabled),
+  };
+});

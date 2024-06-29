@@ -17,7 +17,7 @@ type Props = {
   onChangeJobBenefits: (event: SelectChangeEvent<string[]>) => void;
 };
 
-export default function FilterBenefits({ filterBenefits, onChangeJobBenefits }: Props) {
+export function FilterBenefits({ filterBenefits, onChangeJobBenefits }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   return (

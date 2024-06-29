@@ -8,10 +8,10 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Image from 'src/components/image';
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ type Props = {
   product: IProductItemHeroProps;
 };
 
-export default function EcommerceProductItemHero({ product }: Props) {
+export function EcommerceProductItemHero({ product }: Props) {
   const theme = useTheme();
 
   const { label, title, caption, coverUrl } = product;

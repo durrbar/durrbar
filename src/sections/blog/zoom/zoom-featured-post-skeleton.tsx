@@ -7,7 +7,7 @@ type Props = {
   largePost?: boolean;
 };
 
-export default function ZoomFeaturedPostSkeleton({ largePost }: Props) {
+export function ZoomFeaturedPostSkeleton({ largePost }: Props) {
   return (
     <Stack sx={{ borderRadius: 2, overflow: 'hidden', position: 'relative' }}>
       <Skeleton variant="rounded" width="100%" height={largePost ? 520 : 250} />

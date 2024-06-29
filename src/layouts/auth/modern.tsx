@@ -7,7 +7,7 @@ import Stack from '@mui/material/Stack';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 // components
-import Logo from 'src/components/logo';
+import { Logo } from 'src/components/logo';
 
 // ----------------------------------------------------------------------
 

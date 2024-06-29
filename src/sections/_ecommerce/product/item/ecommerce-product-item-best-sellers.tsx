@@ -7,11 +7,11 @@ import Stack from '@mui/material/Stack';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
 
-import ProductPrice from '../../common/product-price';
-import ProductRating from '../../common/product-rating';
+import { ProductPrice } from '../../common/product-price';
+import { ProductRating } from '../../common/product-rating';
 
 // ----------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ interface Props extends StackProps {
   product: IProductItem;
 }
 
-export default function EcommerceProductItemBestSellers({ product, ...other }: Props) {
+export function EcommerceProductItemBestSellers({ product, ...other }: Props) {
   return (
     <Link
       component={RouterLink}

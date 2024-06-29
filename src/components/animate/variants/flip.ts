@@ -1,4 +1,3 @@
-
 import { varTranExit, varTranEnter } from './transition';
 
 import type { VariantsType } from '../types';

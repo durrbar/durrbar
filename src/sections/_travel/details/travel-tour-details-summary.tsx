@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import type { ITourProps } from 'src/types/zone/tour';
 import type { IconifyProps } from 'src/components/iconify';
 
@@ -10,7 +12,7 @@ import { fDate } from 'src/utils/format-time';
 
 import { TOUR_SERVICE_OPTIONS } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +20,7 @@ type Props = {
   tour: ITourProps;
 };
 
-export default function TravelTourDetailsSummary({ tour }: Props) {
+export function TravelTourDetailsSummary({ tour }: Props) {
   const {
     program,
     services,

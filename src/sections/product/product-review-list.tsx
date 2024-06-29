@@ -2,7 +2,7 @@ import type { IProductReview } from 'src/types/product';
 
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import ProductReviewItem from './product-review-item';
+import { ProductReviewItem } from './product-review-item';
 
 // ----------------------------------------------------------------------
 
@@ -10,7 +10,7 @@ type Props = {
   reviews: IProductReview[];
 };
 
-export default function ProductReviewList({ reviews }: Props) {
+export function ProductReviewList({ reviews }: Props) {
   return (
     <>
       {!reviews && 'No review found'}

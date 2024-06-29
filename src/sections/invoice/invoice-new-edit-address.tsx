@@ -1,35 +1,30 @@
 import { useFormContext } from 'react-hook-form';
 
-// @mui
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-// hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-// _mock
-import { useGetAddresses } from 'src/api/user/address';
+import { _addressBooks } from 'src/_mock';
 
-// components
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-//
 import { AddressListDialog } from '../address';
 
 // ----------------------------------------------------------------------
 
-export default function InvoiceNewEditAddress() {
+export function InvoiceNewEditAddress() {
   const {
     watch,
     setValue,
     formState: { errors },
   } = useFormContext();
 
-  const upMd = useResponsive('up', 'md');
+  const mdUp = useResponsive('up', 'md');
 
   const values = watch();
 
@@ -39,8 +34,6 @@ export default function InvoiceNewEditAddress() {
 
   const to = useBoolean();
 
-  const { addresses } = useGetAddresses();
-
   return (
     <>
       <Stack
@@ -49,7 +42,7 @@ export default function InvoiceNewEditAddress() {
         divider={
           <Divider
             flexItem
-            orientation={upMd ? 'vertical' : 'horizontal'}
+            orientation={mdUp ? 'vertical' : 'horizontal'}
             sx={{ borderStyle: 'dashed' }}
           />
         }
@@ -104,7 +97,7 @@ export default function InvoiceNewEditAddress() {
         onClose={from.onFalse}
         selected={(selectedId: string) => invoiceFrom?.id === selectedId}
         onSelect={(address) => setValue('invoiceFrom', address)}
-        list={addresses}
+        list={_addressBooks}
         action={
           <Button
             size="small"
@@ -122,7 +115,7 @@ export default function InvoiceNewEditAddress() {
         onClose={to.onFalse}
         selected={(selectedId: string) => invoiceTo?.id === selectedId}
         onSelect={(address) => setValue('invoiceTo', address)}
-        list={addresses}
+        list={_addressBooks}
         action={
           <Button
             size="small"

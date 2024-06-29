@@ -1,6 +1,6 @@
 import Stack from '@mui/material/Stack';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 import { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------

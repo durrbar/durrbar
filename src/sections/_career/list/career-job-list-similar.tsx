@@ -11,9 +11,9 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import CareerJobItem from './career-job-item';
+import { CareerJobItem } from './career-job-item';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ type Props = {
   jobs: IJobProps[];
 };
 
-export default function CareerJobListSimilar({ jobs }: Props) {
+export function CareerJobListSimilar({ jobs }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const viewAllBtn = (

@@ -3,26 +3,23 @@ import type { IAddressItem } from 'src/types/address';
 import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { isValidPhoneNumber } from 'react-phone-number-input/input';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
-// @mui
 import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 
-// assets
 import { countries } from 'src/assets/data';
 
-// components
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 import { schemaHelper } from 'src/components/hook-form/schema-helper';
-import FormProvider, {
+import {
+  Form,
   RHFCheckbox,
   RHFTextField,
   RHFRadioGroup,
@@ -37,7 +34,7 @@ type Props = {
   onCreate: (address: IAddressItem) => void;
 };
 
-export default function AddressNewForm({ open, onClose, onCreate }: Props) {
+export function AddressNewForm({ open, onClose, onCreate }: Props) {
   const NewAddressSchema = zod.object({
     name: zod.string().min(1, { message: 'Fullname is required' }),
     email: zod
@@ -104,7 +101,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
 
   return (
     <Dialog fullWidth maxWidth="sm" open={open} onClose={onClose}>
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <DialogTitle>New address</DialogTitle>
 
         <DialogContent dividers>
@@ -191,7 +188,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
             Deliver to this Address
           </LoadingButton>
         </DialogActions>
-      </FormProvider>
+      </Form>
     </Dialog>
   );
 }

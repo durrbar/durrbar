@@ -6,24 +6,19 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-// @mui
 import LoadingButton from '@mui/lab/LoadingButton';
 import { Button, IconButton, InputAdornment } from '@mui/material';
 
-// routes
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { useLocales } from 'src/locales';
-// assets
+import { useTranslate } from 'src/locales';
 import { PasswordIcon } from 'src/assets/icons';
 
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
 
-// auth
 import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
@@ -31,7 +26,7 @@ import { useAuthContext } from 'src/auth/hooks';
 export default function ConfirmPasswordView() {
   const { confirmPassword } = useAuthContext();
 
-  const { t } = useLocales();
+  const { t } = useTranslate();
 
   const router = useRouter();
 
@@ -132,10 +127,10 @@ export default function ConfirmPasswordView() {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       {renderHead}
 
       {renderForm}
-    </FormProvider>
+    </Form>
   );
 }

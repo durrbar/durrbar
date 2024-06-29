@@ -10,26 +10,26 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { useGetLatestPosts } from 'src/api/blog';
 
-import Iconify from 'src/components/iconify';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
+import { Iconify } from 'src/components/iconify';
+import {
+  Carousel,
+  useCarousel,
+  CarouselDotButtons,
+  CarouselArrowFloatButtons,
+} from 'src/components/carousel';
 
-import SimpleLandingPostItem from 'src/sections/blog/carousel/simple-landing-post-item';
-import CarouselLandingPostItem from 'src/sections/blog/carousel/carousel-landing-post-item';
+import { SimpleLandingPostItem } from 'src/sections/blog/carousel/simple-landing-post-item';
+import { CarouselLandingPostItem } from 'src/sections/blog/carousel/carousel-landing-post-item';
 
 // ----------------------------------------------------------------------
 
-export default function TravelLandingPosts() {
+export function TravelLandingPosts() {
   const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
     slidesToShow: 1,
     slidesToScroll: 1,
-    ...CarouselDots({
-      width: 1,
-      bottom: 80,
-      position: 'absolute',
-    }),
   });
 
   return (
@@ -49,18 +49,25 @@ export default function TravelLandingPosts() {
         }}
       >
         <Box sx={{ overflow: 'hidden', position: 'relative' }}>
-          <CarouselArrows
-            onNext={carousel.onNext}
-            onPrev={carousel.onPrev}
-            leftButtonProps={{ sx: { color: 'common.white' } }}
-            rightButtonProps={{ sx: { color: 'common.white' } }}
-          >
-            <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
-              {!latestPostsLoading &&
-                !latestPostsEmpty &&
-                latestPosts.map((post) => <CarouselLandingPostItem key={post.id} post={post} />)}
-            </Carousel>
-          </CarouselArrows>
+          <CarouselArrowFloatButtons {...carousel.arrows} options={carousel.options} />
+          <Carousel carousel={carousel}>
+            {!latestPostsLoading &&
+              !latestPostsEmpty &&
+              latestPosts.map((post) => <CarouselLandingPostItem key={post.id} post={post} />)}
+          </Carousel>
+
+          <CarouselDotButtons
+            scrollSnaps={carousel.dots.scrollSnaps}
+            selectedIndex={carousel.dots.selectedIndex}
+            onClickDot={carousel.dots.onClickDot}
+            fallbackCount={5}
+            sx={{
+              color: 'primary.main',
+              bottom: 60,
+              position: 'absolute',
+              justifyContent: 'center',
+            }}
+          />
         </Box>
 
         <Box

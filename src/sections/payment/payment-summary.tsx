@@ -7,12 +7,12 @@ import Switch from '@mui/material/Switch';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function PaymentSummary({ sx, ...other }: BoxProps) {
+export function PaymentSummary({ sx, ...other }: BoxProps) {
   const renderPrice = (
     <Stack direction="row" justifyContent="flex-end">
       <Typography variant="h4">$</Typography>

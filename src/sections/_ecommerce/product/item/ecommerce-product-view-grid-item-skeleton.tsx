@@ -4,7 +4,7 @@ import Skeleton from '@mui/material/Skeleton';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceProductViewGridItemSkeleton() {
+export function EcommerceProductViewGridItemSkeleton() {
   return (
     <Stack spacing={2}>
       <Box

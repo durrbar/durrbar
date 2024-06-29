@@ -1,5 +1,3 @@
-// @mui
-// types
 import type { IPostHero } from 'src/types/blog';
 
 import Box from '@mui/material/Box';
@@ -7,26 +5,22 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Container from '@mui/material/Container';
 import SpeedDial from '@mui/material/SpeedDial';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
-import { alpha, useTheme } from '@mui/material/styles';
 import SpeedDialAction from '@mui/material/SpeedDialAction';
 
-// hooks
 import { useResponsive } from 'src/hooks/use-responsive';
 
-// utils
 import { fDate } from 'src/utils/format-time';
 
-// theme
-import { bgGradient } from 'src/theme/css';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
-// components
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function PostDetailsHero({ title, author, coverUrl, createdAt }: IPostHero) {
+export function PostDetailsHero({ title, author, coverUrl, createdAt }: IPostHero) {
   const theme = useTheme();
 
   const smUp = useResponsive('up', 'sm');
@@ -88,8 +82,7 @@ export default function PostDetailsHero({ title, author, coverUrl, createdAt }: 
         overflow: 'hidden',
         ...bgGradient({
           imgUrl: coverUrl,
-          startColor: `${alpha(theme.palette.grey[900], 0.64)} 0%`,
-          endColor: `${alpha(theme.palette.grey[900], 0.64)} 100%`,
+          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}`,
         }),
       }}
     >

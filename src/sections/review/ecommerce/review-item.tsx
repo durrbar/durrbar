@@ -15,9 +15,9 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { fDate } from 'src/utils/format-time';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import ProductReviewNewEditForm from 'src/sections/product/product-review-new-edit-form';
+import { ProductReviewNewEditForm } from 'src/sections/product/product-review-new-edit-form';
 
 // import { useAuthContext } from 'src/auth/hooks';
 
@@ -34,7 +34,7 @@ interface Props extends IProps {
   hasReply?: boolean;
 }
 
-export default function ReviewItem({
+export function ReviewItem({
   id,
   name,
   rating,

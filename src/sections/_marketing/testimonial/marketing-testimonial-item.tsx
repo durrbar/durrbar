@@ -11,7 +11,7 @@ interface Props extends StackProps {
   testimonial: ITestimonialProps;
 }
 
-export default function TestimonialItem({ testimonial, ...other }: Props) {
+export function TestimonialItem({ testimonial, ...other }: Props) {
   return (
     <Stack
       spacing={{
@@ -26,9 +26,10 @@ export default function TestimonialItem({ testimonial, ...other }: Props) {
     >
       <Typography
         sx={{
-          fontSize: { md: 20 },
+          mb: 5,
           lineHeight: 1.75,
-          textAlign: { xs: 'center', md: 'left' },
+          textAlign: 'center',
+          fontSize: { md: 20 },
         }}
       >
         {testimonial.review}

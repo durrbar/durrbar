@@ -1,17 +1,17 @@
 'use client';
 
-import { useScroll } from 'framer-motion';
+import { Suspense } from 'react';
 
 import Box from '@mui/material/Box';
 
-import MainLayout from 'src/layouts/main';
 import { useGetLatestPosts } from 'src/api/blog';
 
-import ScrollProgress from 'src/components/scroll-progress';
+import { BackToTop } from 'src/components/animate/back-to-top';
+import { ScrollProgress, useScrollProgress } from 'src/components/animate/scroll-progress';
 
 import AboutTestimonials from 'src/sections/root/about/about-testimonials';
-import MinimalLatestPosts from 'src/sections/blog/minimal/minimal-latest-posts';
-import EcommerceLandingFeaturedProducts from 'src/sections/_ecommerce/landing/ecommerce-landing-featured-products';
+import { EcommerceLandingFeaturedProducts } from 'src/sections/_ecommerce/landing';
+import { MinimalLatestPosts } from 'src/sections/blog/minimal/minimal-latest-posts';
 
 import HomeHero from '../home/home-hero';
 import HomeVideo from '../home/home-video';
@@ -23,14 +23,19 @@ import HomeBestExperience from '../home/home-best-experience';
 // ----------------------------------------------------------------------
 
 export default function HomeView() {
-  const { scrollYProgress } = useScroll();
+  const pageProgress = useScrollProgress();
 
   const { latestPosts, latestPostsLoading } = useGetLatestPosts();
 
   return (
-    <MainLayout>
-      <ScrollProgress scrollYProgress={scrollYProgress} />
+    <>
+      <ScrollProgress
+        variant="linear"
+        progress={pageProgress.scrollYProgress}
+        sx={{ position: 'fixed' }}
+      />
 
+      <BackToTop />
       <HomeHero />
 
       <Box
@@ -45,8 +50,9 @@ export default function HomeView() {
         <HomeLookingFor />
 
         <HomeBestExperience />
-
-        <EcommerceLandingFeaturedProducts />
+        <Suspense fallback={<p>Loading</p>}>
+          <EcommerceLandingFeaturedProducts />
+        </Suspense>
 
         <HomeVideo />
 
@@ -62,6 +68,6 @@ export default function HomeView() {
 
         <HomeSubscribe />
       </Box>
-    </MainLayout>
+    </>
   );
 }

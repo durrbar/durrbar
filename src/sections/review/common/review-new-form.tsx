@@ -15,7 +15,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import FormHelperText from '@mui/material/FormHelperText';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { Form, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ interface Props extends DialogProps {
 
 // ----------------------------------------------------------------------
 
-export default function ReviewNewForm({ onClose, ...other }: Props) {
+export function ReviewNewForm({ onClose, ...other }: Props) {
   const defaultValues = {
     rating: 0,
     review: '',
@@ -68,7 +68,7 @@ export default function ReviewNewForm({ onClose, ...other }: Props) {
 
   return (
     <Dialog fullWidth maxWidth="sm" onClose={onClose} {...other}>
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <DialogTitle sx={{ typography: 'h3', pb: 3 }}>Review</DialogTitle>
 
         <DialogContent sx={{ py: 0 }}>
@@ -112,7 +112,7 @@ export default function ReviewNewForm({ onClose, ...other }: Props) {
             Post Review
           </LoadingButton>
         </DialogActions>
-      </FormProvider>
+      </Form>
     </Dialog>
   );
 }

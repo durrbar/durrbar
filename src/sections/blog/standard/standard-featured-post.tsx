@@ -12,9 +12,9 @@ import { RouterLink } from 'src/routes/components';
 
 import { fDate } from 'src/utils/format-time';
 
-import Image from 'src/components/image';
+import { Image } from 'src/components/image';
 
-import PostTimeBlock from '../common/post-time-block';
+import { PostTimeBlock } from '../common';
 
 // ----------------------------------------------------------------------
 
@@ -22,7 +22,7 @@ type Props = {
   post: IPostItem;
 };
 
-export default function StandardFeaturedPost({ post }: Props) {
+export function StandardFeaturedPost({ post }: Props) {
   return (
     <Box
       sx={{

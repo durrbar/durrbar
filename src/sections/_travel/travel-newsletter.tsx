@@ -4,19 +4,19 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Unstable_Grid2';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { bgGradient } from 'src/theme/css';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function TravelNewsletter() {
+export function TravelNewsletter() {
   const theme = useTheme();
 
   const upMd = useResponsive('up', 'md');
@@ -25,13 +25,11 @@ export default function TravelNewsletter() {
     <Box
       sx={{
         ...bgGradient({
-          startColor: `${alpha(theme.palette.grey[900], 0.88)}`,
-          endColor: `${alpha(theme.palette.grey[900], 0.88)}`,
+          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}`,
           imgUrl: '/assets/images/travel/travel_newsletter.jpg',
           ...(upMd && {
             direction: 'to right',
-            startColor: `${alpha(theme.palette.grey[900], 0)} 0%`,
-            endColor: `${alpha(theme.palette.grey[900], 1)} 50%`,
+            color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}`,
             imgUrl: '/assets/images/travel/travel_newsletter.jpg',
           }),
         }),

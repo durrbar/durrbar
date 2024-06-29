@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import useSWR, { mutate } from 'swr';
 
 // utils
-import axios, { fetcher } from 'src/utils/axios';
+import axios, { fetcher } from 'src/utils/axios-old';
 
 const options = {
     revalidateIfStale: false,

@@ -2,7 +2,7 @@ import type { StackProps } from '@mui/material/Stack';
 
 import Stack from '@mui/material/Stack';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -12,12 +12,7 @@ interface Props extends StackProps {
   onChangeCategories: (name: string) => void;
 }
 
-export default function FilterCategory({
-  options,
-  filterCategories,
-  onChangeCategories,
-  ...other
-}: Props) {
+export function FilterCategory({ options, filterCategories, onChangeCategories, ...other }: Props) {
   return (
     <Stack spacing={1} alignItems="flex-start" {...other}>
       {options.map((option) => (

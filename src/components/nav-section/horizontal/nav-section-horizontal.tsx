@@ -1,59 +1,86 @@
-import { memo } from 'react';
-
 import Stack from '@mui/material/Stack';
+import { useTheme } from '@mui/material/styles';
 
-import { hideScroll } from 'src/theme/css';
+import { NavList } from './nav-list';
+import { NavUl, NavLi } from '../styles';
+import { Scrollbar } from '../../scrollbar';
+import { navSectionClasses } from '../classes';
+import { navSectionCssVars } from '../css-vars';
 
-import NavList from './nav-list';
-import { navHorizontalConfig } from '../config';
-
-import type { NavListProps, NavConfigProps, NavSectionProps } from '../types';
+import type { NavGroupProps, NavSectionProps } from '../types';
 
 // ----------------------------------------------------------------------
 
-function NavSectionHorizontal({ data, config, sx, ...other }: NavSectionProps) {
+export function NavSectionHorizontal({
+  sx,
+  data,
+  render,
+  slotProps,
+  enabledRootRedirect,
+  cssVars: overridesVars,
+}: NavSectionProps) {
+  const theme = useTheme();
+
+  const cssVars = {
+    ...navSectionCssVars.horizontal(theme),
+    ...overridesVars,
+  };
+
   return (
-    <Stack
-      direction="row"
-      sx={{
-        mx: 'auto',
-        ...hideScroll.y,
-        ...sx,
+    <Scrollbar
+      sx={{ height: 1 }}
+      slotProps={{
+        content: { height: 1, display: 'flex', alignItems: 'center' },
       }}
-      {...other}
     >
-      {data.map((group, index) => (
-        <Group
-          key={group.subheader || index}
-          items={group.items}
-          config={navHorizontalConfig(config)}
-        />
-      ))}
-    </Stack>
+      <Stack
+        component="nav"
+        direction="row"
+        alignItems="center"
+        className={navSectionClasses.horizontal.root}
+        sx={{
+          ...cssVars,
+          mx: 'auto',
+          height: 1,
+          minHeight: 'var(--nav-height)',
+          ...sx,
+        }}
+      >
+        <NavUl sx={{ flexDirection: 'row', gap: 'var(--nav-item-gap)' }}>
+          {data.map((group) => (
+            <Group
+              key={group.subheader ?? group.items[0].title}
+              render={render}
+              cssVars={cssVars}
+              items={group.items}
+              slotProps={slotProps}
+              enabledRootRedirect={enabledRootRedirect}
+            />
+          ))}
+        </NavUl>
+      </Stack>
+    </Scrollbar>
   );
 }
 
-export default memo(NavSectionHorizontal);
-
 // ----------------------------------------------------------------------
 
-type GroupProps = {
-  items: NavListProps[];
-  config: NavConfigProps;
-};
-
-function Group({ items, config }: GroupProps) {
+function Group({ items, render, slotProps, enabledRootRedirect, cssVars }: NavGroupProps) {
   return (
-    <>
-      {items.map((list) => (
-        <NavList
-          key={list.title + list.path}
-          data={list}
-          depth={1}
-          hasChild={!!list.children}
-          config={config}
-        />
-      ))}
-    </>
+    <NavLi>
+      <NavUl sx={{ flexDirection: 'row', gap: 'var(--nav-item-gap)' }}>
+        {items.map((list) => (
+          <NavList
+            key={list.title}
+            depth={1}
+            data={list}
+            render={render}
+            cssVars={cssVars}
+            slotProps={slotProps}
+            enabledRootRedirect={enabledRootRedirect}
+          />
+        ))}
+      </NavUl>
+    </NavLi>
   );
 }

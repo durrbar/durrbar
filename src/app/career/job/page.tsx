@@ -1,4 +1,4 @@
-import CareerJobView from 'src/sections/_career/view/career-job-view';
+import { CareerJobView } from 'src/sections/_career/view/career-job-view';
 
 // ----------------------------------------------------------------------
 

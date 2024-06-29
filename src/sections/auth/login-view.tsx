@@ -23,13 +23,13 @@ import { useRouter, useSearchParams } from 'src/routes/hooks';
 // hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { useLocales } from 'src/locales';
+import { useTranslate } from 'src/locales';
 // config
 import { PATH_AFTER_LOGIN } from 'src/config-global';
 
 // components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
 
 // auth
 import { useAuthContext } from 'src/auth/hooks';
@@ -41,7 +41,7 @@ export default function LoginView() {
 
   const router = useRouter();
 
-  const { t } = useLocales();
+  const { t } = useTranslate();
 
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -200,12 +200,12 @@ export default function LoginView() {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       {renderHead}
 
       {renderForm}
 
       {renderOption}
-    </FormProvider>
+    </Form>
   );
 }

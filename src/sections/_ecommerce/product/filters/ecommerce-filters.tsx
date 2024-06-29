@@ -12,15 +12,15 @@ import Typography from '@mui/material/Typography';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import FilterTag from './filter-tag';
-import FilterPrice from './filter-price';
-import FilterBrand from './filter-brand';
-import FilterStock from './filter-stock';
-import FilterRating from './filter-rating';
-import FilterShipping from './filter-shipping';
-import FilterCategory from './filter-category';
+import { FilterTag } from './filter-tag';
+import { FilterPrice } from './filter-price';
+import { FilterBrand } from './filter-brand';
+import { FilterStock } from './filter-stock';
+import { FilterRating } from './filter-rating';
+import { FilterShipping } from './filter-shipping';
+import { FilterCategory } from './filter-category';
 
 // ----------------------------------------------------------------------
 
@@ -58,7 +58,7 @@ type Props = {
   onClose: VoidFunction;
 };
 
-export default function EcommerceFilters({ open, onClose }: Props) {
+export function EcommerceFilters({ open, onClose }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const [filters, setFilters] = useState<IProductFiltersProps>(defaultValues);

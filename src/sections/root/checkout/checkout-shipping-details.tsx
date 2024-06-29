@@ -18,7 +18,7 @@ import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormCon
 
 import { useGetAddresses } from 'src/api/user';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
 

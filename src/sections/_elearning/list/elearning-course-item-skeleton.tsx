@@ -12,7 +12,7 @@ interface Props extends CardProps {
   vertical?: boolean;
 }
 
-export default function ElearningCourseItemSkeleton({ vertical, ...other }: Props) {
+export function ElearningCourseItemSkeleton({ vertical, ...other }: Props) {
   const smUp = useResponsive('up', 'sm');
 
   const verticalStyle = vertical || !smUp;

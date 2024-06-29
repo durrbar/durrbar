@@ -1,4 +1,4 @@
-import CareerLandingView from 'src/sections/_career/view/career-landing-view';
+import { CareerLandingView } from 'src/sections/_career/view/career-landing-view';
 
 // ----------------------------------------------------------------------
 

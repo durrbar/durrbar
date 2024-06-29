@@ -5,7 +5,7 @@ import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import SvgColor from 'src/components/svg-color';
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ type Props = {
   brands: IBrandProps[];
 };
 
-export default function TravelOurClients({ brands }: Props) {
+export function TravelOurClients({ brands }: Props) {
   return (
     <Container
       sx={{

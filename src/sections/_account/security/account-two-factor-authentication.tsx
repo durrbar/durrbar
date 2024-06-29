@@ -5,16 +5,16 @@ import { useForm } from 'react-hook-form';
 import { useMemo, useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-// @mui
 import Box from '@mui/material/Box';
-import { alpha } from '@mui/system';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 
 // import { useBoolean } from 'src/hooks/use-boolean';
 
-import FormProvider from 'src/components/hook-form';
+import { alpha } from '@mui/material/styles';
+
+import { Form } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
 
@@ -71,7 +71,7 @@ export default function AccountTwoFactorAuthentication() {
   });
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack spacing={3} sx={{ mb: 2.5 }}>
         <Typography variant="h5">Two Factor Authentication</Typography>
 
@@ -108,6 +108,6 @@ export default function AccountTwoFactorAuthentication() {
       >
         Save Changes
       </LoadingButton>
-    </FormProvider>
+    </Form>
   );
 }

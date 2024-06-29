@@ -1,5 +1,3 @@
-// @mui
-// types
 import type { IPostItem } from 'src/types/blog';
 
 import Box from '@mui/material/Box';
@@ -10,24 +8,20 @@ import Avatar from '@mui/material/Avatar';
 import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 
-// routes
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
-// hooks
 import { useResponsive } from 'src/hooks/use-responsive';
 
-// utils
 import { fDate } from 'src/utils/format-time';
 import { fShortenNumber } from 'src/utils/format-number';
 
-// components
-import Label from 'src/components/label';
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { Label } from 'src/components/label';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -35,7 +29,7 @@ type Props = {
   post: IPostItem;
 };
 
-export default function PostItemHorizontal({ post }: Props) {
+export function PostItemHorizontal({ post }: Props) {
   const popover = usePopover();
 
   const router = useRouter();
@@ -47,7 +41,7 @@ export default function PostItemHorizontal({ post }: Props) {
     title,
     author,
     publish,
-    cover: { url: cover_url },
+    cover,
     created_at,
     total_views,
     total_shares,
@@ -125,7 +119,7 @@ export default function PostItemHorizontal({ post }: Props) {
               src={author.photo_url}
               sx={{ position: 'absolute', top: 16, right: 16, zIndex: 9 }}
             />
-            <Image alt={title} src={cover_url} sx={{ height: 1, borderRadius: 1.5 }} />
+            <Image alt={title} src={cover?.url} sx={{ height: 1, borderRadius: 1.5 }} />
           </Box>
         )}
       </Stack>
@@ -133,7 +127,7 @@ export default function PostItemHorizontal({ post }: Props) {
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
-        arrow="bottom-center"
+        slotProps={{ arrow: { placement: 'bottom-center' } }}
         sx={{ width: 140 }}
       >
         <MenuItem

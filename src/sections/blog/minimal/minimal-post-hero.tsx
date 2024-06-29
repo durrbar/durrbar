@@ -2,86 +2,35 @@ import type { IPostItem } from 'src/types/blog';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Skeleton from '@mui/material/Skeleton';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
-import { alpha, useTheme } from '@mui/material/styles';
 
-import { fDate } from 'src/utils/format-time';
+import { fDate, formatStr } from 'src/utils/format-time';
 
 import { _socials } from 'src/_mock/zone';
-import { bgGradient } from 'src/theme/css';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   post: IPostItem;
-  loading?: boolean;
 };
 
-export default function MinimalPostHero({ post, loading }: Props) {
+export function MinimalPostHero({ post }: Props) {
   const theme = useTheme();
-  if (loading) {
-    return (
-      <Box
-        sx={{
-          py: 20,
-          position: 'relative',
-          ...bgGradient({
-            startColor: `${alpha(theme.palette.common.black, 0)} 0%`,
-            endColor: `${theme.palette.common.black} 75%`,
-            imgUrl: 'placeholder_cover_url',
-          }),
-        }}
-      >
-        <Container>
-          <Grid container spacing={3}>
-            <Grid xs={12} md={6}>
-              <Stack
-                spacing={3}
-                alignItems={{
-                  xs: 'center',
-                  md: 'flex-start',
-                }}
-                sx={{
-                  color: 'common.white',
-                  textAlign: {
-                    xs: 'center',
-                    md: 'left',
-                  },
-                }}
-              >
-                <Skeleton variant="text" width={100} />
-
-                <Skeleton variant="text" width={300} />
-
-                <Skeleton variant="text" width={100} />
-
-                <Stack direction="row" spacing={1}>
-                  <Skeleton variant="circular" width={32} height={32} />
-                  <Skeleton variant="circular" width={32} height={32} />
-                  <Skeleton variant="circular" width={32} height={32} />
-                </Stack>
-              </Stack>
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
-    );
-  }
   return (
     <Box
       sx={{
         py: 20,
         position: 'relative',
         ...bgGradient({
-          startColor: `${alpha(theme.palette.common.black, 0)} 0%`,
-          endColor: `${theme.palette.common.black} 75%`,
-          imgUrl: post?.cover.url,
+          color: `0deg, ${varAlpha(theme.vars.palette.common.blackChannel, 0.1)}, ${varAlpha(theme.vars.palette.common.blackChannel, 0.1)}`,
+          imgUrl: post?.cover?.url,
         }),
       }}
     >
@@ -111,7 +60,7 @@ export default function MinimalPostHero({ post, loading }: Props) {
               </Typography>
 
               <Typography variant="caption" sx={{ opacity: 0.72 }}>
-                {fDate(post?.created_at, 'dd/MM/yyyy p')}
+                {fDate(post?.created_at, formatStr.split.dateTime)}
               </Typography>
 
               <Stack direction="row">

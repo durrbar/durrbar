@@ -12,7 +12,7 @@ import { fCurrency } from 'src/utils/format-number';
 
 import { _tags } from 'src/_mock/zone';
 
-import FormProvider, { RHFSlider, RHFTextField } from 'src/components/hook-form';
+import { Form, RHFSlider, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -67,7 +67,7 @@ export default function MarketingContactForm() {
       : [...selectedItems, item];
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack spacing={2.5} alignItems="flex-start">
         <Controller
           name="services"
@@ -161,6 +161,6 @@ export default function MarketingContactForm() {
       >
         Send Request
       </LoadingButton>
-    </FormProvider>
+    </Form>
   );
 }

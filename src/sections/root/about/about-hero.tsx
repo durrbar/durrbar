@@ -1,11 +1,9 @@
-import type { ColorSchema } from 'src/theme/palette';
-
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import { styled } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-import { alpha, styled } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -14,9 +12,11 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import CountUp from 'src/components/count-up';
+import { varAlpha } from 'src/theme/styles';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { CountUp } from 'src/components/count-up';
 
 // ----------------------------------------------------------------------
 
@@ -32,7 +32,7 @@ const SUMMARY = [
 // ----------------------------------------------------------------------
 
 type StyledIconProps = {
-  color: ColorSchema;
+  color: 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error';
 };
 
 const StyledIcon = styled('div', {
@@ -46,8 +46,8 @@ const StyledIcon = styled('div', {
   alignItems: 'center',
   position: 'relative',
   justifyContent: 'center',
-  color: theme.palette[color].darker,
-  border: `dashed 2px ${alpha(theme.palette[color].main, 0.24)}`,
+  color: theme.vars.palette[color].main,
+  border: `dashed 2px ${varAlpha(theme.vars.palette[color].main, 0.24)}`,
   '&:before': {
     zIndex: 8,
     content: '""',

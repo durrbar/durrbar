@@ -9,9 +9,9 @@ import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
 
-import Label from 'src/components/label';
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Label } from 'src/components/label';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ type Props = {
   plan: IPricingHomeProps;
 };
 
-export default function PricingHomeCard({ plan }: Props) {
+export function PricingHomeCard({ plan }: Props) {
   const standardLicense = plan.license === 'Standard';
 
   const plusLicense = plan.license === 'Plus';

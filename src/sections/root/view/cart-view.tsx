@@ -10,10 +10,10 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import { customShadows } from 'src/theme/custom-shadows';
+// import { customShadows } from 'src/theme/custom-shadows';
 
-import Iconify from 'src/components/iconify';
-import EmptyContent from 'src/components/empty-content';
+import { Iconify } from 'src/components/iconify';
+import { EmptyContent } from 'src/components/empty-content';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
@@ -48,7 +48,7 @@ export default function CartView() {
                 p: 5,
                 borderRadius: 2,
                 border: () => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
-                boxShadow: customShadows(theme.palette.mode).z1,
+                // boxShadow: customShadows(theme.palette.mode).z1,
               }}
             >
               <EmptyContent

@@ -24,7 +24,7 @@ type Props = Partial<IReviewItemProp> & {
   hasReply?: boolean;
 };
 
-export default function ReviewItem({
+export function ReviewItem({
   name,
   rating,
   comment,

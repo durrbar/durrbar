@@ -7,15 +7,14 @@ import Container from '@mui/material/Container';
 
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
-import { endpoints } from 'src/utils/axios';
+import { endpoints } from 'src/utils/axios-old';
 import { formUrlQuery, removeKeysFromQuery } from 'src/utils/query-string';
 
 import { _tags, _categories } from 'src/_mock/zone';
 import { useGetPosts, useGetLatestPosts, useGetFeaturedPosts } from 'src/api/blog';
 
-import { PostSearchMobile } from '../common';
-import PostSidebar from '../common/post-sidebar';
-import TravelNewsletter from '../../_travel/travel-newsletter';
+import { PostSidebar, PostSearchMobile } from '../common';
+import { TravelNewsletter } from '../../_travel/travel-newsletter';
 import { ZoomPosts, ZoomFeaturedPosts, ZoomTrendingTopics } from '../zoom';
 
 // ----------------------------------------------------------------------

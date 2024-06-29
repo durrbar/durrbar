@@ -20,11 +20,11 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { _socials } from 'src/_mock/zone';
 import { useSearchPosts } from 'src/api/blog';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import PostSearch from './post-search';
-import PostItemMobile from './post-item-mobile';
-import Advertisement from '../../advertisement';
+import { PostSearch } from './post-search';
+import { PostItemMobile } from './post-item-mobile';
+import { Advertisement } from '../../advertisement';
 
 import type { AdvertisementProps } from '../../advertisement';
 
@@ -38,7 +38,7 @@ interface Props extends StackProps {
   recentPosts?: IPostItem[];
 }
 
-export default function PostSidebar({
+export function PostSidebar({
   author,
   categories,
   popularTags,

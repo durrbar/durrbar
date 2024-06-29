@@ -10,10 +10,10 @@ import LinearProgress from '@mui/material/LinearProgress';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
 
-import ProductPrice from '../../common/product-price';
+import { ProductPrice } from '../../common/product-price';
 
 // ----------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ type Props = {
   sx?: SxProps<Theme>;
 };
 
-export default function EcommerceProductItemHot({ product, hotProduct = false, sx }: Props) {
+export function EcommerceProductItemHot({ product, hotProduct = false, sx }: Props) {
   return (
     <Link
       component={RouterLink}

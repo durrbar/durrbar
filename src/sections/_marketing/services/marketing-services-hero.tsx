@@ -4,19 +4,19 @@ import Button from '@mui/material/Button';
 import InputBase from '@mui/material/InputBase';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { bgGradient } from 'src/theme/css';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function MarketingServicesHero() {
+export function MarketingServicesHero() {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
@@ -73,8 +73,7 @@ export default function MarketingServicesHero() {
     <Box
       sx={{
         ...bgGradient({
-          startColor: `${alpha(theme.palette.common.black, 0)} 0%`,
-          endColor: `${theme.palette.common.black} 75%`,
+          color: `to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)}, ${varAlpha(theme.vars.palette.common.blackChannel)} 75%`,
           imgUrl: '/assets/images/marketing/marketing_services_hero.jpg',
         }),
         py: { xs: 15, md: 20 },

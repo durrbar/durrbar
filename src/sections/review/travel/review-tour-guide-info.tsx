@@ -13,7 +13,7 @@ import { fShortenNumber } from 'src/utils/format-number';
 
 import { _socials } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ type Props = {
   tourGuide: IAuthorProps;
 };
 
-export default function ReviewTourGuideInfo({ tourGuide }: Props) {
+export function ReviewTourGuideInfo({ tourGuide }: Props) {
   const { name, about, quotes, totalReviews, ratingNumber, verified, avatarUrl } = tourGuide;
 
   return (

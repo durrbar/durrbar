@@ -1,8 +1,11 @@
+'use client';
+
+import Autoplay from 'embla-carousel-autoplay';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
@@ -10,33 +13,29 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
+import { Iconify } from 'src/components/iconify';
+import {
+  Carousel,
+  useCarousel,
+  CarouselDotButtons,
+  CarouselArrowBasicButtons,
+} from 'src/components/carousel';
 
-import ZoomPostSkeleton from './zoom-post-skeleton';
+import { ZoomPostSkeleton } from './zoom-post-skeleton';
 
 // ----------------------------------------------------------------------
 
-export default function ZoomLatestPostsSkeleton() {
-  const theme = useTheme();
-
+export function ZoomLatestPostsSkeleton() {
   const mdUp = useResponsive('up', 'md');
 
-  const carousel = useCarousel({
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    ...CarouselDots(),
-    responsive: [
-      {
-        breakpoint: theme.breakpoints.values.md,
-        settings: { slidesToShow: 2 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.sm,
-        settings: { slidesToShow: 1 },
-      },
-    ],
-  });
+  const carousel = useCarousel(
+    {
+      slidesToShow: 3,
+      slidesToScroll: 1,
+      loop: true,
+    },
+    [Autoplay({ playOnInit: true, delay: 8000 })]
+  );
 
   const viewAllBtn = (
     <Button
@@ -71,26 +70,30 @@ export default function ZoomLatestPostsSkeleton() {
         </Stack>
 
         <Box sx={{ position: 'relative' }}>
-          <CarouselArrows
-            onNext={carousel.onNext}
-            onPrev={carousel.onPrev}
-            leftButtonProps={{ sx: { left: { xs: 0, md: -40 } } }}
-            rightButtonProps={{ sx: { right: { xs: 0, md: -40 } } }}
-          >
-            <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
-              {[...Array(4)].map((_, index) => (
-                <Box
-                  key={index}
-                  sx={{
-                    px: 2,
-                    py: { xs: 8, md: 10 },
-                  }}
-                >
-                  <ZoomPostSkeleton />
-                </Box>
-              ))}
-            </Carousel>
-          </CarouselArrows>
+          <CarouselDotButtons
+            scrollSnaps={carousel.dots.scrollSnaps}
+            selectedIndex={carousel.dots.selectedIndex}
+            onClickDot={carousel.dots.onClickDot}
+            sx={{ top: 16, left: 16, position: 'absolute', color: 'primary.light' }}
+          />
+          <CarouselArrowBasicButtons
+            {...carousel.arrows}
+            options={carousel.options}
+            sx={{ top: 8, right: 8, position: 'absolute', color: 'common.white' }}
+          />
+          <Carousel carousel={carousel}>
+            {[...Array(4)].map((_, index) => (
+              <Box
+                key={index}
+                sx={{
+                  px: 2,
+                  py: { xs: 8, md: 10 },
+                }}
+              >
+                <ZoomPostSkeleton />
+              </Box>
+            ))}
+          </Carousel>
         </Box>
 
         {!mdUp && (

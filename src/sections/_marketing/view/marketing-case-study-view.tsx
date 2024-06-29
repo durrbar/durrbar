@@ -7,16 +7,16 @@ import { paths } from 'src/routes/paths';
 
 import { _caseStudies, _testimonials } from 'src/_mock/zone';
 
-import Image from 'src/components/image';
-import Markdown from 'src/components/zone/markdown';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { Image } from 'src/components/image';
+import { Markdown } from 'src/components/zone/markdown';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
-import MarketingNewsletter from '../marketing-newsletter';
-import MarketingTestimonial from '../testimonial/marketing-testimonial';
-import MarketingLandingFreeSEO from '../landing/marketing-landing-free-seo';
-import MarketingCaseStudyListSimilar from '../list/marketing-case-study-list-similar';
-import MarketingCaseStudyDetailsGallery from '../details/marketing-case-study-details-gallery';
-import MarketingCaseStudyDetailsSummary from '../details/marketing-case-study-details-summary';
+import { MarketingNewsletter } from '../marketing-newsletter';
+import { MarketingTestimonial } from '../testimonial/marketing-testimonial';
+import { MarketingLandingFreeSEO } from '../landing/marketing-landing-free-seo';
+import { MarketingCaseStudyListSimilar } from '../list/marketing-case-study-list-similar';
+import { MarketingCaseStudyDetailsGallery } from '../details/marketing-case-study-details-gallery';
+import { MarketingCaseStudyDetailsSummary } from '../details/marketing-case-study-details-summary';
 
 // ----------------------------------------------------------------------
 

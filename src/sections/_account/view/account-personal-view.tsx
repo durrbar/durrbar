@@ -1,18 +1,17 @@
 'use client';
 
 import { z as zod } from 'zod';
+import { useForm } from 'react-hook-form';
 import { useMemo, useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, Controller } from 'react-hook-form';
 
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
 import { fDate, fDateTime } from 'src/utils/format-time';
 
-import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
+import { Form, Field } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
 
@@ -41,7 +40,7 @@ export default function AccountPersonalView() {
       name: `${user?.first_name as string} ${user?.last_name as string}`,
       email: (user?.email as string) || '',
       phone: (user?.phone as string) || '',
-      birthday: new Date(fDateTime(user?.birthday) as string) || null,
+      birthday: (fDateTime(user?.birthday) as string) || null,
       gender: (user?.gender as string) || 'Male',
     }),
     [user]
@@ -65,7 +64,7 @@ export default function AccountPersonalView() {
   }, [defaultValues, reset, user]);
   const onSubmit = handleSubmit(async (data) => {
     try {
-      data.birthday = new Date(fDate(data.birthday) as string);
+      data.birthday = fDate(data.birthday) as string;
       await updateProfileInfo(data);
       reset();
       console.log('DATA', data);
@@ -75,7 +74,7 @@ export default function AccountPersonalView() {
   });
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Typography variant="h5" sx={{ mb: 3 }}>
         Personal
       </Typography>
@@ -86,38 +85,23 @@ export default function AccountPersonalView() {
         display="grid"
         gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
       >
-        <RHFTextField name="first_name" label="First Name" />
+        <Field.Text name="first_name" label="First Name" />
 
-        <RHFTextField name="last_name" label="Last Name" />
+        <Field.Text name="last_name" label="Last Name" />
 
-        <RHFTextField name="email" label="Email Address" />
+        <Field.Text name="email" label="Email Address" />
 
-        <RHFTextField name="phone" label="Phone Number" />
+        <Field.Text name="phone" label="Phone Number" />
 
-        <Controller
-          name="birthday"
-          render={({ field, fieldState: { error } }) => (
-            <DatePicker
-              label="Birthday"
-              slotProps={{
-                textField: {
-                  helperText: error?.message,
-                  error: !!error?.message,
-                },
-              }}
-              {...field}
-              value={field.value}
-            />
-          )}
-        />
+        <Field.DatePicker label="Birthday" name="birthday" />
 
-        <RHFSelect native name="gender" label="Gender">
+        <Field.Select native name="gender" label="Gender">
           {GENDER_OPTIONS.map((option) => (
             <option key={option} value={option}>
               {option}
             </option>
           ))}
-        </RHFSelect>
+        </Field.Select>
       </Box>
 
       <LoadingButton
@@ -130,6 +114,6 @@ export default function AccountPersonalView() {
       >
         Save Changes
       </LoadingButton>
-    </FormProvider>
+    </Form>
   );
 }

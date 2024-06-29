@@ -21,7 +21,7 @@ type Props = {
   onChangeSort: (event: SelectChangeEvent) => void;
 };
 
-export default function ReviewToolbar({ sort, onChangeSort }: Props) {
+export function ReviewToolbar({ sort, onChangeSort }: Props) {
   return (
     <Stack spacing={5} alignItems="center" direction="row" sx={{ mb: 5 }}>
       <Typography variant="h4" sx={{ width: 1 }}>

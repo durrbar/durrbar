@@ -1,3 +1,4 @@
+import type { Dayjs } from 'dayjs';
 import type { Theme, SxProps } from '@mui/material/styles';
 import type { TextFieldProps } from '@mui/material/TextField';
 
@@ -5,7 +6,7 @@ import InputBase from '@mui/material/InputBase';
 import InputAdornment from '@mui/material/InputAdornment';
 import { MobileDatePicker } from '@mui/x-date-pickers/MobileDatePicker';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -14,14 +15,14 @@ type CustomInputProps = TextFieldProps & {
 };
 
 type Props = {
-  departureDay: Date | null;
-  onChangeDepartureDay: (newValue: Date | null) => void;
+  departureDay: Dayjs | null;
+  onChangeDepartureDay: (newValue: Dayjs | null) => void;
   sx?: SxProps<Theme>;
 };
 
 // ----------------------------------------------------------------------
 
-export default function FilterTime({ departureDay, onChangeDepartureDay, sx }: Props) {
+export function FilterTime({ departureDay, onChangeDepartureDay, sx }: Props) {
   return (
     <MobileDatePicker
       value={departureDay}

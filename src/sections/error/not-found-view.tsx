@@ -2,30 +2,26 @@
 
 import { m } from 'framer-motion';
 
-// @mui
 import Button from '@mui/material/Button';
+import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-// routes
 import { RouterLink } from 'src/routes/components';
 
-// layouts
-import CompactLayout from 'src/layouts/compact';
-// assets
+import { SimpleLayout } from 'src/layouts/simple';
 import { PageNotFoundIllustration } from 'src/assets/illustrations';
 
-// components
 import { varBounce, MotionContainer } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
-export default function NotFoundView() {
+export function NotFoundView() {
   return (
-    <CompactLayout>
-      <MotionContainer>
+    <SimpleLayout content={{ compact: true }}>
+      <Container component={MotionContainer}>
         <m.div variants={varBounce().in}>
-          <Typography variant="h3" paragraph>
-            Sorry, Page Not Found!
+          <Typography variant="h3" sx={{ mb: 2 }}>
+            Sorry, page not found!
           </Typography>
         </m.div>
 
@@ -37,18 +33,13 @@ export default function NotFoundView() {
         </m.div>
 
         <m.div variants={varBounce().in}>
-          <PageNotFoundIllustration
-            sx={{
-              height: 260,
-              my: { xs: 5, sm: 10 },
-            }}
-          />
+          <PageNotFoundIllustration sx={{ my: { xs: 5, sm: 10 } }} />
         </m.div>
 
         <Button component={RouterLink} href="/" size="large" variant="contained">
-          Go to Home
+          Go to home
         </Button>
-      </MotionContainer>
-    </CompactLayout>
+      </Container>
+    </SimpleLayout>
   );
 }

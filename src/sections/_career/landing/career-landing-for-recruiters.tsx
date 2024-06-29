@@ -7,14 +7,14 @@ import { alpha, useTheme } from '@mui/material/styles';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { bgGradient } from 'src/theme/css';
+import { bgGradient } from 'src/theme/styles';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function CareerLandingForRecruiters() {
+export function CareerLandingForRecruiters() {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');

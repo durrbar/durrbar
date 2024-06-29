@@ -2,12 +2,12 @@ import { m } from 'framer-motion';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+// import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { _mock } from 'src/_mock/zone';
 
-import Image from 'src/components/image';
+import { Image } from 'src/components/image';
 import { varHover, varTranHover } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
@@ -40,8 +40,8 @@ type Props = {
   };
 };
 
-export default function ZoomTrendingTopicItem({ topic }: Props) {
-  const theme = useTheme();
+export function ZoomTrendingTopicItem({ topic }: Props) {
+  // const theme = useTheme();
 
   return (
     <Box
@@ -78,9 +78,9 @@ export default function ZoomTrendingTopicItem({ topic }: Props) {
             alt={topic.category}
             src={topic.cover}
             ratio="4/3"
-            overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-              theme.palette.common.black
-            } 75%)`}
+            // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
+            //   theme.palette.common.black
+            // } 75%)`}
           />
         </m.div>
       </Box>

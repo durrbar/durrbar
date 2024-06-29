@@ -7,7 +7,7 @@ import Skeleton from '@mui/material/Skeleton';
 
 // ----------------------------------------------------------------------
 
-export default function TravelTourItemSkeleton({ ...other }: CardProps) {
+export function TravelTourItemSkeleton({ ...other }: CardProps) {
   return (
     <Card {...other}>
       <Skeleton variant="rectangular" sx={{ width: 1, height: 240 }} />

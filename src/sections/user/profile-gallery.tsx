@@ -5,13 +5,12 @@ import Card from '@mui/material/Card';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { fDate } from 'src/utils/format-time';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import Lightbox, { useLightBox } from 'src/components/lightbox';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { Lightbox, useLightBox } from 'src/components/lightbox';
 
 // ----------------------------------------------------------------------
 
@@ -20,8 +19,6 @@ type Props = {
 };
 
 export default function ProfileGallery({ gallery }: Props) {
-  const theme = useTheme();
-
   const slides = gallery.map((slide) => ({
     src: slide.imageUrl,
   }));
@@ -78,9 +75,9 @@ export default function ProfileGallery({ gallery }: Props) {
               ratio="1/1"
               src={image.imageUrl}
               onClick={() => lightbox.onOpen(image.imageUrl)}
-              overlay={`linear-gradient(to bottom, ${alpha(theme.palette.grey[900], 0)} 0%, ${
-                theme.palette.grey[900]
-              } 75%)`}
+              // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.grey[900], 0)} 0%, ${
+              //   theme.palette.grey[900]
+              // } 75%)`}
             />
           </Card>
         ))}

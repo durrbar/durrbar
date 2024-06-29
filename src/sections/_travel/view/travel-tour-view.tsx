@@ -16,23 +16,23 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { _tours, _socials } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 import { SplashScreen } from 'src/components/loading-screen';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
-import TravelNewsletter from '../travel-newsletter';
-import ReviewTravel from '../../review/travel/review-travel';
-import TravelTourListSimilar from '../list/travel-tour-list-similar';
-import TravelTourDetailsHeader from '../details/travel-tour-details-header';
-import TravelTourDetailsSummary from '../details/travel-tour-details-summary';
-import TravelTourDetailsGallery from '../details/travel-tour-details-gallery';
-import TravelTourDetailsReserveForm from '../details/travel-tour-details-reserve-form';
+import { TravelNewsletter } from '../travel-newsletter';
+import { ReviewTravel } from '../../review/travel/review-travel';
+import { TravelTourListSimilar } from '../list/travel-tour-list-similar';
+import { TravelTourDetailsHeader } from '../details/travel-tour-details-header';
+import { TravelTourDetailsSummary } from '../details/travel-tour-details-summary';
+import { TravelTourDetailsGallery } from '../details/travel-tour-details-gallery';
+import { TravelTourDetailsReserveForm } from '../details/travel-tour-details-reserve-form';
 
 // ----------------------------------------------------------------------
 
 const _mockTour = _tours[0];
 
-export default function TravelTourView() {
+export function TravelTourView() {
   const loading = useBoolean(true);
 
   useEffect(() => {

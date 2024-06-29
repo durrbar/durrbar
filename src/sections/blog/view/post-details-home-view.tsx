@@ -1,12 +1,11 @@
 'use client';
 
+import type { IPostItem } from 'src/types/blog';
 import type { ICommentItem } from 'src/types/comment';
 
-import { notFound } from 'next/navigation';
 import { useState, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
@@ -14,35 +13,26 @@ import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
 import { useParams } from 'src/routes/hooks';
-import { RouterLink } from 'src/routes/components';
 
-import { endpoints } from 'src/utils/axios';
+import { endpoints } from 'src/utils/axios-old';
 
+import { useGetLatestPosts } from 'src/api/blog';
 import { _tags, _categories } from 'src/_mock/zone';
-import { useGetPost, useGetLatestPosts } from 'src/api/blog';
 import { createComment, deleteComment, useGetComments } from 'src/api/comment';
 
-import Iconify from 'src/components/iconify';
-import Markdown from 'src/components/markdown';
-import EmptyContent from 'src/components/empty-content';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { Markdown } from 'src/components/markdown';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import { CommentForm, CommentList } from 'src/sections/comment';
 
 import { ZoomLatestPosts } from '../zoom';
 import { MinimalPostHero } from '../minimal';
-import TravelNewsletter from '../../_travel/travel-newsletter';
-import {
-  PostTags,
-  PostAuthor,
-  PostSidebar,
-  PostSocialsShare,
-  PostDetailsSkeleton,
-} from '../common';
+import { TravelNewsletter } from '../../_travel/travel-newsletter';
+import { PostTags, PostAuthor, PostSidebar, PostSocialsShare } from '../common';
 
 // ----------------------------------------------------------------------
 
-export default function PostView() {
+export default function PostView({ post }: { post: IPostItem }) {
   const params = useParams();
 
   const { id } = params;
@@ -52,8 +42,6 @@ export default function PostView() {
   const CURL = URL.concat('/comments');
 
   const [commUrl, setComUrl] = useState(CURL);
-
-  const { post, postLoading, postError } = useGetPost(URL);
 
   const { comments, commentsLoading, commentsError } = useGetComments(commUrl);
 
@@ -87,34 +75,34 @@ export default function PostView() {
     [CURL]
   );
 
-  const renderError = (
-    <Container sx={{ my: 10 }}>
-      <EmptyContent
-        filled
-        title={`${postError?.message}`}
-        action={
-          <Button
-            component={RouterLink}
-            href={paths.post.root}
-            startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
-            sx={{ mt: 3 }}
-          >
-            Back to List
-          </Button>
-        }
-        sx={{ py: 10 }}
-      />
-    </Container>
-  );
+  // const renderError = (
+  //   <Container sx={{ my: 10 }}>
+  //     <EmptyContent
+  //       filled
+  //       title={`${postError?.message}`}
+  //       action={
+  //         <Button
+  //           component={RouterLink}
+  //           href={paths.post.root}
+  //           startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
+  //           sx={{ mt: 3 }}
+  //         >
+  //           Back to List
+  //         </Button>
+  //       }
+  //       sx={{ py: 10 }}
+  //     />
+  //   </Container>
+  // );
 
-  if (postError) {
-    if (postError?.status === 404) notFound();
-    return renderError;
-  }
+  // if (postError) {
+  //   if (postError?.status === 404) notFound();
+  //   return renderError;
+  // }
 
   return (
     <>
-      <MinimalPostHero post={post} loading={postLoading} />
+      <MinimalPostHero post={post} />
 
       <Container>
         <CustomBreadcrumbs
@@ -135,7 +123,7 @@ export default function PostView() {
             <Stack spacing={5}>
               <Typography variant="h5">{post?.description}</Typography>
 
-              {postLoading ? <PostDetailsSkeleton /> : <Markdown children={post?.content} />}
+              <Markdown children={post?.content} />
 
               {/* <Stack
                 spacing={3}
@@ -152,9 +140,9 @@ export default function PostView() {
 
               <Divider />
 
-              <PostAuthor author={post?.author} loading={postLoading} />
+              <PostAuthor author={post?.author} />
 
-              {!postLoading && post?.total_comments && (
+              {post?.total_comments && (
                 <Stack sx={{ mx: 'auto' }} width={1}>
                   <Divider />
                   <Stack direction="row" sx={{ mb: 3, mt: 5 }}>

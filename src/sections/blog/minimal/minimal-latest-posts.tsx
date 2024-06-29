@@ -11,10 +11,10 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import PostItem from './minimal-latest-post-item';
-import PostItemMobile from '../common/post-item-mobile';
+import { PostItemMobile } from '../common/post-item-mobile';
+import { MinimalLatestPostItem as PostItem } from './minimal-latest-post-item';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ type Props = {
   btnText?: string;
 };
 
-export default function MinimalLatestPosts({
+export function MinimalLatestPosts({
   posts,
   btnHref = `${paths.post.root}`,
   btnText = 'View All',

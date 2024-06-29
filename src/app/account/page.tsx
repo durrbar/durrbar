@@ -2,7 +2,6 @@
 
 import { useRouter } from 'next/navigation';
 
-// router
 import { paths } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------

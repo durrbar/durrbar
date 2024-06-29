@@ -1,5 +1,3 @@
-// @mui
-// types
 import type { IPostItem } from 'src/types/blog';
 
 import Box from '@mui/material/Box';
@@ -9,26 +7,20 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
-import { alpha, useTheme } from '@mui/material/styles';
 
-// routes
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-// hooks
 import { useResponsive } from 'src/hooks/use-responsive';
 
-// utils
 import { fDate } from 'src/utils/format-time';
 import { fShortenNumber } from 'src/utils/format-number';
 
-// assets
 import { AvatarShape } from 'src/assets/illustrations';
 
-// components
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -37,9 +29,7 @@ type Props = {
   index?: number;
 };
 
-export default function PostItem({ post, index }: Props) {
-  const theme = useTheme();
-
+export function PostItem({ post, index }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const {
@@ -82,7 +72,7 @@ export default function PostItem({ post, index }: Props) {
         <Image
           alt={title}
           src={cover_url}
-          overlay={alpha(theme.palette.grey[900], 0.48)}
+          // overlay={alpha(theme.palette.grey[900], 0.48)}
           sx={{
             width: 1,
             height: 360,

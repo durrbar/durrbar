@@ -7,8 +7,8 @@ import Typography from '@mui/material/Typography';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ type Props = {
   project: ICaseStudyProps;
 };
 
-export default function MarketingCaseStudyItem({ project }: Props) {
+export function MarketingCaseStudyItem({ project }: Props) {
   const { id, title, coverUrl, category } = project;
 
   return (

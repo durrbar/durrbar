@@ -12,8 +12,8 @@ import { RouterLink } from 'src/routes/components';
 
 import { fDate } from 'src/utils/format-time';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ type Props = {
   post: IPostItem;
 };
 
-export default function StandardPostItem({ post }: Props) {
+export function StandardPostItem({ post }: Props) {
   return (
     <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
       <Image src={post.cover.url} alt={post.title} ratio="1/1" />

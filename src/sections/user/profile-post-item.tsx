@@ -23,8 +23,8 @@ import { useMockedUser } from 'src/hooks/use-mocked-user';
 import { fDate } from 'src/utils/format-time';
 import { fShortenNumber } from 'src/utils/format-number';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

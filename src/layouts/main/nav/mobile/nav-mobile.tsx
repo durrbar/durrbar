@@ -1,71 +1,87 @@
 import { useEffect } from 'react';
 
-import List from '@mui/material/List';
-import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
-import IconButton from '@mui/material/IconButton';
+import Button from '@mui/material/Button';
 
 import { paths } from 'src/routes/paths';
 import { usePathname } from 'src/routes/hooks';
 
-import { useBoolean } from 'src/hooks/use-boolean';
+import { Logo } from 'src/components/logo';
+import { NavUl } from 'src/components/nav-section';
+import { Scrollbar } from 'src/components/scrollbar';
 
-import Logo from 'src/components/logo';
-import SvgColor from 'src/components/svg-color';
-import Scrollbar from 'src/components/scrollbar';
+import { NavList } from './nav-mobile-list';
+import { SignInButton } from '../../../components/sign-in-button';
 
-import NavList from './nav-list';
-import { NAV } from '../../../config-layout';
-
-import type { NavProps } from '../types';
+import type { NavMainProps } from '../types';
 
 // ----------------------------------------------------------------------
 
-export default function NavMobile({ data }: NavProps) {
+export type NavMobileProps = NavMainProps & {
+  open: boolean;
+  onClose: () => void;
+  slots?: {
+    topArea?: React.ReactNode;
+    bottomArea?: React.ReactNode;
+  };
+};
+
+export function NavMobile({ data, open, onClose, slots, sx }: NavMobileProps) {
   const pathname = usePathname();
 
-  const mobileOpen = useBoolean();
-
   useEffect(() => {
-    if (mobileOpen.value) {
-      mobileOpen.onFalse();
+    if (open) {
+      onClose();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   return (
-    <>
-      <IconButton onClick={mobileOpen.onTrue} sx={{ ml: 1, color: 'text.primary' }}>
-        <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" />
-      </IconButton>
+    <Drawer
+      open={open}
+      onClose={onClose}
+      PaperProps={{
+        sx: {
+          display: 'flex',
+          flexDirection: 'column',
+          width: 'var(--layout-nav-mobile-width)',
+          ...sx,
+        },
+      }}
+    >
+      {slots?.topArea ?? (
+        <Box display="flex" sx={{ pt: 3, pb: 2, pl: 2.5 }}>
+          <Logo />
+        </Box>
+      )}
 
-      <Drawer
-        open={mobileOpen.value}
-        onClose={mobileOpen.onFalse}
-        PaperProps={{
-          sx: {
-            pb: 5,
-            width: NAV.W_VERTICAL,
-          },
-        }}
-      >
-        <Scrollbar>
-          <Logo sx={{ mx: 2.5, my: 3 }} />
-
-          <List component="nav" disablePadding>
-            {data.map((link) => (
-              <NavList key={link.title} item={link} />
+      <Scrollbar fillContent>
+        <Box component="nav" display="flex" flexDirection="column" flex="1 1 auto" sx={{ pb: 3 }}>
+          <NavUl>
+            {data.map((list) => (
+              <NavList key={list.title} data={list} />
             ))}
-          </List>
+          </NavUl>
+        </Box>
+      </Scrollbar>
 
-          <Stack spacing={1.5} sx={{ p: 3 }}>
-            <Button fullWidth variant="soft" color="primary" href={paths.docs.root}>
-              Documentation
-            </Button>
-          </Stack>
-        </Scrollbar>
-      </Drawer>
-    </>
+      {slots?.bottomArea ?? (
+        <Box gap={1.5} display="flex" sx={{ px: 2.5, py: 3 }}>
+          <SignInButton fullWidth />
+
+          <Button
+            fullWidth
+            variant="contained"
+            color="primary"
+            rel="noopener"
+            target="_blank"
+            href={paths.docs.root}
+          >
+            Documentation
+          </Button>
+        </Box>
+      )}
+    </Drawer>
   );
 }

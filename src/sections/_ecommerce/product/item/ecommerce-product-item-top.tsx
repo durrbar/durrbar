@@ -11,11 +11,11 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
-import ProductPrice from '../../common/product-price';
+import { ProductPrice } from '../../common/product-price';
 
 // ----------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ type Props = {
   variant?: 'small' | 'large';
 };
 
-export default function EcommerceProductItemTop({ product, variant = 'small', sx }: Props) {
+export function EcommerceProductItemTop({ product, variant = 'small', sx }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const isLarge = mdUp && variant === 'large';

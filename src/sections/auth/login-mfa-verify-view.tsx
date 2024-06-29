@@ -9,27 +9,20 @@ import Link from '@mui/material/Link';
 import { Alert } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-// @mui
 import LoadingButton from '@mui/lab/LoadingButton';
 
-// routes
-import { paths } from 'src/routes/paths';
-import { RouterLink } from 'src/routes/components';
+// import { paths } from 'src/routes/paths';
+// import { RouterLink } from 'src/routes/components';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
-// hooks
 import { useCountdownSeconds } from 'src/hooks/use-countdown';
 
-// assets
-import { EmailInboxIcon } from 'src/assets/icons';
-// config
+// import { EmailInboxIcon } from 'src/assets/icons';
 import { PATH_AFTER_LOGIN } from 'src/config-global';
 
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFCode } from 'src/components/hook-form';
+// import { Iconify } from 'src/components/iconify';
+import { Form, RHFCode } from 'src/components/hook-form';
 
-// auth
 import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
@@ -140,6 +133,8 @@ export default function LoginMFAVerifyView() {
     </Stack>
   );
 
+  /*
+
   const renderSMSHead = (
     <>
       <EmailInboxIcon sx={{ height: 96 }} />
@@ -186,9 +181,11 @@ export default function LoginMFAVerifyView() {
     </Link>
   );
 
+  */
+
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       {renderForm}
-    </FormProvider>
+    </Form>
   );
 }

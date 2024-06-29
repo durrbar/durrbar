@@ -2,9 +2,9 @@ import { m } from 'framer-motion';
 
 import Box from '@mui/material/Box';
 
-import Image from 'src/components/image';
+import { Image } from 'src/components/image';
 import { varTranHover } from 'src/components/animate';
-import Lightbox, { useLightBox } from 'src/components/lightbox';
+import { Lightbox, useLightBox } from 'src/components/lightbox';
 
 // ----------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ type Props = {
   images: string[];
 };
 
-export default function TravelTourDetailsGallery({ images }: Props) {
+export function TravelTourDetailsGallery({ images }: Props) {
   const slides = images.map((slide) => ({
     src: slide,
   }));

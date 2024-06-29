@@ -10,16 +10,15 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 import { varHover, varTranHover } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
@@ -28,7 +27,7 @@ type Props = {
   caseStudies: ICaseStudyProps[];
 };
 
-export default function MarketingLandingCaseStudies({ caseStudies }: Props) {
+export function MarketingLandingCaseStudies({ caseStudies }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   return (
@@ -180,8 +179,6 @@ type SmallItemProps = {
 };
 
 function SmallItem({ caseStudy, square }: SmallItemProps) {
-  const theme = useTheme();
-
   const mdUp = useResponsive('up', 'md');
 
   return (
@@ -220,7 +217,7 @@ function SmallItem({ caseStudy, square }: SmallItemProps) {
             alt="cover"
             src={caseStudy.coverUrl}
             ratio={(square && '1/1') || (mdUp && '3/4') || '1/1'}
-            overlay={alpha(theme.palette.grey[900], 0.48)}
+            // overlay={alpha(theme.palette.grey[900], 0.48)}
           />
         </m.div>
       </Paper>

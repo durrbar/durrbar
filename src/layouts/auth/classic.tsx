@@ -8,10 +8,10 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 // theme
-import { bgGradient } from 'src/theme/css';
+import { bgGradient } from 'src/theme/styles';
 
 // components
-import Logo from 'src/components/logo';
+import { Logo } from 'src/components/logo';
 
 // ----------------------------------------------------------------------
 

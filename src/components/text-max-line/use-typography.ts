@@ -1,9 +1,7 @@
-// @mui
 import type { Variant } from '@mui/material/styles/createTypography';
 
 import { useTheme } from '@mui/material/styles';
 
-// hooks
 import { useWidth } from 'src/hooks/use-responsive';
 
 // ----------------------------------------------------------------------

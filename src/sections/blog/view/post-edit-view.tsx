@@ -1,30 +1,20 @@
 'use client';
 
-// @mui
-import Container from '@mui/material/Container';
-
-// routes
 import { paths } from 'src/routes/paths';
-// utils
 import { useParams } from 'src/routes/hooks';
 
-import { endpoints } from 'src/utils/axios';
+import { endpoints } from 'src/utils/axios-old';
 
-// api
 import { useGetPost } from 'src/api/blog';
+import { DashboardContent } from 'src/layouts/dashboard';
 
-// components
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
-//
-import PostNewEditForm from '../post-new-edit-form';
+import { PostNewEditForm } from '../post-new-edit-form';
 
 // ----------------------------------------------------------------------
 
 export default function PostEditView() {
-  const settings = useSettingsContext();
-
   const params = useParams();
 
   const { title } = params;
@@ -34,7 +24,7 @@ export default function PostEditView() {
   const { post: currentPost } = useGetPost(URL);
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="Edit"
         links={[
@@ -56,6 +46,6 @@ export default function PostEditView() {
       />
 
       <PostNewEditForm currentPost={currentPost} />
-    </Container>
+    </DashboardContent>
   );
 }

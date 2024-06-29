@@ -24,7 +24,7 @@ type Props = {
   onChangeSort: (event: SelectChangeEvent) => void;
 };
 
-export default function ReviewToolbar({ sort, totalReviews, onOpenReview, onChangeSort }: Props) {
+export function ReviewToolbar({ sort, totalReviews, onOpenReview, onChangeSort }: Props) {
   return (
     <Stack
       spacing={5}

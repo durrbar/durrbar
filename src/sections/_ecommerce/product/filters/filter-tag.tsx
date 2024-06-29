@@ -11,7 +11,7 @@ interface Props extends StackProps {
   onChangeTag: (name: string) => void;
 }
 
-export default function FilterTag({ options, filterTag, onChangeTag, ...other }: Props) {
+export function FilterTag({ options, filterTag, onChangeTag, ...other }: Props) {
   return (
     <Stack direction="row" flexWrap="wrap" spacing={1} {...other}>
       {options.map((option) => {

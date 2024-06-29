@@ -8,11 +8,11 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import SvgColor from 'src/components/svg-color';
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
-export default function MarketingNewsletter({ sx, ...other }: BoxProps) {
+export function MarketingNewsletter({ sx, ...other }: BoxProps) {
   return (
     <Box sx={{ py: 8, bgcolor: 'background.neutral', ...sx }} {...other}>
       <Container>

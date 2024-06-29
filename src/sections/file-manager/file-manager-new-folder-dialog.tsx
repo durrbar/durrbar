@@ -2,7 +2,6 @@ import type { DialogProps } from '@mui/material/Dialog';
 
 import { useState, useEffect, useCallback } from 'react';
 
-// @mui
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
@@ -11,35 +10,29 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 
-// components
-import Iconify from 'src/components/iconify';
 import { Upload } from 'src/components/upload';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-interface Props extends DialogProps {
-  title?: string;
-  //
-  onCreate?: VoidFunction;
-  onUpdate?: VoidFunction;
-  //
-  folderName?: string;
-  onChangeFolderName?: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  //
+type Props = DialogProps & {
   open: boolean;
-  onClose: VoidFunction;
-}
+  title?: string;
+  folderName?: string;
+  onClose: () => void;
+  onCreate?: () => void;
+  onUpdate?: () => void;
+  onChangeFolderName?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+};
 
-export default function FileManagerNewFolderDialog({
-  title = 'Upload Files',
+export function FileManagerNewFolderDialog({
   open,
   onClose,
-  //
   onCreate,
   onUpdate,
-  //
   folderName,
   onChangeFolderName,
+  title = 'Upload files',
   ...other
 }: Props) {
   const [files, setFiles] = useState<(File | string)[]>([]);
@@ -52,13 +45,7 @@ export default function FileManagerNewFolderDialog({
 
   const handleDrop = useCallback(
     (acceptedFiles: File[]) => {
-      const newFiles = acceptedFiles.map((file) =>
-        Object.assign(file, {
-          preview: URL.createObjectURL(file),
-        })
-      );
-
-      setFiles([...files, ...newFiles]);
+      setFiles([...files, ...acceptedFiles]);
     },
     [files]
   );
@@ -92,7 +79,7 @@ export default function FileManagerNewFolderDialog({
           />
         )}
 
-        <Upload multiple files={files} onDrop={handleDrop} onRemove={handleRemoveFile} />
+        <Upload multiple value={files} onDrop={handleDrop} onRemove={handleRemoveFile} />
       </DialogContent>
 
       <DialogActions>

@@ -1,13 +1,10 @@
-// @mui
-// types
 import type { IPostItemsPagination } from 'src/types/blog';
 
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-//
 import { PostItemSkeleton } from './post-skeleton';
-import PostItemHorizontal from './post-item-horizontal';
+import { PostItemHorizontal } from './post-item-horizontal';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +14,7 @@ type Props = {
   onChangePage?: (event: React.ChangeEvent<unknown>, newPage: number) => void;
 };
 
-export default function PostListHorizontal({ posts, loading, onChangePage }: Props) {
+export function PostListHorizontal({ posts, loading, onChangePage }: Props) {
   const renderSkeleton = (
     <>
       {[...Array(16)].map((_, index) => (

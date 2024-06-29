@@ -17,7 +17,7 @@ interface Props extends StackProps {
   }[];
 }
 
-export default function ProductOptionPicker({ value, options, onChange, sx }: Props) {
+export function ProductOptionPicker({ value, options, onChange, sx }: Props) {
   return (
     <RadioGroup row value={value} onChange={onChange}>
       {options.map((option) => (

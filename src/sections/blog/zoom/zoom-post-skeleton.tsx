@@ -1,11 +1,11 @@
 import Stack from '@mui/material/Stack';
 import Skeleton from '@mui/material/Skeleton';
 
-import TextMaxLine from 'src/components/text-max-line';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
-export default function ZoomPostSkeleton() {
+export function ZoomPostSkeleton() {
   return (
     <Stack sx={{ borderRadius: 2, overflow: 'hidden', position: 'relative' }}>
       <Skeleton variant="rounded" width="100%" height={520} />

@@ -10,39 +10,34 @@ import { fAdd } from 'src/utils/format-time';
 
 import { _products } from 'src/_mock/zone';
 
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
+import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
-import ProductCountdownBlock from '../common/product-countdown-block';
-import EcommerceProductItemHot from '../product/item/ecommerce-product-item-hot';
+import { ProductCountdownBlock } from '../common';
+import { EcommerceProductItemHot } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingHotDealToday() {
+export function EcommerceLandingHotDealToday() {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
-    dots: !mdUp,
+    // dots: !mdUp,
     slidesToShow: 6,
     slidesToScroll: 6,
-    ...CarouselDots({
-      sx: {
-        mt: 8,
-      },
-    }),
-    responsive: [
-      {
-        // Down md
-        breakpoint: theme.breakpoints.values.md,
-        settings: { slidesToShow: 3, slidesToScroll: 3 },
-      },
-      {
-        // Down sm
-        breakpoint: theme.breakpoints.values.sm,
-        settings: { slidesToShow: 2, slidesToScroll: 2 },
-      },
-    ],
+    // responsive: [
+    //   {
+    //     // Down md
+    //     breakpoint: theme.breakpoints.values.md,
+    //     settings: { slidesToShow: 3, slidesToScroll: 3 },
+    //   },
+    //   {
+    //     // Down sm
+    //     breakpoint: theme.breakpoints.values.sm,
+    //     settings: { slidesToShow: 2, slidesToScroll: 2 },
+    //   },
+    // ],
   });
 
   return (
@@ -85,18 +80,10 @@ export default function EcommerceLandingHotDealToday() {
           }}
         />
 
-        {mdUp && (
-          <CarouselArrows
-            onNext={carousel.onNext}
-            onPrev={carousel.onPrev}
-            flexGrow={1}
-            spacing={2}
-            justifyContent="flex-end"
-          />
-        )}
+        {mdUp && <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />}
       </Stack>
 
-      <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+      <Carousel carousel={carousel}>
         {_products.map((product) => (
           <Box
             key={product.id}

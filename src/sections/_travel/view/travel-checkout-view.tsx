@@ -1,5 +1,7 @@
 'use client';
 
+import type { Dayjs } from 'dayjs';
+
 import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
 import { useState, useCallback } from 'react';
@@ -16,18 +18,18 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { _tours } from 'src/_mock/zone';
 
-import FormProvider from 'src/components/hook-form';
+import { Form } from 'src/components/hook-form';
 
-import TravelCheckOutSummary from '../checkout/travel-check-out-summary';
-import TravelCheckOutPaymentForm from '../checkout/travel-check-out-payment-form';
-import TravelCheckOutShippingForm from '../checkout/travel-check-out-shipping-form';
+import { TravelCheckOutSummary } from '../checkout/travel-check-out-summary';
+import { TravelCheckOutPaymentForm } from '../checkout/travel-check-out-payment-form';
+import { TravelCheckOutShippingForm } from '../checkout/travel-check-out-shipping-form';
 
 // ----------------------------------------------------------------------
 
-export default function TravelCheckoutView() {
+export function TravelCheckoutView() {
   const sameBilling = useBoolean();
 
-  const [departureDay, setDepartureDay] = useState<Date | null>(new Date());
+  const [departureDay, setDepartureDay] = useState<Dayjs | null>(null);
 
   const [guests, setGuests] = useState({
     adults: 2,
@@ -87,7 +89,7 @@ export default function TravelCheckoutView() {
     }
   });
 
-  const handleChangeDepartureDay = useCallback((newValue: Date | null) => {
+  const handleChangeDepartureDay = useCallback((newValue: Dayjs | null) => {
     setDepartureDay(newValue);
   }, []);
 
@@ -125,7 +127,7 @@ export default function TravelCheckoutView() {
         Confirm and Pay
       </Typography>
 
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <Grid container spacing={{ xs: 5, md: 8 }}>
           <Grid xs={12} md={7}>
             <Stack>
@@ -156,7 +158,7 @@ export default function TravelCheckoutView() {
             />
           </Grid>
         </Grid>
-      </FormProvider>
+      </Form>
     </Container>
   );
 }

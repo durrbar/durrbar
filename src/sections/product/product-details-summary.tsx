@@ -19,12 +19,12 @@ import { useRouter } from 'src/routes/hooks';
 
 import { fCurrency, fShortenNumber } from 'src/utils/format-number';
 
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
 import { ColorPicker } from 'src/components/color-utils';
-import FormProvider, { RHFSelect } from 'src/components/hook-form';
+import { Form, RHFSelect } from 'src/components/hook-form';
 
-import IncrementerButton from './common/incrementer-button';
+import { IncrementerButton } from './common/incrementer-button';
 
 // ----------------------------------------------------------------------
 
@@ -36,7 +36,7 @@ type Props = {
   onAddCart?: (cartItem: ICheckoutItem) => void;
 };
 
-export default function ProductDetailsSummary({
+export function ProductDetailsSummary({
   items,
   product,
   onAddCart,
@@ -306,7 +306,7 @@ export default function ProductDetailsSummary({
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack spacing={3} sx={{ pt: 3 }} {...other}>
         <Stack spacing={2} alignItems="flex-start">
           {renderLabels}
@@ -336,6 +336,6 @@ export default function ProductDetailsSummary({
 
         {renderShare}
       </Stack>
-    </FormProvider>
+    </Form>
   );
 }

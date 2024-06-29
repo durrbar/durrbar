@@ -1,1 +1,3 @@
-export { default } from './layout';
+export * from './main';
+
+export * from './layout';

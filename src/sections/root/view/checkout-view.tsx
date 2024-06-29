@@ -16,8 +16,8 @@ import Typography from '@mui/material/Typography';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import Iconify from 'src/components/iconify';
-import FormProvider from 'src/components/hook-form';
+import { Form } from 'src/components/hook-form';
+import { Iconify } from 'src/components/iconify';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
@@ -148,7 +148,7 @@ export default function EcommerceCheckoutView() {
           <EcommerceOrderCompletedView />
         </CheckoutOrderComplete>
       ) : (
-        <FormProvider methods={methods} onSubmit={onSubmit}>
+        <Form methods={methods} onSubmit={onSubmit}>
           <Grid container spacing={{ xs: 5, md: 8 }}>
             <Grid xs={12} md={7}>
               <Stack spacing={5} divider={<Divider sx={{ borderStyle: 'dashed' }} />}>
@@ -215,7 +215,7 @@ export default function EcommerceCheckoutView() {
               />
             </Grid>
           </Grid>
-        </FormProvider>
+        </Form>
       )}
     </Container>
   );

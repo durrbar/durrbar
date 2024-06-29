@@ -10,9 +10,9 @@ import { RouterLink } from 'src/routes/components';
 
 import { fDate } from 'src/utils/format-time';
 
-import Image from 'src/components/image';
+import { Image } from 'src/components/image';
 
-import PostTimeBlock from '../common/post-time-block';
+import { PostTimeBlock } from '../common';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ type Props = {
   index: number;
 };
 
-export default function CardPostItem({ post, index }: Props) {
+export function CardPostItem({ post, index }: Props) {
   const noImage = index === 1 || index === 4;
 
   const smallImage = index === 2 || index === 7;

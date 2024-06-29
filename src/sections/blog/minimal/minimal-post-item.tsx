@@ -9,10 +9,10 @@ import { RouterLink } from 'src/routes/components';
 
 import { fDate } from 'src/utils/format-time';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
 
-import PostTimeBlock from '../common/post-time-block';
+import { PostTimeBlock } from '../common';
 
 // ----------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ type Props = {
   post: IPostItem;
 };
 
-export default function MinimalPostItem({ post }: Props) {
+export function MinimalPostItem({ post }: Props) {
   return (
     <Stack spacing={2.5}>
       <Image src={post.cover.url} alt={post.title} ratio="1/1" sx={{ borderRadius: 2 }} />

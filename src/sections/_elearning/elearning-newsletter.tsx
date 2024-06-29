@@ -6,11 +6,11 @@ import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
 
-import Image from 'src/components/image';
+import { Image } from 'src/components/image';
 
 // ----------------------------------------------------------------------
 
-export default function ElearningNewsletter() {
+export function ElearningNewsletter() {
   return (
     <Box
       sx={{

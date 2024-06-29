@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 
 import { _offices } from 'src/constants/offices';
 
-import ContactMap from 'src/components/zone/map';
+import { Map } from 'src/components/zone/map';
 
 import ContactInfo from '../contact/contact-info';
 import ContactForm from '../contact/contact-form';
@@ -16,7 +16,7 @@ import ContactForm from '../contact/contact-form';
 export default function ContactView() {
   return (
     <>
-      <ContactMap offices={_offices} />
+      <Map offices={_offices} />
       <Container
         sx={{
           overflow: 'hidden',

@@ -1,7 +1,7 @@
 import Stack from '@mui/material/Stack';
 import Skeleton from '@mui/material/Skeleton';
 
-export default function PostAuthorSkeleton() {
+export function PostAuthorSkeleton() {
   return (
     <Stack
       direction="row"

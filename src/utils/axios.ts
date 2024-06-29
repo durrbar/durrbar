@@ -1,43 +1,16 @@
-import axios, { type AxiosRequestConfig } from 'axios';
+import type { AxiosRequestConfig } from 'axios';
 
-// config
-import { HOST_API, BACKEND_URL } from 'src/config-global';
+import axios from 'axios';
 
-// ----------------------------------------------------------------------
-
-const axiosInstanceB = axios.create({ baseURL: HOST_API });
-
-axiosInstanceB.interceptors.response.use(
-  (res) => res,
-  (error) => Promise.reject(new Error(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong'))
-);
-
-export { axiosInstanceB };
+import { CONFIG } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
-export const fetcherB = async (args: string | [string, AxiosRequestConfig]) => {
-  const [url, config] = Array.isArray(args) ? args : [args];
-
-  const res = await axiosInstanceB.get(url, { ...config });
-
-  return res.data;
-};
-
-// ----------------------------------------------------------------------
-
-const axiosInstance = axios.create({
-  baseURL: BACKEND_URL,
-  headers: {
-    'X-Requested-With': 'XMLHttpRequest',
-  },
-  withCredentials: true,
-  withXSRFToken: true
-});
+const axiosInstance = axios.create({ baseURL: CONFIG.site.serverUrl });
 
 axiosInstance.interceptors.response.use(
-  (res) => res,
-  (error) => Promise.reject(new Error(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong'))
+  (response) => response,
+  (error) => Promise.reject((error.response && error.response.data) || 'Something went wrong!')
 );
 
 export default axiosInstance;
@@ -45,11 +18,16 @@ export default axiosInstance;
 // ----------------------------------------------------------------------
 
 export const fetcher = async (args: string | [string, AxiosRequestConfig]) => {
-  const [url, config] = Array.isArray(args) ? args : [args];
+  try {
+    const [url, config] = Array.isArray(args) ? args : [args];
 
-  const res = await axiosInstance.get(url, { ...config });
+    const res = await axiosInstance.get(url, { ...config });
 
-  return res.data;
+    return res.data;
+  } catch (error) {
+    console.error('Failed to fetch:', error);
+    throw error;
+  }
 };
 
 // ----------------------------------------------------------------------
@@ -59,36 +37,9 @@ export const endpoints = {
   kanban: '/api/kanban',
   calendar: '/api/calendar',
   auth: {
-    login: '/api/v1/auth/login',
-    loginCallback: '/api/v1/auth/login/callback',
-    loginProvider: '/api/v1/auth/login/redirect/{provider}',
-    register: '/api/v1/auth/register',
-    logout: '/api/v1/auth/logout',
-
-    forgotPassword: '/api/v1/auth/forgot-password',
-    newPassword: '/api/v1/auth/reset-password',
-
-    resendCodeEmailVerification: '/api/v1/auth/email/verification-notification',
-
-    twoFactorChallenge: '/api/v1/auth/two-factor-challenge',
-  },
-  user: {
-    me: '/api/v1/user/me',
-    address: '/api/v1/user/address',
-
-    changePassword: '/api/v1/user/password',
-    confirmPasswordStatus: '/api/v1/user/confirm-password-status',
-
-    updatePhoto: '/api/v1/user/profile-photo',
-    removePhoto: '/api/v1/user/remove-photo',
-    updateProfileInfo: '/api/v1/user/profile-information',
-    updatePassword: '/api/v1/user/update-password',
-    confirmPassword: '/api/v1/user/confirm-password',
-
-    twoFactorQrCode: '/api/v1/user/two-factor-qr-code',
-    twoFactorAuthentication: '/api/v1/user/two-factor-authentication',
-    twoFactorRecoveryCodes: '/api/v1/user/two-factor-recovery-codes',
-    confirmedTwoFactorAuthentication: '/api/v1/user/confirmed-two-factor-authentication',
+    me: '/api/auth/me',
+    signIn: '/api/auth/sign-in',
+    signUp: '/api/auth/sign-up',
   },
   mail: {
     list: '/api/mail/list',
@@ -96,25 +47,14 @@ export const endpoints = {
     labels: '/api/mail/labels',
   },
   post: {
-    dashboard: '/api/v1/dashboard/posts',
-    list: '/api/v1/posts',
-    details: '/api/v1/posts',
-    latest: '/api/v1/post/latest',
-    search: '/api/v1/post/search',
-    featureds: '/api/v1/post/featureds'
+    list: '/api/post/list',
+    details: '/api/post/details',
+    latest: '/api/post/latest',
+    search: '/api/post/search',
   },
   product: {
-    create: '/api/product',
     list: '/api/product/list',
     details: '/api/product/details',
     search: '/api/product/search',
   },
-  tag: {
-    list: '/api/v1/tag/list',
-    dashboard: '/api/v1/dashboard/tag',
-    search: '/api/v1/tag/search'
-  }
 };
-
-
-

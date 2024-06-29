@@ -5,24 +5,22 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-// @mui
-import { alpha, useTheme } from '@mui/material/styles';
+// import { alpha, useTheme } from '@mui/material/styles';
 
-// components
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 import { varFade, MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
 export default function AboutOurVision() {
-  const theme = useTheme();
+  // const theme = useTheme();
 
   const renderImg = (
     <Image
       src="/assets/images/about/vision.jpg"
       alt="about-vision"
-      overlay={alpha(theme.palette.grey[900], 0.48)}
+      // overlay={alpha(theme.palette.grey[900], 0.48)}
     />
   );
 

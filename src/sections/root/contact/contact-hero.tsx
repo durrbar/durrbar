@@ -6,10 +6,10 @@ import { m } from 'framer-motion';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
-import { bgGradient } from 'src/theme/css';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
 import { varFade, MotionContainer } from 'src/components/animate';
 
@@ -32,7 +32,7 @@ export default function ContactHero() {
     <Box
       sx={{
         ...bgGradient({
-          color: alpha(theme.palette.grey[900], 0.8),
+          color: varAlpha(theme.palette.grey[900], 0.8),
           imgUrl: '/assets/images/contact/hero.jpg',
         }),
         height: { md: 560 },

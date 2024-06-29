@@ -9,14 +9,14 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { _reviews2 } from 'src/_mock/zone';
 
-import ReviewList from './review-list';
-import ReviewSummary from './review-summary';
-import ReviewToolbar from './review-toolbar';
-import ReviewNewForm from '../common/review-new-form';
+import { ReviewList } from './review-list';
+import { ReviewSummary } from './review-summary';
+import { ReviewToolbar } from './review-toolbar';
+import { ReviewNewForm } from '../common/review-new-form';
 
 // ----------------------------------------------------------------------
 
-export default function ReviewElearning() {
+export function ReviewElearning() {
   const [sort, setSort] = useState('latest');
 
   const formOpen = useBoolean();

@@ -8,24 +8,18 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-// @mui
 
-// routes
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
-// hooks
 import { useCountdownSeconds } from 'src/hooks/use-countdown';
 
-// assets
 import { EmailInboxIcon } from 'src/assets/icons';
 
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider from 'src/components/hook-form';
+import { Form } from 'src/components/hook-form';
+import { Iconify } from 'src/components/iconify';
 
-// auth
 import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
@@ -159,10 +153,10 @@ export default function VerifyEmailView() {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       {renderHead}
 
       {renderForm}
-    </FormProvider>
+    </Form>
   );
 }

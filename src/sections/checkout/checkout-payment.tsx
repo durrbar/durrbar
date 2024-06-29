@@ -1,4 +1,3 @@
-// types
 import type {
   ICheckoutCardOption,
   ICheckoutPaymentOption,
@@ -9,19 +8,16 @@ import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-// @mui
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import LoadingButton from '@mui/lab/LoadingButton';
 
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider from 'src/components/hook-form';
+import { Form } from 'src/components/hook-form';
+import { Iconify } from 'src/components/iconify';
 
-import CheckoutSummary from './checkout-summary';
-import CheckoutDelivery from './checkout-delivery';
-import CheckoutBillingInfo from './checkout-billing-info';
-//
+import { CheckoutSummary } from './checkout-summary';
+import { CheckoutDelivery } from './checkout-delivery';
+import { CheckoutBillingInfo } from './checkout-billing-info';
 import { useCheckoutContext } from '../root/checkout/context';
 import CheckoutPaymentMethods from './checkout-payment-methods';
 
@@ -104,7 +100,7 @@ export default function CheckoutPayment() {
   });
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
         <Grid xs={12} md={8}>
           <CheckoutDelivery
@@ -150,6 +146,6 @@ export default function CheckoutPayment() {
           </LoadingButton>
         </Grid>
       </Grid>
-    </FormProvider>
+    </Form>
   );
 }

@@ -5,7 +5,7 @@ import Stack from '@mui/material/Stack';
 import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ interface Props extends StackProps {
   }[];
 }
 
-export default function ProductColorPicker({ value, options, onChange, sx }: Props) {
+export function ProductColorPicker({ value, options, onChange, sx }: Props) {
   return (
     <RadioGroup row value={value} onChange={onChange}>
       {options.map((option) => (

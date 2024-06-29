@@ -8,7 +8,7 @@ import type { ConfirmDialogProps } from './types';
 
 // ----------------------------------------------------------------------
 
-export default function ConfirmDialog({
+export function ConfirmDialog({
   title,
   content,
   action,

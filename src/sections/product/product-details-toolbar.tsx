@@ -10,8 +10,8 @@ import LoadingButton from '@mui/lab/LoadingButton';
 
 import { RouterLink } from 'src/routes/components';
 
-import Iconify from 'src/components/iconify';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { Iconify } from 'src/components/iconify';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ type Props = StackProps & {
   }[];
 };
 
-export default function ProductDetailsToolbar({
+export function ProductDetailsToolbar({
   publish,
   backLink,
   editLink,
@@ -90,7 +90,7 @@ export default function ProductDetailsToolbar({
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
-        arrow="top-right"
+        slotProps={{ arrow: { placement: 'top-right' } }}
         sx={{ width: 140 }}
       >
         {publishOptions.map((option) => (

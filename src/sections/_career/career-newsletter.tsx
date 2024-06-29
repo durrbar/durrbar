@@ -7,11 +7,11 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { bgGradient } from 'src/theme/css';
+import { bgGradient } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
 
-export default function CareerNewsletter() {
+export function CareerNewsletter() {
   const theme = useTheme();
 
   return (

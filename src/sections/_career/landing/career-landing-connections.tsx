@@ -8,7 +8,6 @@ import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import { useTheme } from '@mui/material/styles';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
@@ -19,11 +18,11 @@ import { RouterLink } from 'src/routes/components';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { useBoundingClientRect } from 'src/hooks/use-bounding-client-rect';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import SvgColor from 'src/components/svg-color';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { SvgColor } from 'src/components/svg-color';
 import { varHover, varTranHover } from 'src/components/animate';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
+import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
@@ -31,9 +30,7 @@ type Props = {
   countries: IJobByCountryProps[];
 };
 
-export default function CareerLandingConnections({ countries }: Props) {
-  const theme = useTheme();
-
+export function CareerLandingConnections({ countries }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -45,20 +42,6 @@ export default function CareerLandingConnections({ countries }: Props) {
   const carousel = useCarousel({
     slidesToShow: 4,
     slidesToScroll: 1,
-    responsive: [
-      {
-        breakpoint: theme.breakpoints.values.xl,
-        settings: { slidesToShow: 3 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.lg,
-        settings: { slidesToShow: 2 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.sm,
-        settings: { slidesToShow: 1 },
-      },
-    ],
   });
 
   return (
@@ -134,7 +117,7 @@ export default function CareerLandingConnections({ countries }: Props) {
           width: { md: `calc(100% + 120px)` },
         }}
       >
-        <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+        <Carousel carousel={carousel}>
           {countries.map((country) => (
             <Box
               key={country.id}
@@ -151,13 +134,7 @@ export default function CareerLandingConnections({ countries }: Props) {
           ))}
         </Carousel>
 
-        <CarouselArrows
-          spacing={2}
-          justifyContent="center"
-          onNext={carousel.onNext}
-          onPrev={carousel.onPrev}
-          sx={{ width: 1 }}
-        />
+        <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />
       </Box>
     </Box>
   );

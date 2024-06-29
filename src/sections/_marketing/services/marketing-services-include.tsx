@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import SvgColor from 'src/components/svg-color';
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
@@ -41,7 +41,7 @@ const SERVICES = [
 
 // ----------------------------------------------------------------------
 
-export default function MarketingServicesInclude() {
+export function MarketingServicesInclude() {
   return (
     <Container
       sx={{

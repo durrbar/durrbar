@@ -1,19 +1,22 @@
+import type { IDatePickerControl } from 'src/types/common';
+
 import { useState, useCallback } from 'react';
 
 import { fIsAfter, fDateRangeShortLabel } from 'src/utils/format-time';
 
-import type { DateRangePickerProps } from './types';
+import type { UseDateRangePickerReturn } from './types';
 
 // ----------------------------------------------------------------------
 
-type ReturnType = DateRangePickerProps;
-
-export default function useDateRangePicker(start: Date | null, end: Date | null): ReturnType {
+export function useDateRangePicker(
+  start: IDatePickerControl,
+  end: IDatePickerControl
+): UseDateRangePickerReturn {
   const [open, setOpen] = useState(false);
 
-  const [endDate, setEndDate] = useState(end);
+  const [endDate, setEndDate] = useState(end as IDatePickerControl);
 
-  const [startDate, setStartDate] = useState(start);
+  const [startDate, setStartDate] = useState(start as IDatePickerControl);
 
   const error = fIsAfter(startDate, endDate);
 
@@ -25,12 +28,12 @@ export default function useDateRangePicker(start: Date | null, end: Date | null)
     setOpen(false);
   }, []);
 
-  const onChangeStartDate = useCallback((newValue: Date | null) => {
+  const onChangeStartDate = useCallback((newValue: IDatePickerControl) => {
     setStartDate(newValue);
   }, []);
 
   const onChangeEndDate = useCallback(
-    (newValue: Date | null) => {
+    (newValue: IDatePickerControl) => {
       if (error) {
         setEndDate(null);
       }
@@ -45,8 +48,8 @@ export default function useDateRangePicker(start: Date | null, end: Date | null)
   }, []);
 
   return {
-    startDate,
-    endDate,
+    startDate: startDate as IDatePickerControl,
+    endDate: endDate as IDatePickerControl,
     onChangeStartDate,
     onChangeEndDate,
     //

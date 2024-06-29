@@ -6,7 +6,7 @@ import { forwardRef } from 'react';
 import Stack from '@mui/material/Stack';
 import RadioGroup from '@mui/material/RadioGroup';
 
-import ReviewProgressItem from './review-progress-item';
+import { ReviewProgressItem } from './review-progress-item';
 
 // ----------------------------------------------------------------------
 
@@ -42,4 +42,4 @@ const ReviewProgress = forwardRef<HTMLDivElement, ReviewProgressProps>(
   }
 );
 
-export default ReviewProgress;
+export { ReviewProgress };

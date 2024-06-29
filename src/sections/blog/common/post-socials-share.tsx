@@ -5,11 +5,11 @@ import Typography from '@mui/material/Typography';
 
 import { _socials } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function PostSocialsShare() {
+export function PostSocialsShare() {
   return (
     <Stack direction="row">
       <Typography variant="subtitle2" sx={{ mt: 0.75, mr: 1.5 }}>

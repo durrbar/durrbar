@@ -1,10 +1,9 @@
-// types
-import type { ICalendarDate, ICalendarEvent } from 'src/types/calendar';
+import type { ICalendarEvent } from 'src/types/calendar';
 
 import { z as zod } from 'zod';
 import { useCallback } from 'react';
-import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm, Controller } from 'react-hook-form';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -13,50 +12,49 @@ import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 import DialogActions from '@mui/material/DialogActions';
-// @mui
-import { MobileDateTimePicker } from '@mui/x-date-pickers/MobileDateTimePicker';
 
-// utils
-import uuidv4 from 'src/utils/uuidv4';
-import { fTimestamp } from 'src/utils/format-time';
+import { uuidv4 } from 'src/utils/uuidv4';
+import { fIsAfter } from 'src/utils/format-time';
 
-// api
-import { createEvent, updateEvent, deleteEvent } from 'src/api/calendar';
+import { createEvent, updateEvent, deleteEvent } from 'src/actions/calendar';
 
-// components
-import Iconify from 'src/components/iconify';
-import { useSnackbar } from 'src/components/snackbar';
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+import { Scrollbar } from 'src/components/scrollbar';
+import { Form, Field } from 'src/components/hook-form';
 import { ColorPicker } from 'src/components/color-utils';
-import FormProvider, { RHFSwitch, RHFTextField } from 'src/components/hook-form';
+
+// ----------------------------------------------------------------------
+
+export type EventSchemaType = zod.infer<typeof EventSchema>;
+
+export const EventSchema = zod.object({
+  title: zod
+    .string()
+    .min(1, { message: 'Title is required!' })
+    .max(100, { message: 'Title must be less than 100 characters' }),
+  description: zod
+    .string()
+    .min(1, { message: 'Description is required!' })
+    .min(50, { message: 'Description must be at least 50 characters' }),
+  // Not required
+  color: zod.string(),
+  allDay: zod.boolean(),
+  start: zod.union([zod.string(), zod.number()]),
+  end: zod.union([zod.string(), zod.number()]),
+});
 
 // ----------------------------------------------------------------------
 
 type Props = {
   colorOptions: string[];
-  onClose: VoidFunction;
+  onClose: () => void;
   currentEvent?: ICalendarEvent;
 };
 
-export default function CalendarForm({ currentEvent, colorOptions, onClose }: Props) {
-  const { enqueueSnackbar } = useSnackbar();
-
-  const EventSchema = zod.object({
-    title: zod
-      .string()
-      .min(1, { message: 'Title is required!' })
-      .max(100, { message: 'Title must be less than 100 characters' }),
-    description: zod
-      .string()
-      .min(1, { message: 'Description is required!' })
-      .min(50, { message: 'Description must be at least 50 characters' }),
-    // Not required
-    color: zod.string(),
-    allDay: zod.boolean(),
-    start: zod.union([zod.string(), zod.number()]),
-    end: zod.union([zod.string(), zod.number()]),
-  });
-
-  const methods = useForm({
+export function CalendarForm({ currentEvent, colorOptions, onClose }: Props) {
+  const methods = useForm<EventSchemaType>({
+    mode: 'all',
     resolver: zodResolver(EventSchema),
     defaultValues: currentEvent,
   });
@@ -71,10 +69,10 @@ export default function CalendarForm({ currentEvent, colorOptions, onClose }: Pr
 
   const values = watch();
 
-  const dateError = values.start && values.end ? values.start > values.end : false;
+  const dateError = fIsAfter(values.start, values.end);
 
   const onSubmit = handleSubmit(async (data) => {
-    const eventData: ICalendarEvent = {
+    const eventData = {
       id: currentEvent?.id ? currentEvent?.id : uuidv4(),
       color: data?.color,
       title: data?.title,
@@ -82,16 +80,16 @@ export default function CalendarForm({ currentEvent, colorOptions, onClose }: Pr
       description: data?.description,
       end: data?.end,
       start: data?.start,
-    } as ICalendarEvent;
+    };
 
     try {
       if (!dateError) {
         if (currentEvent?.id) {
           await updateEvent(eventData);
-          enqueueSnackbar('Update success!');
+          toast.success('Update success!');
         } else {
           await createEvent(eventData);
-          enqueueSnackbar('Create success!');
+          toast.success('Create success!');
         }
         onClose();
         reset();
@@ -104,86 +102,53 @@ export default function CalendarForm({ currentEvent, colorOptions, onClose }: Pr
   const onDelete = useCallback(async () => {
     try {
       await deleteEvent(`${currentEvent?.id}`);
-      enqueueSnackbar('Delete success!');
+      toast.success('Delete success!');
       onClose();
     } catch (error) {
       console.error(error);
     }
-  }, [currentEvent?.id, enqueueSnackbar, onClose]);
+  }, [currentEvent?.id, onClose]);
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
-      <Stack spacing={3} sx={{ px: 3 }}>
-        <RHFTextField name="title" label="Title" />
+    <Form methods={methods} onSubmit={onSubmit}>
+      <Scrollbar sx={{ p: 3, bgcolor: 'background.neutral' }}>
+        <Stack spacing={3}>
+          <Field.Text name="title" label="Title" />
 
-        <RHFTextField name="description" label="Description" multiline rows={3} />
+          <Field.Text name="description" label="Description" multiline rows={3} />
 
-        <RHFSwitch name="allDay" label="All day" />
+          <Field.Switch name="allDay" label="All day" />
 
-        <Controller
-          name="start"
-          control={control}
-          render={({ field }) => (
-            <MobileDateTimePicker
-              {...field}
-              value={new Date(field.value as ICalendarDate)}
-              onChange={(newValue) => {
-                if (newValue) {
-                  field.onChange(fTimestamp(newValue));
-                }
-              }}
-              label="Start date"
-              format="dd/MM/yyyy hh:mm a"
-              slotProps={{
-                textField: {
-                  fullWidth: true,
-                },
-              }}
-            />
-          )}
-        />
+          <Field.MobileDateTimePicker name="start" label="Start date" />
 
-        <Controller
-          name="end"
-          control={control}
-          render={({ field }) => (
-            <MobileDateTimePicker
-              {...field}
-              value={new Date(field.value as ICalendarDate)}
-              onChange={(newValue) => {
-                if (newValue) {
-                  field.onChange(fTimestamp(newValue));
-                }
-              }}
-              label="End date"
-              format="dd/MM/yyyy hh:mm a"
-              slotProps={{
-                textField: {
-                  fullWidth: true,
-                  error: dateError,
-                  helperText: dateError && 'End date must be later than start date',
-                },
-              }}
-            />
-          )}
-        />
+          <Field.MobileDateTimePicker
+            name="end"
+            label="End date"
+            slotProps={{
+              textField: {
+                error: dateError,
+                helperText: dateError ? 'End date must be later than start date' : null,
+              },
+            }}
+          />
 
-        <Controller
-          name="color"
-          control={control}
-          render={({ field }) => (
-            <ColorPicker
-              selected={field.value as string}
-              onSelectColor={field.onChange as (color: string | string[]) => void}
-              colors={colorOptions}
-            />
-          )}
-        />
-      </Stack>
+          <Controller
+            name="color"
+            control={control}
+            render={({ field }) => (
+              <ColorPicker
+                selected={field.value as string}
+                onSelectColor={(color) => field.onChange(color as string)}
+                colors={colorOptions}
+              />
+            )}
+          />
+        </Stack>
+      </Scrollbar>
 
-      <DialogActions>
+      <DialogActions sx={{ flexShrink: 0 }}>
         {!!currentEvent?.id && (
-          <Tooltip title="Delete Event">
+          <Tooltip title="Delete event">
             <IconButton onClick={onDelete}>
               <Iconify icon="solar:trash-bin-trash-bold" />
             </IconButton>
@@ -202,9 +167,9 @@ export default function CalendarForm({ currentEvent, colorOptions, onClose }: Pr
           loading={isSubmitting}
           disabled={dateError}
         >
-          Save Changes
+          Save changes
         </LoadingButton>
       </DialogActions>
-    </FormProvider>
+    </Form>
   );
 }

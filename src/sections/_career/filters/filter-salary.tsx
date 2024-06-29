@@ -17,7 +17,7 @@ type Props = {
   onChangeSalary: (event: Event, newValue: number | number[]) => void;
 };
 
-export default function FilterSalary({ filterSalary, onChangeSalary }: Props) {
+export function FilterSalary({ filterSalary, onChangeSalary }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const [open, setOpen] = useState<HTMLElement | null>(null);

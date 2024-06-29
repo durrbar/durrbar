@@ -1,11 +1,9 @@
-// types
 import type { IProductItem } from 'src/types/product';
 import type { ICheckoutItem } from 'src/types/checkout';
 
 import { useEffect, useCallback } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 
-// @mui
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -16,22 +14,18 @@ import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import { formHelperTextClasses } from '@mui/material/FormHelperText';
 
-// routes
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
-// utils
 import { fShortenNumber } from 'src/utils/format-number';
 
-// components
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
 import { ColorPicker } from 'src/components/color-utils';
-import FormProvider, { RHFSelect } from 'src/components/hook-form';
+import { Form, RHFSelect } from 'src/components/hook-form';
 
-import ProductPrice from '../../common/product-price';
-//
-import IncrementerButton from '../../common/incrementer-button';
+import { ProductPrice } from '../../common/product-price';
+import { IncrementerButton } from '../../common/incrementer-button';
 
 // ----------------------------------------------------------------------
 
@@ -43,7 +37,7 @@ type Props = {
   onAddCart?: (cartItem: ICheckoutItem) => void;
 };
 
-export default function EcommerceProductDetailsSummary({
+export function EcommerceProductDetailsSummary({
   items,
   product,
   onAddCart,
@@ -320,7 +314,7 @@ export default function EcommerceProductDetailsSummary({
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack spacing={3} sx={{ pt: 3 }} {...other}>
         <Stack spacing={2} alignItems="flex-start">
           {renderLabels}
@@ -352,6 +346,6 @@ export default function EcommerceProductDetailsSummary({
 
         {renderShare}
       </Stack>
-    </FormProvider>
+    </Form>
   );
 }

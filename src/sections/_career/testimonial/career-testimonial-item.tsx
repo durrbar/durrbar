@@ -11,7 +11,7 @@ interface Props extends StackProps {
   testimonial: ITestimonialProps;
 }
 
-export default function TestimonialItem({ testimonial, sx, ...other }: Props) {
+export function TestimonialItem({ testimonial, sx, ...other }: Props) {
   return (
     <Stack
       alignItems="center"

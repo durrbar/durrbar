@@ -1,5 +1,3 @@
-
-// types
 import type {
   IChatMessage,
   IChatParticipant,
@@ -8,11 +6,10 @@ import type {
 } from 'src/types/chat';
 
 import { useMemo } from 'react';
-import keyBy from 'lodash/keyBy';
 import useSWR, { mutate } from 'swr';
 
-// utils
-import axios, { fetcher, endpoints } from 'src/utils/axios';
+import { keyBy } from 'src/utils/helper';
+import axios, { fetcher, endpoints } from 'src/utils/axios-old';
 
 // ----------------------------------------------------------------------
 

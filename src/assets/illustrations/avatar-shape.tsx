@@ -1,4 +1,3 @@
-// @mui
 import type { BoxProps } from '@mui/material/Box';
 
 import { memo } from 'react';

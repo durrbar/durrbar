@@ -6,7 +6,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { _jobTitles } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ type Props = {
   sx?: SxProps<Theme>;
 };
 
-export default function FilterKeyword({ filterKeyword, onChangeKeyword, sx }: Props) {
+export function FilterKeyword({ filterKeyword, onChangeKeyword, sx }: Props) {
   return (
     <Autocomplete
       sx={{ width: 1 }}

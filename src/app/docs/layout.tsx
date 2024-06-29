@@ -1,7 +1,4 @@
-'use client';
-
-// components
-import DocsLayout from 'src/layouts/docs/layout';
+import { DocsLayout } from 'src/layouts/docs/layout';
 
 // ----------------------------------------------------------------------
 

@@ -5,7 +5,7 @@ import { useMemo, useEffect, useReducer, useCallback } from 'react';
 
 import { paths } from 'src/routes/paths';
 
-import axios, { endpoints } from 'src/utils/axios';
+import axios, { endpoints } from 'src/utils/axios-old';
 
 import { AuthContext } from './auth-context';
 

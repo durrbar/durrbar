@@ -1,12 +1,10 @@
 import { forwardRef } from 'react';
 
-// @mui
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 
 import useTypography from './use-typography';
 
-//
 import type { TextMaxLineProps } from './types';
 
 // ----------------------------------------------------------------------
@@ -43,4 +41,4 @@ const TextMaxLine = forwardRef<HTMLAnchorElement, TextMaxLineProps>(
   }
 );
 
-export default TextMaxLine;
+export { TextMaxLine };

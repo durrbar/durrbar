@@ -3,8 +3,8 @@ import type { ICourseProps } from 'src/types/zone/course';
 import Stack from '@mui/material/Stack';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import ElearningCourseItem from './elearning-course-item';
-import ElearningCourseItemSkeleton from './elearning-course-item-skeleton';
+import { ElearningCourseItem } from './elearning-course-item';
+import { ElearningCourseItemSkeleton } from './elearning-course-item-skeleton';
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ type Props = {
   loading?: boolean;
 };
 
-export default function ElearningCourseList({ courses, loading }: Props) {
+export function ElearningCourseList({ courses, loading }: Props) {
   return (
     <>
       <Stack spacing={4}>

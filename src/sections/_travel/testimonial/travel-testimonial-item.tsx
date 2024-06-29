@@ -5,7 +5,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ interface Props extends StackProps {
   testimonial: ITestimonialProps;
 }
 
-export default function TestimonialItem({ testimonial, sx, ...other }: Props) {
+export function TestimonialItem({ testimonial, sx, ...other }: Props) {
   return (
     <Stack
       alignItems={{

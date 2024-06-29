@@ -6,17 +6,22 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 import { useBoundingClientRect } from 'src/hooks/use-bounding-client-rect';
 
-import { bgGradient } from 'src/theme/css';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
+import {
+  Carousel,
+  useCarousel,
+  CarouselDotButtons,
+  CarouselArrowBasicButtons,
+} from 'src/components/carousel';
 
-import MarketingTeamItem from './marketing-team-item';
+import { MarketingTeamItem } from './marketing-team-item';
 
 // ----------------------------------------------------------------------
 
@@ -24,34 +29,14 @@ type Props = {
   members: ITeamMemberProps[];
 };
 
-export default function MarketingTeam({ members }: Props) {
+export function MarketingTeam({ members }: Props) {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
-    dots: !mdUp,
     slidesToShow: 4,
     slidesToScroll: 1,
-    ...CarouselDots({
-      sx: {
-        mt: 8,
-      },
-    }),
-    responsive: [
-      {
-        breakpoint: theme.breakpoints.values.xl,
-        settings: { slidesToShow: 3 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.lg,
-        settings: { slidesToShow: 2 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.sm,
-        settings: { slidesToShow: 1 },
-      },
-    ],
   });
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -64,7 +49,7 @@ export default function MarketingTeam({ members }: Props) {
     <Box
       sx={{
         ...bgGradient({
-          color: alpha(theme.palette.grey[900], 0.8),
+          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
           imgUrl: '/assets/background/overlay_2.jpg',
         }),
         overflow: 'hidden',
@@ -105,19 +90,11 @@ export default function MarketingTeam({ members }: Props) {
         </Grid>
 
         {mdUp && (
-          <CarouselArrows
+          <CarouselArrowBasicButtons
+            {...carousel.arrows}
+            options={carousel.options}
             spacing={2}
-            onNext={carousel.onNext}
-            onPrev={carousel.onPrev}
-            leftButtonProps={{
-              color: 'primary',
-              sx: { color: 'primary.main', opacity: 1 },
-            }}
-            rightButtonProps={{
-              color: 'primary',
-              sx: { color: 'primary.main', opacity: 1 },
-            }}
-            sx={{ position: 'absolute', bottom: 0 }}
+            sx={{ color: 'primary.main', bottom: 0, position: 'absolute' }}
           />
         )}
       </Container>
@@ -128,7 +105,7 @@ export default function MarketingTeam({ members }: Props) {
           width: { md: `calc(100% + 120px)` },
         }}
       >
-        <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+        <Carousel carousel={carousel}>
           {members.map((member) => (
             <Box
               key={member.id}
@@ -143,6 +120,16 @@ export default function MarketingTeam({ members }: Props) {
             </Box>
           ))}
         </Carousel>
+
+        {!mdUp && (
+          <CarouselDotButtons
+            scrollSnaps={carousel.dots.scrollSnaps}
+            selectedIndex={carousel.dots.selectedIndex}
+            onClickDot={carousel.dots.onClickDot}
+            fallbackCount={5}
+            sx={{ color: 'primary.main' }}
+          />
+        )}
       </Box>
     </Box>
   );

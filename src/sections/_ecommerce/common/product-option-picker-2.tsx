@@ -1,10 +1,8 @@
-/* eslint-disable react/display-name */
 import type { StackProps } from '@mui/material/Stack';
 
 import { forwardRef, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
-// @mui
 import { alpha } from '@mui/material/styles';
 import ButtonBase from '@mui/material/ButtonBase';
 
@@ -20,7 +18,7 @@ interface OptionsPickerProps extends StackProps {
   onSelectOption: (option: string | string[]) => void;
 }
 
-const OptionPicker2 = forwardRef<HTMLDivElement, OptionsPickerProps>(
+const ProductOptionPicker2 = forwardRef<HTMLDivElement, OptionsPickerProps>(
   ({ options, selected, onSelectOption, limit = 'auto', sx, ...other }, ref) => {
     const singleSelect = typeof selected === 'string';
 
@@ -101,4 +99,4 @@ const OptionPicker2 = forwardRef<HTMLDivElement, OptionsPickerProps>(
   }
 );
 
-export default OptionPicker2;
+export { ProductOptionPicker2 };

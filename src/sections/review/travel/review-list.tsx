@@ -3,8 +3,8 @@ import type { IReviewItem, IReviewReplyComment } from 'src/types/review';
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import ReviewItem from './review-item';
-import ReviewReply from './review-reply';
+import { ReviewItem } from './review-item';
+import { ReviewReply } from './review-reply';
 
 // ----------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ type Props = {
   reviews: IReviewItem[];
 };
 
-export default function ReviewList({ reviews }: Props) {
+export function ReviewList({ reviews }: Props) {
   return (
     <>
       {reviews.map((review) => {

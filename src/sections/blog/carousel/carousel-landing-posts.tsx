@@ -10,11 +10,16 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
+import { Iconify } from 'src/components/iconify';
+import {
+  Carousel,
+  useCarousel,
+  CarouselDotButtons,
+  CarouselArrowBasicButtons,
+} from 'src/components/carousel';
 
-import SimplePostItem from './simple-landing-post-item';
-import CarouselPostItem from './carousel-landing-post-item';
+import { SimpleLandingPostItem } from './simple-landing-post-item';
+import { CarouselLandingPostItem } from './carousel-landing-post-item';
 
 // ----------------------------------------------------------------------
 
@@ -22,17 +27,12 @@ type Props = {
   posts: IPostItemsPagination;
 };
 
-export default function CarouselLandingPosts({ posts }: Props) {
+export function CarouselLandingPosts({ posts }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
     slidesToShow: 1,
     slidesToScroll: 1,
-    ...CarouselDots({
-      width: 1,
-      bottom: 80,
-      position: 'absolute',
-    }),
   });
 
   return (
@@ -52,17 +52,17 @@ export default function CarouselLandingPosts({ posts }: Props) {
         }}
       >
         <Box sx={{ overflow: 'hidden', position: 'relative' }}>
-          <CarouselArrows
-            onNext={carousel.onNext}
-            onPrev={carousel.onPrev}
-            leftButtonProps={{ sx: { color: 'common.white' } }}
-            rightButtonProps={{ sx: { color: 'common.white' } }}
-          >
-            <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
-              {posts?.data?.map((post) => <CarouselPostItem key={post.id} post={post} />)}
-            </Carousel>
-          </CarouselArrows>
+          <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />
+          <Carousel carousel={carousel}>
+            {posts?.data?.map((post) => <CarouselLandingPostItem key={post.id} post={post} />)}
+          </Carousel>
         </Box>
+
+        <CarouselDotButtons
+          scrollSnaps={carousel.dots.scrollSnaps}
+          selectedIndex={carousel.dots.selectedIndex}
+          onClickDot={carousel.dots.onClickDot}
+        />
 
         <Box
           sx={{
@@ -77,7 +77,7 @@ export default function CarouselLandingPosts({ posts }: Props) {
 
           <Stack spacing={3}>
             {posts.data.map((post) => (
-              <SimplePostItem key={post.id} post={post} />
+              <SimpleLandingPostItem key={post.id} post={post} />
             ))}
           </Stack>
 

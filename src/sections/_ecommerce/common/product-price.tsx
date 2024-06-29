@@ -12,7 +12,7 @@ interface Props extends StackProps {
   priceSale?: number;
 }
 
-export default function ProductPrice({ price, priceSale = 0, sx, ...other }: Props) {
+export function ProductPrice({ price, priceSale = 0, sx, ...other }: Props) {
   return (
     <Stack direction="row" sx={{ typography: 'subtitle2', ...sx }} {...other}>
       {fCurrency(price)}

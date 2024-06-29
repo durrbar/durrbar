@@ -1,11 +1,10 @@
-// @mui
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import MenuList from '@mui/material/MenuList';
 import MenuItem from '@mui/material/MenuItem';
 
-// components
-import Iconify from 'src/components/iconify';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { Iconify } from 'src/components/iconify';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +17,7 @@ type Props = {
   }[];
 };
 
-export default function JobSort({ sort, onSort, sortOptions }: Props) {
+export function JobSort({ sort, onSort, sortOptions }: Props) {
   const popover = usePopover();
 
   return (
@@ -34,7 +33,7 @@ export default function JobSort({ sort, onSort, sortOptions }: Props) {
         }
         sx={{ fontWeight: 'fontWeightSemiBold' }}
       >
-        Sort By:
+        Sort by:
         <Box
           component="span"
           sx={{ ml: 0.5, fontWeight: 'fontWeightBold', textTransform: 'capitalize' }}
@@ -43,19 +42,21 @@ export default function JobSort({ sort, onSort, sortOptions }: Props) {
         </Box>
       </Button>
 
-      <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width: 140 }}>
-        {sortOptions.map((option) => (
-          <MenuItem
-            key={option.value}
-            selected={option.value === sort}
-            onClick={() => {
-              popover.onClose();
-              onSort(option.value);
-            }}
-          >
-            {option.label}
-          </MenuItem>
-        ))}
+      <CustomPopover open={popover.open} anchorEl={popover.anchorEl} onClose={popover.onClose}>
+        <MenuList>
+          {sortOptions.map((option) => (
+            <MenuItem
+              key={option.value}
+              selected={option.value === sort}
+              onClick={() => {
+                popover.onClose();
+                onSort(option.value);
+              }}
+            >
+              {option.label}
+            </MenuItem>
+          ))}
+        </MenuList>
       </CustomPopover>
     </>
   );

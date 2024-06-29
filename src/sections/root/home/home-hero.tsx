@@ -6,16 +6,16 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
 import Divider from '@mui/material/Divider';
+import { styled } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-import { alpha, styled } from '@mui/material/styles';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { secondaryFont } from 'src/theme/core';
 import { HEADER } from 'src/layouts/config-layout';
-import { secondaryFont } from 'src/theme/typography';
-import { bgBlur, bgGradient, textGradient } from 'src/theme/css';
+import { bgBlur, varAlpha, bgGradient, textGradient } from 'src/theme/styles';
 
 import { varFade, MotionContainer } from 'src/components/animate';
 
@@ -23,8 +23,8 @@ import { varFade, MotionContainer } from 'src/components/animate';
 
 const StyledRoot = styled('div')(({ theme }) => ({
   ...bgGradient({
-    color: alpha(theme.palette.background.default, theme.palette.mode === 'light' ? 0.9 : 0.94),
-    imgUrl: '/assets/background/overlay_3.jpg',
+    color: `0deg, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
+    imgUrl: `/assets/background/background-3.webp`,
   }),
   width: '100%',
   height: '100vh',
@@ -56,7 +56,7 @@ const StyledTextGradient = styled(m.h1)(({ theme }) => ({
   backgroundSize: '400%',
   fontSize: `${64 / 16}rem`,
   fontWeight: 900,
-  fontFamily: secondaryFont.style.fontFamily,
+  fontFamily: secondaryFont,
   [theme.breakpoints.up('md')]: {
     fontSize: `${96 / 16}rem`,
   },
@@ -71,7 +71,7 @@ const StyledEllipseTop = styled('div')(({ theme }) => ({
   position: 'absolute',
   filter: 'blur(100px)',
   WebkitFilter: 'blur(100px)',
-  backgroundColor: alpha(theme.palette.primary.darker, 0.12),
+  backgroundColor: varAlpha(theme.vars.palette.primary.darkerChannel, 0.12),
 }));
 
 const StyledEllipseBottom = styled('div')(({ theme }) => ({
@@ -83,7 +83,7 @@ const StyledEllipseBottom = styled('div')(({ theme }) => ({
   position: 'absolute',
   filter: 'blur(100px)',
   WebkitFilter: 'blur(100px)',
-  backgroundColor: alpha(theme.palette.primary.darker, 0.12),
+  backgroundColor: varAlpha(theme.vars.palette.primary.darkerChannel, 0.12),
 }));
 
 type StyledPolygonProps = {
@@ -94,8 +94,7 @@ type StyledPolygonProps = {
 const StyledPolygon = styled('div')<StyledPolygonProps>(
   ({ opacity = 1, anchor = 'left', theme }) => ({
     ...bgBlur({
-      opacity,
-      color: theme.palette.background.default,
+      color: varAlpha(theme.vars.palette.background.defaultChannel, opacity),
     }),
     zIndex: 9,
     bottom: 0,
@@ -166,6 +165,7 @@ export default function HomeHero() {
           fontWeight={800}
           sx={{
             textAlign: 'center',
+            color: 'text.primary',
           }}
         >
           Start a <br />
@@ -215,7 +215,13 @@ export default function HomeHero() {
 
         <Stack spacing={2} direction="column" justifyContent="center">
           <m.div variants={varFade().in}>
-            <Typography variant="body2" sx={{ textAlign: 'center' }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'text.primary',
+                textAlign: 'center',
+              }}
+            >
               The Company of Solution. To provide you the best experiance in life.
               <br />
               The best home delivery service in town. We provide delivery service for Clothes,
@@ -286,7 +292,7 @@ export default function HomeHero() {
 
       {mdUp && renderPolygons}
 
-      <Box sx={{ height: { md: '100vh' } }} />
+      <Box sx={{ height: { md: '100vh' }, mb: { md: `-${HEADER.H_DESKTOP}px` } }} />
     </>
   );
 }

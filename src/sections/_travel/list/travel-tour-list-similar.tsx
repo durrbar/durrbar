@@ -11,9 +11,9 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import TravelTourItem from './travel-tour-item';
+import { TravelTourItem } from './travel-tour-item';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ type Props = {
   tours: ITourProps[];
 };
 
-export default function TravelTourListSimilar({ tours }: Props) {
+export function TravelTourListSimilar({ tours }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const viewAllBtn = (

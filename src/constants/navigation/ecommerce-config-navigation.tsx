@@ -1,10 +1,9 @@
-import type { MegaMenuItemProps } from 'src/components/mega-menu';
+import type { NavItemBaseProps } from 'src/components/mega-menu';
 
 import { _mock } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-// MOCK DATA
 // ----------------------------------------------------------------------
 
 const PRODUCTS = [...Array(10)].map((_, index) => ({
@@ -14,19 +13,19 @@ const PRODUCTS = [...Array(10)].map((_, index) => ({
 }));
 
 const TAGS = [
-  { name: 'Paper Cup', path: '#' },
-  { name: 'Lotion Pump', path: '#' },
-  { name: 'Brush Cutter', path: '#' },
-  { name: 'Display Rack', path: '#' },
-  { name: 'Glass Bottle', path: '#' },
+  { title: 'Paper Cup', path: '#' },
+  { title: 'Lotion Pump', path: '#' },
+  { title: 'Brush Cutter', path: '#' },
+  { title: 'Display Rack', path: '#' },
+  { title: 'Glass Bottle', path: '#' },
 ];
 
-export const data: MegaMenuItemProps[] = [
+export const data: NavItemBaseProps[] = [
   {
     path: '',
     title: 'Categories',
     icon: <Iconify icon="carbon:menu" sx={{ width: 1, height: 1 }} />,
-    products: PRODUCTS,
+    slides: PRODUCTS,
     tags: TAGS,
     children: [
       {

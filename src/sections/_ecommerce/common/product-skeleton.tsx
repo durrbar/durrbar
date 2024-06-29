@@ -1,4 +1,3 @@
-// @mui
 import type { PaperProps } from '@mui/material/Paper';
 import type { Grid2Props } from '@mui/material/Unstable_Grid2';
 

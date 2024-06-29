@@ -3,8 +3,8 @@ import type { ITourProps } from 'src/types/zone/tour';
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import TravelTourItem from './travel-tour-item';
-import TravelTourItemSkeleton from './travel-tour-item-skeleton';
+import { TravelTourItem } from './travel-tour-item';
+import { TravelTourItemSkeleton } from './travel-tour-item-skeleton';
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ type Props = {
   loading?: boolean;
 };
 
-export default function TravelTourList({ tours, loading }: Props) {
+export function TravelTourList({ tours, loading }: Props) {
   return (
     <>
       <Box

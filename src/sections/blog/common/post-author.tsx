@@ -10,7 +10,7 @@ import { fDate } from 'src/utils/format-time';
 
 import { _socials } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ type Props = {
   loading?: boolean;
 };
 
-export default function PostAuthor({ author, loading }: Props) {
+export function PostAuthor({ author, loading }: Props) {
   if (loading) {
     return (
       <Stack

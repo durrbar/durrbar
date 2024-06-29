@@ -5,7 +5,6 @@ import { useForm } from 'react-hook-form';
 import { useMemo, useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-// @mui
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
@@ -14,12 +13,10 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { Iconify } from 'src/components/iconify';
+import { Form, Field } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
-
-// ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
 
@@ -70,12 +67,12 @@ export default function AccountChangePassword() {
   });
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack spacing={3} sx={{ mb: 2.5 }}>
         <Typography variant="h5"> Change Password </Typography>
 
         <Stack spacing={2.5}>
-          <RHFTextField
+          <Field.Text
             name="current_password"
             label="Current Password"
             type={passwordShow.value ? 'text' : 'password'}
@@ -90,7 +87,7 @@ export default function AccountChangePassword() {
             }}
           />
 
-          <RHFTextField
+          <Field.Text
             name="password"
             label="New Password"
             type={passwordShow.value ? 'text' : 'password'}
@@ -105,7 +102,7 @@ export default function AccountChangePassword() {
             }}
           />
 
-          <RHFTextField
+          <Field.Text
             name="password_confirmation"
             label="Confirm New Password"
             type={passwordShow.value ? 'text' : 'password'}
@@ -131,6 +128,6 @@ export default function AccountChangePassword() {
       >
         Save Changes
       </LoadingButton>
-    </FormProvider>
+    </Form>
   );
 }

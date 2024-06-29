@@ -10,9 +10,9 @@ import Typography from '@mui/material/Typography';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import CareerJobItem from '../list/career-job-item';
+import { CareerJobItem } from '../list/career-job-item';
 
 // ----------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ type Props = {
   jobs: IJobProps[];
 };
 
-export default function CareerLandingFeaturedJobs({ jobs }: Props) {
+export function CareerLandingFeaturedJobs({ jobs }: Props) {
   return (
     <Container
       sx={{

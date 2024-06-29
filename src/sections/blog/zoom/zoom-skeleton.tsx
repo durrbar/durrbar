@@ -1,34 +1,26 @@
-import { Box, Stack, Button, Skeleton, useTheme, Container, Typography } from '@mui/material';
+import { Box, Stack, Button, Skeleton, Container, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
+import {
+  Carousel,
+  useCarousel,
+  CarouselDotButtons,
+  CarouselArrowBasicButtons,
+} from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 export function ZoomLatestPostsSkeleton() {
-  const theme = useTheme();
-
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
     slidesToShow: 3,
     slidesToScroll: 1,
-    ...CarouselDots(),
-    responsive: [
-      {
-        breakpoint: theme.breakpoints.values.md,
-        settings: { slidesToShow: 2 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.sm,
-        settings: { slidesToShow: 1 },
-      },
-    ],
   });
 
   const viewAllBtn = (
@@ -64,13 +56,8 @@ export function ZoomLatestPostsSkeleton() {
         </Stack>
 
         <Box sx={{ position: 'relative' }}>
-          <CarouselArrows
-            onNext={carousel.onNext}
-            onPrev={carousel.onPrev}
-            leftButtonProps={{ sx: { left: { xs: 0, md: -40 } } }}
-            rightButtonProps={{ sx: { right: { xs: 0, md: -40 } } }}
-          >
-            <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+          <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options}>
+            <Carousel carousel={carousel}>
               {[...Array(4)].map((_, index) => (
                 <Box
                   key={index}
@@ -83,8 +70,14 @@ export function ZoomLatestPostsSkeleton() {
                 </Box>
               ))}
             </Carousel>
-          </CarouselArrows>
+          </CarouselArrowBasicButtons>
         </Box>
+
+        <CarouselDotButtons
+          scrollSnaps={carousel.dots.scrollSnaps}
+          selectedIndex={carousel.dots.selectedIndex}
+          onClickDot={carousel.dots.onClickDot}
+        />
 
         {!mdUp && (
           <Stack alignItems="center" sx={{ mt: 8 }}>

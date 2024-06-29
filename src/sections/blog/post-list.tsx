@@ -1,16 +1,12 @@
-// @mui
-// types
 import type { IPostItem } from 'src/types/blog';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 
-// components
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-//
-import PostItem from './post-item';
+import { PostItem } from './post-item';
 import { PostItemSkeleton } from './post-skeleton';
 
 // ----------------------------------------------------------------------
@@ -21,7 +17,7 @@ type Props = {
   disabledIndex?: boolean;
 };
 
-export default function PostList({ posts, loading, disabledIndex }: Props) {
+export function PostList({ posts, loading, disabledIndex }: Props) {
   const renderSkeleton = (
     <>
       {[...Array(16)].map((_, index) => (

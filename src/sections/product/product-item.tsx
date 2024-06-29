@@ -12,9 +12,9 @@ import { RouterLink } from 'src/routes/components';
 
 import { fCurrency } from 'src/utils/format-number';
 
-import Label from 'src/components/label';
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Label } from 'src/components/label';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 import { ColorPreview } from 'src/components/color-utils';
 
 import { useCheckoutContext } from '../root/checkout/context';
@@ -25,7 +25,7 @@ type Props = {
   product: IProductItem;
 };
 
-export default function ProductItem({ product }: Props) {
+export function ProductItem({ product }: Props) {
   const { onAddToCart } = useCheckoutContext();
 
   const { id, name, coverUrl, price, colors, available, sizes, priceSale, saleLabel, newLabel } =

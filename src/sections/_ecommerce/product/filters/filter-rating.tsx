@@ -15,7 +15,7 @@ type Props = StackProps & {
   onChangeRating: (event: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
-export default function FilterRating({ filterRating, onChangeRating, ...other }: Props) {
+export function FilterRating({ filterRating, onChangeRating, ...other }: Props) {
   return (
     <Stack {...other}>
       <RadioGroup value={filterRating} onChange={onChangeRating}>

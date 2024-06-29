@@ -8,8 +8,8 @@ import Typography from '@mui/material/Typography';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -22,7 +22,7 @@ const LISTS = [
 
 // ----------------------------------------------------------------------
 
-export default function MarketingServices() {
+export function MarketingServices() {
   return (
     <Container
       sx={{

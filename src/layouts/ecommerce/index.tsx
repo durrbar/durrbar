@@ -1,6 +1,6 @@
 'use client';
 
-import Header from './header';
+import { Header } from './header';
 
 // ----------------------------------------------------------------------
 
@@ -8,7 +8,7 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function EcommerceLayout({ children }: Props) {
+export function EcommerceLayout({ children }: Props) {
   return (
     <>
       <Header />

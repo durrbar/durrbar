@@ -12,11 +12,11 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { fDateTime } from 'src/utils/format-time';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // import { useAuthContext } from 'src/auth/hooks';
 
-import ProductReviewNewEditForm from './product-review-new-edit-form';
+import { ProductReviewNewEditForm } from './product-review-new-edit-form';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ type Props = {
   review: IProductReview;
 };
 
-export default function ProductReviewItem({ review }: Props) {
+export function ProductReviewItem({ review }: Props) {
   const editReview = useBoolean();
 
   const { avatarUrl, name, rating, comment, postedAt, attachments, isPurchased } = review;

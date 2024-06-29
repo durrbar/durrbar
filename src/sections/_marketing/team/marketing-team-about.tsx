@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import MarketingTeamItem from './marketing-team-item';
+import { MarketingTeamItem } from './marketing-team-item';
 
 // ----------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ type Props = {
   members: ITeamMemberProps[];
 };
 
-export default function MarketingTeamAbout({ members }: Props) {
+export function MarketingTeamAbout({ members }: Props) {
   return (
     <Container
       sx={{

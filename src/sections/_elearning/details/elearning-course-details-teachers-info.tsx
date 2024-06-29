@@ -9,7 +9,7 @@ import Typography from '@mui/material/Typography';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ type Props = {
   teachers: ICourseTeacherProp[];
 };
 
-export default function ElearningCourseDetailsTeachersInfo({ teachers = [] }: Props) {
+export function ElearningCourseDetailsTeachersInfo({ teachers = [] }: Props) {
   return (
     <>
       <Typography variant="h4" sx={{ mb: 5 }}>

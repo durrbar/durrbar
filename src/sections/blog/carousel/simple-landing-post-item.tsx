@@ -9,7 +9,7 @@ import { RouterLink } from 'src/routes/components';
 
 import { fDate } from 'src/utils/format-time';
 
-import TextMaxLine from 'src/components/text-max-line';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ type Props = {
   post: IPostItem;
 };
 
-export default function SimpleLandingPostItem({ post }: Props) {
+export function SimpleLandingPostItem({ post }: Props) {
   return (
     <div>
       <Typography variant="caption" sx={{ color: 'primary.main' }}>

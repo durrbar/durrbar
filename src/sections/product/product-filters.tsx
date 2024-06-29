@@ -18,8 +18,8 @@ import Typography from '@mui/material/Typography';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
 
-import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
+import { Iconify } from 'src/components/iconify';
+import { Scrollbar } from 'src/components/scrollbar';
 import { ColorPicker } from 'src/components/color-utils';
 
 // ----------------------------------------------------------------------
@@ -44,7 +44,7 @@ type Props = {
   colorOptions: string[];
 };
 
-export default function ProductFilters({
+export function ProductFilters({
   open,
   onOpen,
   onClose,

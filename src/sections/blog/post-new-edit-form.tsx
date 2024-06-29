@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 import type { IPostItem } from 'src/types/blog';
-import type { CustomFile } from 'src/components/upload';
+import type { SingleFilePreviewProps } from 'src/components/upload';
 
 import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
@@ -24,21 +24,16 @@ import { useRouter } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import axios, { endpoints } from 'src/utils/axios';
+import axios, { endpoints } from 'src/utils/axios-old';
 
 import { useGetTags } from 'src/api/tag';
 import { createPost, updatePost } from 'src/api/blog';
 
-import { useSnackbar } from 'src/components/snackbar';
+import { toast } from 'src/components/snackbar';
 import { schemaHelper } from 'src/components/hook-form/schema-helper';
-import FormProvider, {
-  RHFEditor,
-  RHFUpload,
-  RHFTextField,
-  RHFAutocomplete,
-} from 'src/components/hook-form';
+import { Form, Field, RHFEditor, RHFTextField, RHFAutocomplete } from 'src/components/hook-form';
 
-import PostDetailsPreview from './post-details-preview';
+import { PostDetailsPreview } from './post-details-preview';
 
 // ----------------------------------------------------------------------
 
@@ -46,7 +41,7 @@ type Props = {
   currentPost?: IPostItem;
 };
 
-export default function PostNewEditForm({ currentPost }: Props) {
+export function PostNewEditForm({ currentPost }: Props) {
   const router = useRouter();
 
   const { tags: newTags } = useGetTags(`${endpoints.tag.dashboard}`);
@@ -54,8 +49,6 @@ export default function PostNewEditForm({ currentPost }: Props) {
   const tags = newTags.map((option) => option.name.en);
 
   const mdUp = useResponsive('up', 'md');
-
-  const { enqueueSnackbar } = useSnackbar();
 
   const preview = useBoolean();
 
@@ -118,7 +111,7 @@ export default function PostNewEditForm({ currentPost }: Props) {
         : await createPost(data as unknown as IPostItem);
       reset();
       preview.onFalse();
-      enqueueSnackbar(currentPost ? 'Update success!' : 'Create success!');
+      toast.success(currentPost ? 'Update success!' : 'Create success!');
       // router.push(paths.dashboard.post.root);
       router.back();
       // console.info('DATA', data);
@@ -155,11 +148,11 @@ export default function PostNewEditForm({ currentPost }: Props) {
         });
 
         const newFile = Object.assign(compressedFile, {
-          preview: URL.createObjectURL(compressedFile),
+          file: URL.createObjectURL(compressedFile),
           uploadKey: res?.data?.path,
         });
 
-        setValue('cover_url', newFile?.preview, { shouldValidate: true });
+        setValue('cover_url', newFile.uploadKey, { shouldValidate: true });
       }
     },
     [setValue]
@@ -193,12 +186,12 @@ export default function PostNewEditForm({ currentPost }: Props) {
 
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Content</Typography>
-              <RHFEditor simple name="content" />
+              <RHFEditor name="content" />
             </Stack>
 
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Cover</Typography>
-              <RHFUpload
+              <Field.Upload
                 name="cover_url"
                 maxSize={3145728}
                 onDrop={handleDrop}
@@ -336,7 +329,7 @@ export default function PostNewEditForm({ currentPost }: Props) {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
         {renderDetails}
 
@@ -352,7 +345,7 @@ export default function PostNewEditForm({ currentPost }: Props) {
         coverUrl={
           typeof values.cover_url === 'string'
             ? values.cover_url
-            : `${(values.cover_url as unknown as CustomFile)?.preview}`
+            : `${(values.cover_url as unknown as SingleFilePreviewProps)?.file}`
         }
         //
         open={preview.value}
@@ -361,6 +354,6 @@ export default function PostNewEditForm({ currentPost }: Props) {
         onClose={preview.onFalse}
         onSubmit={onSubmit}
       />
-    </FormProvider>
+    </Form>
   );
 }

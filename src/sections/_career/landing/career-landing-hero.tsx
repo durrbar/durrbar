@@ -18,20 +18,20 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { fShortenNumber } from 'src/utils/format-number';
 
 import { _brands } from 'src/_mock/zone';
-import { bgGradient } from 'src/theme/css';
+import { bgGradient } from 'src/theme/styles';
 import CareerHeroIllustration from 'src/assets/zone/illustrations/career-hero-illustration';
 
-import Iconify from 'src/components/iconify';
-import SvgColor from 'src/components/svg-color';
+import { Iconify } from 'src/components/iconify';
+import { SvgColor } from 'src/components/svg-color';
 
-import FilterKeyword from '../filters/filter-keyword';
-import FilterLocation from '../filters/filter-location';
+import { FilterKeyword } from '../filters/filter-keyword';
+import { FilterLocation } from '../filters/filter-location';
 
 // ----------------------------------------------------------------------
 
 type FiltersProps = Pick<IJobFiltersProps, 'filterKeyword' | 'filterLocation'>;
 
-export default function CareerLandingHero() {
+export function CareerLandingHero() {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');

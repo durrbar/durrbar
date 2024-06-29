@@ -1,13 +1,10 @@
-// @mui
 import Box from '@mui/material/Box';
 import Badge from '@mui/material/Badge';
 
-// routes
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-// components
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -15,7 +12,7 @@ type Props = {
   totalItems: number;
 };
 
-export default function CartIcon({ totalItems }: Props) {
+export function CartIcon({ totalItems }: Props) {
   return (
     <Box
       component={RouterLink}

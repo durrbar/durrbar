@@ -3,15 +3,14 @@ import type { IJobByCompanyProps } from 'src/types/zone/job';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Container from '@mui/material/Container';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
+import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
@@ -19,26 +18,10 @@ type Props = {
   companies: IJobByCompanyProps[];
 };
 
-export default function CareerLandingTopCompanies({ companies }: Props) {
-  const theme = useTheme();
-
+export function CareerLandingTopCompanies({ companies }: Props) {
   const carousel = useCarousel({
     slidesToShow: 5,
     slidesToScroll: 1,
-    responsive: [
-      {
-        breakpoint: theme.breakpoints.values.lg,
-        settings: { slidesToShow: 4 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.md,
-        settings: { slidesToShow: 2 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.sm,
-        settings: { slidesToShow: 1 },
-      },
-    ],
   });
 
   return (
@@ -55,26 +38,20 @@ export default function CareerLandingTopCompanies({ companies }: Props) {
         </Typography>
 
         <Box sx={{ position: 'relative' }}>
-          <CarouselArrows
-            onNext={carousel.onNext}
-            onPrev={carousel.onPrev}
-            leftButtonProps={{ sx: { left: { xs: 0, md: -40 } } }}
-            rightButtonProps={{ sx: { right: { xs: 0, md: -40 } } }}
-          >
-            <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
-              {companies.map((company) => (
-                <Box
-                  key={company.id}
-                  sx={{
-                    px: 2,
-                    py: { xs: 8, md: 10 },
-                  }}
-                >
-                  <CompanyItem company={company} />
-                </Box>
-              ))}
-            </Carousel>
-          </CarouselArrows>
+          <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />
+          <Carousel carousel={carousel}>
+            {companies.map((company) => (
+              <Box
+                key={company.id}
+                sx={{
+                  px: 2,
+                  py: { xs: 8, md: 10 },
+                }}
+              >
+                <CompanyItem company={company} />
+              </Box>
+            ))}
+          </Carousel>
         </Box>
       </Container>
     </Box>

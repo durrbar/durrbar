@@ -1,6 +1,6 @@
-export { default as MinimalPosts } from './minimal-posts';
-export { default as MinimalPostHero } from './minimal-post-hero';
-export { default as MinimalPostItem } from './minimal-post-item';
-export { default as MinimalLatestPosts } from './minimal-latest-posts';
-export { default as MinimalLatestPostItem } from './minimal-latest-post-item';
-export { default as MinimalPostHeroSkeleton } from './minimal-post-hero-skeleton';
+export { MinimalPosts } from './minimal-posts';
+export { MinimalPostHero } from './minimal-post-hero';
+export { MinimalPostItem } from './minimal-post-item';
+export { MinimalLatestPosts } from './minimal-latest-posts';
+export { MinimalLatestPostItem } from './minimal-latest-post-item';
+export { MinimalPostHeroSkeleton } from './minimal-post-hero-skeleton';

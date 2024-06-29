@@ -17,7 +17,7 @@ type Props = {
   onChangeLevel: (event: SelectChangeEvent<string[]>) => void;
 };
 
-export default function FilterLevel({ filterLevel, onChangeLevel }: Props) {
+export function FilterLevel({ filterLevel, onChangeLevel }: Props) {
   return (
     <FormControl fullWidth hiddenLabel>
       <Select

@@ -17,7 +17,7 @@ type Props = {
   onChangeDuration: (event: SelectChangeEvent<string[]>) => void;
 };
 
-export default function FilterDuration({ filterDuration, onChangeDuration }: Props) {
+export function FilterDuration({ filterDuration, onChangeDuration }: Props) {
   return (
     <FormControl fullWidth hiddenLabel>
       <Select

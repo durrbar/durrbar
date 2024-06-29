@@ -20,10 +20,10 @@ import DialogContent from '@mui/material/DialogContent';
 import { countries } from 'src/assets/data';
 import { USER_STATUS_OPTIONS } from 'src/_mock';
 
-import Iconify from 'src/components/iconify';
-import { useSnackbar } from 'src/components/snackbar';
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
 import { schemaHelper } from 'src/components/hook-form/schema-helper';
-import FormProvider, { RHFSelect, RHFTextField, RHFAutocomplete } from 'src/components/hook-form';
+import { Form, RHFSelect, RHFTextField, RHFAutocomplete } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -34,8 +34,6 @@ type Props = {
 };
 
 export default function UserQuickEditForm({ currentUser, open, onClose }: Props) {
-  const { enqueueSnackbar } = useSnackbar();
-
   const NewUserSchema = zod.object({
     name: zod.string().min(1, { message: 'Name is required!' }),
     email: zod
@@ -89,7 +87,7 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
       await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
       onClose();
-      enqueueSnackbar('Update success!');
+      toast('Update success!');
       console.info('DATA', data);
     } catch (error) {
       console.error(error);
@@ -106,7 +104,7 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
         sx: { maxWidth: 720 },
       }}
     >
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <DialogTitle>Quick Update</DialogTitle>
 
         <DialogContent>
@@ -183,7 +181,7 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
             Update
           </LoadingButton>
         </DialogActions>
-      </FormProvider>
+      </Form>
     </Dialog>
   );
 }

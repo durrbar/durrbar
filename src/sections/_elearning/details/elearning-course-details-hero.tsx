@@ -9,7 +9,6 @@ import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths';
 
@@ -20,11 +19,11 @@ import { fShortenNumber } from 'src/utils/format-number';
 
 import { _mock } from 'src/_mock/zone';
 
-import Image from 'src/components/image';
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
 import { PlayerDialog } from 'src/components/player';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 // ----------------------------------------------------------------------
 
@@ -32,7 +31,7 @@ type Props = {
   course: ICourseProps;
 };
 
-export default function ElearningCourseDetailsHero({ course }: Props) {
+export function ElearningCourseDetailsHero({ course }: Props) {
   const {
     slug,
     level,
@@ -49,8 +48,6 @@ export default function ElearningCourseDetailsHero({ course }: Props) {
     totalStudents,
     teachers = [],
   } = course;
-
-  const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
 
@@ -103,10 +100,10 @@ export default function ElearningCourseDetailsHero({ course }: Props) {
                   alt="hero"
                   src={coverUrl}
                   ratio={mdUp ? '3/4' : '4/3'}
-                  overlay={`linear-gradient(to bottom, ${alpha(
-                    theme.palette.common.black,
-                    0
-                  )} 0%, ${theme.palette.common.black} 75%)`}
+                  // overlay={`linear-gradient(to bottom, ${alpha(
+                  //   theme.palette.common.black,
+                  //   0
+                  // )} 0%, ${theme.palette.common.black} 75%)`}
                 />
               </Stack>
             </Grid>

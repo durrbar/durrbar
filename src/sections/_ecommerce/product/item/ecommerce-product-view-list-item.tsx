@@ -9,15 +9,15 @@ import Tooltip from '@mui/material/Tooltip';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Image from 'src/components/image';
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
-import ProductPrice from '../../common/product-price';
-import ProductRating from '../../common/product-rating';
+import { ProductPrice } from '../../common/product-price';
+import { ProductRating } from '../../common/product-rating';
 
 // ----------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ interface Props extends StackProps {
   product: IProductItem;
 }
 
-export default function EcommerceProductViewListItem({ product, ...other }: Props) {
+export function EcommerceProductViewListItem({ product, ...other }: Props) {
   const { onAddToCart } = useCheckoutContext();
   const {
     id,

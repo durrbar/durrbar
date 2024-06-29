@@ -13,14 +13,13 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { _products } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import EcommerceProductItemHot from '../product/item/ecommerce-product-item-hot';
-import EcommerceProductItemCountDown from '../product/item/ecommerce-product-item-count-down';
+import { EcommerceProductItemHot, EcommerceProductItemCountDown } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingFeaturedProducts() {
+export function EcommerceLandingFeaturedProducts() {
   const path = usePathname();
 
   const isHome = path === '/';

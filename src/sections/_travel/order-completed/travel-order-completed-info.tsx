@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ type Props = {
   tour: ITourProps;
 };
 
-export default function TravelOrderCompletedInfo({ tour }: Props) {
+export function TravelOrderCompletedInfo({ tour }: Props) {
   const { slug, ratingNumber, totalReviews, tourGuide } = tour;
 
   return (

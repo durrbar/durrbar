@@ -5,7 +5,7 @@ import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import TravelTeamItem from './travel-team-item';
+import { TravelTeamItem } from './travel-team-item';
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ type Props = {
   members: ITeamMemberProps[];
 };
 
-export default function TravelTeam({ members }: Props) {
+export function TravelTeam({ members }: Props) {
   return (
     <Container
       sx={{

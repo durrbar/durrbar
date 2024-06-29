@@ -69,7 +69,7 @@ export const paths = {
   comingSoon: '/coming-soon',
   maintenance: '/maintenance',
   privacyPolicy: '/privacy-policy',
-  TermsNConditions: '/terms-n-conditions',
+  TermsNConditions: '/terms-conditions',
   wishlist: '/wishlist',
 
   // Career
@@ -202,7 +202,7 @@ export const paths = {
     services: `${ROOTS.MARKETING}/services`,
     caseStudy: {
       root: `${ROOTS.MARKETING}/case-studies`,
-      details: (id: string) => `${ROOTS.MARKETING}/case-studie/${paramCase(id)}`,
+      details: (id: string) => `${ROOTS.MARKETING}/case-study/${paramCase(id)}`,
     }
   },
 

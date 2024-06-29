@@ -17,7 +17,7 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function AuthGuard({ children }: Props) {
+export function AuthGuard({ children }: Props) {
   const { loading } = useAuthContext();
 
   return <>{loading ? <SplashScreen /> : <Container>{children}</Container>}</>;

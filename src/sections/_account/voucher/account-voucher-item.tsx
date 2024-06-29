@@ -3,8 +3,8 @@ import Typography from '@mui/material/Typography';
 
 import { fDate, calculateDaysDifference } from 'src/utils/format-time';
 
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 

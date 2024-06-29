@@ -9,7 +9,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 import { varBounce, MotionContainer } from 'src/components/animate';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';

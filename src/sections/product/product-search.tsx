@@ -12,8 +12,8 @@ import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 
 import { useRouter } from 'src/routes/hooks';
 
-import Iconify from 'src/components/iconify';
-import SearchNotFound from 'src/components/search-not-found';
+import { Iconify } from 'src/components/iconify';
+import { SearchNotFound } from 'src/components/search-not-found';
 
 // ----------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ type Props = {
   loading?: boolean;
 };
 
-export default function ProductSearch({ query, results, onSearch, hrefItem, loading }: Props) {
+export function ProductSearch({ query, results, onSearch, hrefItem, loading }: Props) {
   const router = useRouter();
 
   const handleClick = (id: string) => {

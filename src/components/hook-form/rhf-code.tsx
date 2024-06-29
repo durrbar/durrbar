@@ -11,7 +11,7 @@ type RHFCodesProps = MuiOtpInputProps & {
   name: string;
 };
 
-export default function RHFCode({ name, ...other }: RHFCodesProps) {
+export function RHFCode({ name, ...other }: RHFCodesProps) {
   const { control } = useFormContext();
 
   return (
@@ -25,10 +25,7 @@ export default function RHFCode({ name, ...other }: RHFCodesProps) {
             autoFocus
             gap={1.5}
             length={6}
-            TextFieldsProps={{
-              error: !!error,
-              placeholder: '-',
-            }}
+            TextFieldsProps={{ error: !!error, placeholder: '-' }}
             {...other}
           />
 

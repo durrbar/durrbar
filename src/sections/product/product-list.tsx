@@ -4,7 +4,7 @@ import type { IProductItem } from 'src/types/product';
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import ProductItem from './product-item';
+import { ProductItem } from './product-item';
 import { ProductItemSkeleton } from './product-skeleton';
 
 // ----------------------------------------------------------------------
@@ -14,7 +14,7 @@ type Props = BoxProps & {
   loading?: boolean;
 };
 
-export default function ProductList({ products, loading, ...other }: Props) {
+export function ProductList({ products, loading, ...other }: Props) {
   const renderSkeleton = (
     <>
       {[...Array(16)].map((_, index) => (

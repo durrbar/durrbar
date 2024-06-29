@@ -3,7 +3,6 @@
 import type { IAddressItem } from 'src/types/address';
 import type { ICheckoutItem, ICheckoutValue } from 'src/types/checkout';
 
-import uniq from 'lodash/uniq';
 import { useMemo, useEffect, useCallback } from 'react';
 
 import { paths } from 'src/routes/paths';
@@ -99,11 +98,11 @@ export function CheckoutProvider({ children }: Props) {
     (newItem: ICheckoutItem) => {
       const updatedItems: ICheckoutItem[] = values.items.map((item: ICheckoutItem) => {
         if (item.id === newItem.id) {
-          return {
-            ...item,
-            colors: uniq([...item.colors, ...newItem.colors]),
-            quantity: item.quantity + 1,
-          };
+          const colorsAdded = [...item.colors, ...newItem.colors];
+
+          const colors = colorsAdded.filter((color, index) => colorsAdded.indexOf(color) === index);
+
+          return { ...item, colors, quantity: item.quantity + 1 };
         }
         return item;
       });

@@ -16,7 +16,7 @@ interface Props extends StackProps {
 
 // ----------------------------------------------------------------------
 
-export default function FilterPrice({
+export function FilterPrice({
   filterPrice,
   onChangeStartPrice,
   onChangeEndPrice,

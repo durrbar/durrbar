@@ -1,38 +1,33 @@
+import Autoplay from 'embla-carousel-autoplay';
+
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
-import { alpha, useTheme } from '@mui/material/styles';
+import { useTheme } from '@mui/material/styles';
 
-import { bgGradient } from 'src/theme/css';
 import { _productsCarousel } from 'src/_mock/zone';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
-import Carousel, { useCarousel, CarouselDots } from 'src/components/carousel';
+import { Carousel, useCarousel, CarouselDotButtons } from 'src/components/carousel';
 
-import EcommerceProductItemHero from '../product/item/ecommerce-product-item-hero';
+import { EcommerceProductItemHero } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingHero() {
+export function EcommerceLandingHero() {
   const theme = useTheme();
 
-  const carousel = useCarousel({
-    fade: true,
-    speed: 100,
-    autoplay: true,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplaySpeed: 3000,
-    ...CarouselDots({
-      rounded: true,
-      sx: {
-        left: 0,
-        right: 0,
-        zIndex: 9,
-        bottom: 40,
-        mx: 'auto',
-        position: 'absolute',
-      },
-    }),
-  });
+  const carousel = useCarousel(
+    {
+      // fade: true,
+      // speed: 100,
+      // autoplay: true,
+      loop: true,
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      // autoplaySpeed: 3000,
+    },
+    [Autoplay({ playOnInit: false, delay: 5000 })]
+  );
 
   return (
     <Container
@@ -43,19 +38,27 @@ export default function EcommerceLandingHero() {
       <Box
         sx={{
           ...bgGradient({
-            color: alpha(theme.palette.background.default, 0.9),
-            imgUrl: '/assets/background/overlay_2.jpg',
+            color: `0deg, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
+            imgUrl: '/assets/background/overlay_1.jpg',
           }),
           borderRadius: 3,
           overflow: 'hidden',
           position: 'relative',
         }}
       >
-        <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+        <Carousel carousel={carousel}>
           {_productsCarousel.map((product) => (
             <EcommerceProductItemHero key={product.id} product={product} />
           ))}
         </Carousel>
+        <CarouselDotButtons
+          variant="rounded"
+          scrollSnaps={carousel.dots.scrollSnaps}
+          selectedIndex={carousel.dots.selectedIndex}
+          onClickDot={carousel.dots.onClickDot}
+          fallbackCount={5}
+          sx={{ color: 'primary.main', position: 'absolute', zIndex: 9, bottom: 50, left: '45%' }}
+        />
       </Box>
     </Container>
   );

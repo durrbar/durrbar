@@ -1,9 +1,7 @@
-// types
 import type { IAddressItem } from 'src/types/address';
 
 import { useState, useCallback } from 'react';
 
-// @mui
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -12,18 +10,14 @@ import IconButton from '@mui/material/IconButton';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 
-// hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 
-//
 import { createAddress, deleteAddress, updateAddress } from 'src/api/user/address';
 
-// components
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// sections
 import { AddressItem, AddressNewForm, AddressEditForm } from '../address';
 
 // ----------------------------------------------------------------------

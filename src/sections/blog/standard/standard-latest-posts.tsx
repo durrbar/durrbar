@@ -11,10 +11,10 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import StandardPostItem from './standard-post-item';
-import PostItemMobile from '../common/post-item-mobile';
+import { StandardPostItem } from './standard-post-item';
+import { PostItemMobile } from '../common/post-item-mobile';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ type Props = {
   btnText?: string;
 };
 
-export default function StandardLatestPosts({
+export function StandardLatestPosts({
   posts,
   btnHref = `${paths.post.root}`,
   btnText = 'View All',

@@ -12,7 +12,7 @@ interface Props extends StackProps {
   duration?: string;
 }
 
-export default function PostTimeBlock({ createdAt, duration, sx, ...other }: Props) {
+export function PostTimeBlock({ createdAt, duration, sx, ...other }: Props) {
   return (
     <Stack
       flexWrap="wrap"

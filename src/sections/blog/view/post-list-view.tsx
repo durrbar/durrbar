@@ -5,38 +5,30 @@
 
 import { useState, useCallback } from 'react';
 
-// @mui
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
 
-// routes
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
 import { useDebounce } from 'src/hooks/use-debounce';
 
-// hooks
-import { endpoints } from 'src/utils/axios';
+import { endpoints } from 'src/utils/axios-old';
 import { formUrlQuery, removeKeysFromQuery } from 'src/utils/query-string';
 
-//
 import { POST_SORT_OPTIONS } from 'src/constants/_blog';
-// api
+import { DashboardContent } from 'src/layouts/dashboard';
 import { useGetPosts, useSearchPosts } from 'src/api/blog';
 
-// components;
-import Iconify from 'src/components/iconify';
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { Iconify } from 'src/components/iconify';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
-//
-import PostSort from '../post-sort';
-import PostSearch from '../common/post-search';
-import PostListHorizontal from '../post-list-horizontal';
+import { PostSort } from '../post-sort';
+import { PostSearch } from '../common/post-search';
+import { PostListHorizontal } from '../post-list-horizontal';
 
 // ----------------------------------------------------------------------
 
@@ -47,8 +39,6 @@ import PostListHorizontal from '../post-list-horizontal';
 // ----------------------------------------------------------------------
 
 export default function PostListView() {
-  const settings = useSettingsContext();
-
   const [sortBy, setSortBy] = useState({ value: 'created_at', label: 'Latest' });
 
   const [filterBy, setFilterBy] = useState({ publish: 'all' });
@@ -165,7 +155,7 @@ export default function PostListView() {
   );
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="List"
         links={[
@@ -231,6 +221,6 @@ export default function PostListView() {
       </Tabs>
 
       <PostListHorizontal posts={posts} loading={postsLoading} onChangePage={handleChangePage} />
-    </Container>
+    </DashboardContent>
   );
 }

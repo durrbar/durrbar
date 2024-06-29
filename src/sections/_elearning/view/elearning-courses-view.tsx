@@ -12,11 +12,11 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { _courses } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import ElearningNewsletter from '../elearning-newsletter';
-import ElearningFilters from '../filters/elearning-filters';
-import ElearningCourseList from '../list/elearning-course-list';
+import { ElearningNewsletter } from '../elearning-newsletter';
+import { ElearningFilters } from '../filters/elearning-filters';
+import { ElearningCourseList } from '../list/elearning-course-list';
 
 // ----------------------------------------------------------------------
 

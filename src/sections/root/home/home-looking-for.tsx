@@ -6,15 +6,16 @@ import Button from '@mui/material/Button';
 import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
-import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 import { varFade, MotionViewport } from 'src/components/animate';
+
+import { SectionTitle } from './components/section-title';
 
 // ----------------------------------------------------------------------
 
@@ -43,29 +44,14 @@ export default function HomeLookingFor() {
         },
       }}
     >
-      <m.div variants={varFade().inDown}>
-        <Typography variant="overline" component="div" sx={{ color: 'text.disabled' }}>
-          Looking For
-        </Typography>
-      </m.div>
-
-      <m.div variants={varFade().inDown}>
-        <Typography
-          variant="h2"
-          sx={{
-            mt: 3,
-          }}
-        >
-          Home Delivery Services?
-        </Typography>
-      </m.div>
-
-      <m.div variants={varFade().inDown}>
-        <Typography sx={{ mt: 3, mb: { md: 3 }, color: 'text.secondary' }}>
-          The best home delivery service in town. We provide delivery service for Clothes, Grocery,
-          Cosmetics, Foods, Pastry Cake etc.
-        </Typography>
-      </m.div>
+      <SectionTitle
+        caption="Looking For"
+        title="Home Delivery"
+        txtGradient=" Services?"
+        description="The best home delivery service in town. We provide delivery service for Clothes, Grocery,
+          Cosmetics, Foods, Pastry Cake etc."
+        sx={{ mb: { md: 3 } }}
+      />
 
       {mdUp && <m.div variants={varFade().inDown}> {renderBtn} </m.div>}
     </Stack>

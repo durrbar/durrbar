@@ -1,31 +1,35 @@
-// i18n
-import 'src/locales/i18n';
-//
 import 'src/global.css';
 
 // ----------------------------------------------------------------------
 
-// theme
-import ThemeProvider from 'src/theme';
-// locales
-import { LocalizationProvider } from 'src/locales';
-import { primaryFont } from 'src/theme/typography';
+import type { Metadata, Viewport } from 'next';
 
-// components
-import ProgressBar from 'src/components/progress-bar';
-import MotionLazy from 'src/components/animate/motion-lazy';
-import SnackbarProvider from 'src/components/snackbar/snackbar-provider';
-import { SettingsDrawer, SettingsProvider } from 'src/components/settings';
+import { CONFIG } from 'src/config-global';
+import { primary } from 'src/theme/core/palette';
+import { detectLanguage } from 'src/locales/server';
+import { ThemeProvider } from 'src/theme/theme-provider';
+import { I18nProvider, LocalizationProvider } from 'src/locales';
+import { getInitColorSchemeScript } from 'src/theme/color-scheme-script';
 
-// sections
+import { Snackbar } from 'src/components/snackbar';
+import { ProgressBar } from 'src/components/progress-bar';
+import { MotionLazy } from 'src/components/animate/motion-lazy';
+import { detectSettings } from 'src/components/settings/server';
+import { SettingsDrawer, defaultSettings, SettingsProvider } from 'src/components/settings';
+
 import { CheckoutProvider } from 'src/sections/root/checkout/context';
 
-// auth
 import { AuthProvider, AuthConsumer } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: primary.main,
+};
+
+export const metadata: Metadata = {
   title: 'Durrbar - The Company of Solution',
   description:
     'Durrbar, the best home delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.',
@@ -60,34 +64,36 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function RootLayout({ children }: Props) {
+export default async function RootLayout({ children }: Props) {
+  const lang = CONFIG.isStaticExport ? 'en' : await detectLanguage();
+
+  const settings = CONFIG.isStaticExport ? defaultSettings : await detectSettings();
   return (
-    <html lang="en" className={primaryFont.className}>
+    <html lang={lang ?? 'en'}>
       <body>
-        <AuthProvider>
+        {getInitColorSchemeScript}
+
+        <I18nProvider lang={CONFIG.isStaticExport ? undefined : lang}>
           <LocalizationProvider>
-            <SettingsProvider
-              defaultSettings={{
-                themeMode: 'system', // 'light' | 'dark'
-                themeContrast: 'default', // 'default' | 'bold'
-                themeLayout: 'vertical', // 'vertical' | 'horizontal' | 'mini'
-                themeStretch: false,
-              }}
-            >
-              <ThemeProvider>
-                <MotionLazy>
-                  <SnackbarProvider>
+            <AuthProvider>
+              <SettingsProvider
+                settings={settings}
+                caches={CONFIG.isStaticExport ? 'localStorage' : 'cookie'}
+              >
+                <ThemeProvider>
+                  <MotionLazy>
                     <CheckoutProvider>
-                      <SettingsDrawer />
+                      <Snackbar />
                       <ProgressBar />
+                      <SettingsDrawer />
                       <AuthConsumer>{children}</AuthConsumer>
                     </CheckoutProvider>
-                  </SnackbarProvider>
-                </MotionLazy>
-              </ThemeProvider>
-            </SettingsProvider>
+                  </MotionLazy>
+                </ThemeProvider>
+              </SettingsProvider>
+            </AuthProvider>
           </LocalizationProvider>
-        </AuthProvider>
+        </I18nProvider>
       </body>
     </html>
   );

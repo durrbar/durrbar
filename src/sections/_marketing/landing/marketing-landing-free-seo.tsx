@@ -12,9 +12,9 @@ import { inputBaseClasses } from '@mui/material/InputBase';
 import { inputLabelClasses } from '@mui/material/InputLabel';
 import { alpha, styled, useTheme } from '@mui/material/styles';
 
-import { bgGradient } from 'src/theme/css';
+import { bgGradient } from 'src/theme/styles';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -34,7 +34,7 @@ const StyledInput = styled((props: TextFieldProps) => <TextField fullWidth {...p
 
 // ----------------------------------------------------------------------
 
-export default function MarketingLandingFreeSEO() {
+export function MarketingLandingFreeSEO() {
   const theme = useTheme();
 
   return (

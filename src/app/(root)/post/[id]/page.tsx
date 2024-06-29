@@ -1,42 +1,36 @@
-// import { Metadata, ResolvingMetadata } from 'next';
+import type { IPostItem } from 'src/types/blog';
+import type { Metadata, ResolvingMetadata } from 'next';
+
+import { getPost } from 'src/actions/blog-ssr';
+
 import { PostDetailsHomeView } from 'src/sections/blog/view';
 
-// type Props = {
-//   params: { id: string };
-//   searchParams: { [key: string]: string | string[] | undefined };
-// };
+type Props = {
+  params: { id: string };
+  searchParams: { [key: string]: string | string[] | undefined };
+};
 
-// export async function generateMetadata(
-//   { params, searchParams }: Props,
-//   parent: ResolvingMetadata
-// ): Promise<Metadata> {
-//   // read route params
-//   const id = params.id;
+export async function generateMetadata(
+  { params: { id }, searchParams }: Props,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const { post } = await getPost(id);
 
-//   // fetch data
-//   const response = await fetch(
-//     `http://localhost:8000/api/v1/posts/9b8ddc78-9fbf-422d-9649-895ca028982c`
-//   );
+  // optionally access and extend (rather than replace) parent metadata
+  // const previousImages = (await parent).openGraph?.images || [];
 
-//   const post = await response.json();
-
-//   // optionally access and extend (rather than replace) parent metadata
-//   // const previousImages = (await parent).openGraph?.images || [];
-
-//   return {
-//     title: post.title,
-//     // openGraph: {
-//     //   images: ['/some-specific-page-image.jpg', ...previousImages],
-//     // },
-//   };
-// }
+  return {
+    title: post.title,
+    // openGraph: {
+    //   images: ['/some-specific-page-image.jpg', ...previousImages],
+    // },
+  };
+}
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'The A-Z Of Event Post',
-};
+export default async function PostPage({ params: { id }, searchParams }: Props) {
+  const { post }: { post: IPostItem } = await getPost(id);
 
-export default async function PostPage() {
-  return <PostDetailsHomeView />;
+  return <PostDetailsHomeView post={post} />;
 }

@@ -10,18 +10,18 @@ import Button from '@mui/material/Button';
 import Avatar from '@mui/material/Avatar';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fDate } from 'src/utils/format-time';
 
 import { _testimonials } from 'src/_mock';
-import { bgBlur, bgGradient, hideScroll } from 'src/theme/css';
+import { bgBlur, varAlpha, bgGradient, hideScrollY } from 'src/theme/styles';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 import { varFade, MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
@@ -83,7 +83,7 @@ export default function AboutTestimonials() {
         py: { md: 10 },
         height: { md: 1 },
         ...(mdUp && {
-          ...hideScroll.y,
+          ...hideScrollY,
         }),
       }}
     >
@@ -101,7 +101,7 @@ export default function AboutTestimonials() {
     <Box
       sx={{
         ...bgGradient({
-          color: alpha(theme.palette.grey[900], 0.9),
+          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}`,
           imgUrl: `/assets/images/about/testimonials.jpg`,
         }),
         overflow: 'hidden',
@@ -154,7 +154,7 @@ type TestimonialCardProps = StackProps & {
   testimonial: {
     name: string;
     content: string;
-    postedDate: Date;
+    postedDate: string;
     avatarUrl: string;
     ratingNumber: number;
   };
@@ -169,10 +169,7 @@ function TestimonialCard({ testimonial, sx, ...other }: TestimonialCardProps) {
     <Stack
       spacing={3}
       sx={{
-        ...bgBlur({
-          color: theme.palette.common.white,
-          opacity: 0.08,
-        }),
+        ...bgBlur({ color: varAlpha(theme.vars.palette.common.whiteChannel, 0.08) }),
         p: 3,
         borderRadius: 2,
         color: 'common.white',

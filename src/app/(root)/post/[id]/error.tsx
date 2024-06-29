@@ -5,8 +5,8 @@ import { Button, Container } from '@mui/material';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Iconify from 'src/components/iconify';
-import EmptyContent from 'src/components/empty-content';
+import { Iconify } from 'src/components/iconify';
+import { EmptyContent } from 'src/components/empty-content';
 
 export default function Error({
   error,

@@ -3,8 +3,8 @@ import type { IJobProps } from 'src/types/zone/job';
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import CareerJobItem from './career-job-item';
-import CareerJobItemSkeleton from './career-job-item-skeleton';
+import { CareerJobItem } from './career-job-item';
+import { CareerJobItemSkeleton } from './career-job-item-skeleton';
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ type Props = {
   loading?: boolean;
 };
 
-export default function CareerJobList({ jobs, loading }: Props) {
+export function CareerJobList({ jobs, loading }: Props) {
   return (
     <>
       <Box

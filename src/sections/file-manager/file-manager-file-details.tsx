@@ -1,10 +1,8 @@
-// types
 import type { IFile } from 'src/types/file';
 import type { DrawerProps } from '@mui/material/Drawer';
 
 import { useState, useCallback } from 'react';
 
-// @mui
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
@@ -17,44 +15,37 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import Autocomplete from '@mui/material/Autocomplete';
 
-// hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 
-// utils
 import { fData } from 'src/utils/format-number';
 import { fDateTime } from 'src/utils/format-time';
 
-// components
-import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
-import FileThumbnail, { fileFormat } from 'src/components/file-thumbnail';
+import { Iconify } from 'src/components/iconify';
+import { Scrollbar } from 'src/components/scrollbar';
+import { fileFormat, FileThumbnail } from 'src/components/file-thumbnail';
 
-//
-import FileManagerShareDialog from './file-manager-share-dialog';
-import FileManagerInvitedItem from './file-manager-invited-item';
+import { FileManagerShareDialog } from './file-manager-share-dialog';
+import { FileManagerInvitedItem } from './file-manager-invited-item';
 
 // ----------------------------------------------------------------------
 
 type Props = DrawerProps & {
   item: IFile;
   favorited?: boolean;
-  //
-  onFavorite?: VoidFunction;
-  onCopyLink: VoidFunction;
-  //
-  onClose: VoidFunction;
-  onDelete: VoidFunction;
+  onClose: () => void;
+  onDelete: () => void;
+  onCopyLink: () => void;
+  onFavorite?: () => void;
 };
 
-export default function FileManagerFileDetails({
+export function FileManagerFileDetails({
   item,
   open,
-  favorited,
-  //
-  onFavorite,
-  onCopyLink,
   onClose,
   onDelete,
+  favorited,
+  onFavorite,
+  onCopyLink,
   ...other
 }: Props) {
   const { name, size, url, type, shared, modifiedAt } = item;
@@ -111,8 +102,8 @@ export default function FileManagerFileDetails({
               {option}
             </li>
           )}
-          renderTags={(value: readonly string[], getTagProps) =>
-            value.map((option: string, index: number) => (
+          renderTags={(selected, getTagProps) =>
+            selected.map((option, index) => (
               <Chip
                 {...getTagProps({ index })}
                 size="small"
@@ -174,7 +165,7 @@ export default function FileManagerFileDetails({
   const renderShared = (
     <>
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ p: 2.5 }}>
-        <Typography variant="subtitle2"> File Share With </Typography>
+        <Typography variant="subtitle2"> Share with </Typography>
 
         <IconButton
           size="small"
@@ -185,9 +176,7 @@ export default function FileManagerFileDetails({
             height: 24,
             bgcolor: 'primary.main',
             color: 'primary.contrastText',
-            '&:hover': {
-              bgcolor: 'primary.dark',
-            },
+            '&:hover': { bgcolor: 'primary.dark' },
           }}
         >
           <Iconify icon="mingcute:add-line" />
@@ -195,7 +184,7 @@ export default function FileManagerFileDetails({
       </Stack>
 
       {hasShared && (
-        <Box sx={{ pl: 2.5, pr: 1 }}>
+        <Box component="ul" sx={{ pl: 2, pr: 1 }}>
           {shared.map((person) => (
             <FileManagerInvitedItem key={person.id} person={person} />
           ))}
@@ -210,15 +199,11 @@ export default function FileManagerFileDetails({
         open={open}
         onClose={onClose}
         anchor="right"
-        slotProps={{
-          backdrop: { invisible: true },
-        }}
-        PaperProps={{
-          sx: { width: 320 },
-        }}
+        slotProps={{ backdrop: { invisible: true } }}
+        PaperProps={{ sx: { width: 320 } }}
         {...other}
       >
-        <Scrollbar sx={{ height: 1 }}>
+        <Scrollbar>
           <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ p: 2.5 }}>
             <Typography variant="h6"> Info </Typography>
 
@@ -234,16 +219,21 @@ export default function FileManagerFileDetails({
           <Stack
             spacing={2.5}
             justifyContent="center"
-            sx={{
-              p: 2.5,
-              bgcolor: 'background.neutral',
-            }}
+            sx={{ p: 2.5, bgcolor: 'background.neutral' }}
           >
             <FileThumbnail
               imageView
               file={type === 'folder' ? type : url}
-              sx={{ width: 64, height: 64 }}
-              imgSx={{ borderRadius: 1 }}
+              sx={{ width: 'auto', height: 'auto', alignSelf: 'flex-start' }}
+              slotProps={{
+                img: {
+                  width: 320,
+                  height: 'auto',
+                  aspectRatio: '4/3',
+                  objectFit: 'cover',
+                },
+                icon: { width: 64, height: 64 },
+              }}
             />
 
             <Typography variant="subtitle1" sx={{ wordBreak: 'break-all' }}>

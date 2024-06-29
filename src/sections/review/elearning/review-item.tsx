@@ -13,7 +13,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { fDate } from 'src/utils/format-time';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ interface Props extends IProps {
   hasReply?: boolean;
 }
 
-export default function ReviewItem({
+export function ReviewItem({
   name,
   rating,
   comment,

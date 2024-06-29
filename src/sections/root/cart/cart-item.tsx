@@ -1,5 +1,3 @@
-// @mui
-// types
 import type { ICheckoutItem } from 'src/types/checkout';
 
 import Stack from '@mui/material/Stack';
@@ -8,17 +6,14 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import { TableRow, TableCell } from '@mui/material';
 
-// utils
 import { fCurrency } from 'src/utils/format-number';
 
-// components
-import Image from 'src/components/image';
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
 import { ColorPreview } from 'src/components/color-utils';
 
-//
-import IncrementerButton from '../../_ecommerce/common/incrementer-button';
+import { IncrementerButton } from '../../_ecommerce/common';
 
 // ----------------------------------------------------------------------
 

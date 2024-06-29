@@ -1,4 +1,3 @@
-// types
 import type { IAddressItem } from 'src/types/address';
 
 import { z as zod } from 'zod';
@@ -10,18 +9,16 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
-// @mui
 import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 
-// assets
 import { countries } from 'src/assets/data';
 
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, {
+import { Iconify } from 'src/components/iconify';
+import {
+  Form,
   RHFCheckbox,
   RHFTextField,
   RHFRadioGroup,
@@ -37,7 +34,7 @@ type Props = {
   address: IAddressItem;
 };
 
-export default function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
+export function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
   const NewAddressSchema = zod.object({
     id: zod.string().uuid(),
     name: zod.string().min(1, { message: 'Fullname is required' }),
@@ -112,7 +109,7 @@ export default function AddressEditForm({ open, onClose, onUpdate, address }: Pr
 
   return (
     <Dialog fullWidth maxWidth="sm" open={open} onClose={onClose}>
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <DialogTitle>Edit address</DialogTitle>
 
         <DialogContent dividers>
@@ -200,7 +197,7 @@ export default function AddressEditForm({ open, onClose, onUpdate, address }: Pr
             Save Address
           </LoadingButton>
         </DialogActions>
-      </FormProvider>
+      </Form>
     </Dialog>
   );
 }

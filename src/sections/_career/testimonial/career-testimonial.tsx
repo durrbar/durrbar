@@ -7,9 +7,9 @@ import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
+import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
-import TestimonialItem from './career-testimonial-item';
+import { TestimonialItem } from './career-testimonial-item';
 
 // ----------------------------------------------------------------------
 
@@ -17,18 +17,12 @@ type Props = {
   testimonials: ITestimonialProps[];
 };
 
-export default function CareerTestimonial({ testimonials }: Props) {
+export function CareerTestimonial({ testimonials }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
-    dots: !mdUp,
     slidesToShow: 1,
     slidesToScroll: 1,
-    ...CarouselDots({
-      sx: {
-        mt: 8,
-      },
-    }),
   });
 
   return (
@@ -45,7 +39,7 @@ export default function CareerTestimonial({ testimonials }: Props) {
               What Our Customer Say
             </Typography>
 
-            <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+            <Carousel carousel={carousel}>
               {testimonials.map((testimonial) => (
                 <TestimonialItem key={testimonial.id} testimonial={testimonial} />
               ))}
@@ -54,12 +48,10 @@ export default function CareerTestimonial({ testimonials }: Props) {
         </Grid>
 
         {mdUp && (
-          <CarouselArrows
-            spacing={2}
-            justifyContent="center"
-            onNext={carousel.onNext}
-            onPrev={carousel.onPrev}
-            sx={{ mt: 10, width: 1 }}
+          <CarouselArrowBasicButtons
+            {...carousel.arrows}
+            options={carousel.options}
+            sx={{ mt: 10 }}
           />
         )}
       </Container>

@@ -1,57 +1,40 @@
 'use client';
 
-// types
-import type { IFile, IFileFilters, IFileFilterValue } from 'src/types/file';
+import type { IFile, IFileFilters } from 'src/types/file';
 
 import { useState, useCallback } from 'react';
 
-// @mui
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
-// hooks
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useSetState } from 'src/hooks/use-set-state';
 
-// utils
-import { fTimestamp } from 'src/utils/format-time';
+import { fIsAfter, fIsBetween } from 'src/utils/format-time';
 
-// _mock
-import { _allFiles, FILE_TYPE_OPTIONS } from 'src/_mock';
+import { DashboardContent } from 'src/layouts/dashboard';
+import { _allFiles, FILE_TYPE_OPTIONS } from 'src/_mock copy';
 
-// components
-import Iconify from 'src/components/iconify';
-import EmptyContent from 'src/components/empty-content';
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
 import { fileFormat } from 'src/components/file-thumbnail';
+import { EmptyContent } from 'src/components/empty-content';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import { useSettingsContext } from 'src/components/settings';
-import { useTable, getComparator } from 'src/components/table';
+import { useTable, rowInPage, getComparator } from 'src/components/table';
 
-//
-import FileManagerTable from '../file-manager-table';
-import FileManagerFilters from '../file-manager-filters';
-import FileManagerGridView from '../file-manager-grid-view';
-import FileManagerFiltersResult from '../file-manager-filters-result';
-import FileManagerNewFolderDialog from '../file-manager-new-folder-dialog';
+import { FileManagerTable } from '../file-manager-table';
+import { FileManagerFilters } from '../file-manager-filters';
+import { FileManagerGridView } from '../file-manager-grid-view';
+import { FileManagerFiltersResult } from '../file-manager-filters-result';
+import { FileManagerNewFolderDialog } from '../file-manager-new-folder-dialog';
 
 // ----------------------------------------------------------------------
 
-const defaultFilters: IFileFilters = {
-  name: '',
-  type: [],
-  startDate: null,
-  endDate: null,
-};
-
-// ----------------------------------------------------------------------
-
-export default function FileManagerView() {
+export function FileManagerView() {
   const table = useTable({ defaultRowsPerPage: 10 });
-
-  const settings = useSettingsContext();
 
   const openDateRange = useBoolean();
 
@@ -61,29 +44,30 @@ export default function FileManagerView() {
 
   const [view, setView] = useState('list');
 
-  const [tableData, setTableData] = useState(_allFiles);
+  const [tableData, setTableData] = useState<IFile[]>(_allFiles);
 
-  const [filters, setFilters] = useState(defaultFilters);
+  const filters = useSetState<IFileFilters>({
+    name: '',
+    type: [],
+    startDate: null,
+    endDate: null,
+  });
 
-  const dateError =
-    filters.startDate && filters.endDate
-      ? filters.startDate.getTime() > filters.endDate.getTime()
-      : false;
+  const dateError = fIsAfter(filters.state.startDate, filters.state.endDate);
 
   const dataFiltered = applyFilter({
     inputData: tableData,
     comparator: getComparator(table.order, table.orderBy),
-    filters,
+    filters: filters.state,
     dateError,
   });
 
-  const dataInPage = dataFiltered.slice(
-    table.page * table.rowsPerPage,
-    table.page * table.rowsPerPage + table.rowsPerPage
-  );
+  const dataInPage = rowInPage(dataFiltered, table.page, table.rowsPerPage);
 
   const canReset =
-    !!filters.name || !!filters.type.length || (!!filters.startDate && !!filters.endDate);
+    !!filters.state.name ||
+    filters.state.type.length > 0 ||
+    (!!filters.state.startDate && !!filters.state.endDate);
 
   const notFound = (!dataFiltered.length && canReset) || !dataFiltered.length;
 
@@ -96,20 +80,12 @@ export default function FileManagerView() {
     []
   );
 
-  const handleFilters = useCallback(
-    (name: string, value: IFileFilterValue) => {
-      table.onResetPage();
-      setFilters((prevState) => ({
-        ...prevState,
-        [name]: value,
-      }));
-    },
-    [table]
-  );
-
   const handleDeleteItem = useCallback(
     (id: string) => {
       const deleteRow = tableData.filter((row) => row.id !== id);
+
+      toast.success('Delete success!');
+
       setTableData(deleteRow);
 
       table.onUpdatePageDeleteRow(dataInPage.length);
@@ -119,18 +95,16 @@ export default function FileManagerView() {
 
   const handleDeleteItems = useCallback(() => {
     const deleteRows = tableData.filter((row) => !table.selected.includes(row.id));
+
+    toast.success('Delete success!');
+
     setTableData(deleteRows);
 
     table.onUpdatePageDeleteRows({
-      totalRows: tableData.length,
       totalRowsInPage: dataInPage.length,
       totalRowsFiltered: dataFiltered.length,
     });
   }, [dataFiltered.length, dataInPage.length, table, tableData]);
-
-  const handleResetFilters = useCallback(() => {
-    setFilters(defaultFilters);
-  }, []);
 
   const renderFilters = (
     <Stack
@@ -139,15 +113,13 @@ export default function FileManagerView() {
       alignItems={{ xs: 'flex-end', md: 'center' }}
     >
       <FileManagerFilters
-        openDateRange={openDateRange.value}
-        onCloseDateRange={openDateRange.onFalse}
-        onOpenDateRange={openDateRange.onTrue}
-        //
         filters={filters}
-        onFilters={handleFilters}
-        //
         dateError={dateError}
-        typeOptions={FILE_TYPE_OPTIONS}
+        onResetPage={table.onResetPage}
+        openDateRange={openDateRange.value}
+        onOpenDateRange={openDateRange.onTrue}
+        onCloseDateRange={openDateRange.onFalse}
+        options={{ types: FILE_TYPE_OPTIONS }}
       />
 
       <ToggleButtonGroup size="small" value={view} exclusive onChange={handleChangeView}>
@@ -165,20 +137,16 @@ export default function FileManagerView() {
   const renderResults = (
     <FileManagerFiltersResult
       filters={filters}
-      onResetFilters={handleResetFilters}
-      //
-      canReset={canReset}
-      onFilters={handleFilters}
-      //
-      results={dataFiltered.length}
+      totalResults={dataFiltered.length}
+      onResetPage={table.onResetPage}
     />
   );
 
   return (
     <>
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <DashboardContent>
         <Stack direction="row" alignItems="center" justifyContent="space-between">
-          <Typography variant="h4">File Manager</Typography>
+          <Typography variant="h4">File manager</Typography>
           <Button
             variant="contained"
             startIcon={<Iconify icon="eva:cloud-upload-fill" />}
@@ -188,31 +156,19 @@ export default function FileManagerView() {
           </Button>
         </Stack>
 
-        <Stack
-          spacing={2.5}
-          sx={{
-            my: { xs: 3, md: 5 },
-          }}
-        >
+        <Stack spacing={2.5} sx={{ my: { xs: 3, md: 5 } }}>
           {renderFilters}
 
           {canReset && renderResults}
         </Stack>
 
         {notFound ? (
-          <EmptyContent
-            filled
-            title="No Data"
-            sx={{
-              py: 10,
-            }}
-          />
+          <EmptyContent filled sx={{ py: 10 }} />
         ) : (
           <>
             {view === 'list' ? (
               <FileManagerTable
                 table={table}
-                tableData={tableData}
                 dataFiltered={dataFiltered}
                 onDeleteRow={handleDeleteItem}
                 notFound={notFound}
@@ -221,7 +177,6 @@ export default function FileManagerView() {
             ) : (
               <FileManagerGridView
                 table={table}
-                data={tableData}
                 dataFiltered={dataFiltered}
                 onDeleteItem={handleDeleteItem}
                 onOpenConfirm={confirm.onTrue}
@@ -229,7 +184,7 @@ export default function FileManagerView() {
             )}
           </>
         )}
-      </Container>
+      </DashboardContent>
 
       <FileManagerNewFolderDialog open={upload.value} onClose={upload.onFalse} />
 
@@ -261,17 +216,14 @@ export default function FileManagerView() {
 
 // ----------------------------------------------------------------------
 
-function applyFilter({
-  inputData,
-  comparator,
-  filters,
-  dateError,
-}: {
-  inputData: IFile[];
-  comparator: (a: any, b: any) => number;
-  filters: IFileFilters;
+type ApplyFilterProps = {
   dateError: boolean;
-}) {
+  inputData: IFile[];
+  filters: IFileFilters;
+  comparator: (a: any, b: any) => number;
+};
+
+function applyFilter({ inputData, comparator, filters, dateError }: ApplyFilterProps) {
   const { name, type, startDate, endDate } = filters;
 
   const stabilizedThis = inputData.map((el, index) => [el, index] as const);
@@ -296,11 +248,7 @@ function applyFilter({
 
   if (!dateError) {
     if (startDate && endDate) {
-      inputData = inputData.filter(
-        (file) =>
-          (fTimestamp(file.createdAt) as string) >= (fTimestamp(startDate) as string) &&
-          (fTimestamp(file.createdAt) as string) <= (fTimestamp(endDate) as string)
-      );
+      inputData = inputData.filter((file) => fIsBetween(file.createdAt, startDate, endDate));
     }
   }
 

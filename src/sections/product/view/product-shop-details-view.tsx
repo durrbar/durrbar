@@ -8,7 +8,6 @@ import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Button from '@mui/material/Button';
 import { alpha } from '@mui/material/styles';
-import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
@@ -17,19 +16,19 @@ import { useParams } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
 import { useGetProduct } from 'src/api/product';
+import { DashboardContent } from 'src/layouts/dashboard';
 
-import Iconify from 'src/components/iconify';
-import EmptyContent from 'src/components/empty-content';
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { Iconify } from 'src/components/iconify';
+import { EmptyContent } from 'src/components/empty-content';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
-import CartIcon from '../common/cart-icon';
-import ProductDetailsReview from '../product-details-review';
+import { CartIcon } from '../common/cart-icon';
 import { ProductDetailsSkeleton } from '../product-skeleton';
-import ProductDetailsSummary from '../product-details-summary';
-import ProductDetailsCarousel from '../product-details-carousel';
+import { ProductDetailsReview } from '../product-details-review';
 import { useCheckoutContext } from '../../root/checkout/context';
-import ProductDetailsDescription from '../product-details-description';
+import { ProductDetailsSummary } from '../product-details-summary';
+import { ProductDetailsCarousel } from '../product-details-carousel';
+import { ProductDetailsDescription } from '../product-details-description';
 
 // ----------------------------------------------------------------------
 
@@ -53,12 +52,10 @@ const SUMMARY = [
 
 // ----------------------------------------------------------------------
 
-export default function ProductShopDetailsView() {
+export function ProductShopDetailsView() {
   const params = useParams();
 
   const { id } = params;
-
-  const settings = useSettingsContext();
 
   const checkout = useCheckoutContext();
 
@@ -184,8 +181,7 @@ export default function ProductShopDetailsView() {
   );
 
   return (
-    <Container
-      maxWidth={settings.themeStretch ? false : 'lg'}
+    <DashboardContent
       sx={{
         mt: 5,
         mb: 15,
@@ -198,6 +194,6 @@ export default function ProductShopDetailsView() {
       {productError && renderError}
 
       {product && renderProduct}
-    </Container>
+    </DashboardContent>
   );
 }

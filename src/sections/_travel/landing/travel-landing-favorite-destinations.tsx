@@ -5,13 +5,12 @@ import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -30,7 +29,7 @@ type Props = {
   tours: ITourProps[];
 };
 
-export default function TravelLandingFavoriteDestinations({ tours }: Props) {
+export function TravelLandingFavoriteDestinations({ tours }: Props) {
   return (
     <Container
       sx={{
@@ -100,8 +99,6 @@ type DestinationItemProps = {
 };
 
 function DestinationItem({ tour, order }: DestinationItemProps) {
-  const theme = useTheme();
-
   const mdUp = useResponsive('up', 'md');
 
   const { location, continent, coverUrl } = tour;
@@ -119,9 +116,9 @@ function DestinationItem({ tour, order }: DestinationItemProps) {
         alt={location}
         src={coverUrl}
         ratio={(!mdUp && '1/1') || (order && '1/1') || '4/6'}
-        overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-          theme.palette.common.black
-        } 75%)`}
+        // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
+        //   theme.palette.common.black
+        // } 75%)`}
       />
 
       <Stack

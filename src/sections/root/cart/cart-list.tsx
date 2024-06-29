@@ -2,7 +2,7 @@ import type { ICheckoutItem } from 'src/types/checkout';
 
 import { Table, TableRow, TableBody, TableCell, TableHead, TableContainer } from '@mui/material';
 
-import Scrollbar from 'src/components/scrollbar';
+import { Scrollbar } from 'src/components/scrollbar';
 
 import EcommerceCartItem from './cart-item';
 

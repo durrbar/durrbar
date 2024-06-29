@@ -11,7 +11,7 @@ interface Props extends StackProps {
   label: string;
 }
 
-export default function ProductRating({ ratingNumber, label, ...other }: Props) {
+export function ProductRating({ ratingNumber, label, ...other }: Props) {
   return (
     <Stack spacing={0.5} direction="row" alignItems="center" {...other}>
       <Rating

@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ type Props = {
   plan: IPricing02Props;
 };
 
-export default function Pricing02ContentMobile({ plan }: Props) {
+export function Pricing02ContentMobile({ plan }: Props) {
   const contentOpen = useBoolean();
 
   const startLicense = plan.license === 'Start';

@@ -1,72 +1,93 @@
-import { memo, useState, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
-import List from '@mui/material/List';
 import Stack from '@mui/material/Stack';
 import Collapse from '@mui/material/Collapse';
+import { useTheme } from '@mui/material/styles';
 
-import NavList from './nav-list';
-import { StyledSubheader } from './styles';
-import { navVerticalConfig } from '../config';
+import { NavList } from './nav-list';
+import { navSectionClasses } from '../classes';
+import { navSectionCssVars } from '../css-vars';
+import { NavUl, NavLi, Subheader } from '../styles';
 
-import type { NavListProps, NavConfigProps, NavSectionProps } from '../types';
+import type { NavGroupProps, NavSectionProps } from '../types';
 
 // ----------------------------------------------------------------------
 
-function NavSectionVertical({ data, config, sx, ...other }: NavSectionProps) {
+export function NavSectionVertical({
+  sx,
+  data,
+  render,
+  slotProps,
+  enabledRootRedirect,
+  cssVars: overridesVars,
+}: NavSectionProps) {
+  const theme = useTheme();
+
+  const cssVars = {
+    ...navSectionCssVars.vertical(theme),
+    ...overridesVars,
+  };
+
   return (
-    <Stack sx={sx} {...other}>
-      {data.map((group, index) => (
-        <Group
-          key={group.subheader || index}
-          subheader={group.subheader}
-          items={group.items}
-          config={navVerticalConfig(config)}
-        />
-      ))}
+    <Stack component="nav" className={navSectionClasses.vertical.root} sx={{ ...cssVars, ...sx }}>
+      <NavUl sx={{ flex: '1 1 auto', gap: 'var(--nav-item-gap)' }}>
+        {data.map((group) => (
+          <Group
+            key={group.subheader ?? group.items[0].title}
+            subheader={group.subheader}
+            items={group.items}
+            render={render}
+            slotProps={slotProps}
+            enabledRootRedirect={enabledRootRedirect}
+          />
+        ))}
+      </NavUl>
     </Stack>
   );
 }
 
-export default memo(NavSectionVertical);
-
 // ----------------------------------------------------------------------
 
-type GroupProps = {
-  subheader: string;
-  items: NavListProps[];
-  config: NavConfigProps;
-};
-
-function Group({ subheader, items, config }: GroupProps) {
+function Group({ items, render, subheader, slotProps, enabledRootRedirect }: NavGroupProps) {
   const [open, setOpen] = useState(true);
 
   const handleToggle = useCallback(() => {
     setOpen((prev) => !prev);
   }, []);
 
-  const renderContent = items.map((list) => (
-    <NavList
-      key={list.title + list.path}
-      data={list}
-      depth={1}
-      hasChild={!!list.children}
-      config={config}
-    />
-  ));
+  const renderContent = (
+    <NavUl sx={{ gap: 'var(--nav-item-gap)' }}>
+      {items.map((list) => (
+        <NavList
+          key={list.title}
+          data={list}
+          render={render}
+          depth={1}
+          slotProps={slotProps}
+          enabledRootRedirect={enabledRootRedirect}
+        />
+      ))}
+    </NavUl>
+  );
 
   return (
-    <List disablePadding sx={{ px: 2 }}>
+    <NavLi>
       {subheader ? (
         <>
-          <StyledSubheader disableGutters disableSticky onClick={handleToggle} config={config}>
+          <Subheader
+            data-title={subheader}
+            open={open}
+            onClick={handleToggle}
+            sx={slotProps?.subheader}
+          >
             {subheader}
-          </StyledSubheader>
+          </Subheader>
 
           <Collapse in={open}>{renderContent}</Collapse>
         </>
       ) : (
         renderContent
       )}
-    </List>
+    </NavLi>
   );
 }

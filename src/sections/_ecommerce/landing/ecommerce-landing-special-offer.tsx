@@ -12,11 +12,9 @@ import Typography from '@mui/material/Typography';
 
 import { fAdd } from 'src/utils/format-time';
 
-import Image from 'src/components/image';
+import { Image } from 'src/components/image';
 
-import ProductColorPicker from '../common/product-color-picker';
-import ProductOptionPicker from '../common/product-option-picker';
-import ProductCountdownBlock from '../common/product-countdown-block';
+import { ProductColorPicker, ProductOptionPicker, ProductCountdownBlock } from '../common';
 
 // ----------------------------------------------------------------------
 
@@ -36,7 +34,7 @@ const MEMORY_OPTIONS = [
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingSpecialOffer() {
+export function EcommerceLandingSpecialOffer() {
   const [color, setColor] = useState('red');
 
   const [memory, setMemory] = useState('128gb');

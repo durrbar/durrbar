@@ -1,4 +1,3 @@
-// @mui
 import type { ICommentItem } from 'src/types/comment';
 
 import { useState } from 'react';
@@ -13,14 +12,11 @@ import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-// hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 
-// utils
 import { fDate } from 'src/utils/format-time';
 
-// components
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 import { useAuthContext } from 'src/auth/hooks';
 

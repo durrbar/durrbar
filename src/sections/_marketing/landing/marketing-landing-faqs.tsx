@@ -12,12 +12,12 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { _faqs } from 'src/_mock/zone';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function MarketingLandingFaqs() {
+export function MarketingLandingFaqs() {
   const mdUp = useResponsive('up', 'md');
 
   const [expanded, setExpanded] = useState<string | false>(false);

@@ -10,7 +10,7 @@ type Props = TextFieldProps & {
   name: string;
 };
 
-export default function RHFTextField({ name, helperText, type, ...other }: Props) {
+export function RHFTextField({ name, helperText, type, ...other }: Props) {
   const { control } = useFormContext();
 
   return (
@@ -31,7 +31,10 @@ export default function RHFTextField({ name, helperText, type, ...other }: Props
             }
           }}
           error={!!error}
-          helperText={error ? error?.message : helperText}
+          helperText={error?.message ?? helperText}
+          inputProps={{
+            autoComplete: 'off',
+          }}
           {...other}
         />
       )}

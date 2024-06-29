@@ -3,8 +3,8 @@ import type { IPostItem } from 'src/types/blog';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 
-import PostItem from './zoom-featured-post-item';
-import ZoomFeaturedPostSkeleton from './zoom-featured-post-skeleton';
+import { ZoomFeaturedPostItem } from './zoom-featured-post-item';
+import { ZoomFeaturedPostSkeleton } from './zoom-featured-post-skeleton';
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ type Props = {
   loading?: boolean;
 };
 
-export default function ZoomFeaturedPosts({ posts, loading = true }: Props) {
+export function ZoomFeaturedPosts({ posts, loading = true }: Props) {
   const featuredPost = posts && posts?.length > 0 ? posts[0] : null;
   const postsData = posts;
 
@@ -35,7 +35,7 @@ export default function ZoomFeaturedPosts({ posts, loading = true }: Props) {
         }}
       >
         {!loading && featuredPost ? (
-          <PostItem post={featuredPost} largePost />
+          <ZoomFeaturedPostItem post={featuredPost} largePost />
         ) : (
           <ZoomFeaturedPostSkeleton largePost />
         )}
@@ -51,7 +51,7 @@ export default function ZoomFeaturedPosts({ posts, loading = true }: Props) {
           }}
         >
           {!loading
-            ? postsData.slice(-4).map((post) => <PostItem key={post.id} post={post} />)
+            ? postsData.slice(-4).map((post) => <ZoomFeaturedPostItem key={post.id} post={post} />)
             : [...Array(4)].map((_, index) => <ZoomFeaturedPostSkeleton key={index} />)}
         </Box>
       </Box>

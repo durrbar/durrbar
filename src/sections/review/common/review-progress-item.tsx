@@ -8,7 +8,7 @@ import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormCon
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ type Props = {
   totals: number;
 };
 
-export default function ReviewProgressItem({ rating, totals, index }: Props) {
+export function ReviewProgressItem({ rating, totals, index }: Props) {
   return (
     <FormControlLabel
       value={rating.value}

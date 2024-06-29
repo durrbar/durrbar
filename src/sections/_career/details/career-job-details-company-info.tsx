@@ -5,7 +5,7 @@ import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
+import { Image } from 'src/components/image';
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ type Props = {
   job: IJobProps;
 };
 
-export default function CareerJobDetailsCompanyInfo({ job }: Props) {
+export function CareerJobDetailsCompanyInfo({ job }: Props) {
   return (
     <Paper variant="outlined" sx={{ p: 3, borderRadius: 2, bgcolor: 'background.default' }}>
       <Stack spacing={2} direction="row" alignItems="center">

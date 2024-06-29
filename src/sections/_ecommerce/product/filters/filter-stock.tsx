@@ -10,7 +10,7 @@ interface Props extends StackProps {
   onChangeStock: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-export default function FilterStock({ filterStock, onChangeStock }: Props) {
+export function FilterStock({ filterStock, onChangeStock }: Props) {
   return (
     <FormControlLabel
       control={<Switch color="success" checked={filterStock} onChange={onChangeStock} />}

@@ -6,26 +6,20 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import { CardHeader } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
-// @mui
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
-// hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 
-// components
-import Iconify from 'src/components/iconify';
-import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
 
-// auth
 import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
 export default function AccountChangePassword() {
-  const { enqueueSnackbar } = useSnackbar();
-
   const password = useBoolean();
 
   const { changePassword } = useAuthContext();
@@ -69,17 +63,17 @@ export default function AccountChangePassword() {
     try {
       await changePassword(data.oldPassword, data.newPassword, data.confirmNewPassword as string);
       reset();
-      enqueueSnackbar('Update success!');
+      toast('Update success!');
     } catch (error) {
       console.error('console log', error);
-      enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: 'error' });
+      toast.error(typeof error === 'string' ? error : error.message);
     }
   });
 
   return (
     <Card sx={{ my: 3 }}>
       <CardHeader title="Change Password" />
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <Stack component={Card} spacing={3} sx={{ p: 3 }}>
           <RHFTextField
             name="oldPassword"
@@ -141,7 +135,7 @@ export default function AccountChangePassword() {
             Save Changes
           </LoadingButton>
         </Stack>
-      </FormProvider>
+      </Form>
     </Card>
   );
 }

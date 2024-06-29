@@ -9,10 +9,10 @@ import { RouterLink } from 'src/routes/components';
 
 import { fDate } from 'src/utils/format-time';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
 
-import PostTimeBlock from '../common/post-time-block';
+import { PostTimeBlock } from '../common';
 
 // ----------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ type Props = {
   post: IPostItem;
 };
 
-export default function CarouselFeaturedPostItem({ post }: Props) {
+export function CarouselFeaturedPostItem({ post }: Props) {
   return (
     <Stack
       direction={{

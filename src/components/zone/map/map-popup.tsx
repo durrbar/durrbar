@@ -6,8 +6,8 @@ import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 import type { MapOfficeProps } from './types';
 
@@ -20,7 +20,7 @@ type Props = {
   onClose: VoidFunction;
 };
 
-export default function MapPopup({ office, onClose, lat, lng }: Props) {
+export function MapPopup({ office, onClose, lat, lng }: Props) {
   const handleClose = useCallback(
     (event: React.MouseEvent<HTMLElement>) => {
       event.stopPropagation();

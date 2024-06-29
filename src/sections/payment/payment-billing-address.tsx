@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 
 // ----------------------------------------------------------------------
 
-export default function PaymentBillingAddress() {
+export function PaymentBillingAddress() {
   return (
     <div>
       <Typography variant="h6">Billing Address</Typography>

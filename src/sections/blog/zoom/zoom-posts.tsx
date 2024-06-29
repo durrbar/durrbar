@@ -3,8 +3,8 @@ import type { IPostItemsPagination } from 'src/types/blog';
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import ZoomPostItem from './zoom-post-item';
-import ZoomPostSkeleton from './zoom-post-skeleton';
+import { ZoomPostItem } from './zoom-post-item';
+import { ZoomPostSkeleton } from './zoom-post-skeleton';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ type Props = {
   onChangePage?: (event: React.ChangeEvent<unknown>, newPage: number) => void;
 };
 
-export default function ZoomPosts({ posts, loading, onChangePage }: Props) {
+export function ZoomPosts({ posts, loading, onChangePage }: Props) {
   const { current_page, last_page } = posts;
   return (
     <>

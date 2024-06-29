@@ -7,8 +7,8 @@ import { TableRow, TableCell } from '@mui/material';
 
 import { fCurrency } from 'src/utils/format-number';
 
-import Image from 'src/components/image';
-import Label from 'src/components/label';
+import { Image } from 'src/components/image';
+import { Label } from 'src/components/label';
 import { ColorPreview } from 'src/components/color-utils';
 
 // ----------------------------------------------------------------------

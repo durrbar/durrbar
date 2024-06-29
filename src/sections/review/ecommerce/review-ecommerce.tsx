@@ -6,7 +6,7 @@ import Container from '@mui/material/Container';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import ProductReviewNewEditForm from 'src/sections/product/product-review-new-edit-form';
+import { ProductReviewNewEditForm } from 'src/sections/product/product-review-new-edit-form';
 
 // import { useAuthContext } from 'src/auth/hooks';
 

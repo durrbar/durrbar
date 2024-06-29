@@ -1,5 +1,3 @@
-// @mui
-// types
 import type { IUserAccountBillingHistory } from 'src/types/user';
 
 import Link from '@mui/material/Link';
@@ -11,15 +9,12 @@ import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
 
-// hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 
-// utils
 import { fDate } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 
-// components
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

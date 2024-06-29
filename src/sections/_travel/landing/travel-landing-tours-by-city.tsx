@@ -14,8 +14,8 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ type Props = {
   tours: ITourProps[];
 };
 
-export default function TravelLandingToursByCity({ tours }: Props) {
+export function TravelLandingToursByCity({ tours }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const viewAllBtn = (

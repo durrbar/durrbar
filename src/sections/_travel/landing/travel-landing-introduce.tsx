@@ -9,9 +9,9 @@ import Typography from '@mui/material/Typography';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { useBoundingClientRect } from 'src/hooks/use-bounding-client-rect';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import SvgColor from 'src/components/svg-color';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
@@ -35,7 +35,7 @@ const SUMMARY = [
 
 // ----------------------------------------------------------------------
 
-export default function TravelLandingIntroduce() {
+export function TravelLandingIntroduce() {
   const mdUp = useResponsive('up', 'md');
 
   const containerRef = useRef<HTMLDivElement>(null);

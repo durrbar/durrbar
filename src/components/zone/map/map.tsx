@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import type { BoxProps } from '@mui/material/Box';
 
 import GoogleMapReact from 'google-map-react';
@@ -7,9 +9,9 @@ import Box from '@mui/material/Box';
 
 import { GOOGLE_MAP_API } from 'src/config-global';
 
-import MapPopup from './map-popup';
 import { mapStyle } from './styles';
-import MapMarker from './map-marker';
+import { MapPopup } from './map-popup';
+import { MapMarker } from './map-marker';
 
 import type { MapOfficeProps } from './types';
 
@@ -19,7 +21,7 @@ interface Props extends BoxProps {
   offices: MapOfficeProps[];
 }
 
-export default function Map({ offices, sx, ...other }: Props) {
+export function Map({ offices, sx, ...other }: Props) {
   const [tooltip, setTooltip] = useState<MapOfficeProps | any>(null);
 
   const [centerMap, setCenterMap] = useState({

@@ -1,11 +1,9 @@
 import type { CardProps } from '@mui/material/Card';
 import type { PaperProps } from '@mui/material/Paper';
-// types
 import type { ICheckoutCardOption, ICheckoutPaymentOption } from 'src/types/checkout';
 
 import { Controller, useFormContext } from 'react-hook-form';
 
-// @mui
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -16,14 +14,12 @@ import CardHeader from '@mui/material/CardHeader';
 import ListItemText from '@mui/material/ListItemText';
 import FormHelperText from '@mui/material/FormHelperText';
 
-// hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 
-// components
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 //
-import PaymentNewCardDialog from '../payment/payment-new-card-dialog';
+import { PaymentNewCardDialog } from '../payment/payment-new-card-dialog';
 
 // ----------------------------------------------------------------------
 

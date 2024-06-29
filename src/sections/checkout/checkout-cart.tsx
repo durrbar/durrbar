@@ -1,26 +1,22 @@
-// @mui
 import Card from '@mui/material/Card';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 
-// routes
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-// components
-import Iconify from 'src/components/iconify';
-import EmptyContent from 'src/components/empty-content';
+import { Iconify } from 'src/components/iconify';
+import { EmptyContent } from 'src/components/empty-content';
 
-import CheckoutSummary from './checkout-summary';
-//
+import { CheckoutSummary } from './checkout-summary';
 import { useCheckoutContext } from '../root/checkout/context';
-import CheckoutCartProductList from './checkout-cart-product-list';
+import { CheckoutCartProductList } from './checkout-cart-product-list';
 
 // ----------------------------------------------------------------------
 
-export default function CheckoutCart() {
+export function CheckoutCart() {
   const checkout = useCheckoutContext();
 
   const empty = !checkout?.items?.length;

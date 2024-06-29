@@ -15,17 +15,19 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { _mock, _socials, _courses } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 import { SplashScreen } from 'src/components/loading-screen';
 
-import Advertisement from '../../advertisement';
-import ElearningNewsletter from '../elearning-newsletter';
-import ReviewElearning from '../../review/elearning/review-elearning';
-import ElearningCourseListSimilar from '../list/elearning-course-list-similar';
-import ElearningCourseDetailsInfo from '../details/elearning-course-details-info';
-import ElearningCourseDetailsHero from '../details/elearning-course-details-hero';
-import ElearningCourseDetailsSummary from '../details/elearning-course-details-summary';
-import ElearningCourseDetailsTeachersInfo from '../details/elearning-course-details-teachers-info';
+import { Advertisement } from '../../advertisement';
+import { ElearningCourseListSimilar } from '../list';
+import { ElearningNewsletter } from '../elearning-newsletter';
+import { ReviewElearning } from '../../review/elearning/review-elearning';
+import {
+  ElearningCourseDetailsInfo,
+  ElearningCourseDetailsHero,
+  ElearningCourseDetailsSummary,
+  ElearningCourseDetailsTeachersInfo,
+} from '../details';
 
 // ----------------------------------------------------------------------
 

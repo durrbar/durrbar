@@ -1,6 +1,6 @@
 import { z as zod } from 'zod';
 import { useCallback } from 'react';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import imageCompression from 'browser-image-compression';
 import { isValidPhoneNumber } from 'react-phone-number-input/input';
@@ -12,29 +12,26 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { MenuItem, InputAdornment } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
-import axios from 'src/utils/axios';
+import axios from 'src/utils/axios-old';
 import { fData } from 'src/utils/format-number';
 import { fDateTime } from 'src/utils/format-time';
 
-import { useLocales } from 'src/locales';
+import { allLangs, useTranslate } from 'src/locales';
 
-import Iconify from 'src/components/iconify';
-import { useSnackbar } from 'src/components/snackbar';
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+import { Form, Field } from 'src/components/hook-form';
 import { schemaHelper } from 'src/components/hook-form/schema-helper';
-import FormProvider, { RHFSelect, RHFTextField, RHFUploadAvatar } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
 export default function AccountGeneral() {
-  const { enqueueSnackbar } = useSnackbar();
-
   const { user } = useAuthContext();
 
-  const locales = useLocales();
+  const locales = useTranslate();
 
   // const [progress, setProgress] = useState<number>();
 
@@ -77,7 +74,6 @@ export default function AccountGeneral() {
   });
 
   const {
-    control,
     setValue,
     handleSubmit,
     formState: { isSubmitting },
@@ -93,7 +89,7 @@ export default function AccountGeneral() {
         locales.onChangeLang(data.locale);
       }
 
-      enqueueSnackbar('Update success!');
+      toast.success('Update success!');
     } catch (error) {
       console.error(error);
     }
@@ -135,7 +131,7 @@ export default function AccountGeneral() {
           });
 
           setValue('photo', newFile, { shouldValidate: true });
-          enqueueSnackbar('Upload success!');
+          toast.success('Upload success!');
         } catch (error) {
           console.error(error);
         }
@@ -146,11 +142,11 @@ export default function AccountGeneral() {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
         <Grid xs={12} md={4}>
           <Card sx={{ py: 10, px: 3, textAlign: 'center' }}>
-            <RHFUploadAvatar
+            <Field.UploadAvatar
               name="photo"
               maxSize={3145728}
               onDrop={handleDrop}
@@ -189,10 +185,10 @@ export default function AccountGeneral() {
                 sm: 'repeat(2, 1fr)',
               }}
             >
-              <RHFTextField name="firstName" label="First Name" />
-              <RHFTextField name="lastName" label="Last Name" />
-              <RHFTextField name="displayName" label="Display Name" />
-              <RHFTextField
+              <Field.Text name="firstName" label="First Name" />
+              <Field.Text name="lastName" label="Last Name" />
+              <Field.Text name="displayName" label="Display Name" />
+              <Field.Text
                 name="userName"
                 label="Username"
                 InputProps={{
@@ -203,43 +199,26 @@ export default function AccountGeneral() {
                   ),
                 }}
               />
-              <Controller
-                name="birthdate"
-                control={control}
-                render={({ field, fieldState: { error } }) => (
-                  <DatePicker
-                    {...field}
-                    label="Birth Date"
-                    format="MM/dd/yyyy"
-                    slotProps={{
-                      textField: {
-                        fullWidth: true,
-                        error: !!error,
-                        helperText: error?.message,
-                      },
-                    }}
-                  />
-                )}
-              />
-              <RHFSelect name="gender" label="Gender">
+              <Field.DatePicker label="Birth Date" name="birthdate" format="MM/dd/yyyy" />
+              <Field.Select name="gender" label="Gender">
                 <MenuItem value="male">Male</MenuItem>
                 <MenuItem value="female">Female</MenuItem>
                 <MenuItem value="other">Other</MenuItem>
-              </RHFSelect>
-              <RHFTextField name="email" label="Email Address" />
-              <RHFTextField name="phoneNumber" label="Phone Number" />
-              <RHFTextField name="website" label="Website" />
-              <RHFSelect name="locale" label="Language">
-                {locales.allLangs.map((option) => (
+              </Field.Select>
+              <Field.Text name="email" label="Email Address" />
+              <Field.Text name="phoneNumber" label="Phone Number" />
+              <Field.Text name="website" label="Website" />
+              <Field.Select name="locale" label="Language">
+                {allLangs.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
                     {option.label}
                   </MenuItem>
                 ))}
-              </RHFSelect>
+              </Field.Select>
             </Box>
 
             <Stack spacing={3} alignItems="flex-end" sx={{ mt: 3 }}>
-              <RHFTextField name="address" multiline rows={4} label="Address" />
+              <Field.Text name="address" multiline rows={4} label="Address" />
 
               <LoadingButton type="submit" variant="contained" loading={isSubmitting}>
                 Save Changes
@@ -248,6 +227,6 @@ export default function AccountGeneral() {
           </Card>
         </Grid>
       </Grid>
-    </FormProvider>
+    </Form>
   );
 }

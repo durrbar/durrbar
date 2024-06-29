@@ -16,10 +16,10 @@ import { RouterLink } from 'src/routes/components';
 import { fDate } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 
-import Label from 'src/components/label';
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
+import { Label } from 'src/components/label';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ type Props = {
   job: IJobProps;
 };
 
-export default function CareerJobItem({ job }: Props) {
+export function CareerJobItem({ job }: Props) {
   const { slug, type, level, salary, location, urgent, createdAt, favorited, experience, company } =
     job;
 

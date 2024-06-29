@@ -8,7 +8,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import { alpha } from '@mui/material/styles';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -22,7 +22,7 @@ type Props = StackProps & {
   results: number;
 };
 
-export default function ProductFiltersResult({
+export function ProductFiltersResult({
   filters,
   onFilters,
   //

@@ -14,9 +14,9 @@ import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormCon
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import PaymentNewCardDialog from './payment-new-card-dialog';
+import { PaymentNewCardDialog } from './payment-new-card-dialog';
 
 // ----------------------------------------------------------------------
 
@@ -48,7 +48,7 @@ const CARD_OPTIONS = [
 
 // ----------------------------------------------------------------------
 
-export default function PaymentMethods() {
+export function PaymentMethods() {
   const newCard = useBoolean();
 
   const [method, setMethod] = useState('paypal');

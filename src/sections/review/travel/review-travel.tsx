@@ -9,16 +9,16 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { _tours, _reviews2 } from 'src/_mock/zone';
 
-import ReviewList from './review-list';
-import ReviewToolbar from './review-toolbar';
-import ReviewNewForm from '../common/review-new-form';
-import ReviewTourGuideInfo from './review-tour-guide-info';
+import { ReviewList } from './review-list';
+import { ReviewToolbar } from './review-toolbar';
+import { ReviewNewForm } from '../common/review-new-form';
+import { ReviewTourGuideInfo } from './review-tour-guide-info';
 
 // ----------------------------------------------------------------------
 
 const _mockTour = _tours[0];
 
-export default function ReviewTravel() {
+export function ReviewTravel() {
   const [sort, setSort] = useState('latest');
 
   const formOpen = useBoolean();

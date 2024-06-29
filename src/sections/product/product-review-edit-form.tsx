@@ -17,7 +17,7 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import FormHelperText from '@mui/material/FormHelperText';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { Form, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ interface Props extends DialogProps {
   review: IProductReview;
 }
 
-export default function ProductReviewEditForm({ onClose, review, ...other }: Props) {
+export function ProductReviewEditForm({ onClose, review, ...other }: Props) {
   const ReviewSchema = zod.object({
     rating: zod.number().min(1, 'Rating must be greater than or equal to 1'),
     comment: zod.string().min(1, { message: 'Review is required!' }),
@@ -66,7 +66,7 @@ export default function ProductReviewEditForm({ onClose, review, ...other }: Pro
 
   return (
     <Dialog onClose={onClose} {...other}>
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <DialogTitle> Edit Review </DialogTitle>
 
         <DialogContent>
@@ -103,7 +103,7 @@ export default function ProductReviewEditForm({ onClose, review, ...other }: Pro
             Post
           </LoadingButton>
         </DialogActions>
-      </FormProvider>
+      </Form>
     </Dialog>
   );
 }

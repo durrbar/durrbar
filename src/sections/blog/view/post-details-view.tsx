@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from 'react';
 
-// @mui
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -12,30 +11,24 @@ import Typography from '@mui/material/Typography';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
 
-// routes
 import { paths } from 'src/routes/paths';
 import { useParams } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
-import { endpoints } from 'src/utils/axios';
-// utils
+import { endpoints } from 'src/utils/axios-old';
 import { fShortenNumber } from 'src/utils/format-number';
 
-// api
 import { useGetPost } from 'src/api/blog';
-// _mock
 import { POST_PUBLISH_OPTIONS } from 'src/_mock';
 
-// components
-import Iconify from 'src/components/iconify';
-import Markdown from 'src/components/markdown';
-import EmptyContent from 'src/components/empty-content';
+import { Iconify } from 'src/components/iconify';
+import { Markdown } from 'src/components/markdown';
+import { EmptyContent } from 'src/components/empty-content';
 
-//
-import PostTags from '../common/post-tags';
-import PostDetailsHero from '../post-details-hero';
+import { PostTags } from '../common/post-tags';
+import { PostDetailsHero } from '../post-details-hero';
 import { PostDetailsSkeleton } from '../post-skeleton';
-import PostDetailsToolbar from '../post-details-toolbar';
+import { PostDetailsToolbar } from '../post-details-toolbar';
 
 // ----------------------------------------------------------------------
 
@@ -93,7 +86,7 @@ export default function PostDetailsView() {
         publishOptions={POST_PUBLISH_OPTIONS}
       />
 
-      <PostDetailsHero title={post.title} coverUrl={post.cover.url} />
+      <PostDetailsHero title={post?.title} coverUrl={post?.cover?.url} />
 
       <Stack
         sx={{

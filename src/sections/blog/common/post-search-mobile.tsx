@@ -9,11 +9,11 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { useSearchPosts } from 'src/api/blog';
 
-import PostSearch from './post-search';
+import { PostSearch } from './post-search';
 
 // ----------------------------------------------------------------------
 
-export default function PostSearchMobile() {
+export function PostSearchMobile() {
   const mdDown = useResponsive('down', 'md');
 
   const [searchQuery, setSearchQuery] = useState('');

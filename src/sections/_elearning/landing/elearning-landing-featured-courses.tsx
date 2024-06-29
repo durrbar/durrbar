@@ -3,14 +3,13 @@ import type { ICourseProps } from 'src/types/zone/course';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
+import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
-import ElearningCourseItem from '../list/elearning-course-item';
+import { ElearningCourseItem } from '../list/elearning-course-item';
 
 // ----------------------------------------------------------------------
 
@@ -18,22 +17,10 @@ type Props = {
   courses: ICourseProps[];
 };
 
-export default function ElearningLandingFeaturedCourses({ courses }: Props) {
-  const theme = useTheme();
-
+export function ElearningLandingFeaturedCourses({ courses }: Props) {
   const carousel = useCarousel({
     slidesToShow: 3,
     slidesToScroll: 1,
-    responsive: [
-      {
-        breakpoint: theme.breakpoints.values.lg,
-        settings: { slidesToShow: 2 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.md,
-        settings: { slidesToShow: 1 },
-      },
-    ],
   });
 
   const mdUp = useResponsive('up', 'md');
@@ -58,7 +45,7 @@ export default function ElearningLandingFeaturedCourses({ courses }: Props) {
           </Typography>
         </Stack>
 
-        {mdUp && <CarouselArrows spacing={2} onNext={carousel.onNext} onPrev={carousel.onPrev} />}
+        {mdUp && <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />}
       </Stack>
 
       <Box
@@ -68,7 +55,7 @@ export default function ElearningLandingFeaturedCourses({ courses }: Props) {
           width: { md: 'calc(100% + 32px)' },
         }}
       >
-        <CarouselArrows
+        {/* <CarouselArrows
           onNext={carousel.onNext}
           onPrev={carousel.onPrev}
           leftButtonProps={{
@@ -91,22 +78,22 @@ export default function ElearningLandingFeaturedCourses({ courses }: Props) {
               ...(mdUp && { display: 'none' }),
             },
           }}
-        >
-          <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
-            {courses.map((course) => (
-              <Box
-                key={course.id}
-                sx={{
-                  px: 2,
-                  pt: { xs: 8, md: 10 },
-                  pb: { xs: 10, md: 15 },
-                }}
-              >
-                <ElearningCourseItem course={course} vertical />
-              </Box>
-            ))}
-          </Carousel>
-        </CarouselArrows>
+        > */}
+        <Carousel carousel={carousel}>
+          {courses.map((course) => (
+            <Box
+              key={course.id}
+              sx={{
+                px: 2,
+                pt: { xs: 8, md: 10 },
+                pb: { xs: 10, md: 15 },
+              }}
+            >
+              <ElearningCourseItem course={course} vertical />
+            </Box>
+          ))}
+        </Carousel>
+        {/* </CarouselArrows> */}
       </Box>
     </Container>
   );

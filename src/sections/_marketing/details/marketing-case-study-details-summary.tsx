@@ -10,7 +10,7 @@ import { fDate } from 'src/utils/format-time';
 
 import { _socials } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ type Props = {
   caseStudy: ICaseStudyProps;
 };
 
-export default function MarketingCaseStudyDetailsSummary({ caseStudy }: Props) {
+export function MarketingCaseStudyDetailsSummary({ caseStudy }: Props) {
   const { title, description, category, website, createdAt } = caseStudy;
 
   return (

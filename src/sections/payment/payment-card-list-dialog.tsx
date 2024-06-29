@@ -9,10 +9,10 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import Iconify from 'src/components/iconify';
-import SearchNotFound from 'src/components/search-not-found';
+import { Iconify } from 'src/components/iconify';
+import { SearchNotFound } from 'src/components/search-not-found';
 
-import PaymentCardItem from './payment-card-item';
+import { PaymentCardItem } from './payment-card-item';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ type Props = {
   onSelect: (card: IPaymentCard | null) => void;
 };
 
-export default function PaymentCardListDialog({ open, list, onClose, selected, onSelect }: Props) {
+export function PaymentCardListDialog({ open, list, onClose, selected, onSelect }: Props) {
   const [searchCard, setSearchCard] = useState('');
 
   const dataFiltered = applyFilter({

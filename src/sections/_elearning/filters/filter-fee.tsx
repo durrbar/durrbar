@@ -17,7 +17,7 @@ type Props = {
   onChangeFee: (event: SelectChangeEvent<string[]>) => void;
 };
 
-export default function FilterFee({ filterFee, onChangeFee }: Props) {
+export function FilterFee({ filterFee, onChangeFee }: Props) {
   return (
     <FormControl fullWidth hiddenLabel>
       <Select

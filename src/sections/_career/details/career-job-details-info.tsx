@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import { fDate } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ type Props = {
   job: IJobProps;
 };
 
-export default function CareerJobDetailsInfo({ job }: Props) {
+export function CareerJobDetailsInfo({ job }: Props) {
   const { createdAt, salary, experience, deadline, level, languages } = job;
 
   return (

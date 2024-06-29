@@ -24,11 +24,12 @@ import { fData } from 'src/utils/format-number';
 
 import { countries } from 'src/assets/data';
 
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
-import { useSnackbar } from 'src/components/snackbar';
+import { Label } from 'src/components/label';
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
 import { schemaHelper } from 'src/components/hook-form/schema-helper';
-import FormProvider, {
+import {
+  Form,
   RHFSwitch,
   RHFTextField,
   RHFUploadAvatar,
@@ -43,8 +44,6 @@ type Props = {
 
 export default function UserNewEditForm({ currentUser }: Props) {
   const router = useRouter();
-
-  const { enqueueSnackbar } = useSnackbar();
 
   const NewUserSchema = zod.object({
     avatarUrl: schemaHelper.file({ message: { required_error: 'Avatar is required!' } }),
@@ -107,7 +106,7 @@ export default function UserNewEditForm({ currentUser }: Props) {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
-      enqueueSnackbar(currentUser ? 'Update success!' : 'Create success!');
+      toast(currentUser ? 'Update success!' : 'Create success!');
       router.push(paths.dashboard.user.list);
       console.info('DATA', data);
     } catch (error) {
@@ -132,7 +131,7 @@ export default function UserNewEditForm({ currentUser }: Props) {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
         <Grid xs={12} md={4}>
           <Card sx={{ pt: 10, pb: 5, px: 3 }}>
@@ -290,6 +289,6 @@ export default function UserNewEditForm({ currentUser }: Props) {
           </Card>
         </Grid>
       </Grid>
-    </FormProvider>
+    </Form>
   );
 }

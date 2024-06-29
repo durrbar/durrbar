@@ -1,13 +1,10 @@
-
-// types
 import type { IMail, IMails, IMailLabel } from 'src/types/mail';
 
 import useSWR from 'swr';
 import { useMemo } from 'react';
-import keyBy from 'lodash/keyBy';
 
-// utils
-import { fetcher, endpoints } from 'src/utils/axios';
+import { keyBy } from 'src/utils/helper';
+import { fetcher, endpoints } from 'src/utils/axios-old';
 
 // ----------------------------------------------------------------------
 

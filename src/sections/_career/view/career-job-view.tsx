@@ -15,23 +15,23 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { _jobs, _mock, _socials } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 import { SplashScreen } from 'src/components/loading-screen';
 
-import Advertisement from '../../advertisement';
-import CareerNewsletter from '../career-newsletter';
-import CareerJobListSimilar from '../list/career-job-list-similar';
-import CareerJobDetailsInfo from '../details/career-job-details-info';
-import CareerJobDetailsHero from '../details/career-job-details-hero';
-import CareerJobDetailsSummary from '../details/career-job-details-summary';
-import CareerJobDetailsCompanyInfo from '../details/career-job-details-company-info';
-import CareerJobDetailsCompanySimilar from '../details/career-job-details-company-similar';
+import { Advertisement } from '../../advertisement';
+import { CareerNewsletter } from '../career-newsletter';
+import { CareerJobListSimilar } from '../list/career-job-list-similar';
+import { CareerJobDetailsInfo } from '../details/career-job-details-info';
+import { CareerJobDetailsHero } from '../details/career-job-details-hero';
+import { CareerJobDetailsSummary } from '../details/career-job-details-summary';
+import { CareerJobDetailsCompanyInfo } from '../details/career-job-details-company-info';
+import { CareerJobDetailsCompanySimilar } from '../details/career-job-details-company-similar';
 
 // ----------------------------------------------------------------------
 
 const _mockJob = _jobs[0];
 
-export default function CareerJobView() {
+export function CareerJobView() {
   const mdUp = useResponsive('up', 'md');
 
   const loading = useBoolean(true);

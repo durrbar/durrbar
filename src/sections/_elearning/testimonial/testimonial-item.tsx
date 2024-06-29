@@ -4,7 +4,7 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -41,7 +41,7 @@ export function TestimonialItemContent({ testimonial }: TestimonialItemContentPr
 
 type TestimonialItemThumbnailProps = {
   testimonial: ITestimonialProps;
-  selected: boolean;
+  selected?: boolean;
 };
 
 export function TestimonialItemThumbnail({ testimonial, selected }: TestimonialItemThumbnailProps) {

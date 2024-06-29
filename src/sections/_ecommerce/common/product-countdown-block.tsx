@@ -12,12 +12,7 @@ interface Props extends StackProps {
   hiddenLabel?: boolean;
 }
 
-export default function ProductCountdownBlock({
-  expired,
-  hiddenLabel = false,
-  sx,
-  ...other
-}: Props) {
+export function ProductCountdownBlock({ expired, hiddenLabel = false, sx, ...other }: Props) {
   const { days, hours, minutes, seconds } = useCountdownDate(expired);
 
   return (

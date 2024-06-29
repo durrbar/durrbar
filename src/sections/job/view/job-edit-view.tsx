@@ -1,54 +1,35 @@
 'use client';
 
-// @mui
-import Container from '@mui/material/Container';
+import type { IJobItem } from 'src/types/job';
 
-// routes
 import { paths } from 'src/routes/paths';
-// components
-import { useParams } from 'src/routes/hooks';
 
-// _mock
-import { _jobs } from 'src/_mock';
+import { DashboardContent } from 'src/layouts/dashboard';
 
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
-//
-import JobNewEditForm from '../job-new-edit-form';
+import { JobNewEditForm } from '../job-new-edit-form';
 
 // ----------------------------------------------------------------------
 
-export default function JobEditView() {
-  const settings = useSettingsContext();
+type Props = {
+  job?: IJobItem;
+};
 
-  const params = useParams();
-
-  const { id } = params;
-
-  const currentJob = _jobs.find((job) => job.id === id);
-
+export function JobEditView({ job }: Props) {
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="Edit"
         links={[
-          {
-            name: 'Dashboard',
-            href: paths.dashboard.root,
-          },
-          {
-            name: 'Job',
-            href: paths.dashboard.job.root,
-          },
-          { name: currentJob?.title },
+          { name: 'Dashboard', href: paths.dashboard.root },
+          { name: 'Job', href: paths.dashboard.job.root },
+          { name: job?.title },
         ]}
-        sx={{
-          mb: { xs: 3, md: 5 },
-        }}
+        sx={{ mb: { xs: 3, md: 5 } }}
       />
 
-      <JobNewEditForm currentJob={currentJob} />
-    </Container>
+      <JobNewEditForm currentJob={job} />
+    </DashboardContent>
   );
 }

@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 
 import { varFade, MotionViewport } from 'src/components/animate';
 
-import PlanCard from './pricing-home-card';
+import { PricingHomeCard } from './pricing-home-card';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ type Props = {
   plans: IPricingHomeProps[];
 };
 
-export default function PricingHome({ plans }: Props) {
+export function PricingHome({ plans }: Props) {
   return (
     <Container
       component={MotionViewport}
@@ -64,7 +64,7 @@ export default function PricingHome({ plans }: Props) {
       >
         {plans.map((plan) => (
           <m.div key={plan.license} variants={varFade().inUp}>
-            <PlanCard plan={plan} />
+            <PricingHomeCard plan={plan} />
           </m.div>
         ))}
       </Box>

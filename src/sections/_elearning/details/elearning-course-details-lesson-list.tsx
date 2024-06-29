@@ -6,8 +6,8 @@ import Typography from '@mui/material/Typography';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import ElearningCourseDetailsLessonItem from './elearning-course-details-lesson-item';
-import ElearningCourseDetailsLessonsDialog from './elearning-course-details-lessons-dialog';
+import { ElearningCourseDetailsLessonItem } from './elearning-course-details-lesson-item';
+import { ElearningCourseDetailsLessonsDialog } from './elearning-course-details-lessons-dialog';
 
 // ----------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ type Props = {
   lessons: ICourseLessonProp[];
 };
 
-export default function ElearningCourseDetailsLessonList({ lessons }: Props) {
+export function ElearningCourseDetailsLessonList({ lessons }: Props) {
   const videoPlay = useBoolean();
 
   const [expanded, setExpanded] = useState<string | false>(false);

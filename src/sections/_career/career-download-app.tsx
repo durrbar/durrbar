@@ -7,8 +7,8 @@ import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
 import Button, { buttonClasses } from '@mui/material/Button';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ const StyledButton = styled(Button)(({ theme }) => ({
 
 // ----------------------------------------------------------------------
 
-export default function CareerDownloadApp() {
+export function CareerDownloadApp() {
   return (
     <Box
       sx={{

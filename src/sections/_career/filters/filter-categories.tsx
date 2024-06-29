@@ -4,7 +4,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { _tags } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ type Props = {
   onChangeCategory: (newValue: string | null) => void;
 };
 
-export default function FilterCategories({ filterCategories, onChangeCategory }: Props) {
+export function FilterCategories({ filterCategories, onChangeCategory }: Props) {
   return (
     <Autocomplete
       sx={{ width: 1 }}

@@ -1,10 +1,8 @@
-// types
 import type { IPostItem } from 'src/types/blog';
 
 import parse from 'autosuggest-highlight/parse';
 import match from 'autosuggest-highlight/match';
 
-// @mui
 import Link from '@mui/material/Link';
 import Avatar from '@mui/material/Avatar';
 import TextField from '@mui/material/TextField';
@@ -14,9 +12,8 @@ import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 
 import { useRouter } from 'src/routes/hooks';
 
-// components
-import Iconify from 'src/components/iconify';
-import SearchNotFound from 'src/components/search-not-found';
+import { Iconify } from 'src/components/iconify';
+import { SearchNotFound } from 'src/components/search-not-found';
 
 // ----------------------------------------------------------------------
 
@@ -28,7 +25,7 @@ type Props = {
   loading?: boolean;
 };
 
-export default function PostSearch({ query, results, onSearch, hrefItem, loading }: Props) {
+export function PostSearch({ query, results, onSearch, hrefItem, loading }: Props) {
   const router = useRouter();
 
   const handleClick = (slug: string) => {

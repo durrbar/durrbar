@@ -1,4 +1,4 @@
-import type { CustomFile } from 'src/components/upload';
+
 
 import type { IErrorType } from './error';
 
@@ -125,7 +125,7 @@ export type IUserAccount = {
   address: string | null;
   zipCode: string | null;
   phoneNumber: string | null;
-  photoURL: CustomFile | string | null;
+  photoURL: File | string | null;
 };
 
 export type IUserAccountBillingHistory = {

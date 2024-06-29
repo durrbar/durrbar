@@ -17,7 +17,7 @@ import { RouterLink } from 'src/routes/components';
 
 import { fPercent, fCurrency } from 'src/utils/format-number';
 
-import { customShadows } from 'src/theme/custom-shadows';
+// import { customShadows } from 'src/theme/custom-shadows';
 
 // ----------------------------------------------------------------------
 
@@ -53,7 +53,7 @@ export default function CartSummary({
         p: 5,
         borderRadius: 2,
         border: () => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
-        boxShadow: customShadows(theme.palette.mode).z1,
+        // boxShadow: customShadows(theme.palette.mode).z1,
       }}
     >
       <Typography variant="h6"> Summary </Typography>

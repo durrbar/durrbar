@@ -1,36 +1,48 @@
-
-
-// types
+import type { UniqueIdentifier } from '@dnd-kit/core';
 import type { IKanban, IKanbanTask, IKanbanColumn } from 'src/types/kanban';
 
 import { useMemo } from 'react';
 import useSWR, { mutate } from 'swr';
 
-// utils
-import { fetcher, endpoints } from 'src/utils/axios';
+import axios, { fetcher, endpoints } from 'src/utils/axios';
+
 // ----------------------------------------------------------------------
 
-const URL = endpoints.kanban;
+const enableServer = false;
 
-const options = {
-  revalidateIfStale: false,
-  revalidateOnFocus: false,
-  revalidateOnReconnect: false,
+const KANBAN_ENDPOINT = endpoints.kanban;
+
+const swrOptions = {
+  revalidateIfStale: enableServer,
+  revalidateOnFocus: enableServer,
+  revalidateOnReconnect: enableServer,
+};
+
+// ----------------------------------------------------------------------
+
+type BoardData = {
+  board: IKanban;
 };
 
 export function useGetBoard() {
-  const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, options);
+  const { data, isLoading, error, isValidating } = useSWR<BoardData>(
+    KANBAN_ENDPOINT,
+    fetcher,
+    swrOptions
+  );
 
-  const memoizedValue = useMemo(
-    () => ({
-      board: data?.board as IKanban,
+  const memoizedValue = useMemo(() => {
+    const tasks = data?.board.tasks ?? {};
+    const columns = data?.board.columns ?? [];
+
+    return {
+      board: { tasks, columns },
       boardLoading: isLoading,
       boardError: error,
       boardValidating: isValidating,
-      boardEmpty: !isLoading && !data?.board.ordered.length,
-    }),
-    [data?.board, error, isLoading, isValidating]
-  );
+      boardEmpty: !isLoading && !columns.length,
+    };
+  }, [data?.board.columns, data?.board.tasks, error, isLoading, isValidating]);
 
   return memoizedValue;
 }
@@ -41,34 +53,26 @@ export async function createColumn(columnData: IKanbanColumn) {
   /**
    * Work on server
    */
-  // const data = { columnData };
-  // await axios.post(endpoints.kanban, data, { params: { endpoint: 'create-column' } });
+  if (enableServer) {
+    const data = { columnData };
+    await axios.post(KANBAN_ENDPOINT, data, { params: { endpoint: 'create-column' } });
+  }
 
   /**
    * Work in local
    */
   mutate(
-    URL,
-    (currentData: any) => {
-      const board = currentData.board as IKanban;
+    KANBAN_ENDPOINT,
+    (currentData) => {
+      const { board } = currentData as BoardData;
 
-      const columns = {
-        ...board.columns,
-        // add new column in board.columns
-        [columnData.id]: columnData,
-      };
+      // add new column in board.columns
+      const columns = [...board.columns, columnData];
 
-      // add new column in board.ordered
-      const ordered = [...board.ordered, columnData.id];
+      // add new task in board.tasks
+      const tasks = { ...board.tasks, [columnData.id]: [] };
 
-      return {
-        ...currentData,
-        board: {
-          ...board,
-          columns,
-          ordered,
-        },
-      };
+      return { ...currentData, board: { ...board, columns, tasks } };
     },
     false
   );
@@ -76,40 +80,34 @@ export async function createColumn(columnData: IKanbanColumn) {
 
 // ----------------------------------------------------------------------
 
-export async function updateColumn(columnId: string, columnName: string) {
+export async function updateColumn(columnId: UniqueIdentifier, columnName: string) {
   /**
    * Work on server
    */
-  // const data = { columnId, columnName };
-  // await axios.post(endpoints.kanban, data, { params: { endpoint: 'update-column' } });
+  if (enableServer) {
+    const data = { columnId, columnName };
+    await axios.post(KANBAN_ENDPOINT, data, { params: { endpoint: 'update-column' } });
+  }
 
   /**
    * Work in local
    */
   mutate(
-    URL,
-    (currentData: any) => {
-      const board = currentData.board as IKanban;
+    KANBAN_ENDPOINT,
+    (currentData) => {
+      const { board } = currentData as BoardData;
 
-      // current column
-      const column = board.columns[columnId];
+      const columns = board.columns.map((column) =>
+        column.id === columnId
+          ? {
+            // Update data when found
+            ...column,
+            name: columnName,
+          }
+          : column
+      );
 
-      const columns = {
-        ...board.columns,
-        // update column in board.columns
-        [column.id]: {
-          ...column,
-          name: columnName,
-        },
-      };
-
-      return {
-        ...currentData,
-        board: {
-          ...board,
-          columns,
-        },
-      };
+      return { ...currentData, board: { ...board, columns } };
     },
     false
   );
@@ -117,25 +115,16 @@ export async function updateColumn(columnId: string, columnName: string) {
 
 // ----------------------------------------------------------------------
 
-export async function moveColumn(newOrdered: string[]) {
+export async function moveColumn(updateColumns: IKanbanColumn[]) {
   /**
    * Work in local
    */
   mutate(
-    URL,
-    (currentData: any) => {
-      const board = currentData.board as IKanban;
+    KANBAN_ENDPOINT,
+    (currentData) => {
+      const { board } = currentData as BoardData;
 
-      // update ordered in board.ordered
-      const ordered = newOrdered;
-
-      return {
-        ...currentData,
-        board: {
-          ...board,
-          ordered,
-        },
-      };
+      return { ...currentData, board: { ...board, columns: updateColumns } };
     },
     false
   );
@@ -143,54 +132,35 @@ export async function moveColumn(newOrdered: string[]) {
   /**
    * Work on server
    */
-  // const data = { newOrdered };
-  // await axios.post(endpoints.kanban, data, { params: { endpoint: 'move-column' } });
+  if (enableServer) {
+    const data = { updateColumns };
+    await axios.post(KANBAN_ENDPOINT, data, { params: { endpoint: 'move-column' } });
+  }
 }
 
 // ----------------------------------------------------------------------
 
-export async function clearColumn(columnId: string) {
+export async function clearColumn(columnId: UniqueIdentifier) {
   /**
    * Work on server
    */
-  // const data = { columnId };
-  // await axios.post(endpoints.kanban, data, { params: { endpoint: 'clear-column' } });
+  if (enableServer) {
+    const data = { columnId };
+    await axios.post(KANBAN_ENDPOINT, data, { params: { endpoint: 'clear-column' } });
+  }
 
   /**
    * Work in local
    */
   mutate(
-    URL,
-    (currentData: any) => {
-      const board = currentData.board as IKanban;
+    KANBAN_ENDPOINT,
+    (currentData) => {
+      const { board } = currentData as BoardData;
 
-      const { tasks } = board;
+      // remove all tasks in column
+      const tasks = { ...board.tasks, [columnId]: [] };
 
-      // current column
-      const column = board.columns[columnId];
-
-      // delete tasks in board.tasks
-      column.taskIds.forEach((key: string) => {
-        delete tasks[key];
-      });
-
-      const columns = {
-        ...board.columns,
-        [column.id]: {
-          ...column,
-          // delete task in column
-          taskIds: [],
-        },
-      };
-
-      return {
-        ...currentData,
-        board: {
-          ...board,
-          columns,
-          tasks,
-        },
-      };
+      return { ...currentData, board: { ...board, tasks } };
     },
     false
   );
@@ -198,46 +168,35 @@ export async function clearColumn(columnId: string) {
 
 // ----------------------------------------------------------------------
 
-export async function deleteColumn(columnId: string) {
+export async function deleteColumn(columnId: UniqueIdentifier) {
   /**
    * Work on server
    */
-  // const data = { columnId };
-  // await axios.post(endpoints.kanban, data, { params: { endpoint: 'delete-column' } });
+  if (enableServer) {
+    const data = { columnId };
+    await axios.post(KANBAN_ENDPOINT, data, { params: { endpoint: 'delete-column' } });
+  }
 
   /**
    * Work in local
    */
   mutate(
-    URL,
-    (currentData: any) => {
-      const board = currentData.board as IKanban;
-
-      const { columns, tasks } = board;
-
-      // current column
-      const column = columns[columnId];
+    KANBAN_ENDPOINT,
+    (currentData) => {
+      const { board } = currentData as BoardData;
 
       // delete column in board.columns
-      delete columns[columnId];
+      const columns = board.columns.filter((column) => column.id !== columnId);
 
-      // delete tasks in board.tasks
-      column.taskIds.forEach((key: string) => {
-        delete tasks[key];
-      });
+      // delete tasks by column deleted
+      const tasks = Object.keys(board.tasks)
+        .filter((key) => key !== columnId)
+        .reduce((obj: IKanban['tasks'], key) => {
+          obj[key] = board.tasks[key];
+          return obj;
+        }, {});
 
-      // delete column in board.ordered
-      const ordered = board.ordered.filter((id: string) => id !== columnId);
-
-      return {
-        ...currentData,
-        board: {
-          ...board,
-          columns,
-          tasks,
-          ordered,
-        },
-      };
+      return { ...currentData, board: { ...board, columns, tasks } };
     },
     false
   );
@@ -245,47 +204,27 @@ export async function deleteColumn(columnId: string) {
 
 // ----------------------------------------------------------------------
 
-export async function createTask(columnId: string, taskData: IKanbanTask) {
+export async function createTask(columnId: UniqueIdentifier, taskData: IKanbanTask) {
   /**
    * Work on server
    */
-  // const data = { columnId, taskData };
-  // await axios.post(endpoints.kanban, data, { params: { endpoint: 'create-task' } });
+  if (enableServer) {
+    const data = { columnId, taskData };
+    await axios.post(KANBAN_ENDPOINT, data, { params: { endpoint: 'create-task' } });
+  }
 
   /**
    * Work in local
    */
   mutate(
-    URL,
-    (currentData: any) => {
-      const board = currentData.board as IKanban;
-
-      // current column
-      const column = board.columns[columnId];
-
-      const columns = {
-        ...board.columns,
-        [columnId]: {
-          ...column,
-          // add task in column
-          taskIds: [...column.taskIds, taskData.id],
-        },
-      };
+    KANBAN_ENDPOINT,
+    (currentData) => {
+      const { board } = currentData as BoardData;
 
       // add task in board.tasks
-      const tasks = {
-        ...board.tasks,
-        [taskData.id]: taskData,
-      };
+      const tasks = { ...board.tasks, [columnId]: [taskData, ...board.tasks[columnId]] };
 
-      return {
-        ...currentData,
-        board: {
-          ...board,
-          columns,
-          tasks,
-        },
-      };
+      return { ...currentData, board: { ...board, tasks } };
     },
     false
   );
@@ -293,60 +232,60 @@ export async function createTask(columnId: string, taskData: IKanbanTask) {
 
 // ----------------------------------------------------------------------
 
-export async function updateTask(taskData: IKanbanTask) {
+export async function updateTask(columnId: UniqueIdentifier, taskData: IKanbanTask) {
   /**
    * Work on server
    */
-  // const data = { taskData };
-  // await axios.post(endpoints.kanban, data, { params: { endpoint: 'update-task' } });
+  if (enableServer) {
+    const data = { columnId, taskData };
+    await axios.post(KANBAN_ENDPOINT, data, { params: { endpoint: 'update-task' } });
+  }
 
   /**
    * Work in local
    */
   mutate(
-    URL,
-    (currentData: any) => {
-      const board = currentData.board as IKanban;
-
-      const tasks = {
-        ...board.tasks,
-        // add task in board.tasks
-        [taskData.id]: taskData,
-      };
-
-      return {
-        ...currentData,
-        board: {
-          ...board,
-          tasks,
-        },
-      };
-    },
-    false
-  );
-}
-
-// ----------------------------------------------------------------------
-
-export async function moveTask(updateColumns: Record<string, IKanbanColumn>) {
-  /**
-   * Work in local
-   */
-  mutate(
-    URL,
+    KANBAN_ENDPOINT,
     (currentData) => {
-      const board = currentData.board as IKanban;
+      const { board } = currentData as BoardData;
 
-      // update board.columns
-      const columns = updateColumns;
+      // tasks in column
+      const tasksInColumn = board.tasks[columnId];
 
-      return {
-        ...currentData,
-        board: {
-          ...board,
-          columns,
-        },
-      };
+      // find and update task
+      const updateTasks = tasksInColumn.map((task) =>
+        task.id === taskData.id
+          ? {
+            // Update data when found
+            ...task,
+            ...taskData,
+          }
+          : task
+      );
+
+      const tasks = { ...board.tasks, [columnId]: updateTasks };
+
+      return { ...currentData, board: { ...board, tasks } };
+    },
+    false
+  );
+}
+
+// ----------------------------------------------------------------------
+
+export async function moveTask(updateTasks: IKanban['tasks']) {
+  /**
+   * Work in local
+   */
+  mutate(
+    KANBAN_ENDPOINT,
+    (currentData) => {
+      const { board } = currentData as BoardData;
+
+      // update board.tasks
+      const tasks = updateTasks;
+
+      return { ...currentData, board: { ...board, tasks } };
     },
     false
   );
@@ -354,52 +293,38 @@ export async function moveTask(updateColumns: Record<string, IKanbanColumn>) {
   /**
    * Work on server
    */
-  // const data = { updateColumns };
-  // await axios.post(endpoints.kanban, data, { params: { endpoint: 'move-task' } });
+  if (enableServer) {
+    const data = { updateTasks };
+    await axios.post(KANBAN_ENDPOINT, data, { params: { endpoint: 'move-task' } });
+  }
 }
 
 // ----------------------------------------------------------------------
 
-export async function deleteTask(columnId: string, taskId: string) {
+export async function deleteTask(columnId: UniqueIdentifier, taskId: UniqueIdentifier) {
   /**
    * Work on server
    */
-  // const data = { columnId, taskId };
-  // await axios.post(endpoints.kanban, data, { params: { endpoint: 'delete-task' } });
+  if (enableServer) {
+    const data = { columnId, taskId };
+    await axios.post(KANBAN_ENDPOINT, data, { params: { endpoint: 'delete-task' } });
+  }
 
   /**
    * Work in local
    */
   mutate(
-    URL,
-    (currentData: any) => {
-      const board = currentData.board as IKanban;
+    KANBAN_ENDPOINT,
+    (currentData) => {
+      const { board } = currentData as BoardData;
 
-      const { tasks } = board;
-
-      // current column
-      const column = board.columns[columnId];
-
-      const columns = {
-        ...board.columns,
-        [column.id]: {
-          ...column,
-          // delete tasks in column
-          taskIds: column.taskIds.filter((id: string) => id !== taskId),
-        },
+      // delete task in column
+      const tasks = {
+        ...board.tasks,
+        [columnId]: board.tasks[columnId].filter((task) => task.id !== taskId),
       };
 
-      // delete tasks in board.tasks
-      delete tasks[taskId];
-
-      return {
-        ...currentData,
-        board: {
-          ...board,
-          columns,
-          tasks,
-        },
-      };
+      return { ...currentData, board: { ...board, tasks } };
     },
     false
   );

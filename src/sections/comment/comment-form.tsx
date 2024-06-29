@@ -6,12 +6,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
-// @mui
 import LoadingButton from '@mui/lab/LoadingButton';
 
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -50,7 +48,7 @@ export default function CommentForm({ onCreate }: Props) {
   });
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack spacing={3}>
         <RHFTextField
           name="content"
@@ -80,6 +78,6 @@ export default function CommentForm({ onCreate }: Props) {
           </LoadingButton>
         </Stack>
       </Stack>
-    </FormProvider>
+    </Form>
   );
 }

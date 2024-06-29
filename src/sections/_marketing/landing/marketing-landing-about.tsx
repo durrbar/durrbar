@@ -8,8 +8,8 @@ import Typography from '@mui/material/Typography';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -33,7 +33,7 @@ const ROWS = [
 
 // ----------------------------------------------------------------------
 
-export default function MarketingLandingAbout() {
+export function MarketingLandingAbout() {
   return (
     <Container
       sx={{

@@ -1,17 +1,13 @@
-// @mui
-// types
 import type { ICheckoutItem } from 'src/types/checkout';
 
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableContainer from '@mui/material/TableContainer';
 
-// components
-import Scrollbar from 'src/components/scrollbar';
+import { Scrollbar } from 'src/components/scrollbar';
 import { TableHeadCustom } from 'src/components/table';
 
-//
-import CheckoutCartProduct from './checkout-cart-product';
+import { CheckoutCartProduct } from './checkout-cart-product';
 
 // ----------------------------------------------------------------------
 
@@ -32,7 +28,7 @@ type Props = {
   onIncreaseQuantity: (id: string) => void;
 };
 
-export default function CheckoutCartProductList({
+export function CheckoutCartProductList({
   products,
   onDelete,
   onIncreaseQuantity,

@@ -8,10 +8,10 @@ import { alpha } from '@mui/material/styles';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
 
-import ProductPrice from '../../common/product-price';
+import { ProductPrice } from '../../common/product-price';
 
 // ----------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ interface Props extends StackProps {
   product: IProductItemProps;
 }
 
-export default function EcommerceProductItemFeaturedByBrand({ product, sx, ...other }: Props) {
+export function EcommerceProductItemFeaturedByBrand({ product, sx, ...other }: Props) {
   return (
     <Stack
       spacing={2}

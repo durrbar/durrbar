@@ -5,7 +5,7 @@ import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
+import { Image } from 'src/components/image';
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ type Props = {
   brands: IBrandProps[];
 };
 
-export default function MarketingAboutOurClients({ brands }: Props) {
+export function MarketingAboutOurClients({ brands }: Props) {
   return (
     <Container
       sx={{

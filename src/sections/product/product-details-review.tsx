@@ -1,6 +1,5 @@
 import type { IProductReview } from 'src/types/product';
 
-import sumBy from 'lodash/sumBy';
 // import { useState } from 'react';
 
 import Box from '@mui/material/Box';
@@ -19,8 +18,10 @@ import { fShortenNumber } from 'src/utils/format-number';
 
 // import { useAuthContext } from 'src/auth/hooks';
 
-import ProductReviewList from './product-review-list';
-import ProductReviewNewEditForm from './product-review-new-edit-form';
+import { sumBy } from 'src/utils/helper';
+
+import { ProductReviewList } from './product-review-list';
+import { ProductReviewNewEditForm } from './product-review-new-edit-form';
 
 // ----------------------------------------------------------------------
 
@@ -36,7 +37,7 @@ type Props = {
   productID: string;
 };
 
-export default function ProductDetailsReview({
+export function ProductDetailsReview({
   totalRatings,
   totalReviews,
   ratings,

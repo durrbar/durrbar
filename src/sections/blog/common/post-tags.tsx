@@ -10,7 +10,7 @@ type Props = {
   tags: ITagItem[];
 };
 
-export default function PostTags({ tags }: Props) {
+export function PostTags({ tags }: Props) {
   return (
     <Stack direction="row" alignItems="center" flexWrap="wrap">
       <Typography variant="subtitle2" sx={{ mr: 1 }}>

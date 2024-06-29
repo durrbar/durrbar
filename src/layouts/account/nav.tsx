@@ -14,11 +14,10 @@ import { useRouter, useActiveLink } from 'src/routes/hooks';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
-import { useSnackbar } from 'src/components/snackbar';
-import TextMaxLine from 'src/components/text-max-line';
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
-// auth
 import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
@@ -75,15 +74,13 @@ export default function Nav({ open, onClose }: Props) {
 
   const { user, logout } = useAuthContext();
 
-  const { enqueueSnackbar } = useSnackbar();
-
   const handleLogout = async () => {
     try {
       await logout();
       router.replace('/');
     } catch (error) {
       console.error(error);
-      enqueueSnackbar('Unable to logout!', { variant: 'error' });
+      toast.error('Unable to logout!');
     }
   };
 

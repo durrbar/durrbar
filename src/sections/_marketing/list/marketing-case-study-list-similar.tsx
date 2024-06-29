@@ -11,9 +11,9 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import MarketingCaseStudyItem from './marketing-case-study-item';
+import { MarketingCaseStudyItem } from './marketing-case-study-item';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ type Props = {
   caseStudies: ICaseStudyProps[];
 };
 
-export default function MarketingCaseStudyListSimilar({ caseStudies }: Props) {
+export function MarketingCaseStudyListSimilar({ caseStudies }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const viewAllBtn = (

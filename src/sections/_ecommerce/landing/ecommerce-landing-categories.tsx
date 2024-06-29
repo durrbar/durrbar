@@ -4,8 +4,8 @@ import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -58,7 +58,7 @@ const CATEGORIES = [
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingCategories() {
+export function EcommerceLandingCategories() {
   return (
     <Container
       sx={{

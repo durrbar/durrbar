@@ -8,13 +8,13 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { _jobs } from 'src/_mock/zone';
 
-import CareerNewsletter from '../career-newsletter';
-import CareerJobList from '../list/career-job-list';
-import CareerFilters from '../filters/career-filters';
+import { CareerNewsletter } from '../career-newsletter';
+import { CareerJobList } from '../list/career-job-list';
+import { CareerFilters } from '../filters/career-filters';
 
 // ----------------------------------------------------------------------
 
-export default function CareerJobsView() {
+export function CareerJobsView() {
   const loading = useBoolean(true);
 
   useEffect(() => {

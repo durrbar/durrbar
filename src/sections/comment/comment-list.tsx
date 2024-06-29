@@ -1,12 +1,10 @@
-/* eslint-disable @typescript-eslint/no-shadow */
-// @mui
-// types
 import type { ICommentItem, ICommentPagination } from 'src/types/comment';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 
+import CommentReply from './comment-reply';
 //
 import PostCommentItem from './comment-item';
 
@@ -50,30 +48,15 @@ export default function CommentList({ comments, onChangePage, onCreate, onDelete
                 onDelete={onDelete}
               />
               {hasReply &&
-                replies.map((reply) => {
-                  const {
-                    id,
-                    user_id,
-                    user: { name, photo_url },
-                    content,
-                    created_at,
-                  } = reply;
-                  return (
-                    <PostCommentItem
-                      key={id}
-                      id={id}
-                      name={name}
-                      message={content}
-                      created_at={created_at}
-                      avatar_url={photo_url}
-                      user_id={user_id}
-                      tagUser={reply?.tag_user}
-                      hasReply
-                      onCreate={onCreate}
-                      onDelete={onDelete}
-                    />
-                  );
-                })}
+                replies.map((reply) => (
+                  <CommentReply
+                    key={id}
+                    reply={reply}
+                    onCreate={onCreate}
+                    onDelete={onDelete}
+                    tagUser={reply?.tag_user}
+                  />
+                ))}
             </Box>
           );
         })}

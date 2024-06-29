@@ -14,7 +14,7 @@ type Props = {
   onChangeLanguage: (newValue: ICountriesProps[]) => void;
 };
 
-export default function FilterLanguage({ filterLanguage, onChangeLanguage }: Props) {
+export function FilterLanguage({ filterLanguage, onChangeLanguage }: Props) {
   return (
     <Autocomplete
       multiple

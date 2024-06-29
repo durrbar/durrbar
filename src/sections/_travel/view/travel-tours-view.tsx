@@ -8,13 +8,13 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { _tours } from 'src/_mock/zone';
 
-import TravelNewsletter from '../travel-newsletter';
-import TravelTourList from '../list/travel-tour-list';
-import TravelFilters from '../filters/travel-filters';
+import { TravelNewsletter } from '../travel-newsletter';
+import { TravelTourList } from '../list/travel-tour-list';
+import { TravelFilters } from '../filters/travel-filters';
 
 // ----------------------------------------------------------------------
 
-export default function TravelToursView() {
+export function TravelToursView() {
   const loading = useBoolean(true);
 
   useEffect(() => {

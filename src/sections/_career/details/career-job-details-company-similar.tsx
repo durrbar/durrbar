@@ -16,7 +16,7 @@ type Props = {
   jobs: IJobProps[];
 };
 
-export default function CareerJobDetailsCompanySimilar({ jobs }: Props) {
+export function CareerJobDetailsCompanySimilar({ jobs }: Props) {
   return (
     <Paper
       variant="outlined"

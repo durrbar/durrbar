@@ -5,7 +5,7 @@ import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
 import type { IProductReview } from 'src/types/product';
 
-import ReviewItem from './review-item';
+import { ReviewItem } from './review-item';
 
 // ----------------------------------------------------------------------
 

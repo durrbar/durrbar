@@ -8,9 +8,9 @@ import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
 import Button, { buttonClasses } from '@mui/material/Button';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import SvgColor from 'src/components/svg-color';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ const StyledAppStoreButton = styled(Button)(({ theme }) => ({
 
 // ----------------------------------------------------------------------
 
-export default function ElearningDownloadApp() {
+export function ElearningDownloadApp() {
   return (
     <Container sx={{ py: { xs: 8, md: 15 } }}>
       <Grid container spacing={3} justifyContent={{ lg: 'space-between' }}>

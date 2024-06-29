@@ -1,44 +1,37 @@
-// types
 import type { IFileShared } from 'src/types/file';
 import type { DialogProps } from '@mui/material/Dialog';
 
-// @mui
-import List from '@mui/material/List';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import TextField from '@mui/material/TextField';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
 import InputAdornment from '@mui/material/InputAdornment';
 
-// components
-import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
+import { Iconify } from 'src/components/iconify';
+import { Scrollbar } from 'src/components/scrollbar';
 
-//
-import FileManagerInvitedItem from './file-manager-invited-item';
+import { FileManagerInvitedItem } from './file-manager-invited-item';
 
 // ----------------------------------------------------------------------
 
 type Props = DialogProps & {
-  inviteEmail?: string;
-  shared?: IFileShared[] | null;
-  onCopyLink?: VoidFunction;
-  onChangeInvite?: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  //
   open: boolean;
-  onClose: VoidFunction;
+  onClose: () => void;
+  inviteEmail?: string;
+  onCopyLink?: () => void;
+  shared?: IFileShared[] | null;
+  onChangeInvite?: (event: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
-export default function FileManagerShareDialog({
-  shared,
-  inviteEmail,
-  onCopyLink,
-  onChangeInvite,
-  //
+export function FileManagerShareDialog({
   open,
+  shared,
   onClose,
+  onCopyLink,
+  inviteEmail,
+  onChangeInvite,
   ...other
 }: Props) {
   const hasShared = shared && !!shared.length;
@@ -47,7 +40,7 @@ export default function FileManagerShareDialog({
     <Dialog fullWidth maxWidth="xs" open={open} onClose={onClose} {...other}>
       <DialogTitle> Invite </DialogTitle>
 
-      <DialogContent sx={{ overflow: 'unset' }}>
+      <Box sx={{ px: 3 }}>
         {onChangeInvite && (
           <TextField
             fullWidth
@@ -71,17 +64,17 @@ export default function FileManagerShareDialog({
             sx={{ mb: 2 }}
           />
         )}
+      </Box>
 
-        {hasShared && (
-          <Scrollbar sx={{ maxHeight: 60 * 6 }}>
-            <List disablePadding>
-              {shared.map((person) => (
-                <FileManagerInvitedItem key={person.id} person={person} />
-              ))}
-            </List>
-          </Scrollbar>
-        )}
-      </DialogContent>
+      {hasShared && (
+        <Scrollbar sx={{ height: 60 * 5, px: 3 }}>
+          <Box component="ul">
+            {shared.map((person) => (
+              <FileManagerInvitedItem key={person.id} person={person} />
+            ))}
+          </Box>
+        </Scrollbar>
+      )}
 
       <DialogActions sx={{ justifyContent: 'space-between' }}>
         {onCopyLink && (

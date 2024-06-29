@@ -1,4 +1,3 @@
-// @mui
 import type { Theme, SxProps } from '@mui/material/styles';
 import type { TablePaginationProps } from '@mui/material/TablePagination';
 
@@ -9,41 +8,37 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+export type TablePaginationCustomProps = TablePaginationProps & {
   dense?: boolean;
-  onChangeDense?: (event: React.ChangeEvent<HTMLInputElement>) => void;
   sx?: SxProps<Theme>;
+  onChangeDense?: (event: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
-export default function TablePaginationCustom({
+export function TablePaginationCustom({
+  sx,
   dense,
   onChangeDense,
   rowsPerPageOptions = [5, 10, 25],
-  sx,
   ...other
-}: Props & TablePaginationProps) {
+}: TablePaginationCustomProps) {
   return (
     <Box sx={{ position: 'relative', ...sx }}>
       <TablePagination
         rowsPerPageOptions={rowsPerPageOptions}
         component="div"
         {...other}
-        sx={{
-          borderTopColor: 'transparent',
-        }}
+        sx={{ borderTopColor: 'transparent' }}
       />
 
       {onChangeDense && (
         <FormControlLabel
           label="Dense"
-          control={<Switch checked={dense} onChange={onChangeDense} />}
+          control={<Switch name="dense" checked={dense} onChange={onChangeDense} />}
           sx={{
             pl: 2,
             py: 1.5,
             top: 0,
-            position: {
-              sm: 'absolute',
-            },
+            position: { sm: 'absolute' },
           }}
         />
       )}

@@ -1,22 +1,18 @@
 'use client';
 
-import Container from '@mui/material/Container';
-
 import { paths } from 'src/routes/paths';
 import { useParams } from 'src/routes/hooks';
 
 import { _userList } from 'src/_mock';
+import { DashboardContent } from 'src/layouts/dashboard';
 
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import UserNewEditForm from '../user-new-edit-form';
 
 // ----------------------------------------------------------------------
 
 export default function UserEditView() {
-  const settings = useSettingsContext();
-
   const params = useParams();
 
   const { id } = params;
@@ -24,7 +20,7 @@ export default function UserEditView() {
   const currentUser = _userList.find((user) => user.id === id);
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="Edit"
         links={[
@@ -44,6 +40,6 @@ export default function UserEditView() {
       />
 
       <UserNewEditForm currentUser={currentUser} />
-    </Container>
+    </DashboardContent>
   );
 }

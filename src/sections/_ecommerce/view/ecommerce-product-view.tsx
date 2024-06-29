@@ -12,17 +12,19 @@ import { RouterLink } from 'src/routes/components';
 
 import { useGetProduct } from 'src/api/product';
 
-import Iconify from 'src/components/iconify';
-import EmptyContent from 'src/components/empty-content';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { Iconify } from 'src/components/iconify';
+import { EmptyContent } from 'src/components/empty-content';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
 import { ProductDetailsSkeleton } from '../common/product-skeleton';
 import ReviewEcommerce from '../../review/ecommerce/review-ecommerce';
-import EcommerceProductDetailsSummary from '../product/details/ecommerce-product-details-summary';
-import EcommerceProductDetailsCarousel from '../product/details/ecommerce-product-details-carousel';
-import EcommerceProductDetailsDescription from '../product/details/ecommerce-product-details-description';
+import {
+  EcommerceProductDetailsSummary,
+  EcommerceProductDetailsCarousel,
+  EcommerceProductDetailsDescription,
+} from '../product/details';
 
 // ----------------------------------------------------------------------
 

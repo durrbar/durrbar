@@ -12,10 +12,10 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import PostItemMobile from '../common/post-item-mobile';
-import CardLatestPostItem from './card-latest-post-item';
+import { PostItemMobile } from '../common';
+import { CardLatestPostItem } from './card-latest-post-item';
 
 // ----------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ type Props = {
   posts: IPostItem[];
 };
 
-export default function CardLatestPosts({ posts }: Props) {
+export function CardLatestPosts({ posts }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const latestPost = posts?.[0];

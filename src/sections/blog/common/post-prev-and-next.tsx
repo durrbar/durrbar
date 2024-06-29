@@ -7,7 +7,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 import CardActionArea from '@mui/material/CardActionArea';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ type Props = {
   nextPost?: IBlogPostProps;
 };
 
-export default function PostPrevAndNext({ prevPost, nextPost }: Props) {
+export function PostPrevAndNext({ prevPost, nextPost }: Props) {
   return (
     <Grid container spacing={5} sx={{ py: 8 }}>
       <Grid xs={12} md={6}>

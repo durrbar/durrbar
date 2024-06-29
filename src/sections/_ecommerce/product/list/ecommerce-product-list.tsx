@@ -4,10 +4,12 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import EcommerceProductViewListItem from '../item/ecommerce-product-view-list-item';
-import EcommerceProductViewGridItem from '../item/ecommerce-product-view-grid-item';
-import EcommerceProductViewListItemSkeleton from '../item/ecommerce-product-view-list-item-skeleton';
-import EcommerceProductViewGridItemSkeleton from '../item/ecommerce-product-view-grid-item-skeleton';
+import {
+  EcommerceProductViewListItem,
+  EcommerceProductViewGridItem,
+  EcommerceProductViewListItemSkeleton,
+  EcommerceProductViewGridItemSkeleton,
+} from '../item';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +19,7 @@ type Props = {
   loading?: boolean;
 };
 
-export default function EcommerceProductList({ loading, viewMode, products }: Props) {
+export function EcommerceProductList({ loading, viewMode, products }: Props) {
   return (
     <>
       {viewMode === 'grid' ? (

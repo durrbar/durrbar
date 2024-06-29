@@ -5,18 +5,18 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
+import { alpha } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
 import { _socials } from 'src/_mock';
 import { AvatarShape } from 'src/assets/illustrations';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -25,8 +25,6 @@ type Props = {
 };
 
 export default function UserCard({ user }: Props) {
-  const theme = useTheme();
-
   const { name, coverUrl, role, totalFollowers, totalPosts, avatarUrl, totalFollowing } = user;
 
   return (
@@ -62,7 +60,7 @@ export default function UserCard({ user }: Props) {
           src={coverUrl}
           alt={coverUrl}
           ratio="16/9"
-          overlay={alpha(theme.palette.grey[900], 0.48)}
+          // overlay={alpha(theme.palette.grey[900], 0.48)}
         />
       </Box>
 

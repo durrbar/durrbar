@@ -6,7 +6,7 @@ import Avatar from '@mui/material/Avatar';
 import ListItemText from '@mui/material/ListItemText';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import { bgGradient } from 'src/theme/css';
+import { bgGradient } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
 

@@ -1,1 +1,1 @@
-export { default } from './nav-mobile';
+export * from './nav-mobile';

@@ -11,25 +11,20 @@ import Stack from '@mui/material/Stack';
 import { Button, Divider } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-// @mui
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
-// routes
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
-// hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { useLocales } from 'src/locales';
+import { useTranslate } from 'src/locales';
 
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
 
-// auth
 import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
@@ -37,7 +32,7 @@ import { useAuthContext } from 'src/auth/hooks';
 export default function RegisterView() {
   const { register, loginWithFacebook, loginWithGoogle } = useAuthContext();
 
-  const { t } = useLocales();
+  const { t } = useTranslate();
 
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -213,7 +208,7 @@ export default function RegisterView() {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       {renderHead}
 
       {renderForm}
@@ -221,6 +216,6 @@ export default function RegisterView() {
       {renderOption}
 
       {renderTerms}
-    </FormProvider>
+    </Form>
   );
 }

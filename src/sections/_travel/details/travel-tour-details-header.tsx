@@ -16,7 +16,7 @@ import { fShortenNumber } from 'src/utils/format-number';
 
 import { _socials } from 'src/_mock/zone';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ type Props = {
   tour: ITourProps;
 };
 
-export default function TravelTourDetailsHeader({ tour }: Props) {
+export function TravelTourDetailsHeader({ tour }: Props) {
   const { slug, ratingNumber, totalReviews, location, favorited, tourGuide } = tour;
 
   const [favorite, setFavorite] = useState(favorited);

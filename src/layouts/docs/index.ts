@@ -1,1 +1,1 @@
-export { default } from './layout';
+export { DocsLayout } from './layout';

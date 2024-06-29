@@ -15,10 +15,10 @@ import { paths } from 'src/routes/paths';
 
 import { fDate } from 'src/utils/format-time';
 
-import { bgGradient } from 'src/theme/css';
+import { bgGradient } from 'src/theme/styles';
 
-import Iconify from 'src/components/iconify';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { Iconify } from 'src/components/iconify';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 // ----------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ type Props = {
   job: IJobProps;
 };
 
-export default function CareerJobDetailsHero({ job }: Props) {
+export function CareerJobDetailsHero({ job }: Props) {
   const theme = useTheme();
 
   const [favorite, setFavorite] = useState(job.favorited);

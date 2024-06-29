@@ -12,15 +12,15 @@ import Button from '@mui/material/Button';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import FilterType from './filter-type';
-import FilterLevel from './filter-level';
-import FilterSalary from './filter-salary';
-import FilterKeyword from './filter-keyword';
-import FilterBenefits from './filter-benefits';
-import FilterLocation from './filter-location';
-import FilterCategories from './filter-categories';
+import { FilterType } from './filter-type';
+import { FilterLevel } from './filter-level';
+import { FilterSalary } from './filter-salary';
+import { FilterKeyword } from './filter-keyword';
+import { FilterBenefits } from './filter-benefits';
+import { FilterLocation } from './filter-location';
+import { FilterCategories } from './filter-categories';
 
 // ----------------------------------------------------------------------
 
@@ -34,7 +34,7 @@ const defaultValues = {
   filterSalary: [0, 20000],
 };
 
-export default function CareerFilters() {
+export function CareerFilters() {
   const mdUp = useResponsive('up', 'md');
 
   const mobileOpen = useBoolean();

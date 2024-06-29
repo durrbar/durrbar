@@ -1,3 +1,4 @@
+import type { Dayjs } from 'dayjs';
 import type { ITourProps } from 'src/types/zone/tour';
 
 import { useState, useCallback } from 'react';
@@ -15,8 +16,8 @@ import { useRouter } from 'src/routes/hooks';
 
 import { fCurrency } from 'src/utils/format-number';
 
-import FilterTime from '../filters/filter-time';
-import FilterGuests from '../filters/filter-guests';
+import { FilterTime } from '../filters/filter-time';
+import { FilterGuests } from '../filters/filter-guests';
 
 // ----------------------------------------------------------------------
 
@@ -24,10 +25,10 @@ type Props = {
   tour: ITourProps;
 };
 
-export default function TravelTourDetailsReserveForm({ tour }: Props) {
+export function TravelTourDetailsReserveForm({ tour }: Props) {
   const router = useRouter();
 
-  const [departureDay, setDepartureDay] = useState<Date | null>(null);
+  const [departureDay, setDepartureDay] = useState<Dayjs | null>(null);
 
   const [guests, setGuests] = useState({
     adults: 0,
@@ -36,7 +37,7 @@ export default function TravelTourDetailsReserveForm({ tour }: Props) {
 
   const { price, priceSale } = tour;
 
-  const handleChangeDepartureDay = useCallback((newValue: Date | null) => {
+  const handleChangeDepartureDay = useCallback((newValue: Dayjs | null) => {
     setDepartureDay(newValue);
   }, []);
 

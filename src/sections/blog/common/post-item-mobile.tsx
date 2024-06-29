@@ -8,10 +8,10 @@ import { RouterLink } from 'src/routes/components';
 
 import { fDate } from 'src/utils/format-time';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
 
-import PostTimeBlock from './post-time-block';
+import { PostTimeBlock } from './post-time-block';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ type Props = {
   link?: string;
 };
 
-export default function PostItemMobile({
+export function PostItemMobile({
   post,
   onSiderbar,
   link = `${paths.post.details(post.id)}`,

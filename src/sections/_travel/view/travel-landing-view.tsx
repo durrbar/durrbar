@@ -6,20 +6,20 @@ import Container from '@mui/material/Container';
 
 import { _tours, _testimonials } from 'src/_mock/zone';
 
-import TravelNewsletter from '../travel-newsletter';
-import TravelFilters from '../filters/travel-filters';
-import TravelLandingHero from '../landing/travel-landing-hero';
-import TravelTestimonial from '../testimonial/travel-testimonial';
-import BlogTravelLandingLatestPosts from './travel-landing-posts';
-import TravelLandingSummary from '../landing/travel-landing-summary';
-import TravelLandingIntroduce from '../landing/travel-landing-introduce';
-import TravelLandingToursByCity from '../landing/travel-landing-tours-by-city';
-import TravelLandingTourFeatured from '../landing/travel-landing-tour-featured';
-import TravelLandingFavoriteDestinations from '../landing/travel-landing-favorite-destinations';
+import { TravelNewsletter } from '../travel-newsletter';
+import { TravelFilters } from '../filters/travel-filters';
+import { TravelLandingPosts } from './travel-landing-posts';
+import { TravelLandingHero } from '../landing/travel-landing-hero';
+import { TravelTestimonial } from '../testimonial/travel-testimonial';
+import { TravelLandingSummary } from '../landing/travel-landing-summary';
+import { TravelLandingIntroduce } from '../landing/travel-landing-introduce';
+import { TravelLandingToursByCity } from '../landing/travel-landing-tours-by-city';
+import { TravelLandingTourFeatured } from '../landing/travel-landing-tour-featured';
+import { TravelLandingFavoriteDestinations } from '../landing/travel-landing-favorite-destinations';
 
 // ----------------------------------------------------------------------
 
-export default function TravelLandingView() {
+export function TravelLandingView() {
   return (
     <>
       <Box sx={{ position: 'relative' }}>
@@ -58,7 +58,7 @@ export default function TravelLandingView() {
 
       <TravelLandingToursByCity tours={_tours.slice(0, 8)} />
 
-      <BlogTravelLandingLatestPosts />
+      <TravelLandingPosts />
 
       <TravelTestimonial testimonials={_testimonials} />
 

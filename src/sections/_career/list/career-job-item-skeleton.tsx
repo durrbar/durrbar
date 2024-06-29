@@ -8,7 +8,7 @@ import Skeleton from '@mui/material/Skeleton';
 
 // ----------------------------------------------------------------------
 
-export default function CareerJobItemSkeleton({ ...other }: CardProps) {
+export function CareerJobItemSkeleton({ ...other }: CardProps) {
   return (
     <Card {...other}>
       <Stack spacing={2} sx={{ p: 3 }}>

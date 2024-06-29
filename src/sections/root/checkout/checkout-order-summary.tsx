@@ -16,11 +16,11 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { fPercent, fCurrency } from 'src/utils/format-number';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
-import IncrementerButton from '../../_ecommerce/common/incrementer-button';
+import { IncrementerButton } from '../../_ecommerce/common';
 
 // ----------------------------------------------------------------------
 

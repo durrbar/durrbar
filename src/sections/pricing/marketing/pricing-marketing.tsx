@@ -1,12 +1,12 @@
+import type { IPricingMarketingProps } from 'src/types/zone/pricing';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { IPricingMarketingProps } from 'src/types/zone/pricing';
-
-import PlanCard from './pricing-marketing-card';
+import { PricingMarketingCard } from './pricing-marketing-card';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ type Props = {
   plans: IPricingMarketingProps[];
 };
 
-export default function PricingMarketing({ plans }: Props) {
+export function PricingMarketing({ plans }: Props) {
   return (
     <Container
       sx={{
@@ -70,7 +70,7 @@ export default function PricingMarketing({ plans }: Props) {
         }}
       >
         {plans.map((plan) => (
-          <PlanCard key={plan.license} plan={plan} />
+          <PricingMarketingCard key={plan.license} plan={plan} />
         ))}
       </Box>
     </Container>

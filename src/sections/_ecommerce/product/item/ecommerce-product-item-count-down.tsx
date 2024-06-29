@@ -1,4 +1,3 @@
-import type { ColorSchema } from 'src/theme/palette';
 import type { Theme, SxProps } from '@mui/material/styles';
 import type { IProductItemProps } from 'src/types/zone/product';
 
@@ -13,20 +12,20 @@ import { RouterLink } from 'src/routes/components';
 import { fAdd } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
+import { Image } from 'src/components/image';
+// import TextMaxLine from 'src/components/text-max-line';
 
-import ProductCountdownBlock from '../../common/product-countdown-block';
+import { ProductCountdownBlock } from '../../common/product-countdown-block';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   product: IProductItemProps;
-  color?: ColorSchema;
+  color?: 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error';
   sx?: SxProps<Theme>;
 };
 
-export default function EcommerceProductItemCountDown({ product, color = 'primary', sx }: Props) {
+export function EcommerceProductItemCountDown({ product, color = 'primary', sx }: Props) {
   const theme = useTheme();
 
   return (
@@ -62,9 +61,9 @@ export default function EcommerceProductItemCountDown({ product, color = 'primar
         />
 
         <Stack spacing={1} sx={{ textAlign: 'center' }}>
-          <TextMaxLine variant="subtitle2" sx={{ opacity: 0.72 }}>
+          <Typography variant="subtitle2" sx={{ opacity: 0.72 }}>
             {product.name}
-          </TextMaxLine>
+          </Typography>
 
           <Typography variant="h5">{`From ${fCurrency(product.price)}`}</Typography>
         </Stack>

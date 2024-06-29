@@ -1,58 +1,47 @@
-import { memo } from 'react';
+import type { Breakpoint } from '@mui/material/styles';
+import type { NavSectionProps } from 'src/components/nav-section';
 
-import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
-// @mui
-import { useTheme } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
 
-// theme
-import { bgBlur } from 'src/theme/css';
+import { varAlpha } from 'src/theme/styles';
 
-// components
 import { NavSectionHorizontal } from 'src/components/nav-section';
-
-// auth
-import { useAuthContext } from 'src/auth/hooks';
-
-//
-import { HEADER } from '../config-layout';
-import { HeaderShadow } from '../_common';
-import { useNavData } from '../../constants/navigation/dashboard-config-navigation';
 
 // ----------------------------------------------------------------------
 
-function NavHorizontal() {
-  const theme = useTheme();
+export type NavHorizontalProps = NavSectionProps & {
+  layoutQuery: Breakpoint;
+};
 
-  const { user } = useAuthContext();
-
-  const navData = useNavData();
-
+export function NavHorizontal({ data, layoutQuery, sx, ...other }: NavHorizontalProps) {
   return (
-    <AppBar
-      component="nav"
+    <Box
       sx={{
-        top: HEADER.H_DESKTOP_OFFSET,
+        width: 1,
+        position: 'relative',
+        flexDirection: 'column',
+        display: { xs: 'none', [layoutQuery]: 'flex' },
+        borderBottom: (theme) =>
+          `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.08)}`,
+        ...sx,
       }}
     >
-      <Toolbar
+      <Divider
+        sx={{ top: 0, left: 0, width: 1, zIndex: 9, position: 'absolute', borderStyle: 'dashed' }}
+      />
+
+      <Box
         sx={{
-          ...bgBlur({
-            color: theme.palette.background.default,
-          }),
+          px: 1.5,
+          height: 'var(--layout-nav-horizontal-height)',
+          backgroundColor: 'var(--layout-nav-horizontal-bg)',
+          backdropFilter: `blur(var(--layout-header-blur))`,
+          WebkitBackdropFilter: `blur(var(--layout-header-blur))`,
         }}
       >
-        <NavSectionHorizontal
-          data={navData}
-          config={{
-            currentRole: user?.role || 'admin',
-          }}
-        />
-      </Toolbar>
-
-      <HeaderShadow />
-    </AppBar>
+        <NavSectionHorizontal data={data} {...other} />
+      </Box>
+    </Box>
   );
 }
-
-export default memo(NavHorizontal);

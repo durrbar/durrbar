@@ -4,7 +4,6 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
@@ -12,11 +11,11 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
+import { Iconify } from 'src/components/iconify';
+import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
-import ZoomPostSkeleton from './zoom-post-skeleton';
-import ZoomLatestPostItem from './zoom-latest-post-item';
+import { ZoomPostSkeleton } from './zoom-post-skeleton';
+import { ZoomLatestPostItem } from './zoom-latest-post-item';
 
 // ----------------------------------------------------------------------
 
@@ -25,25 +24,13 @@ type Props = {
   loading?: boolean;
 };
 
-export default function ZoomLatestPosts({ posts, loading }: Props) {
-  const theme = useTheme();
-
+export function ZoomLatestPosts({ posts, loading }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    ...CarouselDots(),
-    responsive: [
-      {
-        breakpoint: theme.breakpoints.values.md,
-        settings: { slidesToShow: 2 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.sm,
-        settings: { slidesToShow: 1 },
-      },
-    ],
+    thumbs: {
+      slidesToShow: 'auto',
+    },
   });
 
   const viewAllBtn = (
@@ -79,13 +66,14 @@ export default function ZoomLatestPosts({ posts, loading }: Props) {
         </Stack>
 
         <Box sx={{ position: 'relative' }}>
-          <CarouselArrows
-            onNext={carousel.onNext}
-            onPrev={carousel.onPrev}
-            leftButtonProps={{ sx: { left: { xs: 0, md: -40 } } }}
-            rightButtonProps={{ sx: { right: { xs: 0, md: -40 } } }}
+          <CarouselArrowBasicButtons
+            {...carousel.arrows}
+            // options={carousel.options}
+            totalSlides={carousel.dots.dotCount}
+            selectedIndex={carousel.dots.selectedIndex + 1}
+            sx={{ right: 16, bottom: 16, position: 'absolute' }}
           >
-            <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+            <Carousel carousel={carousel}>
               {loading
                 ? [...Array(4)].map((_, index) => (
                     <Box
@@ -110,7 +98,7 @@ export default function ZoomLatestPosts({ posts, loading }: Props) {
                     </Box>
                   ))}
             </Carousel>
-          </CarouselArrows>
+          </CarouselArrowBasicButtons>
         </Box>
 
         {!mdUp && (

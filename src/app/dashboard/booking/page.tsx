@@ -1,5 +1,4 @@
-// sections
-import { OverviewBankingView } from 'src/sections/overview/booking/view';
+import { OverviewBookingView } from 'src/sections/overview/booking/view';
 
 // ----------------------------------------------------------------------
 
@@ -8,5 +7,5 @@ export const metadata = {
 };
 
 export default function OverviewBookingPage() {
-  return <OverviewBankingView />;
+  return <OverviewBookingView />;
 }

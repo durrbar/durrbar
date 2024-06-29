@@ -12,14 +12,14 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import FilterFee from './filter-fee';
-import FilterLevel from './filter-level';
-import FilterRating from './filter-rating';
-import FilterDuration from './filter-duration';
-import FilterLanguage from './filter-language';
-import FilterCategories from './filter-categories';
+import { FilterFee } from './filter-fee';
+import { FilterLevel } from './filter-level';
+import { FilterRating } from './filter-rating';
+import { FilterDuration } from './filter-duration';
+import { FilterLanguage } from './filter-language';
+import { FilterCategories } from './filter-categories';
 
 // ----------------------------------------------------------------------
 
@@ -37,7 +37,7 @@ type Props = {
   onClose: VoidFunction;
 };
 
-export default function ElearningFilters({ open, onClose }: Props) {
+export function ElearningFilters({ open, onClose }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const [filters, setFilters] = useState<ICourseFiltersProps>(defaultValues);

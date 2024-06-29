@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import useSWR, { mutate } from 'swr';
 
 // utils
-import axios, { fetcher, endpoints } from 'src/utils/axios';
+import axios, { fetcher, endpoints } from 'src/utils/axios-old';
 
 // ----------------------------------------------------------------------
 
