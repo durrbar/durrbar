@@ -13,7 +13,7 @@ import DialogContent from '@mui/material/DialogContent';
 
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
-import { PATH_AFTER_LOGIN } from 'src/config-global';
+import { CONFIG } from 'src/config-global';
 
 import { Form, RHFTextField } from 'src/components/hook-form';
 
@@ -34,6 +34,8 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
   const searchParams = useSearchParams();
 
   const returnTo = searchParams.get('returnTo');
+
+  const redirectPath = returnTo ?? CONFIG?.auth?.redirectPath;
 
   // const [code, setCode] = useState<string>('');
 
@@ -64,7 +66,7 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
     try {
       await loginWithMFA?.(data?.code);
 
-      router.push(returnTo || PATH_AFTER_LOGIN);
+      router.push(redirectPath);
     } catch (error) {
       console.error(error);
       reset();

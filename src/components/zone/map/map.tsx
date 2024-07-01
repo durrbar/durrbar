@@ -7,7 +7,7 @@ import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 
-import { GOOGLE_MAP_API } from 'src/config-global';
+import { CONFIG } from 'src/config-global';
 
 import { mapStyle } from './styles';
 import { MapPopup } from './map-popup';
@@ -44,7 +44,7 @@ export function Map({ offices, sx, ...other }: Props) {
   return (
     <Box sx={{ height: 480, overflow: 'hidden', ...sx }} {...other}>
       <GoogleMapReact
-        bootstrapURLKeys={{ key: GOOGLE_MAP_API as string }}
+        bootstrapURLKeys={{ key: CONFIG.googleMap.apiKey }}
         center={centerMap}
         zoom={15}
         options={{

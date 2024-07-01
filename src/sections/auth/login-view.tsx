@@ -25,7 +25,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { useTranslate } from 'src/locales';
 // config
-import { PATH_AFTER_LOGIN } from 'src/config-global';
+import { CONFIG } from 'src/config-global';
 
 // components
 import { Iconify } from 'src/components/iconify';
@@ -48,6 +48,8 @@ export default function LoginView() {
   const searchParams = useSearchParams();
 
   const returnTo = searchParams.get('returnTo');
+
+  const redirectPath = returnTo ?? CONFIG?.auth?.redirectPath;
 
   const password = useBoolean();
 
@@ -82,7 +84,7 @@ export default function LoginView() {
     try {
       await login?.(data.email, data.password);
 
-      router.push(returnTo || PATH_AFTER_LOGIN);
+      router.push(redirectPath);
     } catch (error) {
       reset();
       setErrorMsg(typeof error?.data === 'string' ? error?.data : error?.data?.message);

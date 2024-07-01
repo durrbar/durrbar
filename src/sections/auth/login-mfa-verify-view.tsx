@@ -18,7 +18,7 @@ import { useRouter, useSearchParams } from 'src/routes/hooks';
 import { useCountdownSeconds } from 'src/hooks/use-countdown';
 
 // import { EmailInboxIcon } from 'src/assets/icons';
-import { PATH_AFTER_LOGIN } from 'src/config-global';
+import { CONFIG } from 'src/config-global';
 
 // import { Iconify } from 'src/components/iconify';
 import { Form, RHFCode } from 'src/components/hook-form';
@@ -37,6 +37,8 @@ export default function LoginMFAVerifyView() {
   const searchParams = useSearchParams();
 
   const returnTo = searchParams.get('returnTo');
+
+  const redirectPath = returnTo ?? CONFIG?.auth?.redirectPath;
 
   const { countdown, counting, startCountdown } = useCountdownSeconds(60);
 
@@ -67,7 +69,7 @@ export default function LoginMFAVerifyView() {
     try {
       await loginWithMFA?.(data?.code);
 
-      router.push(returnTo || PATH_AFTER_LOGIN);
+      router.push(redirectPath);
     } catch (error) {
       console.error(error);
       reset();
