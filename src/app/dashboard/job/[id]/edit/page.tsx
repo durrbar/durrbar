@@ -1,5 +1,5 @@
+import { _jobs } from 'src/_mock/_job';
 import { CONFIG } from 'src/config-global';
-import { _jobs } from 'src/_mock copy/_job';
 
 import { JobEditView } from 'src/sections/job/view';
 

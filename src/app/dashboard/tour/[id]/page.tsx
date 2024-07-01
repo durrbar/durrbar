@@ -1,5 +1,5 @@
+import { _tours } from 'src/_mock/_tour';
 import { CONFIG } from 'src/config-global';
-import { _tours } from 'src/_mock copy/_tour';
 
 import { TourDetailsView } from 'src/sections/tour/view';
 

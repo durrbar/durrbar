@@ -1,5 +1,5 @@
+import { _orders } from 'src/_mock';
 import { CONFIG } from 'src/config-global';
-import { _orders } from 'src/_mock copy/_order';
 
 import { OrderDetailsView } from 'src/sections/order/view';
 

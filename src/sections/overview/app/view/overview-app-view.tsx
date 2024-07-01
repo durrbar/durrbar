@@ -7,13 +7,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 import { DashboardContent } from 'src/layouts/dashboard';
 import { SeoIllustration } from 'src/assets/illustrations';
-import {
-  _appAuthors,
-  _appRelated,
-  _appFeatured,
-  _appInvoices,
-  _appInstalled,
-} from 'src/_mock copy';
+import { _appAuthors, _appRelated, _appFeatured, _appInvoices, _appInstalled } from 'src/_mock';
 
 import { svgColorClasses } from 'src/components/svg-color';
 

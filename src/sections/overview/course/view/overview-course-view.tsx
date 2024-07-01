@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import { CONFIG } from 'src/config-global';
 import { varAlpha } from 'src/theme/styles';
 import { DashboardContent } from 'src/layouts/dashboard';
-import { _coursesContinue, _coursesFeatured, _coursesReminder } from 'src/_mock copy';
+import { _coursesContinue, _coursesFeatured, _coursesReminder } from 'src/_mock';
 
 import { CourseProgress } from '../course-progress';
 import { CourseContinue } from '../course-continue';

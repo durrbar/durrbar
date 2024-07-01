@@ -11,7 +11,7 @@ import ListItemText from '@mui/material/ListItemText';
 
 import { fDate } from 'src/utils/format-time';
 
-import { TOUR_SERVICE_OPTIONS } from 'src/_mock copy';
+import { TOUR_SERVICE_OPTIONS } from 'src/_mock';
 
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';

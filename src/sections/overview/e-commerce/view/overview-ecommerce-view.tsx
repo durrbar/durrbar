@@ -11,7 +11,7 @@ import {
   _ecommerceBestSalesman,
   _ecommerceSalesOverview,
   _ecommerceLatestProducts,
-} from 'src/_mock copy';
+} from 'src/_mock';
 
 import { useAuthContext } from 'src/auth/hooks';
 

@@ -96,7 +96,7 @@ export function InvoicePDF({ invoice, currentStatus }: Props) {
 
   const renderHeader = (
     <View style={[styles.container, styles.mb40]}>
-      <Image source="/logo/logo-single.png" style={{ width: 48, height: 48 }} />
+      <Image source="/logo/durrbar-full-logo.svg" style={{ width: 134, height: 25 }} />
 
       <View style={{ alignItems: 'flex-end', flexDirection: 'column' }}>
         <Text style={[styles.h3, { textTransform: 'capitalize' }]}>{currentStatus}</Text>
@@ -115,7 +115,7 @@ export function InvoicePDF({ invoice, currentStatus }: Props) {
       </View>
       <View style={{ width: '25%', textAlign: 'right' }}>
         <Text style={styles.subtitle2}>Have a question?</Text>
-        <Text>support@abcapp.com</Text>
+        <Text>support@durrbar.com</Text>
       </View>
     </View>
   );

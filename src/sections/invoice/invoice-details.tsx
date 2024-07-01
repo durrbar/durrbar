@@ -17,7 +17,7 @@ import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import { fDate } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 
-import { INVOICE_STATUS_OPTIONS } from 'src/_mock copy';
+import { INVOICE_STATUS_OPTIONS } from 'src/_mock';
 
 import { Label } from 'src/components/label';
 import { Scrollbar } from 'src/components/scrollbar';
@@ -179,8 +179,8 @@ export function InvoiceDetails({ invoice }: Props) {
           <Box
             component="img"
             alt="logo"
-            src="/logo/logo-single.svg"
-            sx={{ width: 48, height: 48 }}
+            src="/logo/durrbar-full-logo.svg"
+            sx={{ width: 134, height: 25 }}
           />
 
           <Stack spacing={1} alignItems={{ xs: 'flex-start', md: 'flex-end' }}>

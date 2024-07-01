@@ -12,8 +12,8 @@ import { iconButtonClasses } from '@mui/material/IconButton';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { allLangs } from 'src/locales';
+import { _contacts, _notifications } from 'src/_mock';
 import { varAlpha, stylesMode } from 'src/theme/styles';
-import { _contacts, _notifications } from 'src/_mock copy';
 
 import { useSettingsContext } from 'src/components/settings';
 import { navSectionCssVars } from 'src/components/nav-section';
