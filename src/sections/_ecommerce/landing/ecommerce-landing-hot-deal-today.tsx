@@ -65,7 +65,7 @@ export function EcommerceLandingHotDealToday() {
 
         <ProductCountdownBlock
           hiddenLabel
-          expired={fAdd({ hours: 1, minutes: 30 }) as unknown as Date}
+          expired={new Date(fAdd({ hours: 1, minutes: 30 }))}
           sx={{
             '& .value': {
               width: 36,

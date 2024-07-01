@@ -37,7 +37,7 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.response.use(
   (res) => res,
-  (error) => Promise.reject(new Error(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong'))
+  (error) => Promise.reject(error && new Error(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong'))
 );
 
 export default axiosInstance;

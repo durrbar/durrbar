@@ -30,7 +30,7 @@ export function MarketingTestimonial({ testimonials }: Props) {
       slidesToShow: 1,
       slidesToScroll: 1,
     },
-    [Autoplay({ playOnInit: false, delay: 5000 })]
+    [Autoplay({ playOnInit: true, delay: 5000 })]
   );
 
   return (
@@ -52,26 +52,14 @@ export function MarketingTestimonial({ testimonials }: Props) {
         <CarouselArrowFloatButtons
           {...carousel.arrows}
           options={carousel.options}
-          // slotProps={{
-          //   prevBtn: {
-          //     sx: { bgcolor: 'primary.main', color: 'primary.contrastText' },
-          //     svgIcon: (
-          //       <path
-          //         fill="currentColor"
-          //         d="M20 11.25a.75.75 0 0 1 0 1.5h-9.25V18a.75.75 0 0 1-1.28.53l-6-6a.75.75 0 0 1 0-1.06l6-6a.75.75 0 0 1 1.28.53v5.25z"
-          //       />
-          //     ),
-          //   },
-          //   nextBtn: {
-          //     sx: { bgcolor: 'primary.main', color: 'primary.contrastText' },
-          //     svgIcon: (
-          //       <path
-          //         fill="currentColor"
-          //         d="M4 11.25a.75.75 0 0 0 0 1.5h9.25V18a.75.75 0 0 0 1.28.53l6-6a.75.75 0 0 0 0-1.06l-6-6a.75.75 0 0 0-1.28.53v5.25z"
-          //       />
-          //     ),
-          //   },
-          // }}
+          slotProps={{
+            prevBtn: {
+              sx: { bgcolor: 'text.secondary', color: 'inherit', borderRadius: 10 },
+            },
+            nextBtn: {
+              sx: { bgcolor: 'text.secondary', color: 'inherit', borderRadius: 10 },
+            },
+          }}
         />
         <Grid container spacing={10} justifyContent="center">
           <Grid xs={12} md={8}>
@@ -80,13 +68,18 @@ export function MarketingTestimonial({ testimonials }: Props) {
                 <TestimonialItem key={testimonial.id} testimonial={testimonial} />
               ))}
             </Carousel>
-            <CarouselDotButtons
-              scrollSnaps={carousel.dots.scrollSnaps}
-              selectedIndex={carousel.dots.selectedIndex}
-              onClickDot={carousel.dots.onClickDot}
-              fallbackCount={5}
-              sx={{ color: 'primary.main', width: 1, position: 'absolute', mx: 'auto', bottom: 40 }}
-            />
+
+            <Stack alignItems="center" sx={{ mt: 10, position: 'relative' }}>
+              <CarouselDotButtons
+                scrollSnaps={carousel.dots.scrollSnaps}
+                selectedIndex={carousel.dots.selectedIndex}
+                onClickDot={carousel.dots.onClickDot}
+                fallbackCount={5}
+                sx={{
+                  color: 'primary.main',
+                }}
+              />
+            </Stack>
           </Grid>
         </Grid>
       </Container>

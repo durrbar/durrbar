@@ -49,7 +49,11 @@ export function TravelLandingPosts() {
         }}
       >
         <Box sx={{ overflow: 'hidden', position: 'relative' }}>
-          <CarouselArrowFloatButtons {...carousel.arrows} options={carousel.options} />
+          <CarouselArrowFloatButtons
+            {...carousel.arrows}
+            options={carousel.options}
+            slotProps={{ prevBtn: { sx: { left: 15 } }, nextBtn: { sx: { right: 15 } } }}
+          />
           <Carousel carousel={carousel}>
             {!latestPostsLoading &&
               !latestPostsEmpty &&

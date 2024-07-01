@@ -42,7 +42,7 @@ export default function ElearningLandingView() {
       <ElearningTestimonial testimonials={_testimonials} />
 
       {!latestPostsLoading && !latestPostsEmpty && latestPosts && (
-        <StandardLatestPosts posts={latestPosts.slice(0, 4)} />
+        <StandardLatestPosts posts={latestPosts.slice(0, 3)} />
       )}
 
       <ElearningDownloadApp />

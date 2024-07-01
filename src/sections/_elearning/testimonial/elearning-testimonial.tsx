@@ -4,11 +4,12 @@ import { useEffect } from 'react';
 import Autoplay from 'embla-carousel-autoplay';
 
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
+import { Carousel, useCarousel, CarouselArrowFloatButtons } from 'src/components/carousel';
 
 import { TestimonialItemContent, TestimonialItemThumbnail } from './testimonial-item';
 
@@ -19,12 +20,16 @@ type Props = {
 };
 
 export function ElearningTestimonial({ testimonials }: Props) {
-  const carouselLarge = useCarousel({
-    slidesToShow: 1,
-    // draggable: false,
-    slidesToScroll: 1,
-    // adaptiveHeight: true,
-  });
+  const carouselLarge = useCarousel(
+    {
+      slidesToShow: 1,
+      // draggable: false,
+      slidesToScroll: 1,
+      // adaptiveHeight: true,
+      loop: true,
+    },
+    [Autoplay({ playOnInit: true, delay: 3000 })]
+  );
 
   const carouselThumb = useCarousel(
     {
@@ -46,7 +51,7 @@ export function ElearningTestimonial({ testimonials }: Props) {
       //   },
       // ],
     },
-    [Autoplay({ playOnInit: false, delay: 3000 })]
+    [Autoplay({ playOnInit: true, delay: 3000 })]
   );
 
   useEffect(() => {
@@ -70,7 +75,7 @@ export function ElearningTestimonial({ testimonials }: Props) {
               What Our Customer Say
             </Typography>
 
-            <CarouselArrowBasicButtons {...carouselLarge.arrows} options={carouselLarge.options} />
+            <CarouselArrowFloatButtons {...carouselLarge.arrows} options={carouselLarge.options} />
 
             <Carousel
               // asNavFor={carouselThumb.nav}
@@ -87,15 +92,15 @@ export function ElearningTestimonial({ testimonials }: Props) {
                   <TestimonialItemThumbnail
                     key={testimonial.id}
                     testimonial={testimonial}
-                    // selected={carouselLarge.currentIndex === index}
+                    selected={carouselLarge.dots.selectedIndex === index}
                   />
                 ))}
               </Carousel>
             </Box>
 
-            {/* {testimonials.map(
+            {testimonials.map(
               (testimonial, index) =>
-                carouselLarge.currentIndex === index && (
+                carouselLarge.dots.selectedIndex === index && (
                   <Stack key={testimonial.id} spacing={0.5}>
                     <Typography variant="h6">{testimonial.name}</Typography>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -103,7 +108,7 @@ export function ElearningTestimonial({ testimonials }: Props) {
                     </Typography>
                   </Stack>
                 )
-            )} */}
+            )}
           </Grid>
         </Grid>
       </Container>

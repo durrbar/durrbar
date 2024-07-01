@@ -12,9 +12,13 @@ import { RouterLink } from 'src/routes/components';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { Iconify } from 'src/components/iconify';
-import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
+import {
+  Carousel,
+  useCarousel,
+  CarouselDotButtons,
+  CarouselArrowFloatButtons,
+} from 'src/components/carousel';
 
-import { ZoomPostSkeleton } from './zoom-post-skeleton';
 import { ZoomLatestPostItem } from './zoom-latest-post-item';
 
 // ----------------------------------------------------------------------
@@ -28,6 +32,9 @@ export function ZoomLatestPosts({ posts, loading }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
+    slidesToShow: mdUp ? 3 : 1,
+    loop: true,
+    slidesToScroll: 1,
     thumbs: {
       slidesToShow: 'auto',
     },
@@ -66,39 +73,38 @@ export function ZoomLatestPosts({ posts, loading }: Props) {
         </Stack>
 
         <Box sx={{ position: 'relative' }}>
-          <CarouselArrowBasicButtons
+          <CarouselArrowFloatButtons
             {...carousel.arrows}
             // options={carousel.options}
             totalSlides={carousel.dots.dotCount}
             selectedIndex={carousel.dots.selectedIndex + 1}
             sx={{ right: 16, bottom: 16, position: 'absolute' }}
-          >
-            <Carousel carousel={carousel}>
-              {loading
-                ? [...Array(4)].map((_, index) => (
-                    <Box
-                      key={index}
-                      sx={{
-                        px: 2,
-                        py: { xs: 8, md: 10 },
-                      }}
-                    >
-                      <ZoomPostSkeleton />
-                    </Box>
-                  ))
-                : posts?.map((post) => (
-                    <Box
-                      key={post.id}
-                      sx={{
-                        px: 2,
-                        py: { xs: 8, md: 10 },
-                      }}
-                    >
-                      <ZoomLatestPostItem post={post} />
-                    </Box>
-                  ))}
-            </Carousel>
-          </CarouselArrowBasicButtons>
+          />
+          <Carousel carousel={carousel}>
+            {posts?.map((post) => (
+              <Box
+                key={post.id}
+                sx={{
+                  px: 2,
+                  py: { xs: 8, md: 10 },
+                }}
+              >
+                <ZoomLatestPostItem post={post} />
+              </Box>
+            ))}
+          </Carousel>
+
+          <Stack alignItems="center">
+            <CarouselDotButtons
+              scrollSnaps={carousel.dots.scrollSnaps}
+              selectedIndex={carousel.dots.selectedIndex}
+              onClickDot={carousel.dots.onClickDot}
+              // fallbackCount={4}
+              sx={{
+                color: 'primary.main',
+              }}
+            />
+          </Stack>
         </Box>
 
         {!mdUp && (

@@ -119,7 +119,7 @@ function ElearningHeroIllustration({ sx, ...other }: BoxProps) {
               visibleByDefault
               disabledEffect
               alt="python"
-              src="/assets/icons/platforms/ic_platform_python.svg"
+              src="/assets/icons/platforms/ic_python.svg"
               sx={{ width: 56, height: 56 }}
             />
           }

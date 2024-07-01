@@ -1,17 +1,11 @@
 'use client';
 
-import { useCallback } from 'react';
+import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
 
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 
-import { useRouter, useSearchParams } from 'src/routes/hooks';
-
-import { endpoints } from 'src/utils/axios-old';
-import { formUrlQuery, removeKeysFromQuery } from 'src/utils/query-string';
-
 import { _tags, _categories } from 'src/_mock/zone';
-import { useGetPosts, useGetLatestPosts, useGetFeaturedPosts } from 'src/api/blog';
 
 import { PostSidebar, PostSearchMobile } from '../common';
 import { TravelNewsletter } from '../../_travel/travel-newsletter';
@@ -19,51 +13,18 @@ import { ZoomPosts, ZoomFeaturedPosts, ZoomTrendingTopics } from '../zoom';
 
 // ----------------------------------------------------------------------
 
-export default function PostsView() {
-  const searchParams = useSearchParams();
+type Props = {
+  posts: IPostItemsPagination;
+  latestPosts: IPostItem[];
+  featuredPosts: IPostItem[];
+};
 
-  const router = useRouter();
-
-  // const pathname = usePathname();
-
-  const { latestPosts } = useGetLatestPosts();
-
-  // Construct the URL with query parameters
-  const queryString = new URLSearchParams(searchParams).toString();
-
-  const URL = endpoints.post.list.concat('?', queryString);
-
-  const { posts, postsLoading } = useGetPosts(URL);
-
-  const { featuredPosts, featuredPostsLoading } = useGetFeaturedPosts();
-
-  const handleChangePage = useCallback(
-    (event: React.ChangeEvent<unknown>, newPage: number) => {
-      if (newPage === 1) {
-        const newUrl = removeKeysFromQuery({
-          params: searchParams.toString(),
-          keysToRemove: ['page'],
-        });
-
-        router.push(newUrl);
-      } else {
-        const newUrl = formUrlQuery({
-          params: searchParams.toString(),
-          key: 'page',
-          value: newPage as unknown as string,
-        });
-
-        router.push(newUrl);
-      }
-    },
-    [router, searchParams]
-  );
-
+export function PostListHomeView({ featuredPosts, latestPosts, posts }: Props) {
   return (
     <>
       <PostSearchMobile />
 
-      <ZoomFeaturedPosts posts={featuredPosts} loading={featuredPostsLoading} />
+      <ZoomFeaturedPosts posts={featuredPosts} />
 
       <ZoomTrendingTopics />
 
@@ -74,7 +35,7 @@ export default function PostsView() {
       >
         <Grid container spacing={{ md: 8 }}>
           <Grid xs={12} md={8}>
-            <ZoomPosts posts={posts} loading={postsLoading} onChangePage={handleChangePage} />
+            <ZoomPosts posts={posts} />
           </Grid>
 
           <Grid xs={12} md={4}>

@@ -8,7 +8,7 @@ import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
-import { fDate } from 'src/utils/format-time';
+import { fDate, formatStr } from 'src/utils/format-time';
 
 import { TOUR_SERVICE_OPTIONS } from 'src/_mock/zone';
 
@@ -51,7 +51,7 @@ export function TravelTourDetailsSummary({ tour }: Props) {
           <OverviewItem
             icon="carbon:calendar"
             label="Available"
-            text={`${fDate(available.start, 'dd/MM/yyyy')} - ${fDate(available.end, 'dd/MM/yyyy')}`}
+            text={`${fDate(available.start, formatStr.split.date)} - ${fDate(available.end, formatStr.split.date)}`}
           />
           <OverviewItem icon="carbon:user" label="Contact name" text={tourGuide?.name} />
           <OverviewItem icon="carbon:location" label="Location" text={location} />

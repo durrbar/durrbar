@@ -3,11 +3,11 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import InputBase from '@mui/material/InputBase';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { bgGradient } from 'src/theme/styles';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ export function CareerNewsletter() {
     <Box
       sx={{
         ...bgGradient({
-          color: `${alpha(theme.palette.grey[900], 0.88)}`,
+          color: `0deg, ${varAlpha(theme.palette.grey['900Channel'], 0.88)}, ${varAlpha(theme.palette.grey['900Channel'], 0.88)}`,
           imgUrl: '/assets/images/career/career_newsletter.jpg',
         }),
         py: 15,

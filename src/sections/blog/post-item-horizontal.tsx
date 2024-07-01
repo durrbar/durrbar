@@ -127,6 +127,7 @@ export function PostItemHorizontal({ post }: Props) {
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
+        anchorEl={popover.anchorEl}
         slotProps={{ arrow: { placement: 'bottom-center' } }}
         sx={{ width: 140 }}
       >

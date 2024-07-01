@@ -10,7 +10,7 @@ import { RouterLink } from 'src/routes/components';
 
 import { Image } from 'src/components/image';
 import { TextMaxLine } from 'src/components/text-max-line';
-import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
+import { Carousel, useCarousel, CarouselArrowFloatButtons } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
@@ -38,7 +38,7 @@ export function CareerLandingTopCompanies({ companies }: Props) {
         </Typography>
 
         <Box sx={{ position: 'relative' }}>
-          <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />
+          <CarouselArrowFloatButtons {...carousel.arrows} options={carousel.options} />
           <Carousel carousel={carousel}>
             {companies.map((company) => (
               <Box

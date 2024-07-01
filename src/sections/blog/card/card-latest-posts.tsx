@@ -92,7 +92,7 @@ export function CardLatestPosts({ posts }: Props) {
             <CardLatestPostItem post={latestPost} largePost />
 
             <Masonry columns={{ xs: 1, md: 2 }} spacing={4}>
-              {posts.map((post, index) => (
+              {posts.slice(1).map((post, index) => (
                 <CardLatestPostItem key={post.id} post={post} order={index % 2} />
               ))}
             </Masonry>

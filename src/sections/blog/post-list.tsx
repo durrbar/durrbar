@@ -7,41 +7,23 @@ import Grid from '@mui/material/Unstable_Grid2';
 import { Iconify } from 'src/components/iconify';
 
 import { PostItem } from './post-item';
-import { PostItemSkeleton } from './post-skeleton';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   posts: IPostItem[];
-  loading?: boolean;
   disabledIndex?: boolean;
 };
 
-export function PostList({ posts, loading, disabledIndex }: Props) {
-  const renderSkeleton = (
-    <>
-      {[...Array(16)].map((_, index) => (
-        <Grid key={index} xs={12} sm={6} md={3}>
-          <PostItemSkeleton />
-        </Grid>
-      ))}
-    </>
-  );
-
-  const renderList = (
-    <>
-      {posts.map((post, index) => (
-        <Grid key={post.id} xs={12} sm={6} md={!disabledIndex && index === 0 ? 6 : 3}>
-          <PostItem post={post} index={!disabledIndex ? index : undefined} />
-        </Grid>
-      ))}
-    </>
-  );
-
+export function PostList({ posts, disabledIndex }: Props) {
   return (
     <>
       <Grid container sx={{ mb: 8 }} spacing={3}>
-        {loading ? renderSkeleton : renderList}
+        {posts.map((post, index) => (
+          <Grid key={post.id} xs={12} sm={6} md={!disabledIndex && index === 0 ? 6 : 3}>
+            <PostItem post={post} index={!disabledIndex ? index : undefined} />
+          </Grid>
+        ))}
       </Grid>
 
       {posts.length > 8 && (

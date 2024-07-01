@@ -2,16 +2,7 @@ import axios, { endpoints } from 'src/utils/axios-old';
 
 // ----------------------------------------------------------------------
 
-export async function getPosts() {
-  const res = await axios.get(endpoints.post.list);
-
-  return res.data;
-}
-
-// ----------------------------------------------------------------------
-
-export async function getPost(title: string) {
-  const URL = title ? `${endpoints.post.details}/${title}` : '';
+export async function getPosts(URL: string) {
 
   const res = await axios.get(URL);
 
@@ -20,10 +11,29 @@ export async function getPost(title: string) {
 
 // ----------------------------------------------------------------------
 
-export async function getLatestPosts(title: string) {
-  const URL = title ? `${endpoints.post.latest}?title=${title}` : '';
+export async function getPost(URL: string) {
 
   const res = await axios.get(URL);
 
   return res.data;
+}
+
+// ----------------------------------------------------------------------
+
+export async function getLatestPosts(title?: string) {
+  const URL = title ? `${endpoints.post.latest}?title=${title}` : `${endpoints.post.latest}`;
+
+  const res = await axios.get(URL);
+
+  return res.data;
+}
+
+// ----------------------------------------------------------------------
+
+export async function getFeaturedPosts() {
+  const URL = endpoints.post.featureds;
+
+  const res = await axios.get(URL)
+
+  return res.data
 }

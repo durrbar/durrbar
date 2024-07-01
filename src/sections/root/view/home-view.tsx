@@ -9,9 +9,9 @@ import { useGetLatestPosts } from 'src/api/blog';
 import { BackToTop } from 'src/components/animate/back-to-top';
 import { ScrollProgress, useScrollProgress } from 'src/components/animate/scroll-progress';
 
+import { MinimalLatestPosts } from 'src/sections/blog';
 import AboutTestimonials from 'src/sections/root/about/about-testimonials';
 import { EcommerceLandingFeaturedProducts } from 'src/sections/_ecommerce/landing';
-import { MinimalLatestPosts } from 'src/sections/blog/minimal/minimal-latest-posts';
 
 import HomeHero from '../home/home-hero';
 import HomeVideo from '../home/home-video';

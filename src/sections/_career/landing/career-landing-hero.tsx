@@ -9,16 +9,17 @@ import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import { inputClasses } from '@mui/material/Input';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
 import { _brands } from 'src/_mock/zone';
-import { bgGradient } from 'src/theme/styles';
+import { HEADER } from 'src/layouts/config-layout';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 import CareerHeroIllustration from 'src/assets/zone/illustrations/career-hero-illustration';
 
 import { Iconify } from 'src/components/iconify';
@@ -199,7 +200,7 @@ export function CareerLandingHero() {
     <Box
       sx={{
         ...bgGradient({
-          color: alpha(theme.palette.grey[900], 0.8),
+          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
           imgUrl: '/assets/background/overlay_1.jpg',
         }),
         pt: 15,
@@ -209,6 +210,7 @@ export function CareerLandingHero() {
         pb: { xs: 10, md: 15 },
         display: { md: 'flex' },
         minHeight: { md: '100vh' },
+        mt: { md: `-${HEADER.H_DESKTOP}px` },
       }}
     >
       <Container>

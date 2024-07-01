@@ -2,8 +2,6 @@ import type { StackProps } from '@mui/material/Stack';
 import type { IPostItem, IPostAuthor } from 'src/types/blog';
 import type { IBlogCategoryProps } from 'src/types/zone/blog';
 
-import { useState, useCallback } from 'react';
-
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Chip from '@mui/material/Chip';
@@ -14,11 +12,9 @@ import IconButton from '@mui/material/IconButton';
 
 import { paths } from 'src/routes/paths';
 
-import { useDebounce } from 'src/hooks/use-debounce';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { _socials } from 'src/_mock/zone';
-import { useSearchPosts } from 'src/api/blog';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -48,16 +44,6 @@ export function PostSidebar({
   ...other
 }: Props) {
   const mdUp = useResponsive('up', 'md');
-
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const debouncedQuery = useDebounce(searchQuery);
-
-  const { searchResults, searchLoading } = useSearchPosts(debouncedQuery);
-
-  const handleSearch = useCallback((inputValue: string) => {
-    setSearchQuery(inputValue);
-  }, []);
 
   const renderAuthor = author && (
     <Stack spacing={2} direction="row" sx={{ mb: { md: 5 } }}>
@@ -138,15 +124,7 @@ export function PostSidebar({
     <>
       {mdUp && renderAuthor}
 
-      {mdUp && (
-        <PostSearch
-          query={debouncedQuery}
-          results={searchResults}
-          onSearch={handleSearch}
-          loading={searchLoading}
-          hrefItem={(slug: string) => paths.post.details(slug)}
-        />
-      )}
+      {mdUp && <PostSearch />}
 
       <Stack
         spacing={5}

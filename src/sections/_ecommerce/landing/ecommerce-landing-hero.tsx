@@ -1,6 +1,7 @@
 import Autoplay from 'embla-carousel-autoplay';
 
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
 
@@ -18,15 +19,11 @@ export function EcommerceLandingHero() {
 
   const carousel = useCarousel(
     {
-      // fade: true,
-      // speed: 100,
-      // autoplay: true,
       loop: true,
       slidesToShow: 1,
       slidesToScroll: 1,
-      // autoplaySpeed: 3000,
     },
-    [Autoplay({ playOnInit: false, delay: 5000 })]
+    [Autoplay({ playOnInit: true, delay: 5000 })]
   );
 
   return (
@@ -51,14 +48,17 @@ export function EcommerceLandingHero() {
             <EcommerceProductItemHero key={product.id} product={product} />
           ))}
         </Carousel>
-        <CarouselDotButtons
-          variant="rounded"
-          scrollSnaps={carousel.dots.scrollSnaps}
-          selectedIndex={carousel.dots.selectedIndex}
-          onClickDot={carousel.dots.onClickDot}
-          fallbackCount={5}
-          sx={{ color: 'primary.main', position: 'absolute', zIndex: 9, bottom: 50, left: '45%' }}
-        />
+
+        <Stack alignItems="center" sx={{ my: 5, mt: -5 }}>
+          <CarouselDotButtons
+            variant="rounded"
+            scrollSnaps={carousel.dots.scrollSnaps}
+            selectedIndex={carousel.dots.selectedIndex}
+            onClickDot={carousel.dots.onClickDot}
+            fallbackCount={5}
+            sx={{ color: 'primary.main', zIndex: 9 }}
+          />
+        </Stack>
       </Box>
     </Container>
   );

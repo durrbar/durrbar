@@ -90,6 +90,7 @@ export function PostDetailsToolbar({
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
+        anchorEl={popover.anchorEl}
         slotProps={{ arrow: { placement: 'top-right' } }}
         sx={{ width: 140 }}
       >

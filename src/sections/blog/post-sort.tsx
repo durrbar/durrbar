@@ -41,7 +41,12 @@ export function PostSort({ sort, sortOptions, onSort }: Props) {
         </Box>
       </Button>
 
-      <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width: 140 }}>
+      <CustomPopover
+        open={popover.open}
+        anchorEl={popover.anchorEl}
+        onClose={popover.onClose}
+        sx={{ width: 140 }}
+      >
         {sortOptions.map((option) => (
           <MenuItem
             key={option.value}

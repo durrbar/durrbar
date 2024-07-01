@@ -24,6 +24,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { _socials } from 'src/_mock';
+import { secondaryFont } from 'src/theme/core';
 import { _socialsDurrbar } from 'src/constants/socials';
 
 import { Logo } from 'src/components/logo';
@@ -463,11 +464,11 @@ function AppStoreButton({ ...other }: StackProps) {
     <Stack direction="row" flexWrap="wrap" spacing={2} {...other}>
       <StyledAppStoreButton startIcon={<Iconify icon="ri:apple-fill" width={28} />}>
         <Stack alignItems="flex-start">
-          <Typography variant="caption" sx={{ opacity: 0.72 }}>
+          <Typography variant="caption" sx={{ opacity: 0.72, fontFamily: secondaryFont }}>
             Download on the
           </Typography>
 
-          <Typography variant="h6" sx={{ mt: -0.5 }}>
+          <Typography variant="h6" sx={{ mt: -0.5, fontFamily: secondaryFont }}>
             Apple Store
           </Typography>
         </Stack>
@@ -475,11 +476,11 @@ function AppStoreButton({ ...other }: StackProps) {
 
       <StyledAppStoreButton startIcon={<Iconify icon="logos:google-play-icon" width={28} />}>
         <Stack alignItems="flex-start">
-          <Typography variant="caption" sx={{ opacity: 0.72 }}>
+          <Typography variant="caption" sx={{ opacity: 0.72, fontFamily: secondaryFont }}>
             Download from
           </Typography>
 
-          <Typography variant="h6" sx={{ mt: -0.5 }}>
+          <Typography variant="h6" sx={{ mt: -0.5, fontFamily: secondaryFont }}>
             Google Play
           </Typography>
         </Stack>

@@ -13,17 +13,7 @@ interface Props extends StackProps {
 
 export function TestimonialItem({ testimonial, ...other }: Props) {
   return (
-    <Stack
-      spacing={{
-        xs: 5,
-        md: 10,
-      }}
-      direction={{
-        xs: 'column',
-        md: 'row',
-      }}
-      {...other}
-    >
+    <Stack spacing="5" direction="column" {...other}>
       <Typography
         sx={{
           mb: 5,

@@ -1,5 +1,3 @@
-import type { ICommentItem } from 'src/types/comment';
-
 import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -8,16 +6,22 @@ import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 
+import { useParams } from 'src/routes/hooks';
+
+import { endpoints } from 'src/utils/axios-old';
+
+import { createComment } from 'src/api/comment';
+
 import { Iconify } from 'src/components/iconify';
 import { Form, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  onCreate: (data: Partial<ICommentItem>) => void;
-};
+export function CommentForm() {
+  const params = useParams();
 
-export default function CommentForm({ onCreate }: Props) {
+  const { id } = params;
+
   const CommentSchema = zod.object({
     content: zod.string().min(1, { message: 'Comment is required' }),
   });
@@ -37,11 +41,12 @@ export default function CommentForm({ onCreate }: Props) {
     formState: { isSubmitting },
   } = methods;
 
+  const url = endpoints.post.details.concat('/', `${id}`).concat('/comments');
+
   const onSubmit = handleSubmit(async (data) => {
     try {
-      onCreate(data);
+      createComment(url, url, data);
       reset();
-      console.info('DATA', data);
     } catch (error) {
       console.error(error);
     }

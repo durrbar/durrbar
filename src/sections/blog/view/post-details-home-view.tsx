@@ -1,9 +1,7 @@
 'use client';
 
 import type { IPostItem } from 'src/types/blog';
-import type { ICommentItem } from 'src/types/comment';
-
-import { useState, useCallback } from 'react';
+import type { ICommentPagination } from 'src/types/comment';
 
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
@@ -12,13 +10,8 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
-import { useParams } from 'src/routes/hooks';
 
-import { endpoints } from 'src/utils/axios-old';
-
-import { useGetLatestPosts } from 'src/api/blog';
 import { _tags, _categories } from 'src/_mock/zone';
-import { createComment, deleteComment, useGetComments } from 'src/api/comment';
 
 import { Markdown } from 'src/components/markdown';
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
@@ -32,74 +25,13 @@ import { PostTags, PostAuthor, PostSidebar, PostSocialsShare } from '../common';
 
 // ----------------------------------------------------------------------
 
-export default function PostView({ post }: { post: IPostItem }) {
-  const params = useParams();
+type Props = {
+  post: IPostItem;
+  latestPosts: IPostItem[];
+  comments: ICommentPagination;
+};
 
-  const { id } = params;
-
-  const URL = endpoints.post.details.concat('/', `${id}`);
-
-  const CURL = URL.concat('/comments');
-
-  const [commUrl, setComUrl] = useState(CURL);
-
-  const { comments, commentsLoading, commentsError } = useGetComments(commUrl);
-
-  const { latestPosts, latestPostsLoading } = useGetLatestPosts();
-
-  const handleChangePage = useCallback(
-    (event: React.ChangeEvent<unknown>, newPage: number) => {
-      if (newPage === 1) {
-        setComUrl(CURL);
-      } else {
-        setComUrl(CURL.concat('?page=', newPage.toString()));
-      }
-    },
-
-    [CURL]
-  );
-
-  const handleCreateComment = useCallback(
-    (data: Partial<ICommentItem>, commentId?: string) => {
-      const url = commentId ? `${CURL}/${commentId}/replies` : CURL;
-      createComment(url, CURL, data);
-    },
-    [CURL]
-  );
-
-  const handleDeleteComment = useCallback(
-    (commentId: string) => {
-      const url = `/api/v1/comments/${commentId}`;
-      deleteComment(url, CURL);
-    },
-    [CURL]
-  );
-
-  // const renderError = (
-  //   <Container sx={{ my: 10 }}>
-  //     <EmptyContent
-  //       filled
-  //       title={`${postError?.message}`}
-  //       action={
-  //         <Button
-  //           component={RouterLink}
-  //           href={paths.post.root}
-  //           startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
-  //           sx={{ mt: 3 }}
-  //         >
-  //           Back to List
-  //         </Button>
-  //       }
-  //       sx={{ py: 10 }}
-  //     />
-  //   </Container>
-  // );
-
-  // if (postError) {
-  //   if (postError?.status === 404) notFound();
-  //   return renderError;
-  // }
-
+export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
   return (
     <>
       <MinimalPostHero post={post} />
@@ -153,17 +85,10 @@ export default function PostView({ post }: { post: IPostItem }) {
                     </Typography>
                   </Stack>
                   <Stack spacing={5}>
-                    <CommentForm onCreate={handleCreateComment} />
+                    <CommentForm />
 
                     <Divider />
-                    {!commentsLoading && !commentsError && !!comments && (
-                      <CommentList
-                        comments={comments}
-                        onChangePage={handleChangePage}
-                        onCreate={handleCreateComment}
-                        onDelete={handleDeleteComment}
-                      />
-                    )}
+                    {!!comments && <CommentList comments={comments} />}
                   </Stack>
                 </Stack>
               )}
@@ -187,7 +112,7 @@ export default function PostView({ post }: { post: IPostItem }) {
         </Grid>
       </Container>
 
-      <ZoomLatestPosts posts={latestPosts?.slice(0, 4)} loading={latestPostsLoading} />
+      {!!latestPosts && <ZoomLatestPosts posts={latestPosts?.slice(0, 4)} />}
 
       <TravelNewsletter />
     </>

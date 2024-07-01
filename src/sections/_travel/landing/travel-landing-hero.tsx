@@ -13,6 +13,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fCurrency } from 'src/utils/format-number';
 
+import { HEADER } from 'src/layouts/config-layout';
 import { bgBlur, varAlpha, bgGradient } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
@@ -54,7 +55,13 @@ export function TravelLandingHero({ tours }: Props) {
   }, [carouselLarge, carouselThumb]);
 
   return (
-    <Box sx={{ minHeight: { md: '100vh' }, position: 'relative' }}>
+    <Box
+      sx={{
+        minHeight: { md: '100vh' },
+        mt: { md: `-${HEADER.H_DESKTOP}px` },
+        position: 'relative',
+      }}
+    >
       {!!tours.length && (
         <Carousel carousel={carouselLarge}>
           {tours.map((tour) => (

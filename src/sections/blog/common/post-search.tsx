@@ -1,5 +1,4 @@
-import type { IPostItem } from 'src/types/blog';
-
+import { useState, useCallback } from 'react';
 import parse from 'autosuggest-highlight/parse';
 import match from 'autosuggest-highlight/match';
 
@@ -10,46 +9,53 @@ import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 
+import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
+
+import { useDebounce } from 'src/hooks/use-debounce';
+
+import { useSearchPosts } from 'src/api/blog';
 
 import { Iconify } from 'src/components/iconify';
 import { SearchNotFound } from 'src/components/search-not-found';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  query: string;
-  results: IPostItem[];
-  onSearch: (inputValue: string) => void;
-  hrefItem: (slug: string) => string;
-  loading?: boolean;
-};
-
-export function PostSearch({ query, results, onSearch, hrefItem, loading }: Props) {
+export function PostSearch() {
   const router = useRouter();
 
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const debouncedQuery = useDebounce(searchQuery);
+
+  const { searchResults, searchLoading } = useSearchPosts(debouncedQuery);
+
   const handleClick = (slug: string) => {
-    router.push(hrefItem(slug));
+    router.push(paths.dashboard.post.details(slug));
   };
 
   const handleKeyUp = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (query) {
+    if (debouncedQuery) {
       if (event.key === 'Enter') {
-        handleClick(query);
+        handleClick(debouncedQuery);
       }
     }
   };
 
+  const handleSearch = useCallback((inputValue: string) => {
+    setSearchQuery(inputValue);
+  }, []);
+
   return (
     <Autocomplete
-      loading={loading}
+      loading={searchLoading}
       autoHighlight
       popupIcon={null}
-      options={results}
+      options={searchResults}
       fullWidth
-      onInputChange={(event, newValue) => onSearch(newValue)}
+      onInputChange={(event, newValue) => handleSearch(newValue)}
       getOptionLabel={(option) => option.title}
-      noOptionsText={<SearchNotFound query={query} sx={{ bgcolor: 'unset' }} />}
+      noOptionsText={<SearchNotFound query={debouncedQuery} sx={{ bgcolor: 'unset' }} />}
       isOptionEqualToValue={(option, value) => option.id === value.id}
       slotProps={{
         popper: {
@@ -81,7 +87,9 @@ export function PostSearch({ query, results, onSearch, hrefItem, loading }: Prop
             ),
             endAdornment: (
               <>
-                {loading ? <Iconify icon="svg-spinners:8-dots-rotate" sx={{ mr: -3 }} /> : null}
+                {searchLoading ? (
+                  <Iconify icon="svg-spinners:8-dots-rotate" sx={{ mr: -3 }} />
+                ) : null}
                 {params.InputProps.endAdornment}
               </>
             ),

@@ -36,7 +36,7 @@ const CARDS = [
 ];
 
 const ShadowedImage = styled(Image)(({ theme }) => ({
-  filter: `drop-shadow(0px 0px 12px ${varAlpha(theme.vars.palette.primary.main, 0.73)})`,
+  filter: `drop-shadow(0px 0px 12px ${varAlpha(theme.vars.palette.secondary.mainChannel, 0.5)})`,
 }));
 
 // ----------------------------------------------------------------------

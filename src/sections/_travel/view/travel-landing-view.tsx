@@ -8,8 +8,8 @@ import { _tours, _testimonials } from 'src/_mock/zone';
 
 import { TravelNewsletter } from '../travel-newsletter';
 import { TravelFilters } from '../filters/travel-filters';
-import { TravelLandingPosts } from './travel-landing-posts';
 import { TravelLandingHero } from '../landing/travel-landing-hero';
+import { TravelLandingPosts } from '../landing/travel-landing-posts';
 import { TravelTestimonial } from '../testimonial/travel-testimonial';
 import { TravelLandingSummary } from '../landing/travel-landing-summary';
 import { TravelLandingIntroduce } from '../landing/travel-landing-introduce';

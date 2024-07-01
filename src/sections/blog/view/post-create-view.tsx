@@ -10,7 +10,7 @@ import { PostNewEditForm } from '../post-new-edit-form';
 
 // ----------------------------------------------------------------------
 
-export default function PostCreateView() {
+export function PostCreateView() {
   return (
     <Container>
       <CustomBreadcrumbs

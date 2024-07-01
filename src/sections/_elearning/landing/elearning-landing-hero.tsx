@@ -5,8 +5,8 @@ import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -14,7 +14,8 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { fShortenNumber } from 'src/utils/format-number';
 
 import { _mock } from 'src/_mock/zone';
-import { bgGradient } from 'src/theme/styles';
+import { HEADER } from 'src/layouts/config-layout';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 import ElearningHeroIllustration from 'src/assets/zone/illustrations/elearning-hero-illustration';
 
 import { Iconify } from 'src/components/iconify';
@@ -42,10 +43,11 @@ export function ElearningLandingHero() {
       <Box
         sx={{
           ...bgGradient({
-            color: alpha(theme.palette.background.default, 0.9),
+            color: `0deg, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
             imgUrl: '/assets/background/overlay_1.jpg',
           }),
           overflow: 'hidden',
+          mt: { md: `-${HEADER.H_DESKTOP}px` },
         }}
       >
         <Container

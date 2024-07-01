@@ -52,6 +52,7 @@ export function ElearningNewsletter() {
                 maxWidth: 560,
                 borderRadius: 1,
                 bgcolor: 'common.white',
+                color: 'text.primary',
                 transition: (theme) => theme.transitions.create(['box-shadow']),
                 [`&.${inputBaseClasses.focused}`]: {
                   boxShadow: (theme) => theme.customShadows.z4,

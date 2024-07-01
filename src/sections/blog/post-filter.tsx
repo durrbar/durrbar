@@ -16,7 +16,7 @@ type Props = {
   }[];
 };
 
-export default function PostFilter({ filter, filterOptions, onFilter }: Props) {
+export function PostFilter({ filter, filterOptions, onFilter }: Props) {
   const popover = usePopover();
 
   return (
@@ -38,7 +38,12 @@ export default function PostFilter({ filter, filterOptions, onFilter }: Props) {
         </Box>
       </Button>
 
-      <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width: 140 }}>
+      <CustomPopover
+        open={popover.open}
+        onClose={popover.onClose}
+        anchorEl={popover.anchorEl}
+        sx={{ width: 140 }}
+      >
         {filterOptions.map((option) => (
           <MenuItem
             key={option.value}

@@ -26,7 +26,7 @@ export function ThemeMode() {
   };
 
   return (
-    <Stack direction="row" spacing={1.5}>
+    <Stack direction="row" spacing={1}>
       {colorSchemes.map((colorScheme) => {
         const selected = mode === colorScheme.option;
 
@@ -41,6 +41,7 @@ export function ThemeMode() {
             variant={selected ? 'circular' : 'outlined'}
             onClick={() => onChange(colorScheme.option)}
             size="small"
+            sx={{ px: 3.5, borderRadius: 17, height: 34, minHeight: 34 }}
           >
             <Iconify icon={colorScheme.icon} />
           </Fab>

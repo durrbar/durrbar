@@ -16,12 +16,12 @@ export default function Error({
     <Container sx={{ my: 10 }}>
       <EmptyContent
         filled
-        title={`${error?.message}`}
+        title={JSON.stringify(error)}
         action={
           <Button
             sx={{ mt: 3 }}
             onClick={reset}
-            startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
+            startIcon={<Iconify icon="eva:sync-fill" width={16} />}
           >
             Try again
           </Button>

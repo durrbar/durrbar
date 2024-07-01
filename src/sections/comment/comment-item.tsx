@@ -14,7 +14,7 @@ import Typography from '@mui/material/Typography';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { fDate } from 'src/utils/format-time';
+import { fDate, formatStr } from 'src/utils/format-time';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -35,7 +35,7 @@ type Props = {
   onDelete: (commentId: string) => void;
 };
 
-export default function CommentItem({
+export function CommentItem({
   id,
   name,
   avatar_url,
@@ -77,7 +77,7 @@ export default function CommentItem({
         </Typography>
 
         <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-          {fDate(created_at)}
+          {fDate(created_at, formatStr.dateTime)}
         </Typography>
 
         <Typography variant="body2" sx={{ mt: 1 }}>
@@ -107,6 +107,7 @@ export default function CommentItem({
                       color="primary"
                       onClick={() => {
                         onCreate({ content: replyText }, id);
+                        setReplyText('');
                       }}
                     >
                       Reply

@@ -1,11 +1,9 @@
 'use client';
 
+import type { IPostItem } from 'src/types/blog';
+
 import { paths } from 'src/routes/paths';
-import { useParams } from 'src/routes/hooks';
 
-import { endpoints } from 'src/utils/axios-old';
-
-import { useGetPost } from 'src/api/blog';
 import { DashboardContent } from 'src/layouts/dashboard';
 
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
@@ -14,15 +12,7 @@ import { PostNewEditForm } from '../post-new-edit-form';
 
 // ----------------------------------------------------------------------
 
-export default function PostEditView() {
-  const params = useParams();
-
-  const { title } = params;
-
-  const URL = endpoints.post.dashboard.concat('/', `${title}`);
-
-  const { post: currentPost } = useGetPost(URL);
-
+export function PostEditView({ currentPost }: { currentPost: IPostItem }) {
   return (
     <DashboardContent>
       <CustomBreadcrumbs

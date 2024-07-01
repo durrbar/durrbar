@@ -32,6 +32,7 @@ export function PostDetailsHero({ title, author, coverUrl, createdAt }: IPostHer
 
     window.open(facebookShareUrl, '_blank', 'width=550,height=350');
   };
+
   const handleTwitterShare = () => {
     const tweetText = 'Check out this awesome content!';
     const urlToShare = 'https://www.durrbar.com/'; // Replace with your actual website URL
@@ -42,6 +43,7 @@ export function PostDetailsHero({ title, author, coverUrl, createdAt }: IPostHer
 
     window.open(twitterShareUrl, '_blank', 'width=550,height=350');
   };
+
   const socialsShare = [
     {
       value: 'facebook',
