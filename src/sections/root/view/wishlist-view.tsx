@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';

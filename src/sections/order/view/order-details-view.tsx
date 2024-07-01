@@ -7,7 +7,7 @@ import { useState, useCallback } from 'react';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 
 import { ORDER_STATUS_OPTIONS } from 'src/_mock';
 import { DashboardContent } from 'src/layouts/dashboard';

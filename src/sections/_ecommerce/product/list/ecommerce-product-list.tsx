@@ -4,22 +4,16 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import {
-  EcommerceProductViewListItem,
-  EcommerceProductViewGridItem,
-  EcommerceProductViewListItemSkeleton,
-  EcommerceProductViewGridItemSkeleton,
-} from '../item';
+import { EcommerceProductViewListItem, EcommerceProductViewGridItem } from '../item';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   products: IProductItem[];
   viewMode: string;
-  loading?: boolean;
 };
 
-export function EcommerceProductList({ loading, viewMode, products }: Props) {
+export function EcommerceProductList({ viewMode, products }: Props) {
   return (
     <>
       {viewMode === 'grid' ? (
@@ -33,23 +27,15 @@ export function EcommerceProductList({ loading, viewMode, products }: Props) {
             md: 'repeat(4, 1fr)',
           }}
         >
-          {(loading ? [...Array(16)] : products).map((product, index) =>
-            product ? (
-              <EcommerceProductViewGridItem key={product.id} product={product} />
-            ) : (
-              <EcommerceProductViewGridItemSkeleton key={index} />
-            )
-          )}
+          {products.map((product, index) => (
+            <EcommerceProductViewGridItem key={product.id} product={product} />
+          ))}
         </Box>
       ) : (
         <Stack spacing={4}>
-          {(loading ? [...Array(16)] : products).map((product, index) =>
-            product ? (
-              <EcommerceProductViewListItem key={product.id} product={product} />
-            ) : (
-              <EcommerceProductViewListItemSkeleton key={index} />
-            )
-          )}
+          {products.map((product, index) => (
+            <EcommerceProductViewListItem key={product.id} product={product} />
+          ))}
         </Stack>
       )}
 

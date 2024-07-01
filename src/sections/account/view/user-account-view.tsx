@@ -5,7 +5,7 @@ import { useState, useCallback } from 'react';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 
 import { useGetAddresses } from 'src/api/user/address';
 import { DashboardContent } from 'src/layouts/dashboard';

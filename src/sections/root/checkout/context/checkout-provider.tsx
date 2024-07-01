@@ -5,7 +5,7 @@ import type { ICheckoutItem, ICheckoutValue } from 'src/types/checkout';
 
 import { useMemo, useEffect, useCallback } from 'react';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 import { useRouter } from 'src/routes/hooks';
 
 import { useLocalStorage } from 'src/hooks/use-local-storage';

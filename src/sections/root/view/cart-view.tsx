@@ -7,7 +7,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
 // import { customShadows } from 'src/theme/custom-shadows';

@@ -7,7 +7,7 @@ import { useState, useCallback } from 'react';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useDebounce } from 'src/hooks/use-debounce';
@@ -32,7 +32,6 @@ import { CartIcon } from '../common/cart-icon';
 import { ProductSearch } from '../product-search';
 import { ProductFilters } from '../product-filters';
 import { ProductFiltersResult } from '../product-filters-result';
-import { useCheckoutContext } from '../../root/checkout/context';
 
 // ----------------------------------------------------------------------
 
@@ -47,8 +46,6 @@ const defaultFilters: IProductFilters = {
 // ----------------------------------------------------------------------
 
 export function ProductShopView() {
-  const checkout = useCheckoutContext();
-
   const openFilters = useBoolean();
 
   const [sortBy, setSortBy] = useState('featured');
@@ -156,7 +153,7 @@ export function ProductShopView() {
         mb: 15,
       }}
     >
-      <CartIcon totalItems={checkout.totalItems} />
+      <CartIcon />
 
       <Typography
         variant="h4"

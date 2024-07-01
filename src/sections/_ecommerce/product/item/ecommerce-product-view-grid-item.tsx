@@ -7,7 +7,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
 import { Label } from 'src/components/label';
@@ -56,6 +56,7 @@ export function EcommerceProductViewGridItem({ product, sx, ...other }: Props) {
       colors: [colors[0]],
       size: sizes[0],
       quantity: 1,
+      subTotal: price * 1,
     };
     try {
       onAddToCart(newProduct);

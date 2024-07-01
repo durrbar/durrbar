@@ -7,7 +7,7 @@ import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
 import { fDate } from 'src/utils/format-time';

@@ -1,6 +1,6 @@
 'use client';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 
 import { useGetProduct } from 'src/api/product';
 import { DashboardContent } from 'src/layouts/dashboard';

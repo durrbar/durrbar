@@ -3,7 +3,7 @@
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 
 import { _caseStudies, _testimonials } from 'src/_mock/zone';
 

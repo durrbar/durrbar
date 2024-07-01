@@ -1,5 +1,6 @@
 'use client';
 
+import type { IProductItem } from 'src/types/product';
 import type { SelectChangeEvent } from '@mui/material/Select';
 
 import { useState, useCallback } from 'react';
@@ -17,8 +18,6 @@ import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-
-import { useGetProducts } from 'src/api/product';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -43,9 +42,7 @@ const SORT_OPTIONS = [
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceProductsView() {
-  const { products, productsLoading } = useGetProducts();
-
+export default function EcommerceProductsView({ products }: { products: IProductItem[] }) {
   const mobileOpen = useBoolean();
 
   const [sort, setSort] = useState('latest');
@@ -135,7 +132,7 @@ export default function EcommerceProductsView() {
             </FormControl>
           </Stack>
 
-          <EcommerceProductList loading={productsLoading} viewMode={viewMode} products={products} />
+          <EcommerceProductList viewMode={viewMode} products={products} />
         </Box>
       </Stack>
     </Container>

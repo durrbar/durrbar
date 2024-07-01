@@ -1,11 +1,8 @@
-
-// types
 import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
 
 import { useMemo } from 'react';
 import useSWR, { mutate } from 'swr';
 
-// utils
 import axios, { fetcher, endpoints } from 'src/utils/axios-old';
 
 const options = {

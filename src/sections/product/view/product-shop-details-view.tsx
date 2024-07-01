@@ -1,31 +1,26 @@
 'use client';
 
+import type { IProductItem } from 'src/types/product';
+
 import { useState, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
 import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
-import Button from '@mui/material/Button';
 import { alpha } from '@mui/material/styles';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import { useParams } from 'src/routes/hooks';
-import { RouterLink } from 'src/routes/components';
+import { paths } from 'src/routes/paths-old';
 
-import { useGetProduct } from 'src/api/product';
 import { DashboardContent } from 'src/layouts/dashboard';
 
 import { Iconify } from 'src/components/iconify';
-import { EmptyContent } from 'src/components/empty-content';
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import { CartIcon } from '../common/cart-icon';
-import { ProductDetailsSkeleton } from '../product-skeleton';
 import { ProductDetailsReview } from '../product-details-review';
-import { useCheckoutContext } from '../../root/checkout/context';
 import { ProductDetailsSummary } from '../product-details-summary';
 import { ProductDetailsCarousel } from '../product-details-carousel';
 import { ProductDetailsDescription } from '../product-details-description';
@@ -52,43 +47,22 @@ const SUMMARY = [
 
 // ----------------------------------------------------------------------
 
-export function ProductShopDetailsView() {
-  const params = useParams();
-
-  const { id } = params;
-
-  const checkout = useCheckoutContext();
-
+export function ProductShopDetailsView({ product }: { product: IProductItem }) {
   const [currentTab, setCurrentTab] = useState('description');
-
-  const { product, productLoading, productError } = useGetProduct(`${id}`);
 
   const handleChangeTab = useCallback((event: React.SyntheticEvent, newValue: string) => {
     setCurrentTab(newValue);
   }, []);
 
-  const renderSkeleton = <ProductDetailsSkeleton />;
+  return (
+    <DashboardContent
+      sx={{
+        mt: 5,
+        mb: 15,
+      }}
+    >
+      <CartIcon />
 
-  const renderError = (
-    <EmptyContent
-      filled
-      title={`${productError?.data?.message}`}
-      action={
-        <Button
-          component={RouterLink}
-          href={paths.eCommerce.product.root}
-          startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
-          sx={{ mt: 3 }}
-        >
-          Back to List
-        </Button>
-      }
-      sx={{ py: 10 }}
-    />
-  );
-
-  const renderProduct = product && (
-    <>
       <CustomBreadcrumbs
         links={[
           { name: 'Home', href: '/' },
@@ -107,12 +81,7 @@ export function ProductShopDetailsView() {
         </Grid>
 
         <Grid xs={12} md={6} lg={5}>
-          <ProductDetailsSummary
-            product={product}
-            items={checkout.items}
-            onAddCart={checkout.onAddToCart}
-            onGotoStep={checkout.onGotoStep}
-          />
+          <ProductDetailsSummary product={product} />
         </Grid>
       </Grid>
 
@@ -177,23 +146,6 @@ export function ProductShopDetailsView() {
           />
         )}
       </Card>
-    </>
-  );
-
-  return (
-    <DashboardContent
-      sx={{
-        mt: 5,
-        mb: 15,
-      }}
-    >
-      <CartIcon totalItems={checkout.totalItems} />
-
-      {productLoading && renderSkeleton}
-
-      {productError && renderError}
-
-      {product && renderProduct}
     </DashboardContent>
   );
 }

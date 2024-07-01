@@ -2,7 +2,7 @@
 
 import type { IPostItem } from 'src/types/blog';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 
 import { DashboardContent } from 'src/layouts/dashboard';
 

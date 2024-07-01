@@ -7,7 +7,7 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
 import { fCurrency } from 'src/utils/format-number';
@@ -43,6 +43,7 @@ export function ProductItem({ product }: Props) {
       colors: [colors[0]],
       size: sizes[0],
       quantity: 1,
+      subTotal: price * 1,
     };
     try {
       onAddToCart(newProduct);

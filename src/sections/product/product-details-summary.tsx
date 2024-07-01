@@ -1,5 +1,4 @@
 import type { IProductItem } from 'src/types/product';
-import type { ICheckoutItem } from 'src/types/checkout';
 
 import { useEffect, useCallback } from 'react';
 import { useForm, Controller } from 'react-hook-form';
@@ -14,7 +13,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import { formHelperTextClasses } from '@mui/material/FormHelperText';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 import { useRouter } from 'src/routes/hooks';
 
 import { fCurrency, fShortenNumber } from 'src/utils/format-number';
@@ -24,27 +23,19 @@ import { Iconify } from 'src/components/iconify';
 import { ColorPicker } from 'src/components/color-utils';
 import { Form, RHFSelect } from 'src/components/hook-form';
 
+import { useCheckoutContext } from '../root/checkout/context';
 import { IncrementerButton } from './common/incrementer-button';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   product: IProductItem;
-  items?: ICheckoutItem[];
-  disabledActions?: boolean;
-  onGotoStep?: (step: number) => void;
-  onAddCart?: (cartItem: ICheckoutItem) => void;
 };
 
-export function ProductDetailsSummary({
-  items,
-  product,
-  onAddCart,
-  onGotoStep,
-  disabledActions,
-  ...other
-}: Props) {
+export function ProductDetailsSummary({ product, ...other }: Props) {
   const router = useRouter();
+
+  const { items, onAddToCart, onGotoStep } = useCheckoutContext();
 
   const {
     id,
@@ -98,7 +89,7 @@ export function ProductDetailsSummary({
   const onSubmit = handleSubmit(async (data) => {
     try {
       if (!existProduct) {
-        onAddCart?.({
+        onAddToCart?.({
           ...data,
           colors: [values.colors],
           subTotal: data.price * data.quantity,
@@ -113,7 +104,7 @@ export function ProductDetailsSummary({
 
   const handleAddCart = useCallback(() => {
     try {
-      onAddCart?.({
+      onAddToCart?.({
         ...values,
         colors: [values.colors],
         subTotal: values.price * values.quantity,
@@ -121,7 +112,7 @@ export function ProductDetailsSummary({
     } catch (error) {
       console.error(error);
     }
-  }, [onAddCart, values]);
+  }, [onAddToCart, values]);
 
   const renderPrice = (
     <Box sx={{ typography: 'h5' }}>
@@ -246,7 +237,7 @@ export function ProductDetailsSummary({
     <Stack direction="row" spacing={2}>
       <Button
         fullWidth
-        disabled={isMaxQuantity || disabledActions}
+        disabled={isMaxQuantity || !available}
         size="large"
         color="warning"
         variant="contained"
@@ -257,7 +248,7 @@ export function ProductDetailsSummary({
         Add to Cart
       </Button>
 
-      <Button fullWidth size="large" type="submit" variant="contained" disabled={disabledActions}>
+      <Button fullWidth size="large" type="submit" variant="contained" disabled={!available}>
         Buy Now
       </Button>
     </Stack>

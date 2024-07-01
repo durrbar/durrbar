@@ -3,7 +3,7 @@ import type { IPostItem } from 'src/types/blog';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
 import { fDate } from 'src/utils/format-time';

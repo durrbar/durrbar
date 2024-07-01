@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useMemo, useEffect, useReducer, useCallback } from 'react';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 
 import axios, { endpoints } from 'src/utils/axios-old';
 

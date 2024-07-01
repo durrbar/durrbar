@@ -1,5 +1,4 @@
 import type { IProductItem } from 'src/types/product';
-import type { ICheckoutItem } from 'src/types/checkout';
 
 import { useEffect, useCallback } from 'react';
 import { useForm, Controller } from 'react-hook-form';
@@ -14,7 +13,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import { formHelperTextClasses } from '@mui/material/FormHelperText';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 import { useRouter } from 'src/routes/hooks';
 
 import { fShortenNumber } from 'src/utils/format-number';
@@ -24,6 +23,8 @@ import { Iconify } from 'src/components/iconify';
 import { ColorPicker } from 'src/components/color-utils';
 import { Form, RHFSelect } from 'src/components/hook-form';
 
+import { useCheckoutContext } from 'src/sections/root/checkout/context';
+
 import { ProductPrice } from '../../common/product-price';
 import { IncrementerButton } from '../../common/incrementer-button';
 
@@ -31,21 +32,12 @@ import { IncrementerButton } from '../../common/incrementer-button';
 
 type Props = {
   product: IProductItem;
-  items?: ICheckoutItem[];
-  disabledActions?: boolean;
-  onGotoStep?: (step: number) => void;
-  onAddCart?: (cartItem: ICheckoutItem) => void;
 };
 
-export function EcommerceProductDetailsSummary({
-  items,
-  product,
-  onAddCart,
-  onGotoStep,
-  disabledActions,
-  ...other
-}: Props) {
+export function EcommerceProductDetailsSummary({ product, ...other }: Props) {
   const router = useRouter();
+
+  const { items, onAddToCart, onGotoStep } = useCheckoutContext();
 
   const {
     id,
@@ -100,7 +92,7 @@ export function EcommerceProductDetailsSummary({
   const onSubmit = handleSubmit(async (data) => {
     try {
       if (!existProduct) {
-        onAddCart?.({
+        onAddToCart?.({
           ...data,
           colors: [values.colors],
           subTotal: data.price * data.quantity,
@@ -115,7 +107,7 @@ export function EcommerceProductDetailsSummary({
 
   const handleAddCart = useCallback(() => {
     try {
-      onAddCart?.({
+      onAddToCart?.({
         ...values,
         colors: [values.colors],
         subTotal: values.price * values.quantity,
@@ -123,7 +115,7 @@ export function EcommerceProductDetailsSummary({
     } catch (error) {
       console.error(error);
     }
-  }, [onAddCart, values]);
+  }, [onAddToCart, values]);
 
   const renderShare = (
     <Stack direction="row" spacing={3} justifyContent="center">
@@ -254,7 +246,7 @@ export function EcommerceProductDetailsSummary({
     <Stack direction="row" spacing={2}>
       <Button
         fullWidth
-        disabled={isMaxQuantity || disabledActions}
+        disabled={isMaxQuantity || !available}
         size="large"
         color="warning"
         variant="contained"
@@ -265,7 +257,7 @@ export function EcommerceProductDetailsSummary({
         Add to Cart
       </Button>
 
-      <Button fullWidth size="large" type="submit" variant="contained" disabled={disabledActions}>
+      <Button fullWidth size="large" type="submit" variant="contained" disabled={!available}>
         Buy Now
       </Button>
     </Stack>

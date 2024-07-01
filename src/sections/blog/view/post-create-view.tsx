@@ -2,7 +2,7 @@
 
 import Container from '@mui/material/Container';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
