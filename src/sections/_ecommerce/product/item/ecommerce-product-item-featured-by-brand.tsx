@@ -1,5 +1,5 @@
 import type { StackProps } from '@mui/material/Stack';
-import type { IProductItemProps } from 'src/types/zone/product';
+import type { IProductItem } from 'src/types/product';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -16,7 +16,7 @@ import { ProductPrice } from '../../common/product-price';
 // ----------------------------------------------------------------------
 
 interface Props extends StackProps {
-  product: IProductItemProps;
+  product: IProductItem;
 }
 
 export function EcommerceProductItemFeaturedByBrand({ product, sx, ...other }: Props) {

@@ -1,14 +1,14 @@
+import type { IProductItem } from 'src/types/product';
+
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-
-import { _products } from 'src/_mock/zone';
 
 import { EcommerceProductItemTop, EcommerceProductItemHot } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export function EcommerceLandingTopProducts() {
+export function EcommerceLandingTopProducts({ products }: { products: IProductItem[] }) {
   return (
     <Container
       sx={{
@@ -34,7 +34,7 @@ export function EcommerceLandingTopProducts() {
         }}
         sx={{ mb: { xs: 3, md: 8 } }}
       >
-        {_products.slice(4, 8).map((product) => (
+        {products.slice(4, 8).map((product) => (
           <EcommerceProductItemHot key={product.id} product={product} />
         ))}
       </Box>
@@ -47,7 +47,7 @@ export function EcommerceLandingTopProducts() {
           md: 'repeat(2, 1fr)',
         }}
       >
-        <EcommerceProductItemTop variant="large" product={_products[6]} />
+        <EcommerceProductItemTop variant="large" product={products[6]} />
 
         <Box
           gap={3}
@@ -57,8 +57,8 @@ export function EcommerceLandingTopProducts() {
             md: 'repeat(2, 1fr)',
           }}
         >
-          <EcommerceProductItemTop product={_products[4]} />
-          <EcommerceProductItemTop product={_products[10]} />
+          <EcommerceProductItemTop product={products[4]} />
+          <EcommerceProductItemTop product={products[10]} />
         </Box>
       </Box>
     </Container>

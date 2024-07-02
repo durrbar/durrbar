@@ -1,3 +1,5 @@
+import type { IProductItem } from 'src/types/product';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
@@ -8,8 +10,6 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fAdd } from 'src/utils/format-time';
 
-import { _products } from 'src/_mock/zone';
-
 import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
 import { ProductCountdownBlock } from '../common';
@@ -17,7 +17,7 @@ import { EcommerceProductItemHot } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export function EcommerceLandingHotDealToday() {
+export function EcommerceLandingHotDealToday({ products }: { products: IProductItem[] }) {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
@@ -84,7 +84,7 @@ export function EcommerceLandingHotDealToday() {
       </Stack>
 
       <Carousel carousel={carousel}>
-        {_products.map((product) => (
+        {products.map((product) => (
           <Box
             key={product.id}
             sx={{

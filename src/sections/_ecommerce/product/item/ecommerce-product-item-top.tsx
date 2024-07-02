@@ -1,5 +1,5 @@
+import type { IProductItem } from 'src/types/product';
 import type { Theme, SxProps } from '@mui/material/styles';
-import type { IProductItemProps } from 'src/types/zone/product';
 
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
@@ -20,7 +20,7 @@ import { ProductPrice } from '../../common/product-price';
 // ----------------------------------------------------------------------
 
 type Props = {
-  product: IProductItemProps;
+  product: IProductItem;
   sx?: SxProps<Theme>;
   variant?: 'small' | 'large';
 };
@@ -30,7 +30,9 @@ export function EcommerceProductItemTop({ product, variant = 'small', sx }: Prop
 
   const isLarge = mdUp && variant === 'large';
 
-  const coverUrl = <Image src={product.coverUrl} alt={product.coverUrl} />;
+  const coverUrl = (
+    <Image src={product.coverUrl} alt={product.coverUrl} sx={{ borderRadius: 1.5 }} />
+  );
 
   const nameText = (
     <TextMaxLine variant="h5" line={1}>

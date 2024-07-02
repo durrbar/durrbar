@@ -156,3 +156,7 @@ export type IProductState = {
     error: IErrorType;
   };
 }
+
+export type IProductCategory = { label: string; icon: string; path: string }
+
+export type IProductBrand = { logo: string; name: string; description: string; path: string }

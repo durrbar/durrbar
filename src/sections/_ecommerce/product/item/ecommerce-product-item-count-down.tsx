@@ -1,10 +1,9 @@
 import type { Theme, SxProps } from '@mui/material/styles';
-import type { IProductItemProps } from 'src/types/zone/product';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
@@ -15,12 +14,16 @@ import { fCurrency } from 'src/utils/format-number';
 import { Image } from 'src/components/image';
 // import TextMaxLine from 'src/components/text-max-line';
 
+import type { IProductItem } from 'src/types/product';
+
+import { varAlpha } from 'src/theme/styles';
+
 import { ProductCountdownBlock } from '../../common/product-countdown-block';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  product: IProductItemProps;
+  product: IProductItem;
   color?: 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error';
   sx?: SxProps<Theme>;
 };
@@ -56,7 +59,8 @@ export function EcommerceProductItemCountDown({ product, color = 'primary', sx }
           src={product.coverUrl}
           alt={product.coverUrl}
           sx={{
-            filter: `drop-shadow(20px 20px 24px ${alpha(theme.palette.common.black, 0.16)})`,
+            filter: `drop-shadow(20px 20px 24px ${varAlpha(theme.palette.common.blackChannel, 0.16)})`,
+            borderRadius: 1.5,
           }}
         />
 

@@ -1,5 +1,7 @@
 'use client';
 
+import type { IProductItem, IProductBrand, IProductCategory } from 'src/types/product';
+
 import { _testimonials } from 'src/_mock/zone';
 
 import { EcommerceTestimonial } from '../testimonial';
@@ -16,24 +18,30 @@ import {
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingView() {
+type Props = {
+  products: IProductItem[];
+  categories: IProductCategory[];
+  brand: IProductBrand;
+};
+
+export default function EcommerceLandingView({ products, categories, brand }: Props) {
   return (
     <>
-      <EcommerceLandingHero />
+      <EcommerceLandingHero products={products.slice(3, 8)} />
 
-      <EcommerceLandingCategories />
+      <EcommerceLandingCategories categories={categories} />
 
-      <EcommerceLandingHotDealToday />
+      <EcommerceLandingHotDealToday products={products} />
 
-      <EcommerceLandingFeaturedProducts />
+      <EcommerceLandingFeaturedProducts products={products} />
 
       <EcommerceLandingSpecialOffer />
 
-      <EcommerceLandingFeaturedBrands />
+      <EcommerceLandingFeaturedBrands products={products} brand={brand} />
 
-      <EcommerceLandingPopularProducts />
+      <EcommerceLandingPopularProducts products={products} />
 
-      <EcommerceLandingTopProducts />
+      <EcommerceLandingTopProducts products={products} />
 
       <EcommerceTestimonial testimonials={_testimonials} />
     </>

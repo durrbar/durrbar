@@ -1,3 +1,5 @@
+import type { IProductItem } from 'src/types/product';
+
 import Autoplay from 'embla-carousel-autoplay';
 
 import Box from '@mui/material/Box';
@@ -5,7 +7,6 @@ import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
 
-import { _productsCarousel } from 'src/_mock/zone';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 
 import { Carousel, useCarousel, CarouselDotButtons } from 'src/components/carousel';
@@ -14,7 +15,7 @@ import { EcommerceProductItemHero } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export function EcommerceLandingHero() {
+export function EcommerceLandingHero({ products }: { products: IProductItem[] }) {
   const theme = useTheme();
 
   const carousel = useCarousel(
@@ -44,8 +45,16 @@ export function EcommerceLandingHero() {
         }}
       >
         <Carousel carousel={carousel}>
-          {_productsCarousel.map((product) => (
-            <EcommerceProductItemHero key={product.id} product={product} />
+          {products.map((product) => (
+            <EcommerceProductItemHero
+              key={product.id}
+              product={{
+                title: product.name,
+                caption: product.subDescription,
+                coverUrl: product.coverUrl,
+                label: product?.newLabel?.content ?? product?.saleLabel?.content,
+              }}
+            />
           ))}
         </Carousel>
 

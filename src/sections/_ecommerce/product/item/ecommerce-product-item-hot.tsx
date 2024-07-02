@@ -1,5 +1,5 @@
+import type { IProductItem } from 'src/types/product';
 import type { Theme, SxProps } from '@mui/material/styles';
-import type { IProductItemProps } from 'src/types/zone/product';
 
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
@@ -18,7 +18,7 @@ import { ProductPrice } from '../../common/product-price';
 // ----------------------------------------------------------------------
 
 type Props = {
-  product: IProductItemProps;
+  product: IProductItem;
   hotProduct?: boolean;
   sx?: SxProps<Theme>;
 };
@@ -78,14 +78,14 @@ export function EcommerceProductItemHot({ product, hotProduct = false, sx }: Pro
             <LinearProgress
               color="inherit"
               variant="determinate"
-              value={(product.sold / product.stock) * 100}
+              value={(product.totalSold / product.available) * 100}
               sx={{ width: 1 }}
             />
 
             <Typography
               variant="caption"
               sx={{ flexShrink: 0, color: 'text.disabled' }}
-            >{`🔥 ${product.sold} Sold`}</Typography>
+            >{`🔥 ${product.totalSold} Sold`}</Typography>
           </Stack>
         )}
       </Paper>

@@ -1,3 +1,5 @@
+import type { IProductItem } from 'src/types/product';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -11,15 +13,13 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _products } from 'src/_mock/zone';
-
 import { Iconify } from 'src/components/iconify';
 
 import { EcommerceProductItemHot, EcommerceProductItemCountDown } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export function EcommerceLandingFeaturedProducts() {
+export function EcommerceLandingFeaturedProducts({ products }: { products: IProductItem[] }) {
   const path = usePathname();
 
   const isHome = path === '/';
@@ -68,7 +68,7 @@ export function EcommerceLandingFeaturedProducts() {
             display="grid"
             gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
           >
-            {_products.slice(1, 3).map((product, index) => (
+            {products.slice(1, 3).map((product, index) => (
               <EcommerceProductItemCountDown
                 key={product.id}
                 product={product}
@@ -88,7 +88,7 @@ export function EcommerceLandingFeaturedProducts() {
               lg: 'repeat(2, 1fr)',
             }}
           >
-            {_products.slice(4, 8).map((product) => (
+            {products.slice(4, 8).map((product) => (
               <EcommerceProductItemHot key={product.id} product={product} />
             ))}
           </Box>

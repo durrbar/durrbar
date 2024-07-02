@@ -1,4 +1,5 @@
 import type { StackProps } from '@mui/material/Stack';
+import type { IProductItem, IProductBrand } from 'src/types/product';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -10,15 +11,19 @@ import Typography from '@mui/material/Typography';
 
 import { RouterLink } from 'src/routes/components';
 
-import { _products } from 'src/_mock/zone';
-
 import { Iconify } from 'src/components/iconify';
 
 import { EcommerceProductItemFeaturedByBrand } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export function EcommerceLandingFeaturedBrands() {
+type Props = {
+  products: IProductItem[];
+  brand: IProductBrand;
+};
+
+export function EcommerceLandingFeaturedBrands({ products, brand }: Props) {
+  const { description, logo, name, path } = brand;
   return (
     <Container
       sx={{
@@ -38,10 +43,10 @@ export function EcommerceLandingFeaturedBrands() {
       <Grid container spacing={3}>
         <Grid xs={12} md={4}>
           <BrandInfo
-            logo={<Iconify icon="ri:apple-fill" width={40} />}
-            name="Apple"
-            description=" While most people enjoy casino gambling, sports betting, lottery and bingo playing."
-            path="#"
+            logo={<Iconify icon={logo} width={40} />}
+            name={name}
+            description={description}
+            path={path}
             sx={{ height: 1 }}
           />
         </Grid>
@@ -55,7 +60,7 @@ export function EcommerceLandingFeaturedBrands() {
               sm: 'repeat(2, 1fr)',
             }}
           >
-            {_products.slice(4, 8).map((product) => (
+            {products.slice(4, 8).map((product) => (
               <EcommerceProductItemFeaturedByBrand key={product.id} product={product} />
             ))}
           </Box>

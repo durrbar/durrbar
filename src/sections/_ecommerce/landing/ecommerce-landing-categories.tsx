@@ -1,3 +1,5 @@
+import type { IProductCategory } from 'src/types/product';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { alpha } from '@mui/material/styles';
@@ -9,56 +11,9 @@ import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
-const CATEGORIES = [
-  {
-    label: 'Men Clothes',
-    icon: '/assets/icons/ecommerce/ic_men_clothes.svg',
-    path: '#',
-  },
-  {
-    label: 'Women Clothes',
-    icon: '/assets/icons/ecommerce/ic_women_clothes.svg',
-    path: '#',
-  },
-  {
-    label: 'Watches',
-    icon: '/assets/icons/ecommerce/ic_watches.svg',
-    path: '#',
-  },
-  {
-    label: 'Home Appliances',
-    icon: '/assets/icons/ecommerce/ic_home_appliances.svg',
-    path: '#',
-  },
-  {
-    label: 'Sport & Outdoor',
-    icon: '/assets/icons/ecommerce/ic_sport.svg',
-    path: '#',
-  },
-  {
-    label: 'Books & Stationery',
-    icon: '/assets/icons/ecommerce/ic_book.svg',
-    path: '#',
-  },
-  {
-    label: 'Home & Living',
-    icon: '/assets/icons/ecommerce/ic_home_living.svg',
-    path: '#',
-  },
-  { label: 'Health', icon: '/assets/icons/ecommerce/ic_health.svg', path: '#' },
-  { label: 'Mobile', icon: '/assets/icons/ecommerce/ic_mobile.svg', path: '#' },
-  { label: 'Laptop', icon: '/assets/icons/ecommerce/ic_laptop.svg', path: '#' },
-  { label: 'Tablet', icon: '/assets/icons/ecommerce/ic_tablet.svg', path: '#' },
-  {
-    label: 'Headphones',
-    icon: '/assets/icons/ecommerce/ic_headphones.svg',
-    path: '#',
-  },
-];
+type Props = { categories: IProductCategory[] };
 
-// ----------------------------------------------------------------------
-
-export function EcommerceLandingCategories() {
+export function EcommerceLandingCategories({ categories }: Props) {
   return (
     <Container
       sx={{
@@ -84,7 +39,7 @@ export function EcommerceLandingCategories() {
           md: 'repeat(6, 1fr)',
         }}
       >
-        {CATEGORIES.map((category) => (
+        {categories.map((category) => (
           <Stack
             key={category.label}
             alignItems="center"

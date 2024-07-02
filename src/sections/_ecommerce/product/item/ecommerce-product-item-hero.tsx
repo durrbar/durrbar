@@ -76,6 +76,7 @@ export function EcommerceProductItemHero({ product }: Props) {
             filter: `drop-shadow(20px 20px 24px ${alpha(theme.palette.common.black, 0.16)})`,
             maxWidth: 400,
             ml: 'auto',
+            borderRadius: 1.5,
             mr: { xs: 'auto', md: 'unset' },
           }}
         />
