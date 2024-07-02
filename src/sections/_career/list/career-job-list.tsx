@@ -4,16 +4,14 @@ import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
 import { CareerJobItem } from './career-job-item';
-import { CareerJobItemSkeleton } from './career-job-item-skeleton';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   jobs: IJobProps[];
-  loading?: boolean;
 };
 
-export function CareerJobList({ jobs, loading }: Props) {
+export function CareerJobList({ jobs }: Props) {
   return (
     <>
       <Box
@@ -28,9 +26,9 @@ export function CareerJobList({ jobs, loading }: Props) {
           },
         }}
       >
-        {(loading ? [...Array(9)] : jobs).map((job, index) =>
-          job ? <CareerJobItem key={job.id} job={job} /> : <CareerJobItemSkeleton key={index} />
-        )}
+        {jobs.map((job, index) => (
+          <CareerJobItem key={job.id} job={job} />
+        ))}
       </Box>
 
       <Pagination

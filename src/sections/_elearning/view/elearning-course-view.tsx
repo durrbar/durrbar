@@ -2,8 +2,6 @@
 
 import type { ICourseProps } from 'src/types/zone/course';
 
-import { useEffect } from 'react';
-
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -12,13 +10,11 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { _mock, _socials } from 'src/_mock/zone';
 
 import { Iconify } from 'src/components/iconify';
-import { SplashScreen } from 'src/components/loading-screen';
 
 import { Advertisement } from '../../advertisement';
 import { ElearningCourseListSimilar } from '../list';
@@ -40,20 +36,6 @@ type Props = {
 
 export default function ElearningCourseView({ course, courseSimilar }: Props) {
   const mdUp = useResponsive('up', 'md');
-
-  const loading = useBoolean(true);
-
-  useEffect(() => {
-    const fakeLoading = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      loading.onFalse();
-    };
-    fakeLoading();
-  }, [loading]);
-
-  if (loading.value) {
-    return <SplashScreen />;
-  }
 
   return (
     <>

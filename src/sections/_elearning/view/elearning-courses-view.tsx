@@ -2,8 +2,6 @@
 
 import type { ICourseProps } from 'src/types/zone/course';
 
-import { useEffect } from 'react';
-
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -26,16 +24,6 @@ type Props = {
 
 export default function ElearningCoursesView({ courses }: Props) {
   const mobileOpen = useBoolean();
-
-  const loading = useBoolean(true);
-
-  useEffect(() => {
-    const fakeLoading = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      loading.onFalse();
-    };
-    fakeLoading();
-  }, [loading]);
 
   return (
     <>
@@ -73,7 +61,7 @@ export default function ElearningCoursesView({ courses }: Props) {
               width: { md: `calc(100% - ${280}px)` },
             }}
           >
-            <ElearningCourseList courses={courses} loading={loading.value} />
+            <ElearningCourseList courses={courses} />
           </Box>
         </Stack>
       </Container>

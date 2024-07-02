@@ -2,11 +2,7 @@
 
 import type { ITourProps } from 'src/types/zone/tour';
 
-import { useEffect } from 'react';
-
 import Container from '@mui/material/Container';
-
-import { useBoolean } from 'src/hooks/use-boolean';
 
 import { TravelNewsletter } from '../travel-newsletter';
 import { TravelTourList } from '../list/travel-tour-list';
@@ -19,16 +15,6 @@ type Props = {
 };
 
 export function TravelToursView({ tours }: Props) {
-  const loading = useBoolean(true);
-
-  useEffect(() => {
-    const fakeLoading = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      loading.onFalse();
-    };
-    fakeLoading();
-  }, [loading]);
-
   return (
     <>
       <Container>
@@ -39,7 +25,7 @@ export function TravelToursView({ tours }: Props) {
           }}
         />
 
-        <TravelTourList tours={tours} loading={loading.value} />
+        <TravelTourList tours={tours} />
       </Container>
 
       <TravelNewsletter />

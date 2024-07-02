@@ -1,5 +1,6 @@
 'use client';
 
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 
@@ -24,14 +25,23 @@ export default function Error({
         filled
         title="Product not found!"
         action={
-          <Button
-            component={RouterLink}
-            href={paths.eCommerce.product.root}
-            startIcon={<Iconify width={16} icon="eva:arrow-ios-back-fill" />}
-            sx={{ mt: 3 }}
-          >
-            Back to list
-          </Button>
+          <Stack sx={{ mt: 3 }} justifyContent="space-between" direction="row" gap={2}>
+            <Button
+              component={RouterLink}
+              href={paths.eCommerce.product.root}
+              startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
+            >
+              Back to List
+            </Button>
+
+            <Button
+              color="warning"
+              onClick={reset}
+              startIcon={<Iconify icon="eva:sync-fill" width={16} />}
+            >
+              Try again
+            </Button>
+          </Stack>
         }
         sx={{ py: 10 }}
       />

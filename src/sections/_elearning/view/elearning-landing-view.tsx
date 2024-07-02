@@ -1,6 +1,7 @@
 'use client';
 
-import { useGetLatestPosts } from 'src/api/blog';
+import type { IPostItem } from 'src/types/blog';
+
 import {
   _courses,
   _members,
@@ -23,8 +24,11 @@ import { ElearningLandingFeaturedCourses } from '../landing/elearning-landing-fe
 
 // ----------------------------------------------------------------------
 
-export default function ElearningLandingView() {
-  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
+type Props = {
+  latestPosts: IPostItem[];
+};
+
+export default function ElearningLandingView({ latestPosts }: Props) {
   return (
     <>
       <ElearningLandingHero />
@@ -41,9 +45,7 @@ export default function ElearningLandingView() {
 
       <ElearningTestimonial testimonials={_testimonials} />
 
-      {!latestPostsLoading && !latestPostsEmpty && latestPosts && (
-        <StandardLatestPosts posts={latestPosts.slice(0, 3)} />
-      )}
+      {latestPosts && <StandardLatestPosts posts={latestPosts.slice(0, 3)} />}
 
       <ElearningDownloadApp />
 

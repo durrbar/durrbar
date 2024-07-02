@@ -9,5 +9,6 @@ export const metadata = { title: `Tours | Travel - ${CONFIG.site.name}` };
 
 export default async function TravelToursPage() {
   const tours = await getTours();
+
   return <TravelToursView tours={tours} />;
 }
