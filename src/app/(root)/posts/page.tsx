@@ -3,6 +3,7 @@ import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
 
 import { endpoints } from 'src/utils/axios-old';
 
+import { CONFIG } from 'src/config-global';
 import { getPosts, getLatestPosts, getFeaturedPosts } from 'src/actions/blog-ssr';
 
 import { PostListHomeView } from 'src/sections/blog';
@@ -10,15 +11,12 @@ import { PostListHomeView } from 'src/sections/blog';
 // ----------------------------------------------------------------------
 
 type Props = {
-  params: { id: string };
   searchParams: ReadonlyURLSearchParams;
 };
 
-export const metadata = {
-  title: 'Post: List',
-};
+export const metadata = { title: `Post list - ${CONFIG.site.name}` };
 
-export default async function PostListHomePage({ params, searchParams }: Props) {
+export default async function PostListHomePage({ searchParams }: Props) {
   const queryString = new URLSearchParams(searchParams).toString();
 
   const URL = `${endpoints.post.list}?${queryString}`;

@@ -1,12 +1,11 @@
+import { CONFIG } from 'src/config-global';
 import { getProducts } from 'src/actions/product-ssr';
 
 import EcommerceLandingView from 'src/sections/_ecommerce/view/ecommerce-landing-view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'E-commerce',
-};
+export const metadata = { title: `E-commerce - ${CONFIG.site.name}` };
 
 const CATEGORIES = [
   {

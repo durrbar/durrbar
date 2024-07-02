@@ -1,10 +1,10 @@
+import { CONFIG } from 'src/config-global';
+
 import { OverviewAppView } from 'src/sections/overview/app/view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Dashboard: App',
-};
+export const metadata = { title: `Dashboard - ${CONFIG.site.name}` };
 
 export default function OverviewAppPage() {
   return <OverviewAppView />;

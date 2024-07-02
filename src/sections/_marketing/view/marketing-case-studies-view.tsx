@@ -1,11 +1,12 @@
 'use client';
 
+import type { IPostItem } from 'src/types/blog';
+import type { ICaseStudyProps } from 'src/types/zone/case-study';
+import type { ITestimonialProps } from 'src/types/zone/testimonial';
+
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-
-import { useGetLatestPosts } from 'src/api/blog';
-import { _caseStudies, _testimonials } from 'src/_mock/zone';
 
 import { MinimalLatestPosts } from 'src/sections/blog/minimal';
 
@@ -16,8 +17,17 @@ import { MarketingLandingFreeSEO } from '../landing/marketing-landing-free-seo';
 
 // ----------------------------------------------------------------------
 
-export default function MarketingCaseStudiesView() {
-  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
+type Props = {
+  caseStudies: ICaseStudyProps[];
+  testimonials: ITestimonialProps[];
+  latestPosts: IPostItem[];
+};
+
+export default function MarketingCaseStudiesView({
+  caseStudies,
+  latestPosts,
+  testimonials,
+}: Props) {
   return (
     <>
       <Container>
@@ -36,14 +46,12 @@ export default function MarketingCaseStudiesView() {
           </Typography>
         </Stack>
 
-        <MarketingCaseStudyList caseStudies={_caseStudies} />
+        <MarketingCaseStudyList caseStudies={caseStudies} />
       </Container>
 
-      <MarketingTestimonial testimonials={_testimonials} />
+      <MarketingTestimonial testimonials={testimonials} />
 
-      {!latestPostsLoading && latestPosts && latestPostsEmpty && (
-        <MinimalLatestPosts posts={latestPosts} />
-      )}
+      {latestPosts && <MinimalLatestPosts posts={latestPosts} />}
 
       <MarketingLandingFreeSEO />
 

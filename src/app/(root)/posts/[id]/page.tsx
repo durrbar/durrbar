@@ -28,7 +28,7 @@ export async function generateMetadata(
   // const previousImages = (await parent).openGraph?.images || [];
 
   return {
-    title: post.title,
+    title: `${post.title} - ${CONFIG.site.name}`,
     // openGraph: {
     //   images: ['/some-specific-page-image.jpg', ...previousImages],
     // },

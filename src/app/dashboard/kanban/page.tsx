@@ -1,11 +1,10 @@
-// sections
+import { CONFIG } from 'src/config-global';
+
 import { KanbanView } from 'src/sections/kanban/view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Dashboard: Kanban',
-};
+export const metadata = { title: `Kanban | Dashboard - ${CONFIG.site.name}` };
 
 export default function KanbanPage() {
   return <KanbanView />;

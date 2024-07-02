@@ -1,11 +1,10 @@
-// sections
+import { CONFIG } from 'src/config-global';
+
 import { ProductCreateView } from 'src/sections/product/view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Dashboard: Create a new product',
-};
+export const metadata = { title: `Create a new product | Dashboard - ${CONFIG.site.name}` };
 
 export default function ProductCreatePage() {
   return <ProductCreateView />;

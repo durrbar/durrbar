@@ -1,5 +1,7 @@
 'use client';
 
+import type { ICourseProps } from 'src/types/zone/course';
+
 import { useEffect } from 'react';
 
 import Box from '@mui/material/Box';
@@ -10,8 +12,6 @@ import Typography from '@mui/material/Typography';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { _courses } from 'src/_mock/zone';
-
 import { Iconify } from 'src/components/iconify';
 
 import { ElearningNewsletter } from '../elearning-newsletter';
@@ -20,7 +20,11 @@ import { ElearningCourseList } from '../list/elearning-course-list';
 
 // ----------------------------------------------------------------------
 
-export default function ElearningCoursesView() {
+type Props = {
+  courses: ICourseProps[];
+};
+
+export default function ElearningCoursesView({ courses }: Props) {
   const mobileOpen = useBoolean();
 
   const loading = useBoolean(true);
@@ -69,7 +73,7 @@ export default function ElearningCoursesView() {
               width: { md: `calc(100% - ${280}px)` },
             }}
           >
-            <ElearningCourseList courses={_courses} loading={loading.value} />
+            <ElearningCourseList courses={courses} loading={loading.value} />
           </Box>
         </Stack>
       </Container>

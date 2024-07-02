@@ -1,5 +1,7 @@
 'use client';
 
+import type { ITourProps } from 'src/types/zone/tour';
+
 import { useEffect } from 'react';
 
 import Stack from '@mui/material/Stack';
@@ -14,7 +16,7 @@ import { paths } from 'src/routes/paths-old';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { _tours, _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock/zone';
 
 import { Iconify } from 'src/components/iconify';
 import { SplashScreen } from 'src/components/loading-screen';
@@ -30,9 +32,12 @@ import { TravelTourDetailsReserveForm } from '../details/travel-tour-details-res
 
 // ----------------------------------------------------------------------
 
-const _mockTour = _tours[0];
+type Props = {
+  tour: ITourProps;
+  similarTours: ITourProps[];
+};
 
-export function TravelTourView() {
+export function TravelTourView({ similarTours, tour }: Props) {
   const loading = useBoolean(true);
 
   useEffect(() => {
@@ -54,24 +59,24 @@ export function TravelTourView() {
           links={[
             { name: 'Home', href: '/' },
             { name: 'Tours', href: paths.travel.tour.root },
-            { name: _mockTour.slug },
+            { name: tour.slug },
           ]}
           sx={{ mt: 3, mb: 5 }}
         />
 
-        <TravelTourDetailsGallery images={_mockTour.gallery} />
+        <TravelTourDetailsGallery images={tour.gallery} />
 
         <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse">
           <Grid xs={12} md={5} lg={4}>
-            <TravelTourDetailsReserveForm tour={_mockTour} />
+            <TravelTourDetailsReserveForm tour={tour} />
           </Grid>
 
           <Grid xs={12} md={7} lg={8}>
-            <TravelTourDetailsHeader tour={_mockTour} />
+            <TravelTourDetailsHeader tour={tour} />
 
             <Divider sx={{ borderStyle: 'dashed', my: 5 }} />
 
-            <TravelTourDetailsSummary tour={_mockTour} />
+            <TravelTourDetailsSummary tour={tour} />
 
             <Stack direction="row" flexWrap="wrap" sx={{ mt: 5 }}>
               <Typography variant="subtitle2" sx={{ mt: 0.75, mr: 1.5 }}>
@@ -109,7 +114,7 @@ export function TravelTourView() {
 
       <ReviewTravel />
 
-      <TravelTourListSimilar tours={_tours.slice(-4)} />
+      <TravelTourListSimilar tours={similarTours} />
 
       <TravelNewsletter />
     </>

@@ -1,11 +1,10 @@
-// sections
+import { CONFIG } from 'src/config-global';
+
 import { ChatView } from 'src/sections/chat/view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Dashboard: Chat',
-};
+export const metadata = { title: `Chat | Dashboard - ${CONFIG.site.name}` };
 
 export default function ChatPage() {
   return <ChatView />;

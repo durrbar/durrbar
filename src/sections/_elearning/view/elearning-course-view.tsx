@@ -1,5 +1,7 @@
 'use client';
 
+import type { ICourseProps } from 'src/types/zone/course';
+
 import { useEffect } from 'react';
 
 import Stack from '@mui/material/Stack';
@@ -13,7 +15,7 @@ import Typography from '@mui/material/Typography';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _mock, _socials, _courses } from 'src/_mock/zone';
+import { _mock, _socials } from 'src/_mock/zone';
 
 import { Iconify } from 'src/components/iconify';
 import { SplashScreen } from 'src/components/loading-screen';
@@ -31,14 +33,15 @@ import {
 
 // ----------------------------------------------------------------------
 
-const _mockCourse = _courses[0];
+type Props = {
+  course: ICourseProps;
+  courseSimilar: ICourseProps[];
+};
 
-export default function ElearningCourseView() {
+export default function ElearningCourseView({ course, courseSimilar }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const loading = useBoolean(true);
-
-  const courseSimilar = _courses.slice(-3);
 
   useEffect(() => {
     const fakeLoading = async () => {
@@ -54,7 +57,7 @@ export default function ElearningCourseView() {
 
   return (
     <>
-      <ElearningCourseDetailsHero course={_mockCourse} />
+      <ElearningCourseDetailsHero course={course} />
 
       <Container
         sx={{
@@ -66,12 +69,12 @@ export default function ElearningCourseView() {
         <Grid container spacing={{ xs: 5, md: 8 }}>
           {!mdUp && (
             <Grid xs={12}>
-              <ElearningCourseDetailsInfo course={_mockCourse} />
+              <ElearningCourseDetailsInfo course={course} />
             </Grid>
           )}
 
           <Grid xs={12} md={7} lg={8}>
-            <ElearningCourseDetailsSummary course={_mockCourse} />
+            <ElearningCourseDetailsSummary course={course} />
 
             <Stack direction="row" flexWrap="wrap" sx={{ mt: 5 }}>
               <Typography variant="subtitle2" sx={{ mt: 0.75, mr: 1.5 }}>
@@ -104,12 +107,12 @@ export default function ElearningCourseView() {
 
             <Divider sx={{ my: 5 }} />
 
-            <ElearningCourseDetailsTeachersInfo teachers={_mockCourse.teachers} />
+            <ElearningCourseDetailsTeachersInfo teachers={course.teachers} />
           </Grid>
 
           <Grid xs={12} md={5} lg={4}>
             <Stack spacing={5}>
-              {mdUp && <ElearningCourseDetailsInfo course={_mockCourse} />}
+              {mdUp && <ElearningCourseDetailsInfo course={course} />}
 
               <Advertisement
                 advertisement={{

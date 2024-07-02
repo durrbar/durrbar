@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { HEADER } from 'src/layouts/config-layout';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
@@ -29,6 +30,7 @@ export function MarketingLandingHero() {
           imgUrl: '/assets/background/overlay_1.jpg',
         }),
         overflow: 'hidden',
+        mt: { md: `-${HEADER.H_DESKTOP}px` },
       }}
     >
       <Container

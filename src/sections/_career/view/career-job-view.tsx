@@ -1,5 +1,7 @@
 'use client';
 
+import type { IJobProps } from 'src/types/zone/job';
+
 import { useEffect } from 'react';
 
 import Stack from '@mui/material/Stack';
@@ -13,7 +15,7 @@ import Typography from '@mui/material/Typography';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _jobs, _mock, _socials } from 'src/_mock/zone';
+import { _mock, _socials } from 'src/_mock/zone';
 
 import { Iconify } from 'src/components/iconify';
 import { SplashScreen } from 'src/components/loading-screen';
@@ -29,9 +31,12 @@ import { CareerJobDetailsCompanySimilar } from '../details/career-job-details-co
 
 // ----------------------------------------------------------------------
 
-const _mockJob = _jobs[0];
+type Props = {
+  job: IJobProps;
+  similarJobs: IJobProps[];
+};
 
-export function CareerJobView() {
+export function CareerJobView({ job, similarJobs }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const loading = useBoolean(true);
@@ -50,7 +55,7 @@ export function CareerJobView() {
 
   return (
     <>
-      <CareerJobDetailsHero job={_mockJob} />
+      <CareerJobDetailsHero job={job} />
 
       <Container
         sx={{
@@ -62,12 +67,12 @@ export function CareerJobView() {
         <Grid container spacing={{ xs: 5, md: 8 }}>
           {!mdUp && (
             <Grid xs={12} md={5} lg={4}>
-              <CareerJobDetailsInfo job={_mockJob} />
+              <CareerJobDetailsInfo job={job} />
             </Grid>
           )}
 
           <Grid xs={12} md={7} lg={8}>
-            <CareerJobDetailsSummary job={_mockJob} />
+            <CareerJobDetailsSummary job={job} />
 
             <Divider sx={{ my: 5 }} />
 
@@ -103,11 +108,11 @@ export function CareerJobView() {
 
           <Grid xs={12} md={5} lg={4}>
             <Stack spacing={5}>
-              {mdUp && <CareerJobDetailsInfo job={_mockJob} />}
+              {mdUp && <CareerJobDetailsInfo job={job} />}
 
-              <CareerJobDetailsCompanyInfo job={_mockJob} />
+              <CareerJobDetailsCompanyInfo job={job} />
 
-              <CareerJobDetailsCompanySimilar jobs={_jobs.slice(-3)} />
+              <CareerJobDetailsCompanySimilar jobs={similarJobs} />
 
               <Advertisement
                 advertisement={{
@@ -122,7 +127,7 @@ export function CareerJobView() {
         </Grid>
       </Container>
 
-      <CareerJobListSimilar jobs={_jobs.slice(-3)} />
+      <CareerJobListSimilar jobs={similarJobs} />
 
       <CareerNewsletter />
     </>

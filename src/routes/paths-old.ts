@@ -27,7 +27,7 @@ export const paths = {
 
   post: {
     root: `/posts`,
-    details: (slug: string) => `/post/${slug}`,
+    details: (slug: string) => `/posts/${slug}`,
   },
 
   // ACCOUNT
@@ -77,7 +77,7 @@ export const paths = {
     root: ROOTS.CAREER,
     job: {
       root: `${ROOTS.CAREER}/jobs`,
-      details: (id: string) => `${ROOTS.CAREER}/job/${paramCase(id)}`,
+      details: (id: string) => `${ROOTS.CAREER}/jobs/${paramCase(id)}`,
     },
   },
 
@@ -192,7 +192,7 @@ export const paths = {
     root: ROOTS.ELEARNING,
     course: {
       root: `${ROOTS.ELEARNING}/courses`,
-      details: (id: string) => `${ROOTS.ELEARNING}/course/${paramCase(id)}`,
+      details: (id: string) => `${ROOTS.ELEARNING}/courses/${paramCase(id)}`,
     }
   },
 
@@ -202,7 +202,7 @@ export const paths = {
     services: `${ROOTS.MARKETING}/services`,
     caseStudy: {
       root: `${ROOTS.MARKETING}/case-studies`,
-      details: (id: string) => `${ROOTS.MARKETING}/case-study/${paramCase(id)}`,
+      details: (id: string) => `${ROOTS.MARKETING}/case-studies/${paramCase(id)}`,
     }
   },
 
