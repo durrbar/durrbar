@@ -1,5 +1,7 @@
 'use client';
 
+import type { IProductItem } from 'src/types/product';
+
 import { Suspense } from 'react';
 
 import Box from '@mui/material/Box';
@@ -22,7 +24,11 @@ import HomeBestExperience from '../home/home-best-experience';
 
 // ----------------------------------------------------------------------
 
-export default function HomeView() {
+type Props = {
+  products: IProductItem[];
+};
+
+export default function HomeView({ products }: Props) {
   const pageProgress = useScrollProgress();
 
   const { latestPosts, latestPostsLoading } = useGetLatestPosts();
@@ -51,7 +57,7 @@ export default function HomeView() {
 
         <HomeBestExperience />
         <Suspense fallback={<p>Loading</p>}>
-          <EcommerceLandingFeaturedProducts />
+          <EcommerceLandingFeaturedProducts products={products} />
         </Suspense>
 
         <HomeVideo />
