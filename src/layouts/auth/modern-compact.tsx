@@ -67,20 +67,18 @@ export default function AuthModernCompactLayout({ children, sx }: Props) {
     >
       <Main layoutQuery={layoutQuery}>
         <Container
+          disableGutters
           sx={{
-            pb: 10,
             minHeight: 1,
-            pt: { xs: 12, md: 21 },
+            minWidth: 1
           }}
         >
           <Box
             component="main"
             sx={{
-              py: 12,
               display: 'flex',
               minHeight: '100vh',
               textAlign: 'center',
-              px: { xs: 2, md: 0 },
               position: 'relative',
               alignItems: 'center',
               justifyContent: 'center',

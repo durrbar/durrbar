@@ -37,7 +37,7 @@ export default function LoginView() {
 
   const router = useRouter();
 
-  const { t } = useTranslate();
+  const { t } = useTranslate('auth');
 
   const [errorMsg, setErrorMsg] = useState('');
 

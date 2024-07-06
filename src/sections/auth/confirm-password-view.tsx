@@ -27,7 +27,7 @@ import { confirmPassword } from 'src/auth/context';
 export default function ConfirmPasswordView() {
   const { checkUserSession } = useAuthContext();
 
-  const { t } = useTranslate();
+  const { t } = useTranslate('auth');
 
   const router = useRouter();
 

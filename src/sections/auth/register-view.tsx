@@ -33,7 +33,7 @@ import { registerUser, loginWithGoogle, loginWithFacebook } from 'src/auth/conte
 export default function RegisterView() {
   const { checkUserSession } = useAuthContext();
 
-  const { t } = useTranslate();
+  const { t } = useTranslate('auth');
 
   const [errorMsg, setErrorMsg] = useState('');
 
