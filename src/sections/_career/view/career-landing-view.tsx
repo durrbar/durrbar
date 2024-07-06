@@ -1,6 +1,7 @@
 'use client';
 
-import { useGetLatestPosts } from 'src/api/blog';
+import type { IPostItem } from 'src/types/blog';
+
 import {
   _jobs,
   _brandsColor,
@@ -26,8 +27,12 @@ import { CareerLandingHotCategories } from '../landing/career-landing-hot-catego
 
 // ----------------------------------------------------------------------
 
-export function CareerLandingView() {
-  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
+type Props = {
+  latestPosts: IPostItem[]
+}
+
+export function CareerLandingView({ latestPosts }: Props) {
+
   return (
     <>
       <CareerLandingHero />
@@ -48,7 +53,7 @@ export function CareerLandingView() {
 
       <CareerOurClients brands={_brandsColor} />
 
-      {!latestPostsLoading && !latestPostsEmpty && latestPosts && (
+      {latestPosts && (
         <CardLatestPosts posts={latestPosts} />
       )}
 

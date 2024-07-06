@@ -1,4 +1,5 @@
 import { CONFIG } from 'src/config-global';
+import { getLatestPosts } from 'src/actions/blog-ssr';
 
 import MarketingLandingView from 'src/sections/_marketing/view/marketing-landing-view';
 
@@ -6,6 +7,13 @@ import MarketingLandingView from 'src/sections/_marketing/view/marketing-landing
 
 export const metadata = { title: `Marketing - ${CONFIG.site.name}` };
 
-export default function MarketingLandingPage() {
-  return <MarketingLandingView />;
+export default async function MarketingLandingPage() {
+
+  const { latest } = await getLatestPosts();
+
+  return <MarketingLandingView latestPosts={latest} />;
 }
+
+const dynamic = CONFIG.isStaticExport ? 'auto' : 'force-dynamic';
+
+export { dynamic };

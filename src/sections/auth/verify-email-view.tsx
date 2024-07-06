@@ -21,6 +21,7 @@ import { Form } from 'src/components/hook-form';
 import { Iconify } from 'src/components/iconify';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { confirmRegister, resendCodeRegister } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
@@ -31,7 +32,7 @@ export default function VerifyEmailView() {
 
   const email = searchParams.get('email');
 
-  const { confirmRegister, resendCodeRegister } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const { countdown, counting, startCountdown } = useCountdownSeconds(60);
 
@@ -68,6 +69,8 @@ export default function VerifyEmailView() {
   const onSubmit = handleSubmit(async (data) => {
     try {
       await confirmRegister?.(data.email, data.code);
+      await checkUserSession?.();
+
       router.push(paths.auth.login);
     } catch (error) {
       console.error(error);
@@ -78,10 +81,11 @@ export default function VerifyEmailView() {
     try {
       startCountdown();
       await resendCodeRegister?.();
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
     }
-  }, [resendCodeRegister, startCountdown]);
+  }, [checkUserSession, startCountdown]);
 
   const renderForm = (
     <Stack spacing={3} alignItems="center">

@@ -10,14 +10,18 @@ import MarketingCaseStudiesView from 'src/sections/_marketing/view/marketing-cas
 export const metadata = { title: `Case Studies | Marketing - ${CONFIG.site.name}` };
 
 export default async function MarketingCaseStudiesPage() {
-  const { latestPosts } = await getLatestPosts();
+  const { latest } = await getLatestPosts();
   const caseStudies = await getCaseStudyies();
 
   return (
     <MarketingCaseStudiesView
       caseStudies={caseStudies}
       testimonials={_testimonials}
-      latestPosts={latestPosts}
+      latestPosts={latest}
     />
   );
 }
+
+const dynamic = CONFIG.isStaticExport ? 'auto' : 'force-dynamic';
+
+export { dynamic };

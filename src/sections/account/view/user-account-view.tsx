@@ -7,8 +7,8 @@ import Tabs from '@mui/material/Tabs';
 
 import { paths } from 'src/routes/paths-old';
 
-import { useGetAddresses } from 'src/api/user/address';
 import { DashboardContent } from 'src/layouts/dashboard';
+import { useGetAddresses } from 'src/actions/user/address';
 import { _userAbout, _userPlans, _userPayment, _userInvoices } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';

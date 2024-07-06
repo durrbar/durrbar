@@ -9,6 +9,7 @@ import { useRouter } from 'src/routes/hooks';
 
 import { toast } from 'src/components/snackbar';
 
+import { logoutUser } from 'src/auth/context';
 import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
@@ -21,12 +22,12 @@ type Props = ButtonProps & {
 export function SignOutButton({ onClose, ...other }: Props) {
   const router = useRouter();
 
-  const { logout } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const handleLogout = useCallback(async () => {
     try {
-      await logout();
-      // await checkUserSession?.();
+      await logoutUser();
+      await checkUserSession?.();
 
       onClose?.();
       router.refresh();
@@ -34,7 +35,7 @@ export function SignOutButton({ onClose, ...other }: Props) {
       console.error(error);
       toast.error('Unable to logout!');
     }
-  }, [logout, onClose, router]);
+  }, [checkUserSession, onClose, router]);
 
   return (
     <Button fullWidth variant="soft" size="large" color="error" onClick={handleLogout} {...other}>

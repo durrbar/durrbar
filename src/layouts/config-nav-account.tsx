@@ -58,12 +58,12 @@ export const _account = [
   },
   {
     label: 'Security',
-    href: '#',
+    href: '/account/security',
     icon: <Iconify icon="solar:shield-keyhole-bold-duotone" />,
   },
   {
-    label: 'Account settings',
-    href: '#',
-    icon: <Iconify icon="solar:settings-bold-duotone" />,
+    label: 'Account',
+    href: '/account/personal',
+    icon: <Iconify icon="solar:user-bold-duotone" />,
   },
 ];

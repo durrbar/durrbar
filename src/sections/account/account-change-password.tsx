@@ -16,13 +16,14 @@ import { Iconify } from 'src/components/iconify';
 import { Form, RHFTextField } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { changePassword } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function AccountChangePassword() {
   const password = useBoolean();
 
-  const { changePassword } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const ChangePassWordSchema = zod
     .object({
@@ -62,6 +63,7 @@ export default function AccountChangePassword() {
   const onSubmit = handleSubmit(async (data) => {
     try {
       await changePassword(data.oldPassword, data.newPassword, data.confirmNewPassword as string);
+      await checkUserSession?.();
       reset();
       toast('Update success!');
     } catch (error) {

@@ -6,9 +6,10 @@ import type { Metadata, Viewport } from 'next';
 
 import { CONFIG } from 'src/config-global';
 import { primary } from 'src/theme/core/palette';
+import { LocalizationProvider } from 'src/locales';
 import { detectLanguage } from 'src/locales/server';
+import { I18nProvider } from 'src/locales/i18n-provider';
 import { ThemeProvider } from 'src/theme/theme-provider';
-import { I18nProvider, LocalizationProvider } from 'src/locales';
 import { getInitColorSchemeScript } from 'src/theme/color-scheme-script';
 
 import { Snackbar } from 'src/components/snackbar';
@@ -19,7 +20,7 @@ import { SettingsDrawer, defaultSettings, SettingsProvider } from 'src/component
 
 import { CheckoutProvider } from 'src/sections/root/checkout/context';
 
-import { AuthProvider, AuthConsumer } from 'src/auth/context';
+import { AuthProvider } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
@@ -69,7 +70,7 @@ export default async function RootLayout({ children }: Props) {
 
   const settings = CONFIG.isStaticExport ? defaultSettings : await detectSettings();
   return (
-    <html lang={lang ?? 'en'}>
+    <html lang={lang ?? 'en'} suppressHydrationWarning>
       <body>
         {getInitColorSchemeScript}
 
@@ -86,7 +87,7 @@ export default async function RootLayout({ children }: Props) {
                       <Snackbar />
                       <ProgressBar />
                       <SettingsDrawer />
-                      <AuthConsumer>{children}</AuthConsumer>
+                      {children}
                     </CheckoutProvider>
                   </MotionLazy>
                 </ThemeProvider>

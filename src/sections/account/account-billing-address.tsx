@@ -12,7 +12,7 @@ import Typography from '@mui/material/Typography';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { createAddress, deleteAddress, updateAddress } from 'src/api/user/address';
+import { createAddress, deleteAddress, updateAddress } from 'src/actions/user/address';
 
 import { Iconify } from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';

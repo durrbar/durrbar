@@ -2,7 +2,7 @@
 
 import { paths } from 'src/routes/paths-old';
 
-import { useGetProduct } from 'src/api/product';
+import { useGetProduct } from 'src/actions/product';
 import { DashboardContent } from 'src/layouts/dashboard';
 
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';

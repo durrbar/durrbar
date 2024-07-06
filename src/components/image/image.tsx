@@ -64,7 +64,6 @@ export const Image = forwardRef<HTMLSpanElement, ImageProps>(
   ) => {
     const content = (
       <Box
-        // @ts-expect-error
         component={LazyLoadImage}
         alt={alt}
         src={src}

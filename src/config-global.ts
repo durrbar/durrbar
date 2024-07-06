@@ -24,6 +24,7 @@ export type ConfigValue = {
         method: 'jwt' | 'amplify' | 'firebase' | 'supabase' | 'auth0';
         skip: boolean;
         redirectPath: string;
+        token: string;
     };
     mapbox: {
         apiKey: string;
@@ -64,6 +65,7 @@ export const CONFIG: ConfigValue = {
         method: 'jwt',
         skip: false,
         redirectPath: paths.dashboard.root,
+        token: process.env.NEXT_AUTH_TOKEN ?? '',
     },
     /**
      * Mapbox

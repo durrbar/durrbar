@@ -26,8 +26,8 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import axios, { endpoints } from 'src/utils/axios-old';
 
-import { useGetTags } from 'src/api/tag';
-import { createPost, updatePost } from 'src/api/blog';
+import { useGetTags } from 'src/actions/tag';
+import { createPost, updatePost } from 'src/actions/blog';
 
 import { toast } from 'src/components/snackbar';
 import { schemaHelper } from 'src/components/hook-form/schema-helper';

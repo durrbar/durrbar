@@ -14,7 +14,7 @@ import { useRouter } from 'src/routes/hooks';
 
 import { useDebounce } from 'src/hooks/use-debounce';
 
-import { useSearchPosts } from 'src/api/blog';
+import { useSearchPosts } from 'src/actions/blog';
 
 import { Iconify } from 'src/components/iconify';
 import { SearchNotFound } from 'src/components/search-not-found';

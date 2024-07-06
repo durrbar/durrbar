@@ -19,11 +19,12 @@ import { Iconify } from 'src/components/iconify';
 import { Form, RHFTextField } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { forgotPassword } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function ForgotPasswordView() {
-  const { forgotPassword } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const router = useRouter();
 
@@ -51,6 +52,7 @@ export default function ForgotPasswordView() {
   const onSubmit = handleSubmit(async (data) => {
     try {
       await forgotPassword?.(data.email);
+      await checkUserSession?.();
 
       const searchParams = new URLSearchParams({ email: data.email }).toString();
 

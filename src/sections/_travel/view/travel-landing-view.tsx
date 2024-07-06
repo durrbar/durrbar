@@ -1,5 +1,7 @@
 'use client';
 
+import type { IPostItem } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
@@ -18,8 +20,12 @@ import { TravelLandingTourFeatured } from '../landing/travel-landing-tour-featur
 import { TravelLandingFavoriteDestinations } from '../landing/travel-landing-favorite-destinations';
 
 // ----------------------------------------------------------------------
+type Props = {
+  latestPosts: IPostItem[]
+}
 
-export function TravelLandingView() {
+
+export function TravelLandingView({ latestPosts }: Props) {
   return (
     <>
       <Box sx={{ position: 'relative' }}>
@@ -58,7 +64,7 @@ export function TravelLandingView() {
 
       <TravelLandingToursByCity tours={_tours.slice(0, 8)} />
 
-      <TravelLandingPosts />
+      <TravelLandingPosts latestPosts={latestPosts} />
 
       <TravelTestimonial testimonials={_testimonials} />
 

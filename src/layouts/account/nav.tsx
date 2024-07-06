@@ -1,3 +1,5 @@
+import { useCallback } from 'react';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
@@ -18,6 +20,7 @@ import { toast } from 'src/components/snackbar';
 import { Iconify } from 'src/components/iconify';
 import { TextMaxLine } from 'src/components/text-max-line';
 
+import { logoutUser } from 'src/auth/context';
 import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
@@ -72,17 +75,19 @@ export default function Nav({ open, onClose }: Props) {
 
   const router = useRouter();
 
-  const { user, logout } = useAuthContext();
+  const { user, checkUserSession } = useAuthContext();
 
-  const handleLogout = async () => {
+  const handleLogout = useCallback(async () => {
     try {
-      await logout();
+      await logoutUser();
+      await checkUserSession?.();
+
       router.replace('/');
     } catch (error) {
       console.error(error);
       toast.error('Unable to logout!');
     }
-  };
+  }, [checkUserSession, router]);
 
   const renderContent = (
     <Stack

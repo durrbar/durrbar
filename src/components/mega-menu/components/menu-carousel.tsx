@@ -70,7 +70,6 @@ function CarouselItem({ item }: CarouselItemProps) {
       <Typography
         variant="caption"
         sx={{
-          // @ts-expect-error
           ...maxLine({ line: 2, persistent: theme.typography.caption }),
           fontWeight: 'fontWeightSemiBold',
         }}

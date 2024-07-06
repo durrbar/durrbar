@@ -25,11 +25,12 @@ import { Iconify } from 'src/components/iconify';
 import { Form, RHFTextField } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { forgotPassword, updatePassword } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function NewPasswordView() {
-  const { newPassword, forgotPassword } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const router = useRouter();
 
@@ -84,7 +85,8 @@ export default function NewPasswordView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await newPassword?.(data.email, token as string, data.password, data.password_confirmation);
+      await updatePassword?.(data.email, token as string, data.password, data.password_confirmation);
+      await checkUserSession?.();
 
       router.push(paths.auth.login);
     } catch (error) {
@@ -96,10 +98,11 @@ export default function NewPasswordView() {
     try {
       startCountdown();
       await forgotPassword?.(values.email);
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
     }
-  }, [forgotPassword, startCountdown, values.email]);
+  }, [checkUserSession, startCountdown, values.email]);
 
   const renderForm = (
     <Stack spacing={3} alignItems="center">

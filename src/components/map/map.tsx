@@ -10,7 +10,6 @@ import { CONFIG } from 'src/config-global';
 export const Map = forwardRef<MapRef, MapProps>(({ ...other }, ref) => (
   <MapGL
     ref={ref}
-    // @ts-expect-error
     mapLib={import('mapbox-gl')}
     mapboxAccessToken={CONFIG.mapbox.apiKey}
     {...other}

@@ -1,3 +1,5 @@
+import type { IPostItem } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -7,8 +9,6 @@ import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
-
-import { useGetLatestPosts } from 'src/api/blog';
 
 import { Iconify } from 'src/components/iconify';
 import {
@@ -23,8 +23,11 @@ import { CarouselLandingPostItem } from 'src/sections/blog/carousel/carousel-lan
 
 // ----------------------------------------------------------------------
 
-export function TravelLandingPosts() {
-  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
+type Props = {
+  latestPosts: IPostItem[]
+}
+
+export function TravelLandingPosts({ latestPosts }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
@@ -55,8 +58,7 @@ export function TravelLandingPosts() {
             slotProps={{ prevBtn: { sx: { left: 15 } }, nextBtn: { sx: { right: 15 } } }}
           />
           <Carousel carousel={carousel}>
-            {!latestPostsLoading &&
-              !latestPostsEmpty &&
+            {latestPosts &&
               latestPosts.map((post) => <CarouselLandingPostItem key={post.id} post={post} />)}
           </Carousel>
 
@@ -86,8 +88,7 @@ export function TravelLandingPosts() {
           )}
 
           <Stack spacing={3}>
-            {!latestPostsLoading &&
-              !latestPostsEmpty &&
+            {latestPosts &&
               latestPosts
                 .slice(0, 3)
                 .map((post) => <SimpleLandingPostItem key={post.id} post={post} />)}

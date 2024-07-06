@@ -9,14 +9,14 @@ export default function Error({
   error,
   reset,
 }: {
-  error: Error & { digest?: string };
+  error: Error & { message: string; digest?: string };
   reset: () => void;
 }) {
   return (
     <Container sx={{ my: 10 }}>
       <EmptyContent
         filled
-        title={JSON.stringify(error)}
+        title={JSON?.stringify(error)}
         action={
           <Button
             sx={{ mt: 3 }}

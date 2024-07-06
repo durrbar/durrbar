@@ -17,13 +17,14 @@ import { Iconify } from 'src/components/iconify';
 import { Form, Field } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { changePassword } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function AccountChangePassword() {
   const passwordShow = useBoolean();
 
-  const { user, changePassword } = useAuthContext();
+  const { user, checkUserSession } = useAuthContext();
 
   const AccountPersonalSchema = zod.object({
     current_password: zod.string().min(1, { message: 'Current password is required' }),
@@ -60,6 +61,7 @@ export default function AccountChangePassword() {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
       await changePassword(data?.current_password, data?.password, data?.password_confirmation);
+      await checkUserSession?.();
       reset();
     } catch (error) {
       console.error(error);

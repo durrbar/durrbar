@@ -1,6 +1,7 @@
 'use client';
 
-import { useGetLatestPosts } from 'src/api/blog';
+import type { IPostItem } from 'src/types/blog';
+
 import { _brands, _members, _caseStudies, _testimonials, _pricingMarketing } from 'src/_mock/zone';
 
 import { MinimalLatestPosts } from 'src/sections/blog/minimal';
@@ -22,8 +23,12 @@ import {
 
 // ----------------------------------------------------------------------
 
-export default function MarketingLandingView() {
-  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
+type Props = {
+  latestPosts: IPostItem[]
+}
+
+export default function MarketingLandingView({ latestPosts }: Props) {
+
   return (
     <>
       <MarketingLandingHero />
@@ -46,7 +51,7 @@ export default function MarketingLandingView() {
 
       <MarketingTestimonial testimonials={_testimonials} />
 
-      {!latestPostsLoading && latestPosts && latestPostsEmpty && (
+      {latestPosts && (
         <MinimalLatestPosts posts={latestPosts} />
       )}
 

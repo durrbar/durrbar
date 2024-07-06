@@ -1,7 +1,8 @@
 'use client';
 
+import type { IPostItem } from 'src/types/blog';
+
 import { _testimonials } from 'src/_mock/zone';
-import { useGetLatestPosts } from 'src/api/blog';
 
 import { MinimalLatestPosts } from 'src/sections/blog/minimal';
 
@@ -16,8 +17,11 @@ import { MarketingServicesHowItWork } from '../services/marketing-services-how-i
 
 // ----------------------------------------------------------------------
 
-export default function MarketingServicesView() {
-  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
+type Props = {
+  latestPosts: IPostItem[]
+}
+
+export default function MarketingServicesView({ latestPosts }: Props) {
   return (
     <>
       <MarketingServicesHero />
@@ -32,7 +36,7 @@ export default function MarketingServicesView() {
 
       <MarketingTestimonial testimonials={_testimonials} />
 
-      {!latestPostsLoading && latestPosts && latestPostsEmpty && (
+      {latestPosts && (
         <MinimalLatestPosts posts={latestPosts} />
       )}
 

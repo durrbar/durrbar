@@ -8,7 +8,11 @@ import ElearningLandingView from 'src/sections/_elearning/view/elearning-landing
 export const metadata = { title: `E-learning - ${CONFIG.site.name}` };
 
 export default async function ElearningLandingPage() {
-  const { latestPosts } = await getLatestPosts();
+  const { latest } = await getLatestPosts();
 
-  return <ElearningLandingView latestPosts={latestPosts} />;
+  return <ElearningLandingView latestPosts={latest} />;
 }
+
+const dynamic = CONFIG.isStaticExport ? 'auto' : 'force-dynamic';
+
+export { dynamic };

@@ -15,7 +15,7 @@ import { useDebounce } from 'src/hooks/use-debounce';
 import { orderBy } from 'src/utils/helper';
 
 import { DashboardContent } from 'src/layouts/dashboard';
-import { useGetProducts, useSearchProducts } from 'src/api/product';
+import { useGetProducts, useSearchProducts } from 'src/actions/product';
 import {
   PRODUCT_SORT_OPTIONS,
   PRODUCT_COLOR_OPTIONS,

@@ -26,11 +26,12 @@ import { Iconify } from 'src/components/iconify';
 import { Form, RHFTextField } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { registerUser, loginWithGoogle, loginWithFacebook } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function RegisterView() {
-  const { register, loginWithFacebook, loginWithGoogle } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const { t } = useTranslate();
 
@@ -73,7 +74,15 @@ export default function RegisterView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await register?.(data.email, data.password, data.firstName, data.lastName);
+      await registerUser?.({
+        email: data.email,
+        password: data.password,
+        password_confirmation: data.password,
+        first_name: data.firstName,
+        last_name: data.lastName,
+        name: `${data.firstName} ${data.lastName}`,
+      });
+      await checkUserSession?.();
 
       const searchParams = new URLSearchParams({ email: data.email }).toString();
 
@@ -90,6 +99,7 @@ export default function RegisterView() {
   const handleGoogleLogin = async () => {
     try {
       await loginWithGoogle?.();
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
     }
@@ -98,6 +108,7 @@ export default function RegisterView() {
   const handleFacebookLogin = async () => {
     try {
       await loginWithFacebook?.();
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
     }

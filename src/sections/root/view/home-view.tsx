@@ -1,12 +1,11 @@
 'use client';
 
+import type { IPostItem } from 'src/types/blog';
 import type { IProductItem } from 'src/types/product';
 
 import { Suspense } from 'react';
 
 import Box from '@mui/material/Box';
-
-import { useGetLatestPosts } from 'src/api/blog';
 
 import { BackToTop } from 'src/components/animate/back-to-top';
 import { ScrollProgress, useScrollProgress } from 'src/components/animate/scroll-progress';
@@ -26,12 +25,11 @@ import HomeBestExperience from '../home/home-best-experience';
 
 type Props = {
   products: IProductItem[];
+  latestPosts: IPostItem[];
 };
 
-export default function HomeView({ products }: Props) {
+export default function HomeView({ latestPosts, products }: Props) {
   const pageProgress = useScrollProgress();
-
-  const { latestPosts, latestPostsLoading } = useGetLatestPosts();
 
   return (
     <>
@@ -64,7 +62,7 @@ export default function HomeView({ products }: Props) {
 
         <AboutTestimonials />
 
-        {!latestPostsLoading && latestPosts?.length > 0 && (
+        {latestPosts?.length > 0 && (
           <MinimalLatestPosts
             posts={latestPosts.slice(0, 4)}
             btnText="Latest Updates"

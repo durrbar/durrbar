@@ -1,19 +1,55 @@
-import { usePathname } from 'next/navigation';
+import { usePathname } from './use-pathname';
+import { hasParams, removeParams, isExternalLink, removeLastSlash } from '../utils';
 
 // ----------------------------------------------------------------------
 
-type ReturnType = boolean;
+export function useActiveLink(itemPath: string, deep: boolean = true): boolean {
+  const pathname = removeLastSlash(usePathname());
 
-export function useActiveLink(path: string, deep = true): ReturnType {
-  const pathname = usePathname();
+  const pathHasParams = hasParams(itemPath);
 
-  const checkPath = path.startsWith('#');
+  /* Start check */
+  const notValid = itemPath.startsWith('#') || isExternalLink(itemPath);
 
-  const currentPath = path === '/' ? '/' : `${path}/`;
+  if (notValid) {
+    return false;
+  }
+  /* End check */
 
-  const normalActive = !checkPath && pathname === currentPath;
+  /**
+   * [1] Apply for Item has children or has params.
+   */
+  const isDeep = deep || pathHasParams;
 
-  const deepActive = !checkPath && pathname.includes(currentPath);
+  // console.info(isDeep ? '[deep]   :' : '[normal] :', itemPath, '-?-', pathname);
 
-  return deep ? deepActive : normalActive;
+  if (isDeep) {
+    /**
+     * [1] Deep: default
+     * @itemPath 			 = '/dashboard/user'
+     * @match pathname = '/dashboard/user'
+     * @match pathname = '/dashboard/user/list'
+     * @match pathname = '/dashboard/user/e99f09a7-dd88-49d5-b1c8-1daf80c2d7b15/edit'
+     */
+    const defaultActive = pathname.includes(itemPath);
+
+    /**
+     * [1] Deep: has params
+     * @itemPath 			 = '/dashboard/test?id=e99f09a7-dd88-49d5-b1c8-1daf80c2d7b1'
+     * @match pathname = '/dashboard/test'
+     */
+
+    const originItemPath = removeParams(itemPath);
+
+    const hasParamsActive = pathHasParams && originItemPath === pathname;
+
+    return defaultActive || hasParamsActive;
+  }
+
+  /**
+   * [1] Normal: active
+   * @itemPath 			 = '/dashboard/calendar'
+   * @match pathname = '/dashboard/calendar'
+   */
+  return pathname === itemPath;
 }

@@ -1,6 +1,7 @@
-import axios, { type AxiosRequestConfig } from 'axios';
+import type { AxiosRequestConfig } from 'axios';
 
-// config
+import axios from 'axios';
+
 import { HOST_API, BACKEND_URL } from 'src/config-global';
 
 // ----------------------------------------------------------------------
@@ -30,6 +31,7 @@ const axiosInstance = axios.create({
   baseURL: BACKEND_URL,
   headers: {
     'X-Requested-With': 'XMLHttpRequest',
+    // 'Authorization': `Bearer 53|SoJy1byWBO4Yi6bw3EIu721l6QttKRyB7GVqwEHE4999704b`
   },
   withCredentials: true,
   withXSRFToken: true
@@ -37,8 +39,17 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.response.use(
   (res) => res,
-  (error) => Promise.reject(error && new Error(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong'))
+  (error) => Promise.reject((error.response && error.response.data) || 'Something went wrong!')
 );
+
+// axiosInstance.interceptors.request.use(function (config) {
+//   // Do something before request is sent
+//   console.log(config);
+//   return config;
+// }, function (error) {
+//   // Do something with request error
+//   return Promise.reject(error);
+// })
 
 export default axiosInstance;
 

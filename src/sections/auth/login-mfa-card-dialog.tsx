@@ -18,6 +18,7 @@ import { CONFIG } from 'src/config-global';
 import { Form, RHFTextField } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { loginWithMFA } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
@@ -41,7 +42,7 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
 
   const [errorMsg, setErrorMsg] = useState('');
 
-  const { loginWithMFA } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const MFASchema = zod.object({
     code: zod.string().min(1, { message: 'OTP is required' }),
@@ -65,6 +66,7 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
   const onSubmit = handleSubmit(async (data) => {
     try {
       await loginWithMFA?.(data?.code);
+      await checkUserSession?.();
 
       router.push(redirectPath);
     } catch (error) {

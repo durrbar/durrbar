@@ -20,11 +20,12 @@ import { Iconify } from 'src/components/iconify';
 import { Form, RHFTextField } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { confirmPassword } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function ConfirmPasswordView() {
-  const { confirmPassword } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const { t } = useTranslate();
 
@@ -61,6 +62,8 @@ export default function ConfirmPasswordView() {
   const onSubmit = handleSubmit(async (data) => {
     try {
       await confirmPassword?.(data.password);
+
+      await checkUserSession?.();
 
       router.push(returnTo as string);
     } catch (error) {

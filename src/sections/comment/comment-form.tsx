@@ -10,7 +10,7 @@ import { useParams } from 'src/routes/hooks';
 
 import { endpoints } from 'src/utils/axios-old';
 
-import { createComment } from 'src/api/comment';
+import { createComment } from 'src/actions/comment';
 
 import { Iconify } from 'src/components/iconify';
 import { Form, RHFTextField } from 'src/components/hook-form';

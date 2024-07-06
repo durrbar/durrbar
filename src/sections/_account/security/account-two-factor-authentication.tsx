@@ -17,6 +17,7 @@ import { alpha } from '@mui/material/styles';
 import { Form } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { changePassword } from 'src/auth/context/actions';
 
 // ----------------------------------------------------------------------
 
@@ -27,7 +28,7 @@ import { useAuthContext } from 'src/auth/hooks';
 export default function AccountTwoFactorAuthentication() {
   // const passwordShow = useBoolean();
 
-  const { user, changePassword } = useAuthContext();
+  const { user } = useAuthContext();
 
   const AccountPersonalSchema = zod.object({
     current_password: zod.string().min(1, { message: 'Current password is required' }),
@@ -60,6 +61,7 @@ export default function AccountTwoFactorAuthentication() {
       reset(defaultValues);
     }
   }, [defaultValues, reset, user]);
+
   const onSubmit = handleSubmit(async (data) => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));

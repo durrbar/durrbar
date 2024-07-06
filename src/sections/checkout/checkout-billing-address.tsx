@@ -4,7 +4,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { useGetAddresses } from 'src/api/user/address';
+import { useGetAddresses } from 'src/actions/user/address';
 
 import { Iconify } from 'src/components/iconify';
 

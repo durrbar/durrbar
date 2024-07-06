@@ -32,10 +32,10 @@ function Container({ children }: Props) {
 
   const { user, authenticated } = useAuthContext();
 
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = user?.roles === 'admin';
 
   const returnTo =
-    searchParams.get('returnTo') || !isAdmin ? paths.account.root : paths.dashboard.root;
+    searchParams.get('returnTo') ?? (isAdmin ? paths.dashboard.root : paths.account.root);
 
   const check = useCallback(() => {
     if (authenticated) {

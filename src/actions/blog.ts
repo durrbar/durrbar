@@ -1,9 +1,9 @@
 import type { IPostItem } from 'src/types/blog';
 
-import useSWR from 'swr';
 import { useMemo } from 'react';
+import useSWR, { mutate } from 'swr';
 
-import { fetcher, endpoints } from 'src/utils/axios';
+import axios, { fetcher, endpoints } from 'src/utils/axios-old';
 
 // ----------------------------------------------------------------------
 
@@ -86,15 +86,15 @@ type SearchResultsData = {
 };
 
 export function useSearchPosts(query: string) {
-  const url = query ? [endpoints.post.search, { params: { query } }] : '';
+  const URL = query ? [endpoints.post.search, { params: { query } }] : '';
 
-  const { data, isLoading, error, isValidating } = useSWR<SearchResultsData>(url, fetcher, {
+  const { data, isLoading, error, isValidating } = useSWR<SearchResultsData>(URL, fetcher, {
     keepPreviousData: true,
   });
 
   const memoizedValue = useMemo(
     () => ({
-      searchResults: data?.results || [],
+      searchResults: (data?.results) || [],
       searchLoading: isLoading,
       searchError: error,
       searchValidating: isValidating,
@@ -104,4 +104,86 @@ export function useSearchPosts(query: string) {
   );
 
   return memoizedValue;
+}
+
+export async function createPost(postData: IPostItem) {
+  const URL = endpoints.post.dashboard;
+
+  /**
+   * Work on server
+   */
+  const response = await axios.post(URL, postData);
+
+  /**
+   * Work in local
+   */
+  mutate(
+    URL,
+    (currentData: any) => {
+      const posts: IPostItem[] = [...currentData.posts, response?.data?.post];
+
+      return {
+        ...currentData,
+        posts,
+      };
+    },
+    false
+  );
+}
+
+export async function updatePost(postData: Partial<IPostItem>, id: string) {
+  const URL = endpoints.post.dashboard;
+
+  /**
+   * Work on server
+   */
+  // const response = 
+  await axios.put(URL.concat('/', id), postData);
+  /**
+   * Work in local
+   */
+  mutate(URL.concat('/', id));
+  // mutate(
+  //   URL,
+  //   (currentData: any) => {
+  //     const posts: IPostItem[] = currentData.posts.map((post: IPostItem) => {
+
+  //       // Update the post if it matches the updatedPost
+  //       return post.id === updatedPost.id ? { ...updatedPost } : post;
+  //     });
+
+  //     return {
+  //       ...currentData,
+  //       posts,
+  //     };
+  //   },
+  //   false
+  // );
+}
+
+export async function deletePost(postId: string) {
+  const URL = endpoints.post.dashboard;
+
+  /**
+   * Work on server
+   */
+  await axios.delete(URL.concat('/', postId));
+
+  /**
+   * Work in local
+   */
+  mutate(
+    URL,
+    (currentData: any) => {
+      const posts: IPostItem[] = currentData.posts.filter(
+        (post: IPostItem) => post.id !== postId
+      );
+
+      return {
+        ...currentData,
+        posts,
+      };
+    },
+    false
+  );
 }

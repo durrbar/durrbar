@@ -16,7 +16,7 @@ import Typography from '@mui/material/Typography';
 import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormControlLabel';
 
-import { useGetAddresses } from 'src/api/user';
+import { useGetAddresses } from 'src/actions/user';
 
 import { Iconify } from 'src/components/iconify';
 

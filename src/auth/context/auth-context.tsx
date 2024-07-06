@@ -2,8 +2,10 @@
 
 import { createContext } from 'react';
 
-import type { AuthContextType } from '../types';
+import type { AuthContextValue } from '../types';
 
 // ----------------------------------------------------------------------
 
-export const AuthContext = createContext({} as AuthContextType);
+export const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+
+export const AuthConsumer = AuthContext.Consumer;

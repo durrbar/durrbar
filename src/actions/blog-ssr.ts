@@ -1,4 +1,7 @@
-import axios, { endpoints } from 'src/utils/axios-old';
+'use server'
+
+import axios from 'src/utils/axios-new'
+import { endpoints } from 'src/utils/axios-old';
 
 // ----------------------------------------------------------------------
 

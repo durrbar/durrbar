@@ -14,6 +14,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { toast } from 'src/components/snackbar';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { enableMFA, disableMFA } from 'src/auth/context';
 
 import AccountMFACardDialog from './account-mfa-card-dialog';
 //
@@ -23,7 +24,7 @@ import AccountMFACardDialog from './account-mfa-card-dialog';
 export default function AccountMFA() {
   const newCard = useBoolean();
 
-  const { user, enableMFA, disableMFA } = useAuthContext();
+  const { user } = useAuthContext();
 
   const [mfa, setMfa] = useState<boolean>(false);
 

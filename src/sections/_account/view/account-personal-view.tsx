@@ -14,6 +14,7 @@ import { fDate, fDateTime } from 'src/utils/format-time';
 import { Form, Field } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { updateProfileInfo } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
@@ -22,7 +23,7 @@ const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
 // ----------------------------------------------------------------------
 
 export default function AccountPersonalView() {
-  const { user, updateProfileInfo } = useAuthContext();
+  const { user, checkUserSession } = useAuthContext();
 
   const AccountPersonalSchema = zod.object({
     first_name: zod.string().min(1, { message: 'First name is required' }),
@@ -66,6 +67,7 @@ export default function AccountPersonalView() {
     try {
       data.birthday = fDate(data.birthday) as string;
       await updateProfileInfo(data);
+      await checkUserSession?.();
       reset();
       console.log('DATA', data);
     } catch (error) {

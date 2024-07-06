@@ -24,13 +24,14 @@ import { CONFIG } from 'src/config-global';
 import { Form, RHFCode } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { loginWithMFA } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function LoginMFAVerifyView() {
   const router = useRouter();
 
-  const { loginWithMFA } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -68,6 +69,7 @@ export default function LoginMFAVerifyView() {
   const onSubmit = handleSubmit(async (data) => {
     try {
       await loginWithMFA?.(data?.code);
+      await checkUserSession?.();
 
       router.push(redirectPath);
     } catch (error) {

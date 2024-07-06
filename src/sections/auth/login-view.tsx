@@ -11,45 +11,35 @@ import Stack from '@mui/material/Stack';
 import { Button, Divider } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-// @mui
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
-// routes
 import { paths } from 'src/routes/paths-old';
+import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
-import { useRouter, useSearchParams } from 'src/routes/hooks';
 
-// hooks
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { useTranslate } from 'src/locales';
-// config
-import { CONFIG } from 'src/config-global';
 
-// components
 import { Iconify } from 'src/components/iconify';
 import { Form, RHFTextField } from 'src/components/hook-form';
 
-// auth
 import { useAuthContext } from 'src/auth/hooks';
+import { credentialLogin, loginWithGoogle, loginWithFacebook } from 'src/auth/context';
+
+
 
 // ----------------------------------------------------------------------
 
 export default function LoginView() {
-  const { login, loginWithFacebook, loginWithGoogle } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const router = useRouter();
 
   const { t } = useTranslate();
 
   const [errorMsg, setErrorMsg] = useState('');
-
-  const searchParams = useSearchParams();
-
-  const returnTo = searchParams.get('returnTo');
-
-  const redirectPath = returnTo ?? CONFIG?.auth?.redirectPath;
 
   const password = useBoolean();
 
@@ -82,9 +72,10 @@ export default function LoginView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await login?.(data.email, data.password);
+      await credentialLogin?.({ email: data.email, password: data.password });
+      await checkUserSession?.();
 
-      router.push(redirectPath);
+      router.refresh();
     } catch (error) {
       reset();
       setErrorMsg(typeof error?.data === 'string' ? error?.data : error?.data?.message);
@@ -94,6 +85,7 @@ export default function LoginView() {
   const handleGoogleLogin = async () => {
     try {
       await loginWithGoogle?.();
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
     }
@@ -102,6 +94,7 @@ export default function LoginView() {
   const handleFacebookLogin = async () => {
     try {
       await loginWithFacebook?.();
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
     }

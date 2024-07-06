@@ -9,7 +9,7 @@ import { useParams } from 'src/routes/hooks';
 
 import { endpoints } from 'src/utils/axios-old';
 
-import { createComment, deleteComment } from 'src/api/comment';
+import { createComment, deleteComment } from 'src/actions/comment';
 
 import { CommentItem } from './comment-item';
 import { PagePagination } from '../_components';
@@ -87,7 +87,7 @@ export function CommentList({ comments }: Props) {
       </>
       <Stack sx={{ my: 5, mx: 'auto' }}>
         {last_page > 1 && (
-          <PagePagination last_page={last_page} current_page={current_page} scroll />
+          <PagePagination last_page={last_page} current_page={current_page} scroll={false} />
         )}
       </Stack>
     </>

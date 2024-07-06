@@ -1,11 +1,8 @@
-
-// types
 import type { ICommentItem, ICommentPagination } from 'src/types/comment';
 
 import { useMemo } from 'react';
 import useSWR, { mutate } from 'swr';
 
-// utils
 import axios, { fetcher } from 'src/utils/axios-old';
 
 const options = {
