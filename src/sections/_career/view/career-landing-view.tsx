@@ -1,8 +1,9 @@
 'use client';
 
+import type { IPostItem } from 'src/types/blog';
+
 import {
   _jobs,
-  _careerPosts,
   _brandsColor,
   _testimonials,
   _jobsByCompanies,
@@ -10,25 +11,28 @@ import {
   _jobsByCategories,
 } from 'src/_mock/zone';
 
-import CareerNewsletter from '../career-newsletter';
-import CareerOurClients from '../career-our-clients';
-import CareerDownloadApp from '../career-download-app';
-import CareerLandingStep from '../landing/career-landing-step';
-import CareerLandingHero from '../landing/career-landing-hero';
-import CareerTestimonial from '../testimonial/career-testimonial';
-import CardLatestPosts from 'src/sections/blog/card/card-latest-posts';
-import CareerLandingConnections from '../landing/career-landing-connections';
-import CareerLandingTopCompanies from '../landing/career-landing-top-companies';
-import CareerLandingFeaturedJobs from '../landing/career-landing-featured-jobs';
-import CareerLandingForRecruiters from '../landing/career-landing-for-recruiters';
-import CareerLandingHotCategories from '../landing/career-landing-hot-categories';
+import { CardLatestPosts } from 'src/sections/blog/card/card-latest-posts';
 
-import { useGetLatestPosts } from 'src/api/blog';
+import { CareerNewsletter } from '../career-newsletter';
+import { CareerOurClients } from '../career-our-clients';
+import { CareerDownloadApp } from '../career-download-app';
+import { CareerLandingStep } from '../landing/career-landing-step';
+import { CareerLandingHero } from '../landing/career-landing-hero';
+import { CareerTestimonial } from '../testimonial/career-testimonial';
+import { CareerLandingConnections } from '../landing/career-landing-connections';
+import { CareerLandingTopCompanies } from '../landing/career-landing-top-companies';
+import { CareerLandingFeaturedJobs } from '../landing/career-landing-featured-jobs';
+import { CareerLandingForRecruiters } from '../landing/career-landing-for-recruiters';
+import { CareerLandingHotCategories } from '../landing/career-landing-hot-categories';
 
 // ----------------------------------------------------------------------
 
-export default function CareerLandingView() {
-  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
+type Props = {
+  latestPosts: IPostItem[]
+}
+
+export function CareerLandingView({ latestPosts }: Props) {
+
   return (
     <>
       <CareerLandingHero />
@@ -49,7 +53,7 @@ export default function CareerLandingView() {
 
       <CareerOurClients brands={_brandsColor} />
 
-      {!latestPostsLoading && !latestPostsEmpty && latestPosts && (
+      {latestPosts && (
         <CardLatestPosts posts={latestPosts} />
       )}
 

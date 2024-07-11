@@ -1,12 +1,14 @@
+import type { ICourseProps } from 'src/types/zone/course';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
-import { ICourseProps } from 'src/types/zone/course';
 import { fCurrency } from 'src/utils/format-number';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +16,7 @@ type Props = {
   course: ICourseProps;
 };
 
-export default function ElearningCourseDetailsInfo({ course }: Props) {
+export function ElearningCourseDetailsInfo({ course }: Props) {
   return (
     <Card sx={{ p: 3, borderRadius: 2 }}>
       <Stack spacing={3}>

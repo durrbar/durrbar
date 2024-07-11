@@ -1,16 +1,13 @@
 'use client';
 
-// @mui
-import Container from '@mui/material/Container';
-// routes
-import { paths } from 'src/routes/paths';
-// api
-import { useGetProduct } from 'src/api/product';
-// components
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-//
-import ProductNewEditForm from '../product-new-edit-form';
+import { paths } from 'src/routes/paths-old';
+
+import { useGetProduct } from 'src/actions/product';
+import { DashboardContent } from 'src/layouts/dashboard';
+
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
+
+import { ProductNewEditForm } from '../product-new-edit-form';
 
 // ----------------------------------------------------------------------
 
@@ -18,13 +15,11 @@ type Props = {
   id: string;
 };
 
-export default function ProductEditView({ id }: Props) {
-  const settings = useSettingsContext();
-
+export function ProductEditView({ id }: Props) {
   const { product: currentProduct } = useGetProduct(id);
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="Edit"
         links={[
@@ -41,6 +36,6 @@ export default function ProductEditView({ id }: Props) {
       />
 
       <ProductNewEditForm currentProduct={currentProduct} />
-    </Container>
+    </DashboardContent>
   );
 }

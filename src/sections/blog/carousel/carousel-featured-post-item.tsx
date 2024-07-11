@@ -1,15 +1,18 @@
+import type { IPostItem } from 'src/types/blog';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 
-import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
-import { IPostItem } from 'src/types/blog';
-import { fDate } from 'src/utils/format-time';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/text-max-line';
 
-import PostTimeBlock from '../common/post-time-block';
+import { fDate } from 'src/utils/format-time';
+
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
+
+import { PostTimeBlock } from '../common';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +20,7 @@ type Props = {
   post: IPostItem;
 };
 
-export default function CarouselFeaturedPostItem({ post }: Props) {
+export function CarouselFeaturedPostItem({ post }: Props) {
   return (
     <Stack
       direction={{
@@ -37,7 +40,10 @@ export default function CarouselFeaturedPostItem({ post }: Props) {
         }}
       >
         <Stack spacing={1}>
-          <PostTimeBlock createdAt={fDate(post.created_at)} duration={post.duration} />
+          <PostTimeBlock
+            createdAt={new Date(fDate(post.created_at) as string)}
+            duration={post.duration}
+          />
 
           <Link
             component={RouterLink}

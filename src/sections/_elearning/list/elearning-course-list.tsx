@@ -1,29 +1,23 @@
+import type { ICourseProps } from 'src/types/zone/course';
+
 import Stack from '@mui/material/Stack';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import { ICourseProps } from 'src/types/zone/course';
-
-import ElearningCourseItem from './elearning-course-item';
-import ElearningCourseItemSkeleton from './elearning-course-item-skeleton';
+import { ElearningCourseItem } from './elearning-course-item';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   courses: ICourseProps[];
-  loading?: boolean;
 };
 
-export default function ElearningCourseList({ courses, loading }: Props) {
+export function ElearningCourseList({ courses }: Props) {
   return (
     <>
       <Stack spacing={4}>
-        {(loading ? [...Array(9)] : courses).map((course, index) =>
-          course ? (
-            <ElearningCourseItem key={course.id} course={course} />
-          ) : (
-            <ElearningCourseItemSkeleton key={index} />
-          )
-        )}
+        {courses.map((course, index) => (
+          <ElearningCourseItem key={course.id} course={course} />
+        ))}
       </Stack>
 
       <Pagination

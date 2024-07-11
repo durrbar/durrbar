@@ -1,5 +1,7 @@
+import type { StackProps } from '@mui/material/Stack';
+
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Stack, { StackProps } from '@mui/material/Stack';
 import Rating, { ratingClasses } from '@mui/material/Rating';
 
 // ----------------------------------------------------------------------
@@ -9,7 +11,7 @@ interface Props extends StackProps {
   label: string;
 }
 
-export default function ProductRating({ ratingNumber, label, ...other }: Props) {
+export function ProductRating({ ratingNumber, label, ...other }: Props) {
   return (
     <Stack spacing={0.5} direction="row" alignItems="center" {...other}>
       <Rating

@@ -1,37 +1,37 @@
 'use client';
 
-import * as Yup from 'yup';
-import { useCallback, useEffect, useState } from 'react';
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { useState, useCallback } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Link from '@mui/material/Link';
+import { Alert } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-// auth
-import { useAuthContext } from 'src/auth/hooks';
-// routes
-import { paths } from 'src/routes/paths';
-import { RouterLink } from 'src/routes/components';
+import LoadingButton from '@mui/lab/LoadingButton';
+
+// import { paths } from 'src/routes/paths';
+// import { RouterLink } from 'src/routes/components';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
-// hooks
+
 import { useCountdownSeconds } from 'src/hooks/use-countdown';
-// assets
-import { EmailInboxIcon } from 'src/assets/icons';
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFCode } from 'src/components/hook-form';
-// config
-import { PATH_AFTER_LOGIN } from 'src/config-global';
-import { Alert, FormControl, FormControlLabel, Radio, RadioGroup } from '@mui/material';
+
+// import { EmailInboxIcon } from 'src/assets/icons';
+import { CONFIG } from 'src/config-global';
+
+// import { Iconify } from 'src/components/iconify';
+import { Form, RHFCode } from 'src/components/hook-form';
+
+import { useAuthContext } from 'src/auth/hooks';
+import { loginWithMFA } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function LoginMFAVerifyView() {
   const router = useRouter();
 
-  const { loginWithMFA } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -39,10 +39,15 @@ export default function LoginMFAVerifyView() {
 
   const returnTo = searchParams.get('returnTo');
 
+  const redirectPath = returnTo ?? CONFIG?.auth?.redirectPath;
+
   const { countdown, counting, startCountdown } = useCountdownSeconds(60);
 
-  const VerifySchemaSchema = Yup.object().shape({
-    code: Yup.string().min(6, 'Code must be at least 6 characters').required('Code is required'),
+  const VerifySchemaSchema = zod.object({
+    code: zod
+      .string()
+      .min(1, { message: 'Code is required!' })
+      .min(6, { message: 'Code must be at least 6 characters!' }),
   });
 
   const defaultValues = {
@@ -51,7 +56,7 @@ export default function LoginMFAVerifyView() {
 
   const methods = useForm({
     mode: 'onChange',
-    resolver: yupResolver(VerifySchemaSchema),
+    resolver: zodResolver(VerifySchemaSchema),
     defaultValues,
   });
 
@@ -64,8 +69,9 @@ export default function LoginMFAVerifyView() {
   const onSubmit = handleSubmit(async (data) => {
     try {
       await loginWithMFA?.(data?.code);
+      await checkUserSession?.();
 
-      router.push(returnTo || PATH_AFTER_LOGIN);
+      router.push(redirectPath);
     } catch (error) {
       console.error(error);
       reset();
@@ -131,6 +137,8 @@ export default function LoginMFAVerifyView() {
     </Stack>
   );
 
+  /*
+
   const renderSMSHead = (
     <>
       <EmailInboxIcon sx={{ height: 96 }} />
@@ -177,11 +185,11 @@ export default function LoginMFAVerifyView() {
     </Link>
   );
 
+  */
+
   return (
-    <>
-      <FormProvider methods={methods} onSubmit={onSubmit}>
-        {renderForm}
-      </FormProvider>
-    </>
+    <Form methods={methods} onSubmit={onSubmit}>
+      {renderForm}
+    </Form>
   );
 }

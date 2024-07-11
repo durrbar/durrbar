@@ -3,19 +3,19 @@
 import { m } from 'framer-motion';
 
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
+import { varBounce, MotionContainer } from 'src/components/animate';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
-import EcommerceOrderCompletedSummary from '../order-completed/ecommerce-order-completed-summary';
-import EcommerceOrderList from '../order-completed/ecommerce-order-list';
 
-import { varBounce, MotionContainer } from 'src/components/animate';
+import EcommerceOrderList from '../order-completed/ecommerce-order-list';
+import EcommerceOrderCompletedSummary from '../order-completed/ecommerce-order-completed-summary';
 
 // ----------------------------------------------------------------------
 
@@ -31,8 +31,8 @@ export default function EcommerceOrderCompletedView() {
     >
       <Stack
         spacing={4}
-        justifyContent={'space-between'}
-        direction={'row'}
+        justifyContent="space-between"
+        direction="row"
         sx={{ mx: { md: 10 }, py: { md: 2 } }}
       >
         <m.div variants={varBounce().in}>

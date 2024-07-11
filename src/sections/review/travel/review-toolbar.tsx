@@ -1,9 +1,11 @@
+import type { SelectChangeEvent } from '@mui/material/Select';
+
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
-import Select, { selectClasses, SelectChangeEvent } from '@mui/material/Select';
+import Select, { selectClasses } from '@mui/material/Select';
 
 // ----------------------------------------------------------------------
 
@@ -22,7 +24,7 @@ type Props = {
   onChangeSort: (event: SelectChangeEvent) => void;
 };
 
-export default function ReviewToolbar({ sort, totalReviews, onOpenReview, onChangeSort }: Props) {
+export function ReviewToolbar({ sort, totalReviews, onOpenReview, onChangeSort }: Props) {
   return (
     <Stack
       spacing={5}

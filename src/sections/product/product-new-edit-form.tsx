@@ -1,9 +1,10 @@
-import * as Yup from 'yup';
-import { useCallback, useMemo, useEffect, useState } from 'react';
+import type { IProductItem } from 'src/types/product';
+
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useMemo, useState, useEffect, useCallback } from 'react';
+
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Card from '@mui/material/Card';
@@ -13,13 +14,15 @@ import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import FormControlLabel from '@mui/material/FormControlLabel';
-// routes
-import { paths } from 'src/routes/paths';
-// hooks
+
+import { paths } from 'src/routes/paths-old';
+import { useRouter } from 'src/routes/hooks';
+
 import { useResponsive } from 'src/hooks/use-responsive';
-// _mock
+
 import {
   _tags,
   PRODUCT_SIZE_OPTIONS,
@@ -27,10 +30,11 @@ import {
   PRODUCT_COLOR_NAME_OPTIONS,
   PRODUCT_CATEGORY_GROUP_OPTIONS,
 } from 'src/_mock';
-// components
-import { useSnackbar } from 'src/components/snackbar';
-import { useRouter } from 'src/routes/hooks';
-import FormProvider, {
+
+import { toast } from 'src/components/snackbar';
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
+import {
+  Form,
   RHFSelect,
   RHFEditor,
   RHFUpload,
@@ -40,8 +44,6 @@ import FormProvider, {
   RHFAutocomplete,
   RHFMultiCheckbox,
 } from 'src/components/hook-form';
-// types
-import { IProductItem } from 'src/types/product';
 
 // ----------------------------------------------------------------------
 
@@ -49,32 +51,24 @@ type Props = {
   currentProduct?: IProductItem;
 };
 
-export default function ProductNewEditForm({ currentProduct }: Props) {
+export function ProductNewEditForm({ currentProduct }: Props) {
   const router = useRouter();
 
   const mdUp = useResponsive('up', 'md');
 
-  const { enqueueSnackbar } = useSnackbar();
-
   const [includeTaxes, setIncludeTaxes] = useState(false);
 
-  const NewProductSchema = Yup.object().shape({
-    name: Yup.string().required('Name is required'),
-    images: Yup.array().min(1, 'Images is required'),
-    tags: Yup.array().min(2, 'Must have at least 2 tags'),
-    category: Yup.string().required('Category is required'),
-    price: Yup.number().moreThan(0, 'Price should not be $0.00'),
-    description: Yup.string().required('Description is required'),
+  const NewProductSchema = zod.object({
+    name: zod.string().min(1, { message: 'Name is required!' }),
+    images: schemaHelper.files({ message: { required_error: 'Images is required!' } }),
+    tags: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
+    category: zod.string().min(1, { message: 'Category is required' }),
+    price: zod.number().positive('Price should not be $0.00'),
+    description: schemaHelper.editor({ message: { required_error: 'Description is required!' } }),
     // not required
-    taxes: Yup.number(),
-    newLabel: Yup.object().shape({
-      enabled: Yup.boolean(),
-      content: Yup.string(),
-    }),
-    saleLabel: Yup.object().shape({
-      enabled: Yup.boolean(),
-      content: Yup.string(),
-    }),
+    taxes: zod.number(),
+    newLabel: zod.object({ enabled: zod.boolean(), content: zod.string() }),
+    saleLabel: zod.object({ enabled: zod.boolean(), content: zod.string() }),
   });
 
   const defaultValues = useMemo(
@@ -103,7 +97,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewProductSchema),
+    resolver: zodResolver(NewProductSchema),
     defaultValues,
   });
 
@@ -131,70 +125,70 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
     }
   }, [currentProduct?.taxes, includeTaxes, setValue]);
 
-  const onUpdate = useCallback(async (data: IProductItem) => {
-    const {
-      id,
-      sku,
-      name,
-      code,
-      price,
-      taxes,
-      tags,
-      gender,
-      sizes,
-      publish,
-      coverUrl,
-      images,
-      colors,
-      quantity,
-      category,
-      available,
-      totalSold,
-      description,
-      totalRatings,
-      totalReviews,
-      inventoryType,
-      subDescription,
-      priceSale,
-      saleLabel,
-      newLabel,
-    } = data;
-  }, []);
+  // const onUpdate = useCallback(async (data: IProductItem) => {
+  //   const {
+  //     id,
+  //     sku,
+  //     name,
+  //     code,
+  //     price,
+  //     taxes,
+  //     tags,
+  //     gender,
+  //     sizes,
+  //     publish,
+  //     coverUrl,
+  //     images,
+  //     colors,
+  //     quantity,
+  //     category,
+  //     available,
+  //     totalSold,
+  //     description,
+  //     totalRatings,
+  //     totalReviews,
+  //     inventoryType,
+  //     subDescription,
+  //     priceSale,
+  //     saleLabel,
+  //     newLabel,
+  //   } = data;
+  // }, []);
 
-  const onCreate = useCallback(async (data: IProductItem) => {
-    const {
-      sku,
-      name,
-      code,
-      price,
-      taxes,
-      tags,
-      gender,
-      sizes,
-      publish,
-      coverUrl,
-      images,
-      colors,
-      quantity,
-      category,
-      available,
-      totalSold,
-      description,
-      totalRatings,
-      totalReviews,
-      inventoryType,
-      subDescription,
-      priceSale,
-      saleLabel,
-      newLabel,
-    } = data;
-  }, []);
+  // const onCreate = useCallback(async (data: IProductItem) => {
+  //   const {
+  //     sku,
+  //     name,
+  //     code,
+  //     price,
+  //     taxes,
+  //     tags,
+  //     gender,
+  //     sizes,
+  //     publish,
+  //     coverUrl,
+  //     images,
+  //     colors,
+  //     quantity,
+  //     category,
+  //     available,
+  //     totalSold,
+  //     description,
+  //     totalRatings,
+  //     totalReviews,
+  //     inventoryType,
+  //     subDescription,
+  //     priceSale,
+  //     saleLabel,
+  //     newLabel,
+  //   } = data;
+  // }, []);
 
   const onSubmit = handleSubmit(async (data) => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
-      enqueueSnackbar(currentProduct ? 'Update success!' : 'Create success!');
+      toast.success(currentProduct ? 'Update success!' : 'Create success!');
       router.push(paths.dashboard.product.root);
       console.info('DATA', data);
     } catch (error) {
@@ -211,7 +205,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
           preview: URL.createObjectURL(file),
         })
       );
-
+      // @ts-expect-error
       setValue('images', [...files, ...newFiles], { shouldValidate: true });
     },
     [setValue, values.images]
@@ -257,7 +251,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
 
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Content</Typography>
-              <RHFEditor simple name="description" />
+              <RHFEditor name="description" />
             </Stack>
 
             <Stack spacing={1.5}>
@@ -369,7 +363,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
 
             <Stack spacing={1}>
               <Typography variant="subtitle2">Gender</Typography>
-              <RHFMultiCheckbox row name="gender" spacing={2} options={PRODUCT_GENDER_OPTIONS} />
+              <RHFMultiCheckbox row name="gender" options={PRODUCT_GENDER_OPTIONS} />
             </Stack>
 
             <Divider sx={{ borderStyle: 'dashed' }} />
@@ -498,7 +492,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
         {renderDetails}
 
@@ -508,6 +502,6 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
 
         {renderActions}
       </Grid>
-    </FormProvider>
+    </Form>
   );
 }

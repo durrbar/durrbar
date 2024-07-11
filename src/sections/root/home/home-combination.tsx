@@ -5,10 +5,12 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
+
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 import { varFade, MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------

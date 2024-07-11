@@ -1,3 +1,5 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import { useEffect } from 'react';
 
 import Box from '@mui/material/Box';
@@ -7,14 +9,17 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import Image from 'src/components/image';
-import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/iconify';
-import { bgBlur, bgGradient } from 'src/theme/css';
-import { fCurrency } from 'src/utils/format-number';
-import TextMaxLine from 'src/components/text-max-line';
 import { useResponsive } from 'src/hooks/use-responsive';
-import Carousel, { useCarousel, CarouselDots } from 'src/components/carousel';
+
+import { fCurrency } from 'src/utils/format-number';
+
+import { HEADER } from 'src/layouts/config-layout';
+import { bgBlur, varAlpha, bgGradient } from 'src/theme/styles';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
+import { Carousel, useCarousel } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
@@ -22,52 +27,43 @@ type Props = {
   tours: ITourProps[];
 };
 
-export default function TravelLandingHero({ tours }: Props) {
+export function TravelLandingHero({ tours }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const carouselLarge = useCarousel({
-    speed: 500,
+    // speed: 500,
     slidesToShow: 1,
-    draggable: false,
+    // draggable: false,
     slidesToScroll: 1,
-    adaptiveHeight: true,
-    ...CarouselDots({
-      rounded: true,
-      sx: {
-        left: 0,
-        right: 0,
-        zIndex: 9,
-        bottom: 64,
-        position: 'absolute',
-        display: { md: 'none' },
-      },
-    }),
+    // adaptiveHeight: true,
   });
 
   const carouselThumb = useCarousel({
-    vertical: true,
+    // vertical: true,
     slidesToShow: 3,
-    centerMode: true,
+    // centerMode: true,
     slidesToScroll: 1,
-    swipeToSlide: true,
-    focusOnSelect: true,
-    centerPadding: '0px',
-    verticalSwiping: true,
+    // swipeToSlide: true,
+    // focusOnSelect: true,
+    // centerPadding: '0px',
+    // verticalSwiping: true,
   });
 
   useEffect(() => {
-    carouselLarge.onSetNav();
-    carouselThumb.onSetNav();
+    // carouselLarge.onSetNav();
+    // carouselThumb.onSetNav();
   }, [carouselLarge, carouselThumb]);
 
   return (
-    <Box sx={{ minHeight: { md: '100vh' }, position: 'relative' }}>
+    <Box
+      sx={{
+        minHeight: { md: '100vh' },
+        mt: { md: `-${HEADER.H_DESKTOP}px` },
+        position: 'relative',
+      }}
+    >
       {!!tours.length && (
-        <Carousel
-          {...carouselLarge.carouselSettings}
-          asNavFor={carouselThumb.nav}
-          ref={carouselLarge.carouselRef}
-        >
+        <Carousel carousel={carouselLarge}>
           {tours.map((tour) => (
             <CarouselItem key={tour.id} tour={tour} />
           ))}
@@ -87,16 +83,12 @@ export default function TravelLandingHero({ tours }: Props) {
           }}
         >
           {!!tours.length && (
-            <Carousel
-              {...carouselThumb.carouselSettings}
-              asNavFor={carouselLarge.nav}
-              ref={carouselThumb.carouselRef}
-            >
+            <Carousel carousel={carouselThumb}>
               {tours.map((tour, index) => (
                 <ThumbnailItem
                   key={tour.id}
                   tour={tour}
-                  selected={carouselLarge.currentIndex === index}
+                  selected={carouselLarge.dots.selectedIndex === index}
                 />
               ))}
             </Carousel>
@@ -120,8 +112,7 @@ function CarouselItem({ tour }: CarouselItemProps) {
     <Box
       sx={{
         ...bgGradient({
-          startColor: `${alpha(theme.palette.common.black, 0)} 0%`,
-          endColor: `${theme.palette.common.black} 75%`,
+          color: `to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)}, ${varAlpha(theme.vars.palette.common.blackChannel)} 75%`,
         }),
         backgroundColor: alpha(theme.palette.common.black, 0.24),
         top: 0,
@@ -236,8 +227,7 @@ function ThumbnailItem({ tour, selected }: ThumbnailItemProps) {
         ...(selected && {
           borderRadius: 2,
           ...bgBlur({
-            opacity: 0.08,
-            color: theme.palette.common.white,
+            color: varAlpha(theme.vars.palette.common.whiteChannel, 0.08),
           }),
         }),
       }}

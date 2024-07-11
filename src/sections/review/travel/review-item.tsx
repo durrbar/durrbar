@@ -1,3 +1,5 @@
+import type { IReviewItemProp } from 'src/types/review';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
@@ -7,9 +9,9 @@ import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
-import { fDate } from 'src/utils/format-time';
-import { IReviewItemProp } from 'src/types/review';
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { fDate } from 'src/utils/format-time';
 
 // ----------------------------------------------------------------------
 
@@ -22,7 +24,7 @@ type Props = Partial<IReviewItemProp> & {
   hasReply?: boolean;
 };
 
-export default function ReviewItem({
+export function ReviewItem({
   name,
   rating,
   comment,

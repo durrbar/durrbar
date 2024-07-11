@@ -1,35 +1,26 @@
 'use client';
 
-import { useEffect } from 'react';
+import type { IJobProps } from 'src/types/zone/job';
 
 import Container from '@mui/material/Container';
 
-import { _jobs } from 'src/_mock/zone';
-import { useBoolean } from 'src/hooks/use-boolean';
-
-import CareerNewsletter from '../career-newsletter';
-import CareerJobList from '../list/career-job-list';
-import CareerFilters from '../filters/career-filters';
+import { CareerNewsletter } from '../career-newsletter';
+import { CareerJobList } from '../list/career-job-list';
+import { CareerFilters } from '../filters/career-filters';
 
 // ----------------------------------------------------------------------
 
-export default function CareerJobsView() {
-  const loading = useBoolean(true);
+type Props = {
+  jobs: IJobProps[];
+};
 
-  useEffect(() => {
-    const fakeLoading = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      loading.onFalse();
-    };
-    fakeLoading();
-  }, [loading]);
-
+export function CareerJobsView({ jobs }: Props) {
   return (
     <>
       <Container>
         <CareerFilters />
 
-        <CareerJobList jobs={_jobs} loading={loading.value} />
+        <CareerJobList jobs={jobs} />
       </Container>
 
       <CareerNewsletter />

@@ -1,6 +1,6 @@
-import * as Yup from 'yup';
+import { z as zod } from 'zod';
 import { useForm, Controller } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -8,18 +8,23 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import FormHelperText from '@mui/material/FormHelperText';
 import ToggleButton, { toggleButtonClasses } from '@mui/material/ToggleButton';
 
-import { _tags } from 'src/_mock/zone';
 import { fCurrency } from 'src/utils/format-number';
-import FormProvider, { RHFSlider, RHFTextField } from 'src/components/hook-form';
+
+import { _tags } from 'src/_mock/zone';
+
+import { Form, RHFSlider, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
 export default function MarketingContactForm() {
-  const MarketingContactSchema = Yup.object().shape({
-    services: Yup.array().required().min(1, 'Services field must have at least 1 items'),
-    email: Yup.string().required('Email is required').email('That is not an email'),
-    compnany: Yup.string().required('Compnany is required'),
-    website: Yup.string().required('Website is required'),
+  const MarketingContactSchema = zod.object({
+    services: zod.string().array().min(1, 'Services field must have at least 1 items'),
+    email: zod
+      .string()
+      .min(1, { message: 'Email is required!' })
+      .email({ message: 'Email must be a valid email address!' }),
+    compnany: zod.string().min(1, { message: 'Compnany is required' }),
+    website: zod.string().min(1, { message: 'Website is required' }),
   });
 
   const defaultValues = {
@@ -35,7 +40,7 @@ export default function MarketingContactForm() {
   };
 
   const methods = useForm({
-    resolver: yupResolver(MarketingContactSchema),
+    resolver: zodResolver(MarketingContactSchema),
     defaultValues,
   });
 
@@ -62,7 +67,7 @@ export default function MarketingContactForm() {
       : [...selectedItems, item];
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack spacing={2.5} alignItems="flex-start">
         <Controller
           name="services"
@@ -75,6 +80,7 @@ export default function MarketingContactForm() {
                     {...field}
                     key={service}
                     color="standard"
+                    // @ts-expect-error
                     selected={field.value.includes(service)}
                     onChange={() => field.onChange(getSelected(field.value, service))}
                     sx={{
@@ -155,6 +161,6 @@ export default function MarketingContactForm() {
       >
         Send Request
       </LoadingButton>
-    </FormProvider>
+    </Form>
   );
 }

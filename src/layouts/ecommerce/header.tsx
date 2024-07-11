@@ -1,30 +1,30 @@
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Badge from '@mui/material/Badge';
-import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
+import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
-import { alpha, useTheme } from '@mui/material/styles';
 
-import { bgGradient } from 'src/theme/css';
-import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import { useBoolean } from 'src/hooks/use-boolean';
-import { useResponsive } from 'src/hooks/use-responsive';
-import { MegaMenuMobile, MegaMenuDesktopHorizon } from 'src/components/mega-menu';
 
-import { data } from '../../constants/navigation/ecommerce-config-navigation';
+import { useResponsive } from 'src/hooks/use-responsive';
+
+import { varAlpha, bgGradient } from 'src/theme/styles';
+
+import { Iconify } from 'src/components/iconify';
+import { MegaMenuMobile, MegaMenuHorizontal } from 'src/components/mega-menu';
+
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
+
+import { data } from '../ecommerce-config-navigation';
 
 // ----------------------------------------------------------------------
 
-export default function Header() {
+export function Header() {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
-
-  const menuOpen = useBoolean();
 
   const { totalItems } = useCheckoutContext();
 
@@ -32,8 +32,8 @@ export default function Header() {
     <Box
       sx={{
         ...bgGradient({
-          color: alpha(theme.palette.background.default, 0.9),
-          imgUrl: '/assets/background/overlay_2.jpg',
+          color: `0deg, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
+          imgUrl: '/assets/background/overlay_1.jpg',
         }),
       }}
     >
@@ -45,25 +45,7 @@ export default function Header() {
           height: { xs: 64, md: 72 },
         }}
       >
-        {mdUp ? (
-          <MegaMenuDesktopHorizon data={data} />
-        ) : (
-          <MegaMenuMobile
-            data={data}
-            open={menuOpen.value}
-            onOpen={menuOpen.onTrue}
-            onClose={menuOpen.onFalse}
-            action={
-              <Button
-                color="inherit"
-                onClick={menuOpen.onTrue}
-                startIcon={<Iconify icon="carbon:menu" />}
-              >
-                Categories
-              </Button>
-            }
-          />
-        )}
+        {mdUp ? <MegaMenuHorizontal data={data} /> : <MegaMenuMobile data={data} />}
 
         <Stack
           spacing={3}

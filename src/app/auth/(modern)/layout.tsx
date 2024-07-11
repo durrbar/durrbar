@@ -1,9 +1,8 @@
 'use client';
 
-// auth
-import { GuestGuard } from 'src/auth/guard';
-// components
 import CompactLayout from 'src/layouts/auth/modern-compact';
+
+import { GuestGuard } from 'src/auth/guard';
 
 // ----------------------------------------------------------------------
 

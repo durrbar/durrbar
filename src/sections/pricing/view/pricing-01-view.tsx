@@ -12,7 +12,7 @@ import ToggleButton, { toggleButtonClasses } from '@mui/material/ToggleButton';
 
 import { _pricing01 } from 'src/_mock/zone';
 
-import PlanCard from '../01/pricing-01-card';
+import { Pricing01Card } from '../01/pricing-01-card';
 
 // ----------------------------------------------------------------------
 
@@ -89,7 +89,7 @@ export default function Pricing01View() {
         }}
       >
         {_pricing01.map((plan) => (
-          <PlanCard key={plan.license} plan={plan} />
+          <Pricing01Card key={plan.license} plan={plan} />
         ))}
       </Box>
     </Container>

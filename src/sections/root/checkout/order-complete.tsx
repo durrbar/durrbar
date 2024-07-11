@@ -1,9 +1,12 @@
+import type { PaperProps } from '@mui/material/Paper';
+import type { DialogProps } from '@mui/material/Dialog';
+
 import { m, AnimatePresence } from 'framer-motion';
-// @mui
+
 import Box from '@mui/material/Box';
-import Paper, { PaperProps } from '@mui/material/Paper';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
-// components
+import Paper from '@mui/material/Paper';
+import Dialog from '@mui/material/Dialog';
+
 import { varFade } from 'src/components/animate';
 
 // ----------------------------------------------------------------------

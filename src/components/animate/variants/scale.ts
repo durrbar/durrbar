@@ -1,5 +1,6 @@
-import { VariantsType } from '../types';
-import { varTranEnter, varTranExit } from './transition';
+import { varTranExit, varTranEnter } from './transition';
+
+import type { VariantsType } from '../types';
 
 // ----------------------------------------------------------------------
 
@@ -11,6 +12,11 @@ export const varScale = (props?: VariantsType) => {
 
   return {
     // IN
+    in: {
+      initial: { scale: 0, opacity: 0 },
+      animate: { scale: 1, opacity: 1, transition: varTranEnter({ durationIn, easeIn }) },
+      exit: { scale: 0, opacity: 0, transition: varTranExit({ durationOut, easeOut }) },
+    },
     inX: {
       initial: { scaleX: 0, opacity: 0 },
       animate: { scaleX: 1, opacity: 1, transition: varTranEnter({ durationIn, easeIn }) },
@@ -23,6 +29,10 @@ export const varScale = (props?: VariantsType) => {
     },
 
     // OUT
+    out: {
+      initial: { scale: 1, opacity: 1 },
+      animate: { scale: 0, opacity: 0, transition: varTranEnter({ durationIn, easeIn }) },
+    },
     outX: {
       initial: { scaleX: 1, opacity: 1 },
       animate: { scaleX: 0, opacity: 0, transition: varTranEnter({ durationIn, easeIn }) },

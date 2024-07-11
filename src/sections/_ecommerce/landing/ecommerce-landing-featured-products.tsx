@@ -1,3 +1,5 @@
+import type { IProductItem } from 'src/types/product';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -5,21 +7,19 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import { _products } from 'src/_mock/zone';
-
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
+import { usePathname } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
-import { usePathname } from 'src/routes/hooks';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import EcommerceProductItemHot from '../product/item/ecommerce-product-item-hot';
-import EcommerceProductItemCountDown from '../product/item/ecommerce-product-item-count-down';
+import { Iconify } from 'src/components/iconify';
+
+import { EcommerceProductItemHot, EcommerceProductItemCountDown } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingFeaturedProducts() {
+export function EcommerceLandingFeaturedProducts({ products }: { products: IProductItem[] }) {
   const path = usePathname();
 
   const isHome = path === '/';
@@ -68,7 +68,7 @@ export default function EcommerceLandingFeaturedProducts() {
             display="grid"
             gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
           >
-            {_products.slice(1, 3).map((product, index) => (
+            {products.slice(1, 3).map((product, index) => (
               <EcommerceProductItemCountDown
                 key={product.id}
                 product={product}
@@ -88,7 +88,7 @@ export default function EcommerceLandingFeaturedProducts() {
               lg: 'repeat(2, 1fr)',
             }}
           >
-            {_products.slice(4, 8).map((product) => (
+            {products.slice(4, 8).map((product) => (
               <EcommerceProductItemHot key={product.id} product={product} />
             ))}
           </Box>

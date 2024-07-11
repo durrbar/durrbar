@@ -1,19 +1,17 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import { ITourProps } from 'src/types/zone/tour';
-
-import TravelTourItem from './travel-tour-item';
-import TravelTourItemSkeleton from './travel-tour-item-skeleton';
+import { TravelTourItem } from './travel-tour-item';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   tours: ITourProps[];
-  loading?: boolean;
 };
 
-export default function TravelTourList({ tours, loading }: Props) {
+export function TravelTourList({ tours }: Props) {
   return (
     <>
       <Box
@@ -28,13 +26,9 @@ export default function TravelTourList({ tours, loading }: Props) {
           },
         }}
       >
-        {(loading ? [...Array(12)] : tours).map((tour, index) =>
-          tour ? (
-            <TravelTourItem key={tour.id} tour={tour} />
-          ) : (
-            <TravelTourItemSkeleton key={index} />
-          )
-        )}
+        {tours.map((tour, index) => (
+          <TravelTourItem key={tour.id} tour={tour} />
+        ))}
       </Box>
 
       <Pagination

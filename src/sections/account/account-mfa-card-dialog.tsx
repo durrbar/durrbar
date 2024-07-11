@@ -1,20 +1,22 @@
-import * as Yup from 'yup';
+import type { DialogProps } from '@mui/material/Dialog';
+
+import { z as zod } from 'zod';
+import { QRCodeSVG } from 'qrcode.react';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useEffect, useState } from 'react';
-// @mui
+import { useState, useEffect } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
-import LoadingButton from '@mui/lab/LoadingButton';
-// components
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { useSnackbar } from 'src/components/snackbar';
-import { QRCodeSVG } from 'qrcode.react';
+
+import { toast } from 'src/components/snackbar';
+import { Form, RHFTextField } from 'src/components/hook-form';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -27,8 +29,6 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
   const [code, setCode] = useState<string>('');
 
   const popover = usePopover();
-
-  const { enqueueSnackbar } = useSnackbar();
 
   useEffect(() => {
     (async () => {
@@ -49,12 +49,12 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const MFASchema = Yup.object().shape({
-    code: Yup.string().required('Code is required'),
+  const MFASchema = zod.object({
+    code: zod.string().min(1, { message: 'Code is required' }),
   });
 
   const methods = useForm({
-    resolver: yupResolver(MFASchema),
+    resolver: zodResolver(MFASchema),
   });
 
   const {
@@ -69,7 +69,7 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
       // await Auth.verifyTotpToken(user, data.code);
       // don't forget to set TOTP as the preferred MFA method
       // await Auth.setPreferredMFA(user, 'TOTP');
-      enqueueSnackbar('Update success!');
+      toast('Update success!');
       setMfa(true);
       popover.onClose();
       onClose();
@@ -77,7 +77,7 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
     } catch (error) {
       // Token is not verified
       console.log('error', error);
-      enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: 'error' });
+      toast.error(typeof error === 'string' ? error : error.message);
     }
   });
 
@@ -117,10 +117,10 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
-        arrow="bottom-center"
+        slotProps={{ arrow: { placement: 'bottom-center' } }}
         sx={{ maxWidth: 300, typography: 'body2', textAlign: 'center' }}
       >
-        <FormProvider methods={methods} onSubmit={onSubmit}>
+        <Form methods={methods} onSubmit={onSubmit}>
           <Stack spacing={3} sx={{ m: 2 }}>
             <RHFTextField name="code" label="Code" fullWidth />
             <LoadingButton
@@ -133,7 +133,7 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
               Submit
             </LoadingButton>
           </Stack>
-        </FormProvider>
+        </Form>
       </CustomPopover>
     </>
   );

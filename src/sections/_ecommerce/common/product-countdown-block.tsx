@@ -1,5 +1,7 @@
+import type { StackProps } from '@mui/material/Stack';
+
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Stack, { StackProps } from '@mui/material/Stack';
 
 import { useCountdownDate } from 'src/hooks/use-countdown';
 
@@ -10,12 +12,7 @@ interface Props extends StackProps {
   hiddenLabel?: boolean;
 }
 
-export default function ProductCountdownBlock({
-  expired,
-  hiddenLabel = false,
-  sx,
-  ...other
-}: Props) {
+export function ProductCountdownBlock({ expired, hiddenLabel = false, sx, ...other }: Props) {
   const { days, hours, minutes, seconds } = useCountdownDate(expired);
 
   return (

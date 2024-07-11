@@ -1,24 +1,26 @@
+import type { IJobFiltersProps } from 'src/types/zone/job';
+import type { SelectChangeEvent } from '@mui/material/Select';
+import type { ICountriesProps } from 'src/types/zone/contact';
+
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
 import Button from '@mui/material/Button';
-import { SelectChangeEvent } from '@mui/material/Select';
 
-import Iconify from 'src/components/iconify';
-import { IJobFiltersProps } from 'src/types/zone/job';
 import { useBoolean } from 'src/hooks/use-boolean';
-import { ICountriesProps } from 'src/types/zone/contact';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import FilterType from './filter-type';
-import FilterLevel from './filter-level';
-import FilterSalary from './filter-salary';
-import FilterKeyword from './filter-keyword';
-import FilterBenefits from './filter-benefits';
-import FilterLocation from './filter-location';
-import FilterCategories from './filter-categories';
+import { Iconify } from 'src/components/iconify';
+
+import { FilterType } from './filter-type';
+import { FilterLevel } from './filter-level';
+import { FilterSalary } from './filter-salary';
+import { FilterKeyword } from './filter-keyword';
+import { FilterBenefits } from './filter-benefits';
+import { FilterLocation } from './filter-location';
+import { FilterCategories } from './filter-categories';
 
 // ----------------------------------------------------------------------
 
@@ -32,7 +34,7 @@ const defaultValues = {
   filterSalary: [0, 20000],
 };
 
-export default function CareerFilters() {
+export function CareerFilters() {
   const mdUp = useResponsive('up', 'md');
 
   const mobileOpen = useBoolean();

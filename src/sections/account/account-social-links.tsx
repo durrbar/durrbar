@@ -1,15 +1,15 @@
+import type { IUserSocialLink } from 'src/types/user';
+
 import { useForm } from 'react-hook-form';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
-// types
-import { IUserSocialLink } from 'src/types/user';
-// components
-import Iconify from 'src/components/iconify';
-import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -18,8 +18,6 @@ type Props = {
 };
 
 export default function AccountSocialLinks({ socialLinks }: Props) {
-  const { enqueueSnackbar } = useSnackbar();
-
   const defaultValues = {
     facebook: socialLinks.facebook,
     instagram: socialLinks.instagram,
@@ -39,7 +37,7 @@ export default function AccountSocialLinks({ socialLinks }: Props) {
   const onSubmit = handleSubmit(async (data) => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
-      enqueueSnackbar('Update success!');
+      toast('Update success!');
       console.info('DATA', data);
     } catch (error) {
       console.error(error);
@@ -47,7 +45,7 @@ export default function AccountSocialLinks({ socialLinks }: Props) {
   });
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack component={Card} spacing={3} sx={{ p: 3 }}>
         {Object.keys(socialLinks).map((link) => (
           <RHFTextField
@@ -83,6 +81,6 @@ export default function AccountSocialLinks({ socialLinks }: Props) {
           Save Changes
         </LoadingButton>
       </Stack>
-    </FormProvider>
+    </Form>
   );
 }

@@ -1,10 +1,12 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import { forwardRef } from 'react';
-// @mui
+
+import Stack from '@mui/material/Stack';
 import { alpha } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
-import Stack, { StackProps } from '@mui/material/Stack';
-// components
-import Iconify from 'src/components/iconify';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -58,4 +60,4 @@ const IncrementerButton = forwardRef<HTMLDivElement, Props>(
   )
 );
 
-export default IncrementerButton;
+export { IncrementerButton };

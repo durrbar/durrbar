@@ -1,14 +1,19 @@
+// @ts-nocheck
+
+import type { IconifyProps } from 'src/components/iconify';
+
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
 import { fDate } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
-import Iconify, { IconifyProps } from 'src/components/iconify';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function TravelOrderCompletedSummary() {
+export function TravelOrderCompletedSummary() {
   return (
     <Stack
       spacing={3}

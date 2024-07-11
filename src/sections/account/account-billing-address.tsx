@@ -1,5 +1,7 @@
-import { useCallback, useState } from 'react';
-// @mui
+import type { IAddressItem } from 'src/types/address';
+
+import { useState, useCallback } from 'react';
+
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -7,18 +9,16 @@ import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// types
-import { IAddressItem } from 'src/types/address';
-// components
-import Iconify from 'src/components/iconify';
+
+import { createAddress, deleteAddress, updateAddress } from 'src/actions/user/address';
+
+import { Iconify } from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
-// sections
-import { AddressNewForm, AddressItem, AddressEditForm } from '../address';
-//
-import { createAddress, deleteAddress, updateAddress } from 'src/api/user/address';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
+
+import { AddressItem, AddressNewForm, AddressEditForm } from '../address';
 
 // ----------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ type Props = {
 };
 
 export default function AccountBillingAddress({ addressBook }: Props) {
-  const [address, setAddress] = useState<IAddressItem>();
+  const [addressToEdit, setAddressToEdit] = useState<IAddressItem>();
 
   const emptyAddress = !addressBook?.length;
 
@@ -54,15 +54,15 @@ export default function AccountBillingAddress({ addressBook }: Props) {
   const handleSelectedId = useCallback(
     (event: React.MouseEvent<HTMLElement>, id: IAddressItem) => {
       popover.onOpen(event);
-      setAddress(id);
+      setAddressToEdit(id);
     },
     [popover]
   );
 
-  const handleClose = useCallback(() => {
-    popover.onClose();
-    // setAddressId(null);
-  }, [popover]);
+  // const handleClose = useCallback(() => {
+  //   popover.onClose();
+  //   // setAddressId(null);
+  // }, [popover]);
 
   return (
     <>
@@ -113,8 +113,8 @@ export default function AccountBillingAddress({ addressBook }: Props) {
         <MenuItem
           onClick={() => {
             popover.onClose();
-            console.info('SET AS PRIMARY', address);
-            setAddress(undefined);
+            console.info('SET AS PRIMARY', addressToEdit);
+            setAddressToEdit(undefined);
           }}
         >
           <Iconify icon="eva:star-fill" />
@@ -153,17 +153,17 @@ export default function AccountBillingAddress({ addressBook }: Props) {
         open={addressUpdateForm.value}
         onClose={() => {
           addressUpdateForm.onFalse();
-          setAddress(undefined);
+          setAddressToEdit(undefined);
         }}
         onUpdate={handleUpdateAddress}
-        address={address as IAddressItem}
+        address={addressToEdit as IAddressItem}
       />
 
       <ConfirmDialog
         open={confirm.value}
         onClose={() => {
-          confirm.onFalse;
-          setAddress(undefined);
+          confirm.onFalse();
+          setAddressToEdit(undefined);
         }}
         title="Delete"
         content={<>Are you sure want to delete?</>}
@@ -173,8 +173,8 @@ export default function AccountBillingAddress({ addressBook }: Props) {
             color="error"
             onClick={() => {
               confirm.onFalse();
-              handleDeleteAddress(address?.id as string);
-              setAddress(undefined);
+              handleDeleteAddress(addressToEdit?.id as string);
+              setAddressToEdit(undefined);
             }}
           >
             Delete

@@ -1,3 +1,5 @@
+import type { IAuthorProps } from 'src/types/zone/author';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Paper from '@mui/material/Paper';
@@ -7,10 +9,11 @@ import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 
-import { _socials } from 'src/_mock/zone';
-import Iconify from 'src/components/iconify';
-import { IAuthorProps } from 'src/types/zone/author';
 import { fShortenNumber } from 'src/utils/format-number';
+
+import { _socials } from 'src/_mock/zone';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +21,7 @@ type Props = {
   tourGuide: IAuthorProps;
 };
 
-export default function ReviewTourGuideInfo({ tourGuide }: Props) {
+export function ReviewTourGuideInfo({ tourGuide }: Props) {
   const { name, about, quotes, totalReviews, ratingNumber, verified, avatarUrl } = tourGuide;
 
   return (

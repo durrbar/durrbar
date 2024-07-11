@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import Markdown from 'src/components/zone/markdown';
+import { Markdown } from 'src/components/zone/markdown';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ type Props = {
   }[];
 };
 
-export default function EcommerceProductDetailsDescription({ description, specifications }: Props) {
+export function EcommerceProductDetailsDescription({ description, specifications }: Props) {
   return (
     <Stack
       spacing={4}

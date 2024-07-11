@@ -1,89 +1,93 @@
-// @mui
+import type { ICommentItem, ICommentPagination } from 'src/types/comment';
+
+import { useCallback } from 'react';
+
 import Box from '@mui/material/Box';
-import Pagination from '@mui/material/Pagination';
-// types
-import { ICommentItem, ICommentPagination } from 'src/types/comment';
-//
-import PostCommentItem from './comment-item';
-import { Stack } from '@mui/material';
+import Stack from '@mui/material/Stack';
+
+import { useParams } from 'src/routes/hooks';
+
+import { endpoints } from 'src/utils/axios-old';
+
+import { createComment, deleteComment } from 'src/actions/comment';
+
+import { CommentItem } from './comment-item';
+import { PagePagination } from '../_components';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   comments: ICommentPagination;
-  onChangePage?: (event: React.ChangeEvent<unknown>, newPage: number) => void;
-  onCreate: (data: Partial<ICommentItem>, commentId?: string) => void;
-  onDelete: (commentId: string) => void;
 };
 
-export default function CommentList({ comments, onChangePage, onCreate, onDelete }: Props) {
+export function CommentList({ comments }: Props) {
+  const params = useParams();
+
+  const { id } = params;
+
+  const URL = endpoints.post.details(id as string);
+
+  const CURL = URL.concat('/comments');
+
   const { current_page, last_page } = comments;
+
+  const handleCreateComment = useCallback(
+    (data: Partial<ICommentItem>, commentId?: string) => {
+      const url = commentId ? `${CURL}/${commentId}/replies` : CURL;
+      createComment(url, CURL, data);
+    },
+    [CURL]
+  );
+
+  const handleDeleteComment = useCallback(
+    (commentId: string) => {
+      const url = `/api/v1/comments/${commentId}`;
+      deleteComment(url, CURL);
+    },
+    [CURL]
+  );
 
   return (
     <>
       <>
         {comments?.data?.map((comment) => {
-          const {
-            id,
-            replies,
-            user_id,
-            user: { name, photo_url },
-            content,
-            created_at,
-          } = comment;
-
-          const hasReply = !!replies?.length;
+          const hasReply = !!comment?.replies?.length;
 
           return (
-            <Box key={id}>
-              <PostCommentItem
-                id={id}
-                name={name}
-                message={content}
-                created_at={created_at}
-                avatar_url={photo_url}
-                user_id={user_id}
-                onCreate={onCreate}
-                onDelete={onDelete}
+            <Box key={comment?.id}>
+              <CommentItem
+                id={comment?.id}
+                name={comment?.user?.name}
+                message={comment?.content}
+                created_at={comment?.created_at}
+                avatar_url={comment?.user?.photo_url}
+                user_id={comment?.user_id}
+                onCreate={handleCreateComment}
+                onDelete={handleDeleteComment}
               />
               {hasReply &&
-                replies.map((reply) => {
-                  const {
-                    id,
-                    user_id,
-                    user: { name, photo_url },
-                    content,
-                    created_at,
-                  } = reply;
-                  return (
-                    <PostCommentItem
-                      key={id}
-                      id={id}
-                      name={name}
-                      message={content}
-                      created_at={created_at}
-                      avatar_url={photo_url}
-                      user_id={user_id}
-                      tagUser={reply?.tag_user}
-                      hasReply
-                      onCreate={onCreate}
-                      onDelete={onDelete}
-                    />
-                  );
-                })}
+                comment?.replies.map((reply) => (
+                  <CommentItem
+                    key={reply.id}
+                    id={reply?.id}
+                    name={reply?.user?.name}
+                    message={reply?.content}
+                    created_at={reply?.created_at}
+                    avatar_url={reply?.user?.photo_url}
+                    user_id={reply?.user_id}
+                    onCreate={handleCreateComment}
+                    onDelete={handleDeleteComment}
+                    tagUser={reply?.tag_user}
+                    hasReply
+                  />
+                ))}
             </Box>
           );
         })}
       </>
       <Stack sx={{ my: 5, mx: 'auto' }}>
         {last_page > 1 && (
-          <Pagination
-            showFirstButton
-            showLastButton
-            count={last_page}
-            page={current_page}
-            onChange={onChangePage}
-          />
+          <PagePagination last_page={last_page} current_page={current_page} scroll={false} />
         )}
       </Stack>
     </>

@@ -1,16 +1,18 @@
+import type { BoxProps } from '@mui/material/Box';
+
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import TextField from '@mui/material/TextField';
-import Box, { BoxProps } from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import SvgColor from 'src/components/svg-color';
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
-export default function MarketingNewsletter({ sx, ...other }: BoxProps) {
+export function MarketingNewsletter({ sx, ...other }: BoxProps) {
   return (
     <Box sx={{ py: 8, bgcolor: 'background.neutral', ...sx }} {...other}>
       <Container>

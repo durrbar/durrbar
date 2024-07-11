@@ -1,22 +1,25 @@
+import type { StackProps } from '@mui/material/Stack';
+import type { IProductItem } from 'src/types/product';
+
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import { alpha } from '@mui/material/styles';
-import Stack, { StackProps } from '@mui/material/Stack';
 
-import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import { IProductItemProps } from 'src/types/zone/product';
-import TextMaxLine from 'src/components/text-max-line';
 
-import ProductPrice from '../../common/product-price';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
+
+import { ProductPrice } from '../../common/product-price';
 
 // ----------------------------------------------------------------------
 
 interface Props extends StackProps {
-  product: IProductItemProps;
+  product: IProductItem;
 }
 
-export default function EcommerceProductItemFeaturedByBrand({ product, sx, ...other }: Props) {
+export function EcommerceProductItemFeaturedByBrand({ product, sx, ...other }: Props) {
   return (
     <Stack
       spacing={2}

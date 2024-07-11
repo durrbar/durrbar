@@ -1,14 +1,15 @@
+import type { ColorType } from 'src/theme/core';
+import type { BoxProps } from '@mui/material/Box';
+
 import { memo } from 'react';
 
-import Box, { BoxProps } from '@mui/material/Box';
-
-import { ColorSchema } from 'src/theme/palette';
+import Box from '@mui/material/Box';
 
 // ----------------------------------------------------------------------
 
 interface Props extends BoxProps {
   size?: number;
-  color?: ColorSchema;
+  color?: ColorType;
 }
 
 function Dot({ size = 24, color = 'primary', sx }: Props) {

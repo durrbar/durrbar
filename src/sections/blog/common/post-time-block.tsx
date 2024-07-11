@@ -1,16 +1,18 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import Box from '@mui/material/Box';
-import Stack, { StackProps } from '@mui/material/Stack';
+import Stack from '@mui/material/Stack';
 
 import { fDate } from 'src/utils/format-time';
 
 // ----------------------------------------------------------------------
 
 interface Props extends StackProps {
-  createdAt: string;
+  createdAt: Date;
   duration?: string;
 }
 
-export default function PostTimeBlock({ createdAt, duration, sx, ...other }: Props) {
+export function PostTimeBlock({ createdAt, duration, sx, ...other }: Props) {
   return (
     <Stack
       flexWrap="wrap"

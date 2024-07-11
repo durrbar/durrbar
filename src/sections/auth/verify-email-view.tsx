@@ -1,27 +1,27 @@
 'use client';
 
-import * as Yup from 'yup';
+import { z as zod } from 'zod';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-// auth
-import { useAuthContext } from 'src/auth/hooks';
-// routes
-import { paths } from 'src/routes/paths';
+
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
-// hooks
+
 import { useCountdownSeconds } from 'src/hooks/use-countdown';
-// assets
+
 import { EmailInboxIcon } from 'src/assets/icons';
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFCode, RHFTextField } from 'src/components/hook-form';
+
+import { Form } from 'src/components/hook-form';
+import { Iconify } from 'src/components/iconify';
+
+import { useAuthContext } from 'src/auth/hooks';
+import { confirmRegister, resendCodeRegister } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
@@ -32,13 +32,19 @@ export default function VerifyEmailView() {
 
   const email = searchParams.get('email');
 
-  const { confirmRegister, resendCodeRegister } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const { countdown, counting, startCountdown } = useCountdownSeconds(60);
 
-  const VerifySchemaSchema = Yup.object().shape({
-    code: Yup.string().min(6, 'Code must be at least 6 characters').required('Code is required'),
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
+  const VerifySchemaSchema = zod.object({
+    code: zod
+      .string()
+      .min(1, { message: 'Code is required!' })
+      .min(6, { message: 'Code must be at least 6 characters!' }),
+    email: zod
+      .string()
+      .min(1, { message: 'Email is required!' })
+      .email({ message: 'Email must be a valid email address!' }),
   });
 
   const defaultValues = {
@@ -48,21 +54,23 @@ export default function VerifyEmailView() {
 
   const methods = useForm({
     mode: 'onChange',
-    resolver: yupResolver(VerifySchemaSchema),
+    resolver: zodResolver(VerifySchemaSchema),
     defaultValues,
   });
 
   const {
-    watch,
+    // watch,
     handleSubmit,
-    formState: { isSubmitting },
+    // formState: { isSubmitting },
   } = methods;
 
-  const values = watch();
+  // const values = watch();
 
   const onSubmit = handleSubmit(async (data) => {
     try {
       await confirmRegister?.(data.email, data.code);
+      await checkUserSession?.();
+
       router.push(paths.auth.login);
     } catch (error) {
       console.error(error);
@@ -73,10 +81,11 @@ export default function VerifyEmailView() {
     try {
       startCountdown();
       await resendCodeRegister?.();
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
     }
-  }, [resendCodeRegister, startCountdown]);
+  }, [checkUserSession, startCountdown]);
 
   const renderForm = (
     <Stack spacing={3} alignItems="center">
@@ -148,10 +157,10 @@ export default function VerifyEmailView() {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       {renderHead}
 
       {renderForm}
-    </FormProvider>
+    </Form>
   );
 }

@@ -1,37 +1,47 @@
 'use client';
 
+import type { IProductItem, IProductBrand, IProductCategory } from 'src/types/product';
+
 import { _testimonials } from 'src/_mock/zone';
 
-import EcommerceLandingHero from '../landing/ecommerce-landing-hero';
-import EcommerceTestimonial from '../testimonial/ecommerce-testimonial';
-import EcommerceLandingCategories from '../landing/ecommerce-landing-categories';
-import EcommerceLandingTopProducts from '../landing/ecommerce-landing-top-products';
-import EcommerceLandingSpecialOffer from '../landing/ecommerce-landing-special-offer';
-import EcommerceLandingHotDealToday from '../landing/ecommerce-landing-hot-deal-today';
-import EcommerceLandingFeaturedBrands from '../landing/ecommerce-landing-featured-brands';
-import EcommerceLandingPopularProducts from '../landing/ecommerce-landing-popular-products';
-import EcommerceLandingFeaturedProducts from '../landing/ecommerce-landing-featured-products';
+import { EcommerceTestimonial } from '../testimonial';
+import {
+  EcommerceLandingHero,
+  EcommerceLandingCategories,
+  EcommerceLandingTopProducts,
+  EcommerceLandingSpecialOffer,
+  EcommerceLandingHotDealToday,
+  EcommerceLandingFeaturedBrands,
+  EcommerceLandingPopularProducts,
+  EcommerceLandingFeaturedProducts,
+} from '../landing';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingView() {
+type Props = {
+  products: IProductItem[];
+  categories: IProductCategory[];
+  brand: IProductBrand;
+};
+
+export default function EcommerceLandingView({ products, categories, brand }: Props) {
   return (
     <>
-      <EcommerceLandingHero />
+      <EcommerceLandingHero products={products.slice(3, 8)} />
 
-      <EcommerceLandingCategories />
+      <EcommerceLandingCategories categories={categories} />
 
-      <EcommerceLandingHotDealToday />
+      <EcommerceLandingHotDealToday products={products} />
 
-      <EcommerceLandingFeaturedProducts />
+      <EcommerceLandingFeaturedProducts products={products} />
 
       <EcommerceLandingSpecialOffer />
 
-      <EcommerceLandingFeaturedBrands />
+      <EcommerceLandingFeaturedBrands products={products} brand={brand} />
 
-      <EcommerceLandingPopularProducts />
+      <EcommerceLandingPopularProducts products={products} />
 
-      <EcommerceLandingTopProducts />
+      <EcommerceLandingTopProducts products={products} />
 
       <EcommerceTestimonial testimonials={_testimonials} />
     </>

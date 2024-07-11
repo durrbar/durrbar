@@ -1,20 +1,19 @@
-// @mui
+import type { ICheckoutItem } from 'src/types/checkout';
+
 import Stack from '@mui/material/Stack';
+import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
-import Divider from '@mui/material/Divider';
-// components
-import Image from 'src/components/image';
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
-import { ColorPreview } from 'src/components/color-utils';
-// utils
+import { TableRow, TableCell } from '@mui/material';
+
 import { fCurrency } from 'src/utils/format-number';
-// types
-import { ICheckoutItem } from 'src/types/checkout';
-//
-import IncrementerButton from '../../_ecommerce/common/incrementer-button';
-import { TableCell, TableRow } from '@mui/material';
+
+import { Image } from 'src/components/image';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
+import { ColorPreview } from 'src/components/color-utils';
+
+import { IncrementerButton } from '../../_ecommerce/common';
 
 // ----------------------------------------------------------------------
 

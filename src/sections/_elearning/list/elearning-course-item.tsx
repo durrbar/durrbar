@@ -1,3 +1,5 @@
+import type { ICourseProps } from 'src/types/zone/course';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
@@ -6,14 +8,15 @@ import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
-import { paths } from 'src/routes/paths';
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
-import { ICourseProps } from 'src/types/zone/course';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/text-max-line';
+
 import { fCurrency, fShortenNumber } from 'src/utils/format-number';
+
+import { Image } from 'src/components/image';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -22,7 +25,7 @@ type Props = {
   vertical?: boolean;
 };
 
-export default function ElearningCourseItem({ course, vertical }: Props) {
+export function ElearningCourseItem({ course, vertical }: Props) {
   const {
     slug,
     level,

@@ -1,20 +1,21 @@
 import { m } from 'framer-motion';
-// @mui
-import { alpha } from '@mui/material/styles';
+
+import { Box } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Unstable_Grid2';
-// hooks
+
+import { paths } from 'src/routes/paths-old';
+
 import { useResponsive } from 'src/hooks/use-responsive';
-// routes
-import { paths } from 'src/routes/paths';
-// components
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import { MotionViewport, varFade } from 'src/components/animate';
-import { Box } from '@mui/material';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { varFade, MotionViewport } from 'src/components/animate';
+
+import { SectionTitle } from './components/section-title';
 
 // ----------------------------------------------------------------------
 
@@ -43,29 +44,14 @@ export default function HomeLookingFor() {
         },
       }}
     >
-      <m.div variants={varFade().inDown}>
-        <Typography variant="overline" component="div" sx={{ color: 'text.disabled' }}>
-          Looking For
-        </Typography>
-      </m.div>
-
-      <m.div variants={varFade().inDown}>
-        <Typography
-          variant="h2"
-          sx={{
-            mt: 3,
-          }}
-        >
-          Home Delivery Services?
-        </Typography>
-      </m.div>
-
-      <m.div variants={varFade().inDown}>
-        <Typography sx={{ mt: 3, mb: { md: 3 }, color: 'text.secondary' }}>
-          The best home delivery service in town. We provide delivery service for Clothes, Grocery,
-          Cosmetics, Foods, Pastry Cake etc.
-        </Typography>
-      </m.div>
+      <SectionTitle
+        caption="Looking For"
+        title="Home Delivery"
+        txtGradient=" Services?"
+        description="The best home delivery service in town. We provide delivery service for Clothes, Grocery,
+          Cosmetics, Foods, Pastry Cake etc."
+        sx={{ mb: { md: 3 } }}
+      />
 
       {mdUp && <m.div variants={varFade().inDown}> {renderBtn} </m.div>}
     </Stack>
@@ -98,7 +84,7 @@ export default function HomeLookingFor() {
               <Image
                 disabledEffect
                 alt="Delivery By Truck"
-                src={`/assets/illustrations/delivery/transportation_delivery_by_truck.png`}
+                src="/assets/illustrations/delivery/transportation_delivery_by_truck.png"
               />
             </m.div>
           </Grid>

@@ -1,54 +1,57 @@
 'use client';
 
-import * as Yup from 'yup';
-import { useForm } from 'react-hook-form';
+import { z as zod } from 'zod';
 import { useState } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
+import { Button, Divider } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
-import { Button, Divider } from '@mui/material';
-import Grid from '@mui/system/Unstable_Grid/Grid';
-// routes
-import { paths } from 'src/routes/paths';
+
+import { paths } from 'src/routes/paths-old';
+import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
-import { useSearchParams, useRouter } from 'src/routes/hooks';
-// config
-import { PATH_AFTER_LOGIN } from 'src/config-global';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// auth
+
+import { useTranslate } from 'src/locales';
+
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
+
 import { useAuthContext } from 'src/auth/hooks';
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { useLocales } from 'src/locales';
+import { credentialLogin, loginWithGoogle, loginWithFacebook } from 'src/auth/context';
+
+
 
 // ----------------------------------------------------------------------
 
 export default function LoginView() {
-  const { login, loginWithFacebook, loginWithGoogle } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const router = useRouter();
 
-  const { t } = useLocales();
+  const { t } = useTranslate('auth');
 
   const [errorMsg, setErrorMsg] = useState('');
 
-  const searchParams = useSearchParams();
-
-  const returnTo = searchParams.get('returnTo');
-
   const password = useBoolean();
 
-  const LoginSchema = Yup.object().shape({
-    email: Yup.string().required(t('auth.email.required')).email(t('auth.email.invalid')),
-    password: Yup.string().required(t('auth.password.required')),
+  const LoginSchema = zod.object({
+    email: zod
+      .string()
+      .min(1, { message: t('auth.email.invalid') })
+      .email({ message: 'Email must be a valid email address!' }),
+    password: zod
+      .string()
+      .min(1, { message: t('auth.password.required') })
+      .min(6, { message: 'Password must be at least 6 characters!' }),
   });
 
   const defaultValues = {
@@ -57,7 +60,7 @@ export default function LoginView() {
   };
 
   const methods = useForm({
-    resolver: yupResolver(LoginSchema),
+    resolver: zodResolver(LoginSchema),
     defaultValues,
   });
 
@@ -69,9 +72,10 @@ export default function LoginView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await login?.(data.email, data.password);
+      await credentialLogin?.({ email: data.email, password: data.password });
+      await checkUserSession?.();
 
-      router.push(returnTo || PATH_AFTER_LOGIN);
+      router.refresh();
     } catch (error) {
       reset();
       setErrorMsg(typeof error?.data === 'string' ? error?.data : error?.data?.message);
@@ -80,17 +84,25 @@ export default function LoginView() {
 
   const handleGoogleLogin = async () => {
     try {
-      await loginWithGoogle?.();
+      const link = await loginWithGoogle?.();
+
+      router.push(link)
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
+      setErrorMsg(typeof error?.data === 'string' ? error?.data : error?.data?.message);
     }
   };
 
   const handleFacebookLogin = async () => {
     try {
-      await loginWithFacebook?.();
+      const link = await loginWithFacebook?.();
+
+      router.push(link)
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
+      setErrorMsg(typeof error?.data === 'string' ? error?.data : error?.data?.message);
     }
   };
 
@@ -189,14 +201,12 @@ export default function LoginView() {
   );
 
   return (
-    <>
-      <FormProvider methods={methods} onSubmit={onSubmit}>
-        {renderHead}
+    <Form methods={methods} onSubmit={onSubmit}>
+      {renderHead}
 
-        {renderForm}
+      {renderForm}
 
-        {renderOption}
-      </FormProvider>
-    </>
+      {renderOption}
+    </Form>
   );
 }

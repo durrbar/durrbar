@@ -1,12 +1,13 @@
-// @mui
+import type { PaperProps } from '@mui/material/Paper';
+import type { StackProps } from '@mui/material/Stack';
+import type { IAddressItem } from 'src/types/address';
+
 import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Paper, { PaperProps } from '@mui/material/Paper';
-import Stack, { StackProps } from '@mui/material/Stack';
-// types
-import { IAddressItem } from 'src/types/address';
-// components
-import Label from 'src/components/label';
+
+import { Label } from 'src/components/label';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +17,7 @@ type Props = PaperProps &
     addressData: IAddressItem;
   };
 
-export default function AddressItem({ addressData, action, sx, ...other }: Props) {
+export function AddressItem({ addressData, action, sx, ...other }: Props) {
   const { name, email, city, state, address, zip_code, country, address_type, phone, primary } =
     addressData;
 

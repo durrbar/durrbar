@@ -1,13 +1,10 @@
-// sections
-import { Box, Card, CardHeader, Typography } from '@mui/material';
-import { AboutView } from 'src/sections/root/view';
+import { CONFIG } from 'src/config-global';
+
 import { ContactView } from 'src/sections/root/view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Docs',
-};
+export const metadata = { title: `Docs - ${CONFIG.site.name}` };
 
 export default function FaqsPage() {
   return <ContactView />;

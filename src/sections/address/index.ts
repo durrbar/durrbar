@@ -1,4 +1,4 @@
-export { default as AddressItem } from './address-item';
-export { default as AddressNewForm } from './address-new-form';
-export { default as AddressEditForm } from './address-edit-form';
-export { default as AddressListDialog } from './address-list-dialog';
+export { AddressItem } from './address-item';
+export { AddressNewForm } from './address-new-form';
+export { AddressEditForm } from './address-edit-form';
+export { AddressListDialog } from './address-list-dialog';

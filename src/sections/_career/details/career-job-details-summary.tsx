@@ -1,12 +1,13 @@
+import type { IJobProps } from 'src/types/zone/job';
+
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import { IJobProps } from 'src/types/zone/job';
-import ContactMap from 'src/components/zone/map';
-import Iconify from 'src/components/iconify';
-import Markdown from 'src/components/zone/markdown';
+import { Map } from 'src/components/zone/map';
+import { Iconify } from 'src/components/iconify';
+import { Markdown } from 'src/components/zone/markdown';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +15,7 @@ type Props = {
   job: IJobProps;
 };
 
-export default function CareerJobDetailsSummary({ job }: Props) {
+export function CareerJobDetailsSummary({ job }: Props) {
   const { skills, benefits, locationMap, content } = job;
 
   return (
@@ -70,7 +71,7 @@ export default function CareerJobDetailsSummary({ job }: Props) {
       <Stack spacing={3}>
         <Typography variant="h5">Location</Typography>
 
-        <ContactMap offices={locationMap} sx={{ borderRadius: 2 }} />
+        <Map offices={locationMap} sx={{ borderRadius: 2 }} />
       </Stack>
     </Stack>
   );

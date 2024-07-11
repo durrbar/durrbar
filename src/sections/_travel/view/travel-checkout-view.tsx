@@ -1,9 +1,11 @@
 'use client';
 
-import * as Yup from 'yup';
+import type { Dayjs } from 'dayjs';
+
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
 import { useState, useCallback } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -12,31 +14,33 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { _tours } from 'src/_mock/zone';
 import { useBoolean } from 'src/hooks/use-boolean';
-import FormProvider from 'src/components/hook-form';
 
-import TravelCheckOutSummary from '../checkout/travel-check-out-summary';
-import TravelCheckOutPaymentForm from '../checkout/travel-check-out-payment-form';
-import TravelCheckOutShippingForm from '../checkout/travel-check-out-shipping-form';
+import { _tours } from 'src/_mock/zone';
+
+import { Form } from 'src/components/hook-form';
+
+import { TravelCheckOutSummary } from '../checkout/travel-check-out-summary';
+import { TravelCheckOutPaymentForm } from '../checkout/travel-check-out-payment-form';
+import { TravelCheckOutShippingForm } from '../checkout/travel-check-out-shipping-form';
 
 // ----------------------------------------------------------------------
 
-export default function TravelCheckoutView() {
+export function TravelCheckoutView() {
   const sameBilling = useBoolean();
 
-  const [departureDay, setDepartureDay] = useState<Date | null>(new Date());
+  const [departureDay, setDepartureDay] = useState<Dayjs | null>(null);
 
   const [guests, setGuests] = useState({
     adults: 2,
     children: 1,
   });
 
-  const TravelCheckoutSchema = Yup.object().shape({
-    billingAddress: Yup.object().shape({
-      firstName: Yup.string().required('First name is required'),
-      lastName: Yup.string().required('Last name is required'),
-      fullAddress: Yup.string().required('Full address is required'),
+  const TravelCheckoutSchema = zod.object({
+    billingAddress: zod.object({
+      firstName: zod.string().min(1, { message: 'First name is required' }),
+      lastName: zod.string().min(1, { message: 'Last name is required' }),
+      fullAddress: zod.string().min(1, { message: 'Full address is required' }),
     }),
   });
 
@@ -65,7 +69,7 @@ export default function TravelCheckoutView() {
   };
 
   const methods = useForm({
-    resolver: yupResolver(TravelCheckoutSchema),
+    resolver: zodResolver(TravelCheckoutSchema),
     defaultValues,
   });
 
@@ -85,7 +89,7 @@ export default function TravelCheckoutView() {
     }
   });
 
-  const handleChangeDepartureDay = useCallback((newValue: Date | null) => {
+  const handleChangeDepartureDay = useCallback((newValue: Dayjs | null) => {
     setDepartureDay(newValue);
   }, []);
 
@@ -123,7 +127,7 @@ export default function TravelCheckoutView() {
         Confirm and Pay
       </Typography>
 
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <Grid container spacing={{ xs: 5, md: 8 }}>
           <Grid xs={12} md={7}>
             <Stack>
@@ -154,7 +158,7 @@ export default function TravelCheckoutView() {
             />
           </Grid>
         </Grid>
-      </FormProvider>
+      </Form>
     </Container>
   );
 }

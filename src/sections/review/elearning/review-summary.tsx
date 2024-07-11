@@ -5,10 +5,11 @@ import Button from '@mui/material/Button';
 import RadioGroup from '@mui/material/RadioGroup';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
 import { fShortenNumber } from 'src/utils/format-number';
 
-import ReviewProgress from '../common/review-progress';
+import { Iconify } from 'src/components/iconify';
+
+import { ReviewProgress } from '../common/review-progress';
 
 // ----------------------------------------------------------------------
 
@@ -46,7 +47,7 @@ const RATINGS = [
   },
 ];
 
-export default function ReviewSummary({ reviewNumber, ratingNumber, onOpenForm }: Props) {
+export function ReviewSummary({ reviewNumber, ratingNumber, onOpenForm }: Props) {
   return (
     <Paper variant="outlined" sx={{ p: 4, pr: 3, borderRadius: 2 }}>
       <Stack spacing={3}>

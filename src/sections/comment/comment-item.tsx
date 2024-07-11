@@ -1,21 +1,23 @@
-// @mui
+import type { ICommentItem } from 'src/types/comment';
+
+import { useState } from 'react';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import IconButton from '@mui/material/IconButton';
 import Avatar from '@mui/material/Avatar';
 import ListItem from '@mui/material/ListItem';
-import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-// hooks
-import { useBoolean } from 'src/hooks/use-boolean';
-// utils
-import { fDate } from 'src/utils/format-time';
-// components
-import Iconify from 'src/components/iconify';
 import { InputAdornment } from '@mui/material';
-import { ICommentItem } from 'src/types/comment';
-import { useState } from 'react';
+import TextField from '@mui/material/TextField';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+
+import { fDate, formatStr } from 'src/utils/format-time';
+
+import { Iconify } from 'src/components/iconify';
+
 import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
@@ -33,7 +35,7 @@ type Props = {
   onDelete: (commentId: string) => void;
 };
 
-export default function CommentItem({
+export function CommentItem({
   id,
   name,
   avatar_url,
@@ -75,7 +77,7 @@ export default function CommentItem({
         </Typography>
 
         <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-          {fDate(created_at)}
+          {fDate(created_at, formatStr.dateTime)}
         </Typography>
 
         <Typography variant="body2" sx={{ mt: 1 }}>
@@ -105,6 +107,7 @@ export default function CommentItem({
                       color="primary"
                       onClick={() => {
                         onCreate({ content: replyText }, id);
+                        setReplyText('');
                       }}
                     >
                       Reply

@@ -1,14 +1,17 @@
 // @mui
-import { alpha, useTheme } from '@mui/material/styles';
+import { Grid } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { Grid } from '@mui/material';
+import { alpha, useTheme } from '@mui/material/styles';
+
 // hooks
 import { useResponsive } from 'src/hooks/use-responsive';
+
 // theme
-import { bgGradient } from 'src/theme/css';
+import { bgGradient } from 'src/theme/styles';
+
 // components
-import Logo from 'src/components/logo';
+import { Logo } from 'src/components/logo';
 
 // ----------------------------------------------------------------------
 

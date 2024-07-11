@@ -1,7 +1,8 @@
+import type { ITagItem } from 'src/types/tag';
+
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ITagItem } from 'src/types/tag';
 
 // ----------------------------------------------------------------------
 
@@ -9,7 +10,7 @@ type Props = {
   tags: ITagItem[];
 };
 
-export default function PostTags({ tags }: Props) {
+export function PostTags({ tags }: Props) {
   return (
     <Stack direction="row" alignItems="center" flexWrap="wrap">
       <Typography variant="subtitle2" sx={{ mr: 1 }}>

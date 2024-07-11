@@ -6,8 +6,9 @@ import Popover from '@mui/material/Popover';
 import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
 
-import { fCurrency } from 'src/utils/format-number';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { fCurrency } from 'src/utils/format-number';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +17,7 @@ type Props = {
   onChangeSalary: (event: Event, newValue: number | number[]) => void;
 };
 
-export default function FilterSalary({ filterSalary, onChangeSalary }: Props) {
+export function FilterSalary({ filterSalary, onChangeSalary }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const [open, setOpen] = useState<HTMLElement | null>(null);

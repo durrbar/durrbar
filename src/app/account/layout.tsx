@@ -1,7 +1,8 @@
 'use client';
 
-import MainLayout from 'src/layouts/main';
-import EcommerceLayout from 'src/layouts/ecommerce';
+import { MainLayout } from 'src/layouts/main';
+import { EcommerceLayout } from 'src/layouts/ecommerce';
+
 import { AuthGuard } from 'src/auth/guard';
 
 // ----------------------------------------------------------------------

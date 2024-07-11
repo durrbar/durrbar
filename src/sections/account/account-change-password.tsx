@@ -1,43 +1,47 @@
-import * as Yup from 'yup';
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Card from '@mui/material/Card';
-import { CardHeader } from '@mui/material';
 import Stack from '@mui/material/Stack';
+import { CardHeader } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
+import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// components
-import Iconify from 'src/components/iconify';
-import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
-// auth
+
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
+
 import { useAuthContext } from 'src/auth/hooks';
+import { changePassword } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function AccountChangePassword() {
-  const { enqueueSnackbar } = useSnackbar();
-
   const password = useBoolean();
 
-  const { changePassword } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
-  const ChangePassWordSchema = Yup.object().shape({
-    oldPassword: Yup.string().required('Old Password is required'),
-    newPassword: Yup.string()
-      .required('New Password is required')
-      .min(8, 'Password must be at least 8 characters')
-      .test(
-        'no-match',
-        'New password must be different than old password',
-        (value, { parent }) => value !== parent.oldPassword
-      ),
-    confirmNewPassword: Yup.string().oneOf([Yup.ref('newPassword')], 'Passwords must match'),
-  });
+  const ChangePassWordSchema = zod
+    .object({
+      oldPassword: zod
+        .string()
+        .min(1, { message: 'Password is required!' })
+        .min(6, { message: 'Password must be at least 6 characters!' }),
+      newPassword: zod.string().min(1, { message: 'New password is required!' }),
+      confirmNewPassword: zod.string().min(1, { message: 'Confirm password is required!' }),
+    })
+    .refine((data) => data.oldPassword !== data.newPassword, {
+      message: 'New password must be different than old password',
+      path: ['newPassword'],
+    })
+    .refine((data) => data.newPassword === data.confirmNewPassword, {
+      message: 'Passwords do not match!',
+      path: ['confirmNewPassword'],
+    });
 
   const defaultValues = {
     oldPassword: '',
@@ -46,7 +50,7 @@ export default function AccountChangePassword() {
   };
 
   const methods = useForm({
-    resolver: yupResolver(ChangePassWordSchema),
+    resolver: zodResolver(ChangePassWordSchema),
     defaultValues,
   });
 
@@ -59,18 +63,19 @@ export default function AccountChangePassword() {
   const onSubmit = handleSubmit(async (data) => {
     try {
       await changePassword(data.oldPassword, data.newPassword, data.confirmNewPassword as string);
+      await checkUserSession?.();
       reset();
-      enqueueSnackbar('Update success!');
+      toast('Update success!');
     } catch (error) {
       console.error('console log', error);
-      enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: 'error' });
+      toast.error(typeof error === 'string' ? error : error.message);
     }
   });
 
   return (
     <Card sx={{ my: 3 }}>
       <CardHeader title="Change Password" />
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <Stack component={Card} spacing={3} sx={{ p: 3 }}>
           <RHFTextField
             name="oldPassword"
@@ -132,7 +137,7 @@ export default function AccountChangePassword() {
             Save Changes
           </LoadingButton>
         </Stack>
-      </FormProvider>
+      </Form>
     </Card>
   );
 }

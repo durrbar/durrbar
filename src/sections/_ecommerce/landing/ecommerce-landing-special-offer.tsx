@@ -1,19 +1,20 @@
-import { add } from 'date-fns';
+import type { StackProps } from '@mui/material/Stack';
+
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import Stack, { StackProps } from '@mui/material/Stack';
 
-import Image from 'src/components/image';
+import { fAdd } from 'src/utils/format-time';
 
-import ProductColorPicker from '../common/product-color-picker';
-import ProductOptionPicker from '../common/product-option-picker';
-import ProductCountdownBlock from '../common/product-countdown-block';
+import { Image } from 'src/components/image';
+
+import { ProductColorPicker, ProductOptionPicker, ProductCountdownBlock } from '../common';
 
 // ----------------------------------------------------------------------
 
@@ -33,7 +34,7 @@ const MEMORY_OPTIONS = [
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingSpecialOffer() {
+export function EcommerceLandingSpecialOffer() {
   const [color, setColor] = useState('red');
 
   const [memory, setMemory] = useState('128gb');
@@ -71,7 +72,7 @@ export default function EcommerceLandingSpecialOffer() {
           label="New 2022"
           name="Apple iPhone 14"
           price="From $999"
-          expired={add(new Date(), { days: 1, hours: 8 })}
+          expired={new Date(fAdd({ days: 1, hours: 8 }))}
         />
 
         <Box sx={{ borderRadius: 1.5, bgcolor: 'background.neutral' }}>

@@ -1,14 +1,19 @@
-import { m } from 'framer-motion';
 import Image from 'next/image';
-// @mui
-import { alpha, styled } from '@mui/material/styles';
+import { m } from 'framer-motion';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import { styled } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-// components
-import { MotionViewport, varFade } from 'src/components/animate';
+
+import { varAlpha } from 'src/theme/styles';
+import { secondaryFont } from 'src/theme/core';
+
+import { varFade, MotionViewport } from 'src/components/animate';
+
+import { SectionTitle } from './components/section-title';
 
 // ----------------------------------------------------------------------
 
@@ -31,7 +36,7 @@ const CARDS = [
 ];
 
 const ShadowedImage = styled(Image)(({ theme }) => ({
-  filter: `drop-shadow(0px 0px 12px ${alpha(theme.palette.primary.main, 0.73)})`,
+  filter: `drop-shadow(0px 0px 12px ${varAlpha(theme.vars.palette.secondary.mainChannel, 0.5)})`,
 }));
 
 // ----------------------------------------------------------------------
@@ -51,17 +56,12 @@ export default function HomeMinimal() {
           mb: { xs: 5, md: 10 },
         }}
       >
-        <m.div variants={varFade().inUp}>
-          <Typography component="div" variant="overline" sx={{ color: 'text.disabled' }}>
-            Durrbar
-          </Typography>
-        </m.div>
-
-        <m.div variants={varFade().inDown}>
-          <Typography variant="h2">
-            How Durrbar <br /> helps you?
-          </Typography>
-        </m.div>
+        <SectionTitle
+          caption="Durrbar"
+          title="How Durrbar"
+          txtGradient=" helps you?"
+          sx={{ textAlign: 'center' }}
+        />
       </Stack>
 
       <Box
@@ -85,8 +85,8 @@ export default function HomeMinimal() {
                   boxShadow: (theme) => ({
                     md: `-40px 40px 80px ${
                       theme.palette.mode === 'light'
-                        ? alpha(theme.palette.grey[500], 0.16)
-                        : alpha(theme.palette.common.black, 0.4)
+                        ? varAlpha(theme.vars.palette.grey['500Channel'], 0.16)
+                        : varAlpha(theme.vars.palette.common.blackChannel, 0.4)
                     }`,
                   }),
                 }),
@@ -95,12 +95,12 @@ export default function HomeMinimal() {
               <ShadowedImage
                 src={card.icon}
                 alt={card.title}
-                width={'100'}
-                height={'100'}
-                quality={'100'}
+                width="100"
+                height="100"
+                quality="100"
               />
 
-              <Typography variant="h5" sx={{ mt: 8, mb: 2 }}>
+              <Typography variant="h5" fontFamily={secondaryFont} sx={{ mt: 8, mb: 2 }}>
                 {card.title}
               </Typography>
 

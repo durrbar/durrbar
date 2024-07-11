@@ -1,5 +1,5 @@
-import { CustomFile } from 'src/components/upload';
-import { IErrorType } from './error';
+import type { IErrorType } from './error';
+import type { IDateValue } from './common';
 
 // ----------------------------------------------------------------------
 
@@ -51,7 +51,7 @@ export type IUserProfileGallery = {
   id: string;
   title: string;
   imageUrl: string;
-  postedAt: Date;
+  postedAt: IDateValue;
 };
 
 export type IUserProfileFriend = {
@@ -65,7 +65,7 @@ export type IUserProfilePost = {
   id: string;
   media: string;
   message: string;
-  createdAt: Date;
+  createdAt: IDateValue;
   personLikes: {
     name: string;
     avatarUrl: string;
@@ -73,7 +73,7 @@ export type IUserProfilePost = {
   comments: {
     id: string;
     message: string;
-    createdAt: Date;
+    createdAt: IDateValue;
     author: {
       id: string;
       name: string;
@@ -124,13 +124,13 @@ export type IUserAccount = {
   address: string | null;
   zipCode: string | null;
   phoneNumber: string | null;
-  photoURL: CustomFile | string | null;
+  photoURL: File | string | null;
 };
 
 export type IUserAccountBillingHistory = {
   id: string;
   price: number;
-  createdAt: Date;
+  createdAt: IDateValue;
   invoiceNumber: string;
 };
 

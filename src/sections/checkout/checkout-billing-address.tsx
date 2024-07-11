@@ -1,20 +1,20 @@
-// @mui
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// components
-import Iconify from 'src/components/iconify';
-//
+
+import { useGetAddresses } from 'src/actions/user/address';
+
+import { Iconify } from 'src/components/iconify';
+
+import { CheckoutSummary } from './checkout-summary';
+import { AddressItem, AddressNewForm } from '../address';
 import { useCheckoutContext } from '../root/checkout/context';
-import CheckoutSummary from './checkout-summary';
-import { AddressNewForm, AddressItem } from '../address';
-import { useGetAddresses } from 'src/api/user/address';
 
 // ----------------------------------------------------------------------
 
-export default function CheckoutBillingAddress() {
+export function CheckoutBillingAddress() {
   const checkout = useCheckoutContext();
 
   const addressForm = useBoolean();

@@ -1,15 +1,18 @@
+import type { IPostItem } from 'src/types/blog';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
-import { paths } from 'src/routes/paths';
-import { IPostItem } from 'src/types/blog';
-import { fDate } from 'src/utils/format-time';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
-import PostTimeBlock from '../common/post-time-block';
+import { fDate } from 'src/utils/format-time';
+
+import { Image } from 'src/components/image';
+
+import { PostTimeBlock } from '../common';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +21,7 @@ type Props = {
   index: number;
 };
 
-export default function CardPostItem({ post, index }: Props) {
+export function CardPostItem({ post, index }: Props) {
   const noImage = index === 1 || index === 4;
 
   const smallImage = index === 2 || index === 7;
@@ -46,7 +49,7 @@ export default function CardPostItem({ post, index }: Props) {
         }}
       >
         <PostTimeBlock
-          createdAt={fDate(post.created_at)}
+          createdAt={new Date(fDate(post.created_at) as string)}
           // duration={post.duration}
           sx={{
             ...(noImage && { color: 'grey.500' }),

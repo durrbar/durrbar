@@ -1,6 +1,5 @@
 import { useState, useCallback } from 'react';
-// @mui
-import { alpha } from '@mui/material/styles';
+
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
@@ -10,29 +9,29 @@ import Backdrop from '@mui/material/Backdrop';
 import InputBase from '@mui/material/InputBase';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
-// components
-import Iconify from 'src/components/iconify';
-import Editor from 'src/components/editor';
+
+import { varAlpha } from 'src/theme/styles';
+
+import { Editor } from 'src/components/editor';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-const ZINDEX = 1998;
-
-const POSITION = 24;
+const POSITION = 20;
 
 type Props = {
-  onCloseCompose: VoidFunction;
+  onCloseCompose: () => void;
 };
 
-export default function MailCompose({ onCloseCompose }: Props) {
+export function MailCompose({ onCloseCompose }: Props) {
   const smUp = useResponsive('up', 'sm');
 
-  const [message, setMessage] = useState('');
-
   const fullScreen = useBoolean();
+
+  const [message, setMessage] = useState('');
 
   const handleChangeMessage = useCallback((value: string) => {
     setMessage(value);
@@ -40,43 +39,40 @@ export default function MailCompose({ onCloseCompose }: Props) {
 
   return (
     <Portal>
-      {(fullScreen.value || !smUp) && <Backdrop open sx={{ zIndex: ZINDEX }} />}
+      {(fullScreen.value || !smUp) && (
+        <Backdrop open sx={{ zIndex: (theme) => theme.zIndex.modal - 1 }} />
+      )}
 
       <Paper
         sx={{
-          right: 0,
-          bottom: 0,
+          maxWidth: 560,
+          right: POSITION,
           borderRadius: 2,
           display: 'flex',
+          bottom: POSITION,
           position: 'fixed',
-          zIndex: ZINDEX + 1,
-          m: `${POSITION}px`,
           overflow: 'hidden',
           flexDirection: 'column',
+          zIndex: (theme) => theme.zIndex.modal,
+          width: `calc(100% - ${POSITION * 2}px)`,
           boxShadow: (theme) => theme.customShadows.dropdown,
           ...(fullScreen.value && {
-            m: 0,
-            right: POSITION / 2,
-            bottom: POSITION / 2,
-            width: `calc(100% - ${POSITION}px)`,
-            height: `calc(100% - ${POSITION}px)`,
+            maxWidth: 1,
+            height: `calc(100% - ${POSITION * 2}px)`,
           }),
         }}
       >
         <Stack
           direction="row"
           alignItems="center"
-          sx={{
-            bgcolor: 'background.neutral',
-            p: (theme) => theme.spacing(1.5, 1, 1.5, 2),
-          }}
+          sx={{ bgcolor: 'background.neutral', p: (theme) => theme.spacing(1.5, 1, 1.5, 2) }}
         >
           <Typography variant="h6" sx={{ flexGrow: 1 }}>
-            New Message
+            New message
           </Typography>
 
           <IconButton onClick={fullScreen.onToggle}>
-            <Iconify icon={fullScreen ? 'eva:collapse-fill' : 'eva:expand-fill'} />
+            <Iconify icon={fullScreen.value ? 'eva:collapse-fill' : 'eva:expand-fill'} />
           </IconButton>
 
           <IconButton onClick={onCloseCompose}>
@@ -95,7 +91,8 @@ export default function MailCompose({ onCloseCompose }: Props) {
           sx={{
             px: 2,
             height: 48,
-            borderBottom: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.08)}`,
+            borderBottom: (theme) =>
+              `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.08)}`,
           }}
         />
 
@@ -104,28 +101,32 @@ export default function MailCompose({ onCloseCompose }: Props) {
           sx={{
             px: 2,
             height: 48,
-            borderBottom: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.08)}`,
+            borderBottom: (theme) =>
+              `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.08)}`,
           }}
         />
 
-        <Stack spacing={2} flexGrow={1} sx={{ p: 2 }}>
+        <Stack
+          spacing={2}
+          flexGrow={1}
+          sx={{
+            p: 2,
+            flex: '1 1 auto',
+            overflow: 'hidden',
+          }}
+        >
           <Editor
-            simple
-            id="compose-mail"
             value={message}
             onChange={handleChangeMessage}
             placeholder="Type a message"
+            slotProps={{
+              wrap: {
+                ...(fullScreen.value && { minHeight: 0, flex: '1 1 auto' }),
+              },
+            }}
             sx={{
-              '& .ql-editor': {},
-              ...(fullScreen.value && {
-                height: 1,
-                '& .quill': {
-                  height: 1,
-                },
-                '& .ql-editor': {
-                  maxHeight: 'unset',
-                },
-              }),
+              maxHeight: 480,
+              ...(fullScreen.value && { maxHeight: 1, flex: '1 1 auto' }),
             }}
           />
 

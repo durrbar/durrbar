@@ -1,37 +1,39 @@
 'use client';
 
-import * as Yup from 'yup';
-import { useForm } from 'react-hook-form';
+import { z as zod } from 'zod';
 import { useState } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
+import { Button, Divider } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
-// hooks
-import { useBoolean } from 'src/hooks/use-boolean';
-// routes
-import { paths } from 'src/routes/paths';
+
+import { paths } from 'src/routes/paths-old';
 import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
-// auth
+
+import { useBoolean } from 'src/hooks/use-boolean';
+
+import { useTranslate } from 'src/locales';
+
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
+
 import { useAuthContext } from 'src/auth/hooks';
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { useLocales } from 'src/locales';
-import { Button, Divider } from '@mui/material';
+import { registerUser, loginWithGoogle, loginWithFacebook } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function RegisterView() {
-  const { register, loginWithFacebook, loginWithGoogle } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
-  const { t } = useLocales();
+  const { t } = useTranslate('auth');
 
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -39,11 +41,17 @@ export default function RegisterView() {
 
   const password = useBoolean();
 
-  const RegisterSchema = Yup.object().shape({
-    firstName: Yup.string().required(t('auth.firstName.required')),
-    lastName: Yup.string().required(t('auth.lastName.required')),
-    email: Yup.string().required(t('auth.email.required')).email(t('auth.email.invalid')),
-    password: Yup.string().required(t('auth.password.required')),
+  const RegisterSchema = zod.object({
+    firstName: zod.string().min(1, { message: t('auth.firstName.required') }),
+    lastName: zod.string().min(1, { message: t('auth.lastName.required') }),
+    email: zod
+      .string()
+      .min(1, { message: t('auth.email.required') })
+      .email({ message: t('auth.email.invalid') }),
+    password: zod
+      .string()
+      .min(1, { message: t('auth.password.required') })
+      .min(6, { message: 'Password must be at least 6 characters!' }),
   });
 
   const defaultValues = {
@@ -54,7 +62,7 @@ export default function RegisterView() {
   };
 
   const methods = useForm({
-    resolver: yupResolver(RegisterSchema),
+    resolver: zodResolver(RegisterSchema),
     defaultValues,
   });
 
@@ -66,7 +74,15 @@ export default function RegisterView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await register?.(data.email, data.password, data.firstName, data.lastName);
+      await registerUser?.({
+        email: data.email,
+        password: data.password,
+        password_confirmation: data.password,
+        first_name: data.firstName,
+        last_name: data.lastName,
+        name: `${data.firstName} ${data.lastName}`,
+      });
+      await checkUserSession?.();
 
       const searchParams = new URLSearchParams({ email: data.email }).toString();
 
@@ -83,6 +99,7 @@ export default function RegisterView() {
   const handleGoogleLogin = async () => {
     try {
       await loginWithGoogle?.();
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
     }
@@ -91,6 +108,7 @@ export default function RegisterView() {
   const handleFacebookLogin = async () => {
     try {
       await loginWithFacebook?.();
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
     }
@@ -201,7 +219,7 @@ export default function RegisterView() {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       {renderHead}
 
       {renderForm}
@@ -209,6 +227,6 @@ export default function RegisterView() {
       {renderOption}
 
       {renderTerms}
-    </FormProvider>
+    </Form>
   );
 }

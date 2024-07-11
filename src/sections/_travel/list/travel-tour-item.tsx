@@ -1,3 +1,5 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
@@ -8,13 +10,14 @@ import Divider from '@mui/material/Divider';
 import Checkbox from '@mui/material/Checkbox';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
-import { paths } from 'src/routes/paths';
-import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
+
 import { fCurrency } from 'src/utils/format-number';
-import TextMaxLine from 'src/components/text-max-line';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -22,7 +25,7 @@ type Props = {
   tour: ITourProps;
 };
 
-export default function TravelTourItem({ tour }: Props) {
+export function TravelTourItem({ tour }: Props) {
   const { id, slug, location, price, priceSale, favorited, duration, ratingNumber, coverUrl } =
     tour;
 

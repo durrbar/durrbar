@@ -3,8 +3,9 @@ import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { Image } from 'src/components/image';
 
 // ----------------------------------------------------------------------
 
@@ -43,7 +44,7 @@ const BENEFITS = [
 
 // ----------------------------------------------------------------------
 
-export default function MarketingServicesBenefits() {
+export function MarketingServicesBenefits() {
   const mdUp = useResponsive('up', 'md');
 
   return (

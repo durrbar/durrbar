@@ -3,9 +3,9 @@ import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
 // import { IProductReview, IReviewItemProp } from 'src/types/zone/review';
 
-import ReviewItem from './review-item';
-import { IReviewItem } from 'src/types/review';
-import { IProductReview } from 'src/types/product';
+import type { IProductReview } from 'src/types/product';
+
+import { ReviewItem } from './review-item';
 
 // ----------------------------------------------------------------------
 

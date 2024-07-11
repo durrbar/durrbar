@@ -1,3 +1,5 @@
+import type { ITeamMemberProps } from 'src/types/zone/team';
+
 import { m } from 'framer-motion';
 
 import Box from '@mui/material/Box';
@@ -7,18 +9,17 @@ import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
 
 import { _socials } from 'src/_mock/zone';
-import { bgGradient } from 'src/theme/css';
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import { ITeamMemberProps } from 'src/types/zone/team';
+import { bgGradient } from 'src/theme/styles';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 import { varHover, varTranHover } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
 const StyledOverlay = styled('div')(({ theme }) => ({
   ...bgGradient({
-    startColor: `${alpha(theme.palette.common.black, 0)} 0%`,
-    endColor: `${theme.palette.common.black} 75%`,
+    color: `${alpha(theme.palette.common.black, 0)} 0%, ${theme.palette.common.black} 75%`,
   }),
   top: 0,
   left: 0,
@@ -40,7 +41,7 @@ type Props = {
   member: ITeamMemberProps;
 };
 
-export default function TravelTeamItem({ member }: Props) {
+export function TravelTeamItem({ member }: Props) {
   const { name, role, photo } = member;
 
   return (

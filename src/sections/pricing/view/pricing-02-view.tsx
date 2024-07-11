@@ -6,13 +6,15 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { _pricing02 } from 'src/_mock/zone';
-import Iconify from 'src/components/iconify';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import PlanHeader from '../02/pricing-02-header';
-import PlanContentMobile from '../02/pricing-02-content-mobile';
-import PlanContentDesktop from '../02/pricing-02-content-desktop';
+import { _pricing02 } from 'src/_mock/zone';
+
+import { Iconify } from 'src/components/iconify';
+
+import { Pricing02Header } from '../02/pricing-02-header';
+import { Pricing02ContentMobile } from '../02/pricing-02-content-mobile';
+import { Pricing02ContentDesktop } from '../02/pricing-02-content-desktop';
 
 // ----------------------------------------------------------------------
 
@@ -56,8 +58,8 @@ export default function Pricing02View() {
               boxShadow: (theme) => ({ xs: theme.customShadows.z16, md: 0 }),
             }}
           >
-            <PlanHeader plan={plan} />
-            {!mdUp && <PlanContentMobile plan={plan} />}
+            <Pricing02Header plan={plan} />
+            {!mdUp && <Pricing02ContentMobile plan={plan} />}
           </Grid>
         ))}
       </Grid>
@@ -104,7 +106,7 @@ export default function Pricing02View() {
                 }),
               }}
             >
-              <PlanContentDesktop plan={plan} />
+              <Pricing02ContentDesktop plan={plan} />
             </Grid>
           ))}
         </Grid>

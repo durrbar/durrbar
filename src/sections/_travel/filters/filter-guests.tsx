@@ -1,14 +1,16 @@
+import type { InputBaseProps } from '@mui/material/InputBase';
+
 import { useState, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Popover from '@mui/material/Popover';
+import InputBase from '@mui/material/InputBase';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
-import InputBase, { InputBaseProps } from '@mui/material/InputBase';
 import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -21,13 +23,7 @@ interface Props extends InputBaseProps {
   onDecreaseGuests: (guest?: string) => void;
 }
 
-export default function FilterGuests({
-  guests,
-  onIncrementGuests,
-  onDecreaseGuests,
-  sx,
-  ...other
-}: Props) {
+export function FilterGuests({ guests, onIncrementGuests, onDecreaseGuests, sx, ...other }: Props) {
   const totalGuests = guests.children + guests.adults;
 
   const [open, setOpen] = useState<HTMLElement | null>(null);

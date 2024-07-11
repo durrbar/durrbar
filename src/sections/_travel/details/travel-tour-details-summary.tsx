@@ -1,12 +1,18 @@
+// @ts-nocheck
+
+import type { ITourProps } from 'src/types/zone/tour';
+import type { IconifyProps } from 'src/components/iconify';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
-import { ITourProps } from 'src/types/zone/tour';
-import { fDate } from 'src/utils/format-time';
+import { fDate, formatStr } from 'src/utils/format-time';
+
 import { TOUR_SERVICE_OPTIONS } from 'src/_mock/zone';
-import Iconify, { IconifyProps } from 'src/components/iconify';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +20,7 @@ type Props = {
   tour: ITourProps;
 };
 
-export default function TravelTourDetailsSummary({ tour }: Props) {
+export function TravelTourDetailsSummary({ tour }: Props) {
   const {
     program,
     services,
@@ -45,7 +51,7 @@ export default function TravelTourDetailsSummary({ tour }: Props) {
           <OverviewItem
             icon="carbon:calendar"
             label="Available"
-            text={`${fDate(available.start, 'dd/MM/yyyy')} - ${fDate(available.end, 'dd/MM/yyyy')}`}
+            text={`${fDate(available.start, formatStr.split.date)} - ${fDate(available.end, formatStr.split.date)}`}
           />
           <OverviewItem icon="carbon:user" label="Contact name" text={tourGuide?.name} />
           <OverviewItem icon="carbon:location" label="Location" text={location} />

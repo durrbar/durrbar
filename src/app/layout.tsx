@@ -1,28 +1,36 @@
-// i18n
-import 'src/locales/i18n';
-//
 import 'src/global.css';
 
 // ----------------------------------------------------------------------
 
-// theme
-import ThemeProvider from 'src/theme';
-// locales
+import type { Metadata, Viewport } from 'next';
+
+import { CONFIG } from 'src/config-global';
+import { primary } from 'src/theme/core/palette';
 import { LocalizationProvider } from 'src/locales';
-import { primaryFont } from 'src/theme/typography';
-// components
-import ProgressBar from 'src/components/progress-bar';
-import MotionLazy from 'src/components/animate/motion-lazy';
-import SnackbarProvider from 'src/components/snackbar/snackbar-provider';
-import { SettingsProvider, SettingsDrawer } from 'src/components/settings';
-// sections
+import { detectLanguage } from 'src/locales/server';
+import { I18nProvider } from 'src/locales/i18n-provider';
+import { ThemeProvider } from 'src/theme/theme-provider';
+import { getInitColorSchemeScript } from 'src/theme/color-scheme-script';
+
+import { Snackbar } from 'src/components/snackbar';
+import { ProgressBar } from 'src/components/progress-bar';
+import { MotionLazy } from 'src/components/animate/motion-lazy';
+import { detectSettings } from 'src/components/settings/server';
+import { SettingsDrawer, defaultSettings, SettingsProvider } from 'src/components/settings';
+
 import { CheckoutProvider } from 'src/sections/root/checkout/context';
-// auth
-import { AuthProvider, AuthConsumer } from 'src/auth/context';
+
+import { AuthProvider } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: primary.main,
+};
+
+export const metadata: Metadata = {
   title: 'Durrbar - The Company of Solution',
   description:
     'Durrbar, the best home delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.',
@@ -57,34 +65,36 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function RootLayout({ children }: Props) {
+export default async function RootLayout({ children }: Props) {
+  const lang = CONFIG.isStaticExport ? 'en' : await detectLanguage();
+
+  const settings = CONFIG.isStaticExport ? defaultSettings : await detectSettings();
   return (
-    <html lang="en" className={primaryFont.className}>
+    <html lang={lang ?? 'en'} suppressHydrationWarning>
       <body>
-        <AuthProvider>
+        {getInitColorSchemeScript}
+
+        <I18nProvider lang={CONFIG.isStaticExport ? undefined : lang}>
           <LocalizationProvider>
-            <SettingsProvider
-              defaultSettings={{
-                themeMode: 'system', // 'light' | 'dark'
-                themeContrast: 'default', // 'default' | 'bold'
-                themeLayout: 'vertical', // 'vertical' | 'horizontal' | 'mini'
-                themeStretch: false,
-              }}
-            >
-              <ThemeProvider>
-                <MotionLazy>
-                  <SnackbarProvider>
+            <AuthProvider>
+              <SettingsProvider
+                settings={settings}
+                caches={CONFIG.isStaticExport ? 'localStorage' : 'cookie'}
+              >
+                <ThemeProvider>
+                  <MotionLazy>
                     <CheckoutProvider>
-                      <SettingsDrawer />
+                      <Snackbar />
                       <ProgressBar />
-                      <AuthConsumer>{children}</AuthConsumer>
+                      <SettingsDrawer />
+                      {children}
                     </CheckoutProvider>
-                  </SnackbarProvider>
-                </MotionLazy>
-              </ThemeProvider>
-            </SettingsProvider>
+                  </MotionLazy>
+                </ThemeProvider>
+              </SettingsProvider>
+            </AuthProvider>
           </LocalizationProvider>
-        </AuthProvider>
+        </I18nProvider>
       </body>
     </html>
   );

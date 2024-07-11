@@ -1,13 +1,16 @@
+import type { ICaseStudyProps } from 'src/types/zone/case-study';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 
-import { _socials } from 'src/_mock/zone';
-import Iconify from 'src/components/iconify';
 import { fDate } from 'src/utils/format-time';
-import { ICaseStudyProps } from 'src/types/zone/case-study';
+
+import { _socials } from 'src/_mock/zone';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -15,7 +18,7 @@ type Props = {
   caseStudy: ICaseStudyProps;
 };
 
-export default function MarketingCaseStudyDetailsSummary({ caseStudy }: Props) {
+export function MarketingCaseStudyDetailsSummary({ caseStudy }: Props) {
   const { title, description, category, website, createdAt } = caseStudy;
 
   return (

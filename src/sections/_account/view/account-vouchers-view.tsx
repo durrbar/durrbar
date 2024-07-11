@@ -1,6 +1,5 @@
 'use client';
 
-import { add } from 'date-fns';
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
@@ -11,6 +10,8 @@ import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
+
+import { fAdd } from 'src/utils/format-time';
 
 import { _mock } from 'src/_mock/zone';
 
@@ -27,7 +28,7 @@ const VOUCHERS = [
     label: 'Shipping',
     title: '6% off',
     description: 'Min. Spend $0',
-    dueOn: add(new Date(), { days: 1 }),
+    dueOn: new Date(fAdd({ days: 1 })),
   },
   {
     id: _mock.id(2),
@@ -35,7 +36,7 @@ const VOUCHERS = [
     label: 'Shipping',
     title: '6% off',
     description: 'Min. Spend $0',
-    dueOn: add(new Date(), { days: 2 }),
+    dueOn: new Date(fAdd({ days: 2 })),
   },
   {
     id: _mock.id(3),
@@ -43,7 +44,7 @@ const VOUCHERS = [
     label: 'All Categories',
     title: '6% off',
     description: 'Min. Spend $0 Capped at $10',
-    dueOn: add(new Date(), { days: 1 }),
+    dueOn: new Date(fAdd({ days: 1 })),
   },
   {
     id: _mock.id(4),
@@ -51,7 +52,7 @@ const VOUCHERS = [
     label: 'Shipping',
     title: '6% off',
     description: 'Min. Spend $0 Capped at $10',
-    dueOn: add(new Date(), { days: 2 }),
+    dueOn: new Date(fAdd({ days: 2 })),
   },
   {
     id: _mock.id(5),
@@ -59,7 +60,7 @@ const VOUCHERS = [
     label: 'Men Clothes',
     title: 'Up to 50%',
     description: 'Min. Spend $0 Capped at $10',
-    dueOn: add(new Date(), { days: 3 }),
+    dueOn: new Date(fAdd({ days: 3 })),
   },
   {
     id: _mock.id(6),
@@ -67,7 +68,7 @@ const VOUCHERS = [
     label: 'Shipping',
     title: '6% off',
     description: 'Min. Spend $0',
-    dueOn: add(new Date(), { days: 4 }),
+    dueOn: new Date(fAdd({ days: 4 })),
   },
   {
     id: _mock.id(7),
@@ -75,7 +76,7 @@ const VOUCHERS = [
     label: 'Shipping',
     title: '6% off',
     description: 'Min. Spend $0',
-    dueOn: add(new Date(), { days: 5 }),
+    dueOn: new Date(fAdd({ days: 5 })),
   },
 ];
 

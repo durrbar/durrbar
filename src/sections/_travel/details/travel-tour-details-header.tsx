@@ -1,3 +1,5 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
@@ -10,10 +12,11 @@ import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-import { _socials } from 'src/_mock/zone';
-import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/iconify';
 import { fShortenNumber } from 'src/utils/format-number';
+
+import { _socials } from 'src/_mock/zone';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +24,7 @@ type Props = {
   tour: ITourProps;
 };
 
-export default function TravelTourDetailsHeader({ tour }: Props) {
+export function TravelTourDetailsHeader({ tour }: Props) {
   const { slug, ratingNumber, totalReviews, location, favorited, tourGuide } = tour;
 
   const [favorite, setFavorite] = useState(favorited);

@@ -1,16 +1,17 @@
-// @mui
+import type { DialogProps } from '@mui/material/Dialog';
+
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import InputAdornment from '@mui/material/InputAdornment';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
-// components
-import Iconify from 'src/components/iconify';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+
+import { Iconify } from 'src/components/iconify';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +19,7 @@ interface Props extends DialogProps {
   onClose: VoidFunction;
 }
 
-export default function PaymentNewCardDialog({ onClose, ...other }: Props) {
+export function PaymentNewCardDialog({ onClose, ...other }: Props) {
   const popover = usePopover();
 
   return (
@@ -88,7 +89,7 @@ export default function PaymentNewCardDialog({ onClose, ...other }: Props) {
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
-        arrow="bottom-center"
+        slotProps={{ arrow: { placement: 'bottom-center' } }}
         sx={{ maxWidth: 200, typography: 'body2', textAlign: 'center' }}
       >
         Three-digit number on the back of your VISA card

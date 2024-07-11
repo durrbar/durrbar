@@ -1,26 +1,27 @@
-import sumBy from 'lodash/sumBy';
-// @mui
+import type { IProductReview } from 'src/types/product';
+
+// import { useState } from 'react';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
-import Button from '@mui/material/Button';
+// import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import LinearProgress from '@mui/material/LinearProgress';
-// utils
-import { fShortenNumber } from 'src/utils/format-number';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// components
-import Iconify from 'src/components/iconify';
-// types
-import { IReviewItem } from 'src/types/review';
-//
-import ProductReviewList from './product-review-list';
-import ProductReviewNewEditForm from './product-review-new-edit-form';
-import { useAuthContext } from 'src/auth/hooks';
-import { useEffect, useState } from 'react';
-import { IProductReview } from 'src/types/product';
+
+import { fShortenNumber } from 'src/utils/format-number';
+
+// import Iconify from 'src/components/iconify';
+
+// import { useAuthContext } from 'src/auth/hooks';
+
+import { sumBy } from 'src/utils/helper';
+
+import { ProductReviewList } from './product-review-list';
+import { ProductReviewNewEditForm } from './product-review-new-edit-form';
 
 // ----------------------------------------------------------------------
 
@@ -36,7 +37,7 @@ type Props = {
   productID: string;
 };
 
-export default function ProductDetailsReview({
+export function ProductDetailsReview({
   totalRatings,
   totalReviews,
   ratings,
@@ -47,9 +48,9 @@ export default function ProductDetailsReview({
 
   const total = sumBy(ratings, (star) => star.starCount);
 
-  const { user } = useAuthContext();
+  // const { user } = useAuthContext();
 
-  const [userHasReview, setUserHasReview] = useState<boolean>(false);
+  // const [userHasReview, setUserHasReview] = useState<boolean>(false);
 
   // useEffect(() => {
   //   if (user) {
@@ -65,9 +66,9 @@ export default function ProductDetailsReview({
     <Stack spacing={1} alignItems="center" justifyContent="center">
       <Typography variant="subtitle2">Average rating</Typography>
 
-      <Typography variant="h2">{totalRatings ? totalRatings : 0}/5</Typography>
+      <Typography variant="h2">{totalRatings || 0}/5</Typography>
 
-      <Rating readOnly value={totalRatings ? totalRatings : 0} precision={0.1} />
+      <Rating readOnly value={totalRatings || 0} precision={0.1} />
 
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         ({totalReviews ? fShortenNumber(totalReviews) : 0} reviews)
@@ -124,19 +125,19 @@ export default function ProductDetailsReview({
     </Stack>
   );
 
-  const renderReviewButton = (
-    <Stack alignItems="center" justifyContent="center">
-      <Button
-        size="large"
-        variant="soft"
-        color="inherit"
-        onClick={review.onTrue}
-        startIcon={<Iconify icon="solar:pen-bold" />}
-      >
-        Write your review
-      </Button>
-    </Stack>
-  );
+  // const renderReviewButton = (
+  //   <Stack alignItems="center" justifyContent="center">
+  //     <Button
+  //       size="large"
+  //       variant="soft"
+  //       color="inherit"
+  //       onClick={review.onTrue}
+  //       startIcon={<Iconify icon="solar:pen-bold" />}
+  //     >
+  //       Write your review
+  //     </Button>
+  //   </Stack>
+  // );
 
   return (
     <>
@@ -154,7 +155,7 @@ export default function ProductDetailsReview({
 
         {renderProgress}
 
-        {!userHasReview ? renderReviewButton : ''}
+        {/* {!userHasReview ? renderReviewButton : ''} */}
       </Box>
 
       <Divider sx={{ borderStyle: 'dashed' }} />

@@ -1,16 +1,19 @@
+import type { IJobProps } from 'src/types/zone/job';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import { IJobProps } from 'src/types/zone/job';
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
+
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import CareerJobItem from './career-job-item';
+import { Iconify } from 'src/components/iconify';
+
+import { CareerJobItem } from './career-job-item';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +21,7 @@ type Props = {
   jobs: IJobProps[];
 };
 
-export default function CareerJobListSimilar({ jobs }: Props) {
+export function CareerJobListSimilar({ jobs }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const viewAllBtn = (

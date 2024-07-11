@@ -1,23 +1,33 @@
 'use client';
 
+import type { IPostItem } from 'src/types/blog';
+import type { ICaseStudyProps } from 'src/types/zone/case-study';
+import type { ITestimonialProps } from 'src/types/zone/testimonial';
+
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { _caseStudies, _testimonials, _marketingPosts } from 'src/_mock/zone';
+import { MinimalLatestPosts } from 'src/sections/blog/minimal';
 
-import MarketingNewsletter from '../marketing-newsletter';
-import MarketingCaseStudyList from '../list/marketing-case-study-list';
-import MarketingTestimonial from '../testimonial/marketing-testimonial';
-import MarketingLandingFreeSEO from '../landing/marketing-landing-free-seo';
-import MinimalLatestPosts from 'src/sections/blog/minimal/minimal-latest-posts';
-
-import { useGetLatestPosts } from 'src/api/blog';
+import { MarketingNewsletter } from '../marketing-newsletter';
+import { MarketingCaseStudyList } from '../list/marketing-case-study-list';
+import { MarketingTestimonial } from '../testimonial/marketing-testimonial';
+import { MarketingLandingFreeSEO } from '../landing/marketing-landing-free-seo';
 
 // ----------------------------------------------------------------------
 
-export default function MarketingCaseStudiesView() {
-  const { latestPosts, latestPostsLoading, latestPostsEmpty } = useGetLatestPosts();
+type Props = {
+  caseStudies: ICaseStudyProps[];
+  testimonials: ITestimonialProps[];
+  latestPosts: IPostItem[];
+};
+
+export default function MarketingCaseStudiesView({
+  caseStudies,
+  latestPosts,
+  testimonials,
+}: Props) {
   return (
     <>
       <Container>
@@ -36,14 +46,12 @@ export default function MarketingCaseStudiesView() {
           </Typography>
         </Stack>
 
-        <MarketingCaseStudyList caseStudies={_caseStudies} />
+        <MarketingCaseStudyList caseStudies={caseStudies} />
       </Container>
 
-      <MarketingTestimonial testimonials={_testimonials} />
+      <MarketingTestimonial testimonials={testimonials} />
 
-      {!latestPostsLoading && latestPosts && latestPostsEmpty && (
-        <MinimalLatestPosts posts={latestPosts} />
-      )}
+      {latestPosts && <MinimalLatestPosts posts={latestPosts} />}
 
       <MarketingLandingFreeSEO />
 

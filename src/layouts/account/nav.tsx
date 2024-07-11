@@ -1,23 +1,30 @@
+import { useCallback } from 'react';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
-import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemIcon from '@mui/material/ListItemIcon';
+import { alpha, useTheme } from '@mui/material/styles';
 import ListItemButton from '@mui/material/ListItemButton';
 
-import { _mock } from 'src/_mock/zone';
-import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
-import { useActiveLink, useRouter } from 'src/routes/hooks';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/text-max-line';
+import { useRouter, useActiveLink } from 'src/routes/hooks';
+
+import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
-// auth
+
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+import { AnimateAvatar } from 'src/components/animate';
+import { TextMaxLine } from 'src/components/text-max-line';
+
+import { logoutUser } from 'src/auth/context';
 import { useAuthContext } from 'src/auth/hooks';
-import { useSnackbar } from 'src/components/snackbar';
+
+import UploadPhoto from './upload-photo';
 
 // ----------------------------------------------------------------------
 
@@ -67,23 +74,27 @@ type Props = {
 };
 
 export default function Nav({ open, onClose }: Props) {
+  const theme = useTheme();
+
   const mdUp = useResponsive('up', 'md');
 
   const router = useRouter();
 
-  const { user, logout } = useAuthContext();
+  const { user, checkUserSession } = useAuthContext();
 
-  const { enqueueSnackbar } = useSnackbar();
+  const formOpen = useBoolean();
 
-  const handleLogout = async () => {
+  const handleLogout = useCallback(async () => {
     try {
-      await logout();
+      await logoutUser();
+      await checkUserSession?.();
+
       router.replace('/');
     } catch (error) {
       console.error(error);
-      enqueueSnackbar('Unable to logout!', { variant: 'error' });
+      toast.error('Unable to logout!');
     }
-  };
+  }, [checkUserSession, router]);
 
   const renderContent = (
     <Stack
@@ -93,13 +104,27 @@ export default function Nav({ open, onClose }: Props) {
         width: 1,
         ...(mdUp && {
           width: 280,
-          border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+          border: `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
         }),
       }}
     >
       <Stack spacing={2} sx={{ p: 3, pb: 2 }}>
         <Stack spacing={2} direction="row" alignItems="center">
-          <Avatar src={user?.photo_url} alt={user?.name} sx={{ width: 64, height: 64 }} />
+
+          <AnimateAvatar
+            width={64}
+            slotProps={{
+              avatar: { src: user?.photo_url, alt: user?.name },
+              overlay: {
+                border: 1,
+                spacing: 2,
+                color: `conic-gradient(${theme.vars.palette.primary.main}, ${theme.vars.palette.warning.main}, ${theme.vars.palette.primary.main})`,
+              },
+            }}
+          >
+            {user?.name?.charAt(0).toUpperCase()}
+          </AnimateAvatar>
+
           <Stack
             direction="row"
             alignItems="center"
@@ -108,6 +133,7 @@ export default function Nav({ open, onClose }: Props) {
               cursor: 'pointer',
               '&:hover': { opacity: 0.72 },
             }}
+            onClick={formOpen.onTrue}
           >
             <Iconify icon="carbon:edit" sx={{ mr: 1 }} />
             Change photo
@@ -174,6 +200,8 @@ export default function Nav({ open, onClose }: Props) {
           {renderContent}
         </Drawer>
       )}
+
+      <UploadPhoto onClose={formOpen.onFalse} open={formOpen.value} photo_url={user?.photo_url} />
     </>
   );
 }

@@ -1,27 +1,29 @@
+import type { IProductItem } from 'src/types/product';
+import type { Theme, SxProps } from '@mui/material/styles';
+
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { Theme, SxProps } from '@mui/material/styles';
 import LinearProgress from '@mui/material/LinearProgress';
 
-import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import { IProductItemProps } from 'src/types/zone/product';
-import TextMaxLine from 'src/components/text-max-line';
 
-import ProductPrice from '../../common/product-price';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
+
+import { ProductPrice } from '../../common/product-price';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  product: IProductItemProps;
+  product: IProductItem;
   hotProduct?: boolean;
   sx?: SxProps<Theme>;
 };
 
-export default function EcommerceProductItemHot({ product, hotProduct = false, sx }: Props) {
+export function EcommerceProductItemHot({ product, hotProduct = false, sx }: Props) {
   return (
     <Link
       component={RouterLink}
@@ -76,14 +78,14 @@ export default function EcommerceProductItemHot({ product, hotProduct = false, s
             <LinearProgress
               color="inherit"
               variant="determinate"
-              value={(product.sold / product.stock) * 100}
+              value={(product.totalSold / product.available) * 100}
               sx={{ width: 1 }}
             />
 
             <Typography
               variant="caption"
               sx={{ flexShrink: 0, color: 'text.disabled' }}
-            >{`🔥 ${product.sold} Sold`}</Typography>
+            >{`🔥 ${product.totalSold} Sold`}</Typography>
           </Stack>
         )}
       </Paper>

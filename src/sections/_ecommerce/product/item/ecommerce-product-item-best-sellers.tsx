@@ -1,14 +1,17 @@
+import type { StackProps } from '@mui/material/Stack';
+import type { IProductItem } from 'src/types/product';
+
 import Link from '@mui/material/Link';
-import Stack, { StackProps } from '@mui/material/Stack';
+import Stack from '@mui/material/Stack';
 
-import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import { IProductItem } from 'src/types/product';
-import TextMaxLine from 'src/components/text-max-line';
 
-import ProductPrice from '../../common/product-price';
-import ProductRating from '../../common/product-rating';
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
+
+import { ProductPrice } from '../../common/product-price';
+import { ProductRating } from '../../common/product-rating';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +19,7 @@ interface Props extends StackProps {
   product: IProductItem;
 }
 
-export default function EcommerceProductItemBestSellers({ product, ...other }: Props) {
+export function EcommerceProductItemBestSellers({ product, ...other }: Props) {
   return (
     <Link
       component={RouterLink}

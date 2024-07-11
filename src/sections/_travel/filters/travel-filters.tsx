@@ -1,26 +1,29 @@
+import type { Dayjs } from 'dayjs';
+import type { StackProps } from '@mui/material/Stack';
+
 import { useState, useCallback } from 'react';
 
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import Stack, { StackProps } from '@mui/material/Stack';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/components/iconify';
 
-import FilterTime from './filter-time';
-import FilterGuests from './filter-guests';
-import FilterLocation from './filter-location';
+import { FilterTime } from './filter-time';
+import { FilterGuests } from './filter-guests';
+import { FilterLocation } from './filter-location';
 
 // ----------------------------------------------------------------------
 
-export default function TravelFilters({ sx, ...other }: StackProps) {
-  const [departureDay, setDepartureDay] = useState<Date | null>(null);
+export function TravelFilters({ sx, ...other }: StackProps) {
+  const [departureDay, setDepartureDay] = useState<Dayjs | null>(null);
 
   const [guests, setGuests] = useState({
     adults: 0,
     children: 0,
   });
 
-  const handleChangeDepartureDay = useCallback((newValue: Date | null) => {
+  const handleChangeDepartureDay = useCallback((newValue: Dayjs | null) => {
     setDepartureDay(newValue);
   }, []);
 

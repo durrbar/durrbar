@@ -1,13 +1,14 @@
+import type { ICourseProps } from 'src/types/zone/course';
+
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
-import { ICourseProps } from 'src/types/zone/course';
+import { Iconify } from 'src/components/iconify';
 
-import ElearningCourseDetailsLessonList from './elearning-course-details-lesson-list';
+import { ElearningCourseDetailsLessonList } from './elearning-course-details-lesson-list';
 
 // ----------------------------------------------------------------------
 
@@ -15,7 +16,7 @@ type Props = {
   course: ICourseProps;
 };
 
-export default function ElearningCourseDetailsSummary({ course }: Props) {
+export function ElearningCourseDetailsSummary({ course }: Props) {
   return (
     <Stack spacing={5}>
       <ElearningCourseDetailsLessonList lessons={course.lessons} />

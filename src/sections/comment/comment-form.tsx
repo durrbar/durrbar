@@ -1,24 +1,29 @@
-import * as Yup from 'yup';
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { ICommentItem } from 'src/types/comment';
+import LoadingButton from '@mui/lab/LoadingButton';
+
+import { useParams } from 'src/routes/hooks';
+
+import { endpoints } from 'src/utils/axios-old';
+
+import { createComment } from 'src/actions/comment';
+
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  onCreate: (data: Partial<ICommentItem>) => void;
-};
+export function CommentForm() {
+  const params = useParams();
 
-export default function CommentForm({ onCreate }: Props) {
-  const CommentSchema = Yup.object().shape({
-    content: Yup.string().required('Comment is required'),
+  const { id } = params;
+
+  const CommentSchema = zod.object({
+    content: zod.string().min(1, { message: 'Comment is required' }),
   });
 
   const defaultValues = {
@@ -26,7 +31,7 @@ export default function CommentForm({ onCreate }: Props) {
   };
 
   const methods = useForm({
-    resolver: yupResolver(CommentSchema),
+    resolver: zodResolver(CommentSchema),
     defaultValues,
   });
 
@@ -36,18 +41,19 @@ export default function CommentForm({ onCreate }: Props) {
     formState: { isSubmitting },
   } = methods;
 
+  const url = endpoints.post.details(id as string).concat('/comments');
+
   const onSubmit = handleSubmit(async (data) => {
     try {
-      onCreate(data);
+      createComment(url, url, data);
       reset();
-      console.info('DATA', data);
     } catch (error) {
       console.error(error);
     }
   });
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack spacing={3}>
         <RHFTextField
           name="content"
@@ -77,6 +83,6 @@ export default function CommentForm({ onCreate }: Props) {
           </LoadingButton>
         </Stack>
       </Stack>
-    </FormProvider>
+    </Form>
   );
 }

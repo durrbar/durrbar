@@ -1,4 +1,4 @@
-import { Theme, SxProps } from '@mui/material/styles';
+import type { Theme, SxProps } from '@mui/material/styles';
 
 import StyledMarkdown from './styles';
 
@@ -10,7 +10,7 @@ type Props = {
   sx?: SxProps<Theme>;
 };
 
-export default function Markdown({ content, firstLetter = false, sx }: Props) {
+export function Markdown({ content, firstLetter = false, sx }: Props) {
   return (
     <StyledMarkdown
       firstLetter={firstLetter}

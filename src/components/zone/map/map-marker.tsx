@@ -11,7 +11,7 @@ type Props = {
   onOpen: VoidFunction;
 };
 
-export default function MapMarker({ onOpen, lat, lng }: Props) {
+export function MapMarker({ onOpen, lat, lng }: Props) {
   const handleOpen = useCallback(
     (event: React.MouseEvent<HTMLElement>) => {
       event.stopPropagation();

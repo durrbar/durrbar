@@ -1,6 +1,6 @@
 // ----------------------------------------------------------------------
 
-import { IUserItem } from "../user";
+import type { IUserItem } from "../user";
 
 type IReviewUsers = {
   id: string;

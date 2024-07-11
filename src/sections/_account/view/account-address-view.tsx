@@ -1,31 +1,33 @@
 'use client';
 
-// @mui
+import type { IAddressItem } from 'src/types/address';
+
+import { useState, useCallback } from 'react';
+
 import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
-
 import Stack from '@mui/material/Stack';
-import Iconify from 'src/components/iconify';
-import { useBoolean } from 'src/hooks/use-boolean';
-//
+import IconButton from '@mui/material/IconButton';
+import { alpha, Button, Divider, MenuItem, Typography } from '@mui/material';
 
-import { useCallback, useState } from 'react';
-import { IAddressItem } from 'src/types/address';
+import { useBoolean } from 'src/hooks/use-boolean';
+
+import { createAddress, updateAddress, deleteAddress, useGetAddresses } from 'src/actions/user/address';
+
+import { Iconify } from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import { Button, Divider, MenuItem, Typography, alpha } from '@mui/material';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
+
 import { AddressEditForm } from 'src/sections/address';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+
 import AccountAddressNewForm from '../address/account-address-new-form';
-import AddressItem, { AddressSkeleton, AddressEmpty } from '../address/account-address-item';
-// api
-import { useGetAddresses, createAddress, updateAddress, deleteAddress } from 'src/api/user/address';
+import AddressItem, { AddressEmpty, AddressSkeleton } from '../address/account-address-item';
 
 // ----------------------------------------------------------------------
 
 export default function AccountAddressView() {
   const { addresses, addressesEmpty, addressesLoading } = useGetAddresses();
 
-  const [address, setAddress] = useState<IAddressItem>();
+  const [addressToEdit, setAddressToEdit] = useState<IAddressItem>();
 
   const popover = usePopover();
 
@@ -46,9 +48,9 @@ export default function AccountAddressView() {
   }, []);
 
   const handleSelect = useCallback(
-    (event: React.MouseEvent<HTMLElement>, address: IAddressItem) => {
+    (event: React.MouseEvent<HTMLElement>, newAddress: IAddressItem) => {
       popover.onOpen(event);
-      setAddress(address);
+      setAddressToEdit(newAddress);
     },
     [popover]
   );
@@ -121,7 +123,7 @@ export default function AccountAddressView() {
         </Stack>
       </Stack>
 
-      <CustomPopover open={popover.open} onClose={popover.onClose}>
+      <CustomPopover open={popover.open} anchorEl={popover.anchorEl} onClose={popover.onClose}>
         <MenuItem
           onClick={() => {
             addressUpdateForm.onTrue();
@@ -148,17 +150,17 @@ export default function AccountAddressView() {
         open={addressUpdateForm.value}
         onClose={() => {
           addressUpdateForm.onFalse();
-          setAddress(undefined);
+          setAddressToEdit(undefined);
         }}
         onUpdate={handleUpdateAddress}
-        address={address as IAddressItem}
+        address={addressToEdit as IAddressItem}
       />
 
       <ConfirmDialog
         open={confirm.value}
         onClose={() => {
           confirm.onFalse();
-          setAddress(undefined);
+          setAddressToEdit(undefined);
         }}
         title="Delete"
         content={<>Are you sure want to delete?</>}
@@ -168,8 +170,8 @@ export default function AccountAddressView() {
             color="error"
             onClick={() => {
               confirm.onFalse();
-              handleDeleteAddress(address?.id as string);
-              setAddress(undefined);
+              handleDeleteAddress(addressToEdit?.id as string);
+              setAddressToEdit(undefined);
             }}
           >
             Delete

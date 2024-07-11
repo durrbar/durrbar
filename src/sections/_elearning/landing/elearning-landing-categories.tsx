@@ -1,3 +1,5 @@
+import type { ICourseByCategoryProps } from 'src/types/zone/course';
+
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
@@ -5,9 +7,8 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
-import { ICourseByCategoryProps } from 'src/types/zone/course';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -15,7 +16,7 @@ type Props = {
   categories: ICourseByCategoryProps[];
 };
 
-export default function ElearningLandingCategories({ categories }: Props) {
+export function ElearningLandingCategories({ categories }: Props) {
   return (
     <Box
       sx={{

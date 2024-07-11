@@ -1,13 +1,15 @@
+import type { ITestimonialProps } from 'src/types/zone/testimonial';
+
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { ITestimonialProps } from 'src/types/zone/testimonial';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
-import TestimonialItem from './travel-testimonial-item';
+import { Image } from 'src/components/image';
+import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
+
+import { TestimonialItem } from './travel-testimonial-item';
 
 // ----------------------------------------------------------------------
 
@@ -15,18 +17,12 @@ type Props = {
   testimonials: ITestimonialProps[];
 };
 
-export default function TravelTestimonial({ testimonials }: Props) {
+export function TravelTestimonial({ testimonials }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
-    dots: !mdUp,
     slidesToShow: 1,
     slidesToScroll: 1,
-    ...CarouselDots({
-      sx: {
-        mt: 8,
-      },
-    }),
   });
 
   return (
@@ -47,7 +43,7 @@ export default function TravelTestimonial({ testimonials }: Props) {
             What Our Customer Say
           </Typography>
 
-          <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+          <Carousel carousel={carousel}>
             {testimonials.map((testimonial) => (
               <TestimonialItem key={testimonial.id} testimonial={testimonial} />
             ))}
@@ -66,12 +62,10 @@ export default function TravelTestimonial({ testimonials }: Props) {
       </Grid>
 
       {mdUp && (
-        <CarouselArrows
-          spacing={2}
-          justifyContent={{ xs: 'center', md: 'unset' }}
-          onNext={carousel.onNext}
-          onPrev={carousel.onPrev}
-          sx={{ mt: 10 }}
+        <CarouselArrowBasicButtons
+          {...carousel.arrows}
+          options={carousel.options}
+          sx={{ color: 'primary.main', mt: 10 }}
         />
       )}
     </Container>

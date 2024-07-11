@@ -1,15 +1,17 @@
+import type { IProductItemHeroProps } from 'src/types/zone/product';
+
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import Image from 'src/components/image';
-import { paths } from 'src/routes/paths';
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/text-max-line';
-import { IProductItemHeroProps } from 'src/types/zone/product';
+
+import { Image } from 'src/components/image';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +19,7 @@ type Props = {
   product: IProductItemHeroProps;
 };
 
-export default function EcommerceProductItemHero({ product }: Props) {
+export function EcommerceProductItemHero({ product }: Props) {
   const theme = useTheme();
 
   const { label, title, caption, coverUrl } = product;
@@ -74,6 +76,7 @@ export default function EcommerceProductItemHero({ product }: Props) {
             filter: `drop-shadow(20px 20px 24px ${alpha(theme.palette.common.black, 0.16)})`,
             maxWidth: 400,
             ml: 'auto',
+            borderRadius: 1.5,
             mr: { xs: 'auto', md: 'unset' },
           }}
         />

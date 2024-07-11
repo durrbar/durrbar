@@ -5,11 +5,12 @@ import Container from '@mui/material/Container';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
-import SvgColor from 'src/components/svg-color';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/text-max-line';
+
+import { Iconify } from 'src/components/iconify';
+import { SvgColor } from 'src/components/svg-color';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -44,7 +45,7 @@ const SERVICES = [
 
 // ----------------------------------------------------------------------
 
-export default function MarketingLandingServices() {
+export function MarketingLandingServices() {
   return (
     <Container
       sx={{

@@ -1,21 +1,22 @@
+import type { ITeamMemberProps } from 'src/types/zone/team';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import { styled } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
-import { alpha, styled } from '@mui/material/styles';
 
 import { _socials } from 'src/_mock/zone';
-import { bgGradient } from 'src/theme/css';
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import { ITeamMemberProps } from 'src/types/zone/team';
+import { varAlpha, bgGradient } from 'src/theme/styles';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 const StyledOverlay = styled('div')(({ theme }) => ({
   ...bgGradient({
-    startColor: alpha(theme.palette.grey[900], 0.88),
-    endColor: alpha(theme.palette.grey[900], 0.88),
+    color: `${varAlpha(theme.palette.grey['900Channel'], 0.88)}, ${varAlpha(theme.palette.grey['900Channel'], 0.88)}`,
   }),
   top: 0,
   left: 0,
@@ -37,7 +38,7 @@ type Props = {
   member: ITeamMemberProps;
 };
 
-export default function CareerTeamItem({ member }: Props) {
+export function CareerTeamItem({ member }: Props) {
   return (
     <Box sx={{ position: 'relative' }}>
       <StyledOverlay>

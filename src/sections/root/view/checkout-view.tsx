@@ -1,5 +1,7 @@
 'use client';
 
+import type { ICheckoutDeliveryOption } from 'src/types/checkout';
+
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 
@@ -12,11 +14,11 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { ICheckoutDeliveryOption } from 'src/types/checkout';
-
-import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
-import FormProvider from 'src/components/hook-form';
+
+import { Form } from 'src/components/hook-form';
+import { Iconify } from 'src/components/iconify';
+
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
 import CheckoutOrderComplete from '../checkout/order-complete';
@@ -75,7 +77,7 @@ export default function EcommerceCheckoutView() {
     discount,
     items,
     total,
-    onReset,
+    // onReset,
     subTotal,
     completed,
     onGotoStep,
@@ -93,9 +95,9 @@ export default function EcommerceCheckoutView() {
 
   const defaultValues = useMemo(
     () => ({
-      shippingCharge: shippingCharge,
-      billingAddress: billingAddress,
-      shippingAddress: shippingAddress,
+      shippingCharge,
+      billingAddress,
+      shippingAddress,
       paymentMethods: 'mastercard',
       newCard: {
         cardNumber: '',
@@ -146,7 +148,7 @@ export default function EcommerceCheckoutView() {
           <EcommerceOrderCompletedView />
         </CheckoutOrderComplete>
       ) : (
-        <FormProvider methods={methods} onSubmit={onSubmit}>
+        <Form methods={methods} onSubmit={onSubmit}>
           <Grid container spacing={{ xs: 5, md: 8 }}>
             <Grid xs={12} md={7}>
               <Stack spacing={5} divider={<Divider sx={{ borderStyle: 'dashed' }} />}>
@@ -213,7 +215,7 @@ export default function EcommerceCheckoutView() {
               />
             </Grid>
           </Grid>
-        </FormProvider>
+        </Form>
       )}
     </Container>
   );

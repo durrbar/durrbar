@@ -1,12 +1,14 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 
-import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/iconify';
 import { fShortenNumber } from 'src/utils/format-number';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +16,7 @@ type Props = {
   tour: ITourProps;
 };
 
-export default function TravelOrderCompletedInfo({ tour }: Props) {
+export function TravelOrderCompletedInfo({ tour }: Props) {
   const { slug, ratingNumber, totalReviews, tourGuide } = tour;
 
   return (

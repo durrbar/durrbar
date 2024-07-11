@@ -1,13 +1,16 @@
+import type { IProductItemCompareProps } from 'src/types/zone/product';
+
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Rating, { ratingClasses } from '@mui/material/Rating';
 
-import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
+
 import { fCurrency } from 'src/utils/format-number';
-import { IProductItemCompareProps } from 'src/types/zone/product';
+
+import { Image } from 'src/components/image';
 
 // ----------------------------------------------------------------------
 

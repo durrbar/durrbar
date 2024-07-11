@@ -1,23 +1,25 @@
+import type { SelectChangeEvent } from '@mui/material/Select';
+import type { ICountriesProps } from 'src/types/zone/contact';
+import type { ICourseFiltersProps } from 'src/types/zone/course';
+
 import { useState, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { SelectChangeEvent } from '@mui/material/Select';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import Iconify from 'src/components/iconify';
-import { ICountriesProps } from 'src/types/zone/contact';
-import { ICourseFiltersProps } from 'src/types/zone/course';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import FilterFee from './filter-fee';
-import FilterLevel from './filter-level';
-import FilterRating from './filter-rating';
-import FilterDuration from './filter-duration';
-import FilterLanguage from './filter-language';
-import FilterCategories from './filter-categories';
+import { Iconify } from 'src/components/iconify';
+
+import { FilterFee } from './filter-fee';
+import { FilterLevel } from './filter-level';
+import { FilterRating } from './filter-rating';
+import { FilterDuration } from './filter-duration';
+import { FilterLanguage } from './filter-language';
+import { FilterCategories } from './filter-categories';
 
 // ----------------------------------------------------------------------
 
@@ -35,7 +37,7 @@ type Props = {
   onClose: VoidFunction;
 };
 
-export default function ElearningFilters({ open, onClose }: Props) {
+export function ElearningFilters({ open, onClose }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const [filters, setFilters] = useState<ICourseFiltersProps>(defaultValues);

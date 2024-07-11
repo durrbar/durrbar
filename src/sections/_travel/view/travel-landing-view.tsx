@@ -1,26 +1,31 @@
 'use client';
 
+import type { IPostItem } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 
-import { _tours, _travelPosts, _testimonials } from 'src/_mock/zone';
+import { _tours, _testimonials } from 'src/_mock/zone';
 
-import TravelNewsletter from '../travel-newsletter';
-import TravelFilters from '../filters/travel-filters';
-import TravelLandingHero from '../landing/travel-landing-hero';
-import TravelTestimonial from '../testimonial/travel-testimonial';
-import TravelLandingSummary from '../landing/travel-landing-summary';
-import TravelLandingIntroduce from '../landing/travel-landing-introduce';
-import TravelLandingToursByCity from '../landing/travel-landing-tours-by-city';
-import TravelLandingTourFeatured from '../landing/travel-landing-tour-featured';
-import TravelLandingFavoriteDestinations from '../landing/travel-landing-favorite-destinations';
-
-import BlogTravelLandingLatestPosts from './travel-landing-posts';
+import { TravelNewsletter } from '../travel-newsletter';
+import { TravelFilters } from '../filters/travel-filters';
+import { TravelLandingHero } from '../landing/travel-landing-hero';
+import { TravelLandingPosts } from '../landing/travel-landing-posts';
+import { TravelTestimonial } from '../testimonial/travel-testimonial';
+import { TravelLandingSummary } from '../landing/travel-landing-summary';
+import { TravelLandingIntroduce } from '../landing/travel-landing-introduce';
+import { TravelLandingToursByCity } from '../landing/travel-landing-tours-by-city';
+import { TravelLandingTourFeatured } from '../landing/travel-landing-tour-featured';
+import { TravelLandingFavoriteDestinations } from '../landing/travel-landing-favorite-destinations';
 
 // ----------------------------------------------------------------------
+type Props = {
+  latestPosts: IPostItem[]
+}
 
-export default function TravelLandingView() {
+
+export function TravelLandingView({ latestPosts }: Props) {
   return (
     <>
       <Box sx={{ position: 'relative' }}>
@@ -59,7 +64,7 @@ export default function TravelLandingView() {
 
       <TravelLandingToursByCity tours={_tours.slice(0, 8)} />
 
-      <BlogTravelLandingLatestPosts />
+      <TravelLandingPosts latestPosts={latestPosts} />
 
       <TravelTestimonial testimonials={_testimonials} />
 

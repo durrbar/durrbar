@@ -1,27 +1,23 @@
 'use client';
 
-// @mui
 import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
-// routes
-import { paths } from 'src/routes/paths';
-// _mock
-import { _userCards } from 'src/_mock';
-// components
-import Iconify from 'src/components/iconify';
+
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-//
+
+import { _userCards } from 'src/_mock';
+import { DashboardContent } from 'src/layouts/dashboard';
+
+import { Iconify } from 'src/components/iconify';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
+
 import UserCardList from '../user-card-list';
 
 // ----------------------------------------------------------------------
 
 export default function UserCardsView() {
-  const settings = useSettingsContext();
-
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="User Cards"
         links={[
@@ -43,6 +39,6 @@ export default function UserCardsView() {
       />
 
       <UserCardList users={_userCards} />
-    </Container>
+    </DashboardContent>
   );
 }

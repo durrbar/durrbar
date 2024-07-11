@@ -1,4 +1,4 @@
-import { ReactPlayerProps } from 'react-player';
+import type { ReactPlayerProps } from 'react-player';
 
 import Dialog from '@mui/material/Dialog';
 import { alpha } from '@mui/material/styles';
@@ -7,8 +7,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import Iconify from '../iconify';
-
+import { Iconify } from '../iconify';
 import { StyledReactPlayer } from './styles';
 
 // ----------------------------------------------------------------------
@@ -19,7 +18,7 @@ interface Props extends ReactPlayerProps {
   onClose: VoidFunction;
 }
 
-export default function PlayerDialog({ videoPath, open, onClose, ...other }: Props) {
+export function PlayerDialog({ videoPath, open, onClose, ...other }: Props) {
   const loading = useBoolean(true);
 
   return (

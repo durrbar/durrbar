@@ -1,10 +1,11 @@
+import type { IBrandProps } from 'src/types/zone/brand';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { IBrandProps } from 'src/types/zone/brand';
-import SvgColor from 'src/components/svg-color';
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
@@ -12,7 +13,7 @@ type Props = {
   brands: IBrandProps[];
 };
 
-export default function TravelOurClients({ brands }: Props) {
+export function TravelOurClients({ brands }: Props) {
   return (
     <Container
       sx={{

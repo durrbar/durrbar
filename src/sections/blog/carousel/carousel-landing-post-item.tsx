@@ -1,15 +1,17 @@
+import type { IPostItem } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
-import Image from 'src/components/image';
-import { paths } from 'src/routes/paths';
-import { IPostItem } from 'src/types/blog';
-import Iconify from 'src/components/iconify';
-import { fDate } from 'src/utils/format-time';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
+
+import { fDate } from 'src/utils/format-time';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -17,9 +19,7 @@ type Props = {
   post: IPostItem;
 };
 
-export default function CarouselLandingPostItem({ post }: Props) {
-  const theme = useTheme();
-
+export function CarouselLandingPostItem({ post }: Props) {
   return (
     <Stack sx={{ position: 'relative' }}>
       <Stack
@@ -55,9 +55,9 @@ export default function CarouselLandingPostItem({ post }: Props) {
       <Image
         src={post.cover.url}
         alt={post.title}
-        overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-          theme.palette.common.black
-        } 75%)`}
+        // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
+        //   theme.palette.common.black
+        // } 75%)`}
         sx={{
           width: 1,
           height: { xs: 720, md: 960 },

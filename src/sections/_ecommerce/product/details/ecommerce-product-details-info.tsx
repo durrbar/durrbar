@@ -7,15 +7,17 @@ import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
+
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import ProductPrice from '../../common/product-price';
-import ProductColorPicker from '../../common/product-color-picker';
-import ProductOptionPicker from '../../common/product-option-picker';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
+
+import { ProductPrice } from '../../common/product-price';
+import { ProductColorPicker } from '../../common/product-color-picker';
+import { ProductOptionPicker } from '../../common/product-option-picker';
 
 // ----------------------------------------------------------------------
 
@@ -44,7 +46,7 @@ type Props = {
   caption: string;
 };
 
-export default function EcommerceProductDetailsInfo({
+export function EcommerceProductDetailsInfo({
   name,
   price,
   ratingNumber,

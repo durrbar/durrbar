@@ -3,11 +3,12 @@ import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { countries } from 'src/assets/zone/data';
-import Iconify from 'src/components/iconify';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function FilterLocation() {
+export function FilterLocation() {
   return (
     <Autocomplete
       sx={{ width: 1 }}

@@ -1,17 +1,20 @@
+import type { TextFieldProps } from '@mui/material/TextField';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
+import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import { styled, useTheme } from '@mui/material/styles';
 import { inputBaseClasses } from '@mui/material/InputBase';
 import { inputLabelClasses } from '@mui/material/InputLabel';
-import { alpha, styled, useTheme } from '@mui/material/styles';
-import TextField, { TextFieldProps } from '@mui/material/TextField';
 
-import { bgGradient } from 'src/theme/css';
-import Iconify from 'src/components/iconify';
+import { varAlpha, bgGradient } from 'src/theme/styles';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -31,14 +34,14 @@ const StyledInput = styled((props: TextFieldProps) => <TextField fullWidth {...p
 
 // ----------------------------------------------------------------------
 
-export default function MarketingLandingFreeSEO() {
+export function MarketingLandingFreeSEO() {
   const theme = useTheme();
 
   return (
     <Box
       sx={{
         ...bgGradient({
-          color: alpha(theme.palette.grey[900], 0),
+          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0)}`,
           imgUrl: '/assets/images/marketing/marketing_get_free_seo.jpg',
         }),
         overflow: 'hidden',

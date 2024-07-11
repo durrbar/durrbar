@@ -1,9 +1,12 @@
-import RadioGroup from '@mui/material/RadioGroup';
-import Stack, { StackProps } from '@mui/material/Stack';
+import type { IRatingItem } from 'src/types/product';
+import type { StackProps } from '@mui/material/Stack';
 
-import ReviewProgressItem from './review-progress-item';
-import { IRatingItem } from 'src/types/product';
 import { forwardRef } from 'react';
+
+import Stack from '@mui/material/Stack';
+import RadioGroup from '@mui/material/RadioGroup';
+
+import { ReviewProgressItem } from './review-progress-item';
 
 // ----------------------------------------------------------------------
 
@@ -39,4 +42,4 @@ const ReviewProgress = forwardRef<HTMLDivElement, ReviewProgressProps>(
   }
 );
 
-export default ReviewProgress;
+export { ReviewProgress };

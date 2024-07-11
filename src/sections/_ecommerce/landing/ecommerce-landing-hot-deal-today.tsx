@@ -1,4 +1,4 @@
-import { add } from 'date-fns';
+import type { IProductItem } from 'src/types/product';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -6,41 +6,38 @@ import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import { _products } from 'src/_mock/zone';
 import { useResponsive } from 'src/hooks/use-responsive';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
-import ProductCountdownBlock from '../common/product-countdown-block';
-import EcommerceProductItemHot from '../product/item/ecommerce-product-item-hot';
+import { fAdd } from 'src/utils/format-time';
+
+import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
+
+import { ProductCountdownBlock } from '../common';
+import { EcommerceProductItemHot } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingHotDealToday() {
+export function EcommerceLandingHotDealToday({ products }: { products: IProductItem[] }) {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
-    dots: !mdUp,
+    // dots: !mdUp,
     slidesToShow: 6,
     slidesToScroll: 6,
-    ...CarouselDots({
-      sx: {
-        mt: 8,
-      },
-    }),
-    responsive: [
-      {
-        // Down md
-        breakpoint: theme.breakpoints.values.md,
-        settings: { slidesToShow: 3, slidesToScroll: 3 },
-      },
-      {
-        // Down sm
-        breakpoint: theme.breakpoints.values.sm,
-        settings: { slidesToShow: 2, slidesToScroll: 2 },
-      },
-    ],
+    // responsive: [
+    //   {
+    //     // Down md
+    //     breakpoint: theme.breakpoints.values.md,
+    //     settings: { slidesToShow: 3, slidesToScroll: 3 },
+    //   },
+    //   {
+    //     // Down sm
+    //     breakpoint: theme.breakpoints.values.sm,
+    //     settings: { slidesToShow: 2, slidesToScroll: 2 },
+    //   },
+    // ],
   });
 
   return (
@@ -68,7 +65,7 @@ export default function EcommerceLandingHotDealToday() {
 
         <ProductCountdownBlock
           hiddenLabel
-          expired={add(new Date(), { hours: 1, minutes: 30 })}
+          expired={new Date(fAdd({ hours: 1, minutes: 30 }))}
           sx={{
             '& .value': {
               width: 36,
@@ -83,19 +80,11 @@ export default function EcommerceLandingHotDealToday() {
           }}
         />
 
-        {mdUp && (
-          <CarouselArrows
-            onNext={carousel.onNext}
-            onPrev={carousel.onPrev}
-            flexGrow={1}
-            spacing={2}
-            justifyContent="flex-end"
-          />
-        )}
+        {mdUp && <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />}
       </Stack>
 
-      <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
-        {_products.map((product) => (
+      <Carousel carousel={carousel}>
+        {products.map((product) => (
           <Box
             key={product.id}
             sx={{

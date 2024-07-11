@@ -1,3 +1,5 @@
+import type { IProductItem } from 'src/types/product';
+
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
@@ -6,9 +8,7 @@ import Tabs from '@mui/material/Tabs';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { useGetProducts } from 'src/api/product';
-
-import EcommerceProductItemBestSellers from '../product/item/ecommerce-product-item-best-sellers';
+import { EcommerceProductItemBestSellers } from '../product/item';
 
 // ----------------------------------------------------------------------
 
@@ -16,10 +16,8 @@ const TABS = ['Featured Products', 'Top Rated Products', 'Onsale Products'];
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceLandingPopularProducts() {
+export function EcommerceLandingPopularProducts({ products }: { products: IProductItem[] }) {
   const [tab, setTab] = useState('Featured Products');
-
-  const { products } = useGetProducts();
 
   const handleChangeTab = useCallback((event: React.SyntheticEvent, newValue: string) => {
     setTab(newValue);

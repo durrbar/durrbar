@@ -1,26 +1,20 @@
 'use client';
 
+import type { IRatingItem, IProductItem, IProductReview } from 'src/types/product';
+
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
-import { Box, Button, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 
-import Iconify from 'src/components/iconify';
-import { RouterLink } from 'src/routes/components';
-import EmptyContent from 'src/components/empty-content';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { Iconify } from 'src/components/iconify';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
-import { IProductItem, IProductReview, IRatingItem } from 'src/types/product';
-
-import { paths } from 'src/routes/paths';
-import { useParams } from 'src/routes/hooks';
-import { useGetProduct } from 'src/api/product';
-import { useCheckoutContext } from 'src/sections/root/checkout/context';
-
-import { ProductDetailsSkeleton } from '../common/product-skeleton';
 import ReviewEcommerce from '../../review/ecommerce/review-ecommerce';
-import EcommerceProductDetailsSummary from '../product/details/ecommerce-product-details-summary';
-import EcommerceProductDetailsCarousel from '../product/details/ecommerce-product-details-carousel';
-import EcommerceProductDetailsDescription from '../product/details/ecommerce-product-details-description';
+import {
+  EcommerceProductDetailsSummary,
+  EcommerceProductDetailsCarousel,
+  EcommerceProductDetailsDescription,
+} from '../product/details';
 
 // ----------------------------------------------------------------------
 
@@ -44,51 +38,8 @@ const SUMMARY = [
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceProductView() {
-  const params = useParams();
-
-  const { id } = params;
-
-  const { product, productLoading, productError } = useGetProduct(`${id}`);
-
-  const checkout = useCheckoutContext();
-
-  const renderSkeleton = (
-    <Container
-      sx={{
-        mt: 5,
-        mb: 15,
-      }}
-    >
-      <ProductDetailsSkeleton />
-    </Container>
-  );
-
-  const renderError = (
-    <Container
-      sx={{
-        my: 15,
-      }}
-    >
-      <EmptyContent
-        filled
-        title={`${productError?.data?.message}`}
-        action={
-          <Button
-            component={RouterLink}
-            href={paths.eCommerce.product.root}
-            startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
-            sx={{ mt: 3 }}
-          >
-            Back to List
-          </Button>
-        }
-        sx={{ py: 10 }}
-      />
-    </Container>
-  );
-
-  const renderProduct = product && (
+export default function EcommerceProductView({ product }: { product: IProductItem }) {
+  return (
     <>
       <Container sx={{ overflow: 'hidden' }}>
         <CustomBreadcrumbs
@@ -112,12 +63,7 @@ export default function EcommerceProductView() {
           </Grid>
 
           <Grid xs={12} md={6} lg={5}>
-            <EcommerceProductDetailsSummary
-              product={product as IProductItem}
-              items={checkout.items}
-              onAddCart={checkout.onAddToCart}
-              onGotoStep={checkout.onGotoStep}
-            />
+            <EcommerceProductDetailsSummary product={product as IProductItem} />
           </Grid>
         </Grid>
 
@@ -168,16 +114,6 @@ export default function EcommerceProductView() {
         ratings={product?.ratings as IRatingItem[]}
         productID={product?.id as string}
       />
-    </>
-  );
-
-  return (
-    <>
-      {productLoading && renderSkeleton}
-
-      {productError && renderError}
-
-      {product && renderProduct}
     </>
   );
 }

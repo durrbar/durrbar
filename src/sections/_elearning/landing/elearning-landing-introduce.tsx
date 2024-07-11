@@ -4,12 +4,13 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { Image } from 'src/components/image';
 
 // ----------------------------------------------------------------------
 
-export default function ElearningLandingIntroduce() {
+export function ElearningLandingIntroduce() {
   const mdUp = useResponsive('up', 'md');
 
   return (

@@ -1,4 +1,10 @@
+import type { StackProps } from '@mui/material/Stack';
+import type { ICheckoutItem } from 'src/types/checkout';
+
+import { useState } from 'react';
+
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import { alpha } from '@mui/material/styles';
@@ -6,16 +12,15 @@ import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import Stack, { StackProps } from '@mui/material/Stack';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import { ICheckoutItem } from 'src/types/checkout';
-import TextMaxLine from 'src/components/text-max-line';
 import { fPercent, fCurrency } from 'src/utils/format-number';
-import IncrementerButton from '../../_ecommerce/common/incrementer-button';
-import { useState } from 'react';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
+
+import { IncrementerButton } from '../../_ecommerce/common';
 
 // ----------------------------------------------------------------------
 

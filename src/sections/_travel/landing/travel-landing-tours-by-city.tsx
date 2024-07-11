@@ -1,3 +1,5 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
@@ -7,12 +9,13 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import { ITourProps } from 'src/types/zone/tour';
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/text-max-line';
+
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -20,7 +23,7 @@ type Props = {
   tours: ITourProps[];
 };
 
-export default function TravelLandingToursByCity({ tours }: Props) {
+export function TravelLandingToursByCity({ tours }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const viewAllBtn = (

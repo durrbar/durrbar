@@ -1,115 +1,195 @@
 'use client';
 
-import * as Yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useForm, Controller } from 'react-hook-form';
-// @mui
-import Box from '@mui/material/Box';
+import { useCallback } from 'react';
+
 import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
-import LoadingButton from '@mui/lab/LoadingButton';
-import InputAdornment from '@mui/material/InputAdornment';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
-import Iconify from 'src/components/iconify';
-import { useBoolean } from 'src/hooks/use-boolean';
-import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
+// import { useBoolean } from 'src/hooks/use-boolean';
+
+import { alpha } from '@mui/material/styles';
+
+import { paths } from 'src/routes/paths-old';
+import { useRouter } from 'src/routes/hooks';
+
+import { useTranslate } from 'src/locales';
+
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+
 import { useAuthContext } from 'src/auth/hooks';
-import { useEffect, useMemo } from 'react';
-import { alpha } from '@mui/system';
-import Label from 'src/components/label';
+import { enableMFA, disableMFA, mfaRecoveryCodes } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
-const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
-
-// ----------------------------------------------------------------------
+const data = [
+  'Yn8gp4eeyj-RtucpjK5AK',
+  'iRZc550ebk-qOZzUsdIMv',
+  'emR6P6tKX0-utdxCyn8m5',
+  'M1QCT60urV-5NvxYjmvA0',
+  'hhK5knYHwu-jz1uhYLou3',
+  'IZTHCqs2Wn-zo5MM0FM5b',
+  '52h06MtVEs-0uY0L8godE',
+  'C2mHzWQeK0-EkqhaXXm0c',
+];
 
 export default function AccountTwoFactorAuthentication() {
-  const passwordShow = useBoolean();
+  const router = useRouter();
 
-  const { user, changePassword } = useAuthContext();
+  // const passwordShow = useBoolean();
 
-  const AccountPersonalSchema = Yup.object().shape({
-    current_password: Yup.string().required('Current password is required'),
-    password: Yup.string().required('New password is required'),
-    password_confirmation: Yup.string().required('Confirm password is required'),
-  });
+  const { checkUserSession, user } = useAuthContext();
 
-  const defaultValues = useMemo(
-    () => ({
-      current_password: '',
-      password: '',
-      password_confirmation: '',
-    }),
-    []
-  );
+  const searchParams = new URLSearchParams({ returnTo: window.location.pathname }).toString();
 
-  const methods = useForm({
-    resolver: yupResolver(AccountPersonalSchema),
-    defaultValues,
-  });
+  const { t } = useTranslate('auth');
 
-  const {
-    reset,
-    handleSubmit,
-    formState: { isSubmitting },
-  } = methods;
-
-  useEffect(() => {
-    if (user) {
-      reset(defaultValues);
-    }
-  }, [defaultValues, reset, user]);
-  const onSubmit = handleSubmit(async (data) => {
+  const handleEnable = useCallback(async () => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      await changePassword(data?.current_password, data?.password, data?.password_confirmation);
-      reset();
+      const res = await enableMFA();
+      console.log(res);
+      checkUserSession?.();
+      toast.success('2FA enabled successfully!');
     } catch (error) {
-      console.error(error);
+      if (error?.message === 'Password confirmation required.') {
+        const href = `${paths.auth.confirmPassword}?${searchParams}`;
+
+        router.push(href);
+      } else {
+        toast.error(error?.message);
+      }
     }
-  });
+  }, [checkUserSession, router, searchParams]);
 
-  return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+  const handleDisable = useCallback(async () => {
+    try {
+      const res = await disableMFA();
+      console.log(res);
+      checkUserSession?.();
+      toast.success('2FA disabled successfully!');
+    } catch (error) {
+      if (error?.message === 'Password confirmation required.') {
+        const href = `${paths.auth.confirmPassword}?${searchParams}`;
+
+        router.push(href);
+      } else {
+        toast.error(error?.message);
+      }
+    }
+  }, [checkUserSession, router, searchParams]);
+
+  const handleRegenerateCodes = useCallback(async () => {
+    try {
+      const res = await mfaRecoveryCodes();
+      console.log(res);
+      checkUserSession?.();
+      toast.success('Codes regenerate successfully!');
+    } catch (error) {
+      if (error?.message === 'Password confirmation required.') {
+
+        const href = `${paths.auth.confirmPassword}?${searchParams}`;
+
+        router.push(href);
+      } else {
+        toast.error(error?.message);
+      }
+    }
+  }, [checkUserSession, router, searchParams]);
+
+  const renderEnabled = (
+    <div>
       <Stack spacing={3} sx={{ mb: 2.5 }}>
-        <Typography variant="h5">Two Factor Authentication</Typography>
-
-        <Box
-          gap={3}
-          display="grid"
-          gridTemplateColumns={{
-            xs: 'repeat(1, 1fr)',
-            md: 'repeat(2, 1fr)',
+        <Stack
+          spacing={2}
+          sx={{
+            p: 3,
+            borderRadius: 1,
+            border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
           }}
         >
+          <Typography variant="h3">You have enabled two factor authentication.</Typography>
+
+          <Typography variant="body1">
+            When two factor authentication is enabled, you will be prompted for a secure, random
+            token during authentication. You may retrieve this token from your phone&apos;s Google
+            Authenticator application.
+          </Typography>
+
+          <Typography variant="body1">
+            Two factor authentication is now enabled. Scan the following QR code using your
+            phone&apos;s authenticator application or enter the setup key.
+          </Typography>
+
+          <Iconify icon="grommet-icons:qr" width={150} />
+
+          <Typography variant="body1">
+            Store these recovery codes in a secure password manager. They can be used to recover
+            access to your account if your two factor authentication device is lost.
+          </Typography>
+
           <Stack
-            spacing={3}
+            alignItems="baseline"
             sx={{
               p: 3,
-              pr: 1,
-              borderRadius: 2,
-              border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+              borderRadius: 1,
+              bgcolor: 'background.neutral',
             }}
           >
-            {
-              //
-            }
+            {data.map((item, index) => (
+              <Typography key={index} variant="body2">
+                {item}
+              </Typography>
+            ))}
           </Stack>
-        </Box>
+        </Stack>
       </Stack>
 
-      <LoadingButton
-        color="inherit"
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+        <Button
+          fullWidth
+          size="large"
+          color="primary"
+          variant="contained"
+          onClick={handleRegenerateCodes}
+        >
+          {t('auth.2fa.Regenerete Recovery Codes')}
+        </Button>
+
+        <Button fullWidth size="large" color="error" variant="contained" onClick={handleDisable}>
+          {t('auth.2fa.Disable')}
+        </Button>
+      </Stack>
+    </div>
+  );
+
+  const renderDisabled = (
+    <>
+      <Stack spacing={3} sx={{ mb: 2.5 }}>
+        <Stack
+          spacing={3}
+          sx={{
+            p: 3,
+            borderRadius: 1,
+            border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+          }}
+        >
+          {!user?.has2FA && 'Two Factor Authentication is not enabled!'}
+        </Stack>
+      </Stack>
+
+      <Button
+        color="primary"
         size="large"
         type="submit"
         variant="contained"
-        loading={isSubmitting}
+        onClick={handleEnable}
+        sx={{ width: 0.5 }}
       >
-        Save Changes
-      </LoadingButton>
-    </FormProvider>
+        {t('auth.2fa.Enable')}
+      </Button>
+    </>
   );
+
+  return user?.has2FA ? renderEnabled : renderDisabled;
 }

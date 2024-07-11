@@ -1,16 +1,19 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import Box from '@mui/material/Box';
 import Tabs from '@mui/material/Tabs';
+import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
 import { styled } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import Tab, { tabClasses } from '@mui/material/Tab';
-import Stack, { StackProps } from '@mui/material/Stack';
 import CardActionArea from '@mui/material/CardActionArea';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { Scrollbar } from 'src/components/scrollbar';
 
 // ----------------------------------------------------------------------
 

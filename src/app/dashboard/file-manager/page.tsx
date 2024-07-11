@@ -1,11 +1,10 @@
-// sections
+import { CONFIG } from 'src/config-global';
+
 import { FileManagerView } from 'src/sections/file-manager/view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Dashboard: File Manager',
-};
+export const metadata = { title: `File manager | Dashboard - ${CONFIG.site.name}` };
 
 export default function FileManagerPage() {
   return <FileManagerView />;

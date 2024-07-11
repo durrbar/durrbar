@@ -1,14 +1,15 @@
+import type { ITestimonialProps } from 'src/types/zone/testimonial';
+
 import { useEffect } from 'react';
+import Autoplay from 'embla-carousel-autoplay';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import { ITestimonialProps } from 'src/types/zone/testimonial';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
+import { Carousel, useCarousel, CarouselArrowFloatButtons } from 'src/components/carousel';
 
 import { TestimonialItemContent, TestimonialItemThumbnail } from './testimonial-item';
 
@@ -18,39 +19,44 @@ type Props = {
   testimonials: ITestimonialProps[];
 };
 
-export default function ElearningTestimonial({ testimonials }: Props) {
-  const theme = useTheme();
+export function ElearningTestimonial({ testimonials }: Props) {
+  const carouselLarge = useCarousel(
+    {
+      slidesToShow: 1,
+      // draggable: false,
+      slidesToScroll: 1,
+      // adaptiveHeight: true,
+      loop: true,
+    },
+    [Autoplay({ playOnInit: true, delay: 3000 })]
+  );
 
-  const carouselLarge = useCarousel({
-    slidesToShow: 1,
-    draggable: false,
-    slidesToScroll: 1,
-    adaptiveHeight: true,
-  });
+  const carouselThumb = useCarousel(
+    {
+      // autoplay: true,
+      slidesToShow: 5,
+      // centerMode: true,
+      // swipeToSlide: true,
+      // autoplaySpeed: 3000,
+      // focusOnSelect: true,
+      // centerPadding: '0px',
+      // rtl: Boolean(theme.direction === 'rtl'),
 
-  const carouselThumb = useCarousel({
-    autoplay: true,
-    slidesToShow: 5,
-    centerMode: true,
-    swipeToSlide: true,
-    autoplaySpeed: 3000,
-    focusOnSelect: true,
-    centerPadding: '0px',
-    rtl: Boolean(theme.direction === 'rtl'),
-
-    responsive: [
-      {
-        breakpoint: theme.breakpoints.values.sm,
-        settings: {
-          slidesToShow: 3,
-        },
-      },
-    ],
-  });
+      // responsive: [
+      //   {
+      //     breakpoint: theme.breakpoints.values.sm,
+      //     settings: {
+      //       slidesToShow: 3,
+      //     },
+      //   },
+      // ],
+    },
+    [Autoplay({ playOnInit: true, delay: 3000 })]
+  );
 
   useEffect(() => {
-    carouselLarge.onSetNav();
-    carouselThumb.onSetNav();
+    // carouselLarge.onSetNav();
+    // carouselThumb.onSetNav();
   }, [carouselLarge, carouselThumb]);
 
   return (
@@ -69,46 +75,32 @@ export default function ElearningTestimonial({ testimonials }: Props) {
               What Our Customer Say
             </Typography>
 
-            <CarouselArrows
-              onNext={carouselThumb.onNext}
-              onPrev={carouselThumb.onPrev}
-              leftButtonProps={{
-                sx: { display: { xs: 'none', md: 'inline-flex' } },
-              }}
-              rightButtonProps={{
-                sx: { display: { xs: 'none', md: 'inline-flex' } },
-              }}
+            <CarouselArrowFloatButtons {...carouselLarge.arrows} options={carouselLarge.options} />
+
+            <Carousel
+              // asNavFor={carouselThumb.nav}
+              carousel={carouselLarge}
             >
-              <Carousel
-                {...carouselLarge.carouselSettings}
-                asNavFor={carouselThumb.nav}
-                ref={carouselLarge.carouselRef}
-              >
-                {testimonials.map((testimonial) => (
-                  <TestimonialItemContent key={testimonial.id} testimonial={testimonial} />
+              {testimonials.map((testimonial) => (
+                <TestimonialItemContent key={testimonial.id} testimonial={testimonial} />
+              ))}
+            </Carousel>
+
+            <Box sx={{ mb: 3, mx: 'auto', maxWidth: { xs: 360, sm: 420 } }}>
+              <Carousel carousel={carouselThumb}>
+                {testimonials.map((testimonial, index) => (
+                  <TestimonialItemThumbnail
+                    key={testimonial.id}
+                    testimonial={testimonial}
+                    selected={carouselLarge.dots.selectedIndex === index}
+                  />
                 ))}
               </Carousel>
-
-              <Box sx={{ mb: 3, mx: 'auto', maxWidth: { xs: 360, sm: 420 } }}>
-                <Carousel
-                  {...carouselThumb.carouselSettings}
-                  asNavFor={carouselLarge.nav}
-                  ref={carouselThumb.carouselRef}
-                >
-                  {testimonials.map((testimonial, index) => (
-                    <TestimonialItemThumbnail
-                      key={testimonial.id}
-                      testimonial={testimonial}
-                      selected={carouselLarge.currentIndex === index}
-                    />
-                  ))}
-                </Carousel>
-              </Box>
-            </CarouselArrows>
+            </Box>
 
             {testimonials.map(
               (testimonial, index) =>
-                carouselLarge.currentIndex === index && (
+                carouselLarge.dots.selectedIndex === index && (
                   <Stack key={testimonial.id} spacing={0.5}>
                     <Typography variant="h6">{testimonial.name}</Typography>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>

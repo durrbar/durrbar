@@ -1,3 +1,5 @@
+import type { IJobProps } from 'src/types/zone/job';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -5,12 +7,12 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import { IJobProps } from 'src/types/zone/job';
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
-import CareerJobItem from '../list/career-job-item';
+import { Iconify } from 'src/components/iconify';
+
+import { CareerJobItem } from '../list/career-job-item';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +20,7 @@ type Props = {
   jobs: IJobProps[];
 };
 
-export default function CareerLandingFeaturedJobs({ jobs }: Props) {
+export function CareerLandingFeaturedJobs({ jobs }: Props) {
   return (
     <Container
       sx={{

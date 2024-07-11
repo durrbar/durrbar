@@ -1,22 +1,22 @@
-import * as Yup from 'yup';
+import type { DialogProps } from '@mui/material/Dialog';
+
+import { z as zod } from 'zod';
 import { useCallback } from 'react';
 import { useForm, Controller } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
 import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import FormHelperText from '@mui/material/FormHelperText';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
-// types
-// components
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
-//
+
+import { Form, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -25,10 +25,10 @@ interface Props extends DialogProps {
   productID: string;
 }
 
-export default function ProductReviewNewForm({ onClose, productID, ...other }: Props) {
-  const ReviewSchema = Yup.object().shape({
-    rating: Yup.number().min(1, 'Rating must be greater than or equal to 1'),
-    review: Yup.string().required('Review is required'),
+export function ProductReviewNewForm({ onClose, productID, ...other }: Props) {
+  const ReviewSchema = zod.object({
+    rating: zod.number().min(1, 'Rating must be greater than or equal to 1'),
+    comment: zod.string().min(1, { message: 'Review is required!' }),
   });
 
   const defaultValues = {
@@ -37,7 +37,7 @@ export default function ProductReviewNewForm({ onClose, productID, ...other }: P
   };
 
   const methods = useForm({
-    resolver: yupResolver(ReviewSchema),
+    resolver: zodResolver(ReviewSchema),
     defaultValues,
   });
 
@@ -65,7 +65,7 @@ export default function ProductReviewNewForm({ onClose, productID, ...other }: P
 
   return (
     <Dialog onClose={onClose} {...other}>
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <DialogTitle> Add Review </DialogTitle>
 
         <DialogContent>
@@ -102,7 +102,7 @@ export default function ProductReviewNewForm({ onClose, productID, ...other }: P
             Post
           </LoadingButton>
         </DialogActions>
-      </FormProvider>
+      </Form>
     </Dialog>
   );
 }

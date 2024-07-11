@@ -1,8 +1,8 @@
 'use client';
 
-import { createContext, useContext } from 'react';
-// types
-import { CheckoutContextProps } from 'src/types/checkout';
+import type { CheckoutContextProps } from 'src/types/checkout';
+
+import { useContext, createContext } from 'react';
 
 // ----------------------------------------------------------------------
 

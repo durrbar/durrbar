@@ -1,34 +1,33 @@
-import { useFormContext, Controller } from 'react-hook-form';
-// @mui
+import type { AutocompleteProps } from '@mui/material/Autocomplete';
+
+import { Controller, useFormContext } from 'react-hook-form';
+
 import TextField from '@mui/material/TextField';
-import Autocomplete, { AutocompleteProps } from '@mui/material/Autocomplete';
+import Autocomplete from '@mui/material/Autocomplete';
 
 // ----------------------------------------------------------------------
 
-interface Props<
-  T,
-  Multiple extends boolean | undefined,
-  DisableClearable extends boolean | undefined,
-  FreeSolo extends boolean | undefined
-> extends AutocompleteProps<T, Multiple, DisableClearable, FreeSolo> {
+export type AutocompleteBaseProps = Omit<
+  AutocompleteProps<any, boolean, boolean, boolean>,
+  'renderInput'
+>;
+
+export type RHFAutocompleteProps = AutocompleteBaseProps & {
   name: string;
   label?: string;
   placeholder?: string;
+  hiddenLabel?: boolean;
   helperText?: React.ReactNode;
-}
+};
 
-export default function RHFAutocomplete<
-  T,
-  Multiple extends boolean | undefined,
-  DisableClearable extends boolean | undefined,
-  FreeSolo extends boolean | undefined
->({
+export function RHFAutocomplete({
   name,
   label,
-  placeholder,
   helperText,
+  hiddenLabel,
+  placeholder,
   ...other
-}: Omit<Props<T, Multiple, DisableClearable, FreeSolo>, 'renderInput'>) {
+}: RHFAutocompleteProps) {
   const { control, setValue } = useFormContext();
 
   return (
@@ -38,14 +37,16 @@ export default function RHFAutocomplete<
       render={({ field, fieldState: { error } }) => (
         <Autocomplete
           {...field}
+          id={`rhf-autocomplete-${name}`}
           onChange={(event, newValue) => setValue(name, newValue, { shouldValidate: true })}
           renderInput={(params) => (
             <TextField
+              {...params}
               label={label}
               placeholder={placeholder}
               error={!!error}
               helperText={error ? error?.message : helperText}
-              {...params}
+              inputProps={{ ...params.inputProps, autoComplete: 'new-password' }}
             />
           )}
           {...other}

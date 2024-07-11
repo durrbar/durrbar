@@ -1,24 +1,27 @@
 import { m } from 'framer-motion';
-// @mui
-import { alpha, useTheme } from '@mui/material/styles';
+
 import Box from '@mui/material/Box';
+import { Fab } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-// components
-import Image from 'src/components/image';
-import { MotionViewport, varFade } from 'src/components/animate';
-import { Fab } from '@mui/material';
-import Iconify from 'src/components/iconify';
-import { useBoolean } from 'src/hooks/use-boolean';
-import { PlayerDialog } from 'src/components/player';
+
+// import { useBoolean } from 'src/hooks/use-boolean';
+
+import { varAlpha } from 'src/theme/styles';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+// import { PlayerDialog } from 'src/components/player';
+import { varFade, MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
 export default function HomeVideo() {
   const theme = useTheme();
 
-  const videoOpen = useBoolean();
+  // const videoOpen = useBoolean();
 
   const renderDescription = (
     <Stack alignItems="center" sx={{ mb: 5 }} spacing={3}>
@@ -51,12 +54,12 @@ export default function HomeVideo() {
   const renderImg = (
     <m.div variants={varFade().inUp}>
       <Image
-        src={`/assets/images/about/vision.jpg`}
+        src="/assets/images/about/vision.jpg"
         alt="about-vision"
-        overlay={alpha(theme.palette.grey[900], 0.48)}
+        // overlay={varAlpha(theme.palette.grey[900], 0.48)}
         sx={{
           borderRadius: 2,
-          boxShadow: (theme) => `-40px 40px 80px ${alpha(theme.palette.common.black, 0.24)}`,
+          boxShadow: () => `-40px 40px 80px ${varAlpha(theme.vars.palette.common.black, 0.24)}`,
         }}
       />
     </m.div>
@@ -100,7 +103,7 @@ export default function HomeVideo() {
           textAlign: 'center',
           pt: { xs: 10, md: 15 },
           pb: { xs: 10, md: 20 },
-          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.04),
+          bgcolor: () => varAlpha(theme.vars.palette.grey['400Channel'], 0.04),
         }}
       >
         <Container component={MotionViewport}>
@@ -120,18 +123,18 @@ export default function HomeVideo() {
 
             {renderLogo}
 
-            <Fab onClick={videoOpen.onTrue} sx={{ position: 'absolute', zIndex: 9 }}>
+            <Fab sx={{ position: 'absolute', zIndex: 9 }}>
               <Iconify icon="solar:play-broken" width={24} />
             </Fab>
           </Box>
         </Container>
       </Box>
 
-      <PlayerDialog
+      {/* <PlayerDialog
         open={videoOpen.value}
         onClose={videoOpen.onFalse}
-        videoPath={'https://youtu.be/3vDyCnOHo7w'}
-      />
+        videoPath="https://youtu.be/3vDyCnOHo7w"
+      /> */}
     </>
   );
 }

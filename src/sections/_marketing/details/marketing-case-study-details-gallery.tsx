@@ -3,13 +3,12 @@ import { useEffect } from 'react';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
+import { Image } from 'src/components/image';
 import { varHover, varTranHover } from 'src/components/animate';
-import Lightbox, { useLightBox } from 'src/components/lightbox';
-import Carousel, { useCarousel, CarouselArrows } from 'src/components/carousel';
+import { Lightbox, useLightBox } from 'src/components/lightbox';
+import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
@@ -17,9 +16,7 @@ type Props = {
   images: string[];
 };
 
-export default function MarketingCaseStudyDetailsGallery({ images }: Props) {
-  const theme = useTheme();
-
+export function MarketingCaseStudyDetailsGallery({ images }: Props) {
   const slides = images.map((slide) => ({
     src: slide,
   }));
@@ -29,22 +26,11 @@ export default function MarketingCaseStudyDetailsGallery({ images }: Props) {
   const carousel = useCarousel({
     slidesToShow: 3,
     slidesToScroll: 1,
-    centerMode: true,
-    responsive: [
-      {
-        breakpoint: theme.breakpoints.values.md,
-        settings: { slidesToShow: 2 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.sm,
-        settings: { slidesToShow: 1 },
-      },
-    ],
   });
 
   useEffect(() => {
     if (lightbox.open) {
-      carousel.onTogo(lightbox.selected);
+      // carousel.onTogo(lightbox.selected);
     }
   }, [carousel, lightbox.open, lightbox.selected]);
 
@@ -52,10 +38,14 @@ export default function MarketingCaseStudyDetailsGallery({ images }: Props) {
     <>
       <Stack direction="row" justifyContent="space-between" sx={{ mt: 3, mb: 5 }}>
         <Typography variant="h4">Gallery</Typography>
-        <CarouselArrows spacing={2} onNext={carousel.onNext} onPrev={carousel.onPrev} />
+        <CarouselArrowBasicButtons
+          {...carousel.arrows}
+          options={carousel.options}
+          sx={{ color: 'primary.main' }}
+        />
       </Stack>
 
-      <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+      <Carousel carousel={carousel}>
         {slides.map((slide) => (
           <Box
             key={slide.src}

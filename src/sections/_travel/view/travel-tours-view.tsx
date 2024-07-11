@@ -1,29 +1,20 @@
 'use client';
 
-import { useEffect } from 'react';
+import type { ITourProps } from 'src/types/zone/tour';
 
 import Container from '@mui/material/Container';
 
-import { _tours } from 'src/_mock/zone';
-import { useBoolean } from 'src/hooks/use-boolean';
-
-import TravelNewsletter from '../travel-newsletter';
-import TravelTourList from '../list/travel-tour-list';
-import TravelFilters from '../filters/travel-filters';
+import { TravelNewsletter } from '../travel-newsletter';
+import { TravelTourList } from '../list/travel-tour-list';
+import { TravelFilters } from '../filters/travel-filters';
 
 // ----------------------------------------------------------------------
 
-export default function TravelToursView() {
-  const loading = useBoolean(true);
+type Props = {
+  tours: ITourProps[];
+};
 
-  useEffect(() => {
-    const fakeLoading = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      loading.onFalse();
-    };
-    fakeLoading();
-  }, [loading]);
-
+export function TravelToursView({ tours }: Props) {
   return (
     <>
       <Container>
@@ -34,7 +25,7 @@ export default function TravelToursView() {
           }}
         />
 
-        <TravelTourList tours={_tours} loading={loading.value} />
+        <TravelTourList tours={tours} />
       </Container>
 
       <TravelNewsletter />

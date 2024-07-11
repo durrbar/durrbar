@@ -1,35 +1,45 @@
 'use client';
 
-import { useScroll } from 'framer-motion';
-// @mui
+import type { IPostItem } from 'src/types/blog';
+import type { IProductItem } from 'src/types/product';
+
+import { Suspense } from 'react';
+
 import Box from '@mui/material/Box';
-// layouts
-import MainLayout from 'src/layouts/main';
-// components
-import ScrollProgress from 'src/components/scroll-progress';
-//
+
+import { BackToTop } from 'src/components/animate/back-to-top';
+import { ScrollProgress, useScrollProgress } from 'src/components/animate/scroll-progress';
+
+import { MinimalLatestPosts } from 'src/sections/blog';
+import AboutTestimonials from 'src/sections/root/about/about-testimonials';
+import { EcommerceLandingFeaturedProducts } from 'src/sections/_ecommerce/landing';
+
 import HomeHero from '../home/home-hero';
 import HomeVideo from '../home/home-video';
 import HomeMinimal from '../home/home-minimal';
 import HomeSubscribe from '../home/home-subscribe';
 import HomeLookingFor from '../home/home-looking-for';
 import HomeBestExperience from '../home/home-best-experience';
-import AboutTestimonials from 'src/sections/root/about/about-testimonials';
-import EcommerceLandingFeaturedProducts from 'src/sections/_ecommerce/landing/ecommerce-landing-featured-products';
-import { useGetLatestPosts } from 'src/api/blog';
-import MinimalLatestPosts from 'src/sections/blog/minimal/minimal-latest-posts';
 
 // ----------------------------------------------------------------------
 
-export default function HomeView() {
-  const { scrollYProgress } = useScroll();
+type Props = {
+  products: IProductItem[];
+  latestPosts: IPostItem[];
+};
 
-  const { latestPosts, latestPostsLoading } = useGetLatestPosts();
+export default function HomeView({ latestPosts, products }: Props) {
+  const pageProgress = useScrollProgress();
 
   return (
-    <MainLayout>
-      <ScrollProgress scrollYProgress={scrollYProgress} />
+    <>
+      <ScrollProgress
+        variant="linear"
+        progress={pageProgress.scrollYProgress}
+        sx={{ position: 'fixed' }}
+      />
 
+      <BackToTop />
       <HomeHero />
 
       <Box
@@ -44,14 +54,15 @@ export default function HomeView() {
         <HomeLookingFor />
 
         <HomeBestExperience />
-
-        <EcommerceLandingFeaturedProducts />
+        <Suspense fallback={<p>Loading</p>}>
+          <EcommerceLandingFeaturedProducts products={products} />
+        </Suspense>
 
         <HomeVideo />
 
         <AboutTestimonials />
 
-        {!latestPostsLoading && latestPosts?.length > 0 && (
+        {latestPosts?.length > 0 && (
           <MinimalLatestPosts
             posts={latestPosts.slice(0, 4)}
             btnText="Latest Updates"
@@ -61,6 +72,6 @@ export default function HomeView() {
 
         <HomeSubscribe />
       </Box>
-    </MainLayout>
+    </>
   );
 }

@@ -1,14 +1,17 @@
+import type { IPostItem } from 'src/types/blog';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 
-import Image from 'src/components/image';
-import { fDate } from 'src/utils/format-time';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/text-max-line';
 
-import PostTimeBlock from './post-time-block';
-import { IPostItem } from 'src/types/blog';
-import { paths } from 'src/routes/paths';
+import { fDate } from 'src/utils/format-time';
+
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
+
+import { PostTimeBlock } from './post-time-block';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +21,7 @@ type Props = {
   link?: string;
 };
 
-export default function PostItemMobile({
+export function PostItemMobile({
   post,
   onSiderbar,
   link = `${paths.post.details(post.id)}`,
@@ -46,7 +49,10 @@ export default function PostItemMobile({
           <TextMaxLine variant={onSiderbar ? 'subtitle2' : 'h6'}>{post.title}</TextMaxLine>
         </Link>
 
-        <PostTimeBlock createdAt={fDate(post.created_at)} duration={post.duration} />
+        <PostTimeBlock
+          createdAt={new Date(fDate(post.created_at) as string)}
+          duration={post.duration}
+        />
       </Stack>
     </Stack>
   );

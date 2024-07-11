@@ -1,26 +1,37 @@
 'use client';
 
+import type { ICaseStudyProps } from 'src/types/zone/case-study';
+import type { ITestimonialProps } from 'src/types/zone/testimonial';
+
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 
-import Image from 'src/components/image';
-import { paths } from 'src/routes/paths';
-import Markdown from 'src/components/zone/markdown';
-import { _caseStudies, _testimonials } from 'src/_mock/zone';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { paths } from 'src/routes/paths-old';
 
-import MarketingNewsletter from '../marketing-newsletter';
-import MarketingTestimonial from '../testimonial/marketing-testimonial';
-import MarketingLandingFreeSEO from '../landing/marketing-landing-free-seo';
-import MarketingCaseStudyListSimilar from '../list/marketing-case-study-list-similar';
-import MarketingCaseStudyDetailsGallery from '../details/marketing-case-study-details-gallery';
-import MarketingCaseStudyDetailsSummary from '../details/marketing-case-study-details-summary';
+import { Image } from 'src/components/image';
+import { Markdown } from 'src/components/zone/markdown';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
+
+import { MarketingNewsletter } from '../marketing-newsletter';
+import { MarketingTestimonial } from '../testimonial/marketing-testimonial';
+import { MarketingLandingFreeSEO } from '../landing/marketing-landing-free-seo';
+import { MarketingCaseStudyListSimilar } from '../list/marketing-case-study-list-similar';
+import { MarketingCaseStudyDetailsGallery } from '../details/marketing-case-study-details-gallery';
+import { MarketingCaseStudyDetailsSummary } from '../details/marketing-case-study-details-summary';
 
 // ----------------------------------------------------------------------
 
-const _mockCaseStudy = _caseStudies[0];
+type Props = {
+  caseStudy: ICaseStudyProps;
+  testimonials: ITestimonialProps[];
+  similarCaseStudies: ICaseStudyProps[];
+};
 
-export default function MarketingCaseStudyView() {
+export default function MarketingCaseStudyView({
+  caseStudy,
+  testimonials,
+  similarCaseStudies,
+}: Props) {
   return (
     <>
       <Container
@@ -30,32 +41,32 @@ export default function MarketingCaseStudyView() {
           pb: { xs: 10, md: 15 },
         }}
       >
-        <Image alt="hero" src={_mockCaseStudy.heroUrl} ratio="16/9" sx={{ borderRadius: 2 }} />
+        <Image alt="hero" src={caseStudy.heroUrl} ratio="16/9" sx={{ borderRadius: 2 }} />
 
         <CustomBreadcrumbs
           sx={{ my: 5 }}
           links={[
             { name: 'Home', href: '/' },
             { name: 'Case Studies', href: paths.marketing.caseStudy.root },
-            { name: _mockCaseStudy.title },
+            { name: caseStudy.title },
           ]}
         />
 
         <Grid container spacing={{ xs: 5, md: 8 }} direction={{ md: 'row-reverse' }}>
           <Grid xs={12} md={4}>
-            <MarketingCaseStudyDetailsSummary caseStudy={_caseStudies[0]} />
+            <MarketingCaseStudyDetailsSummary caseStudy={caseStudy} />
           </Grid>
 
           <Grid xs={12} md={8}>
-            <Markdown content={_mockCaseStudy.content} />
-            <MarketingCaseStudyDetailsGallery images={_mockCaseStudy.galleryImgs} />
+            <Markdown content={caseStudy.content} />
+            <MarketingCaseStudyDetailsGallery images={caseStudy.galleryImgs} />
           </Grid>
         </Grid>
       </Container>
 
-      <MarketingTestimonial testimonials={_testimonials} />
+      <MarketingTestimonial testimonials={testimonials} />
 
-      <MarketingCaseStudyListSimilar caseStudies={_caseStudies.slice(0, 3)} />
+      <MarketingCaseStudyListSimilar caseStudies={similarCaseStudies} />
 
       <MarketingLandingFreeSEO />
 

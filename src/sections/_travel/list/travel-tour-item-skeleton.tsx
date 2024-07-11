@@ -1,11 +1,13 @@
+import type { CardProps } from '@mui/material/Card';
+
+import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Skeleton from '@mui/material/Skeleton';
-import Card, { CardProps } from '@mui/material/Card';
 
 // ----------------------------------------------------------------------
 
-export default function TravelTourItemSkeleton({ ...other }: CardProps) {
+export function TravelTourItemSkeleton({ ...other }: CardProps) {
   return (
     <Card {...other}>
       <Skeleton variant="rectangular" sx={{ width: 1, height: 240 }} />

@@ -1,6 +1,7 @@
+import type { IChatConversation } from 'src/types/chat';
+
 import { useCallback } from 'react';
-import { formatDistanceToNowStrict } from 'date-fns';
-// @mui
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Badge from '@mui/material/Badge';
@@ -9,40 +10,38 @@ import Typography from '@mui/material/Typography';
 import AvatarGroup from '@mui/material/AvatarGroup';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
-// routes
-import { paths } from 'src/routes/paths';
+
+import { paths } from 'src/routes/paths-old';
 import { useRouter } from 'src/routes/hooks';
-// hooks
-import { useMockedUser } from 'src/hooks/use-mocked-user';
+
 import { useResponsive } from 'src/hooks/use-responsive';
-// api
-import { clickConversation } from 'src/api/chat';
-// types
-import { IChatConversation } from 'src/types/chat';
-//
-import { useGetNavItem } from './hooks';
+
+import { fToNow } from 'src/utils/format-time';
+
+import { clickConversation } from 'src/actions/chat';
+
+import { useAuthContext } from 'src/auth/hooks';
+
+import { useNavItem } from './hooks/use-nav-item';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   selected: boolean;
   collapse: boolean;
-  onCloseMobile: VoidFunction;
+  onCloseMobile: () => void;
   conversation: IChatConversation;
 };
 
-export default function ChatNavItem({ selected, collapse, conversation, onCloseMobile }: Props) {
-  const { user } = useMockedUser();
+export function ChatNavItem({ selected, collapse, conversation, onCloseMobile }: Props) {
+  const { user } = useAuthContext();
 
   const mdUp = useResponsive('up', 'md');
 
   const router = useRouter();
 
   const { group, displayName, displayText, participants, lastActivity, hasOnlineInGroup } =
-    useGetNavItem({
-      conversation,
-      currentUserId: user.id,
-    });
+    useNavItem({ conversation, currentUserId: `${user?.id}` });
 
   const singleParticipant = participants[0];
 
@@ -82,65 +81,62 @@ export default function ChatNavItem({ selected, collapse, conversation, onCloseM
   );
 
   return (
-    <ListItemButton
-      disableGutters
-      onClick={handleClickConversation}
-      sx={{
-        py: 1.5,
-        px: 2.5,
-        ...(selected && {
-          bgcolor: 'action.selected',
-        }),
-      }}
-    >
-      <Badge
-        color="error"
-        overlap="circular"
-        badgeContent={collapse ? conversation.unreadCount : 0}
+    <Box component="li" sx={{ display: 'flex' }}>
+      <ListItemButton
+        onClick={handleClickConversation}
+        sx={{
+          py: 1.5,
+          px: 2.5,
+          gap: 2,
+          ...(selected && { bgcolor: 'action.selected' }),
+        }}
       >
-        {group ? renderGroup : renderSingle}
-      </Badge>
+        <Badge
+          color="error"
+          overlap="circular"
+          badgeContent={collapse ? conversation.unreadCount : 0}
+        >
+          {group ? renderGroup : renderSingle}
+        </Badge>
 
-      {!collapse && (
-        <>
-          <ListItemText
-            sx={{ ml: 2 }}
-            primary={displayName}
-            primaryTypographyProps={{
-              noWrap: true,
-              variant: 'subtitle2',
-            }}
-            secondary={displayText}
-            secondaryTypographyProps={{
-              noWrap: true,
-              component: 'span',
-              variant: conversation.unreadCount ? 'subtitle2' : 'body2',
-              color: conversation.unreadCount ? 'text.primary' : 'text.secondary',
-            }}
-          />
-
-          <Stack alignItems="flex-end" sx={{ ml: 2, height: 44 }}>
-            <Typography
-              noWrap
-              variant="body2"
-              component="span"
-              sx={{
-                mb: 1.5,
-                fontSize: 12,
-                color: 'text.disabled',
+        {!collapse && (
+          <>
+            <ListItemText
+              primary={displayName}
+              primaryTypographyProps={{ noWrap: true, component: 'span', variant: 'subtitle2' }}
+              secondary={displayText}
+              secondaryTypographyProps={{
+                noWrap: true,
+                component: 'span',
+                variant: conversation.unreadCount ? 'subtitle2' : 'body2',
+                color: conversation.unreadCount ? 'text.primary' : 'text.secondary',
               }}
-            >
-              {formatDistanceToNowStrict(new Date(lastActivity), {
-                addSuffix: false,
-              })}
-            </Typography>
+            />
 
-            {!!conversation.unreadCount && (
-              <Box sx={{ width: 8, height: 8, bgcolor: 'info.main', borderRadius: '50%' }} />
-            )}
-          </Stack>
-        </>
-      )}
-    </ListItemButton>
+            <Stack alignItems="flex-end" sx={{ alignSelf: 'stretch' }}>
+              <Typography
+                noWrap
+                variant="body2"
+                component="span"
+                sx={{ mb: 1.5, fontSize: 12, color: 'text.disabled' }}
+              >
+                {fToNow(lastActivity)}
+              </Typography>
+
+              {!!conversation.unreadCount && (
+                <Box
+                  sx={{
+                    width: 8,
+                    height: 8,
+                    bgcolor: 'info.main',
+                    borderRadius: '50%',
+                  }}
+                />
+              )}
+            </Stack>
+          </>
+        )}
+      </ListItemButton>
+    </Box>
   );
 }

@@ -1,41 +1,28 @@
 import { m } from 'framer-motion';
-// @mui
-import { alpha } from '@mui/material/styles';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-// _mock
-import { _carouselsMembers, _socials } from 'src/_mock';
-// components
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import { MotionViewport, varFade } from 'src/components/animate';
-import Carousel, { CarouselArrows, useCarousel } from 'src/components/carousel';
+
+import { _socials, _carouselsMembers } from 'src/_mock';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { varFade, MotionViewport } from 'src/components/animate';
+import { Carousel, useCarousel, CarouselArrowFloatButtons } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
 export default function AboutTeam() {
   const carousel = useCarousel({
-    infinite: false,
-    slidesToShow: 4,
-    responsive: [
-      {
-        breakpoint: 1279,
-        settings: { slidesToShow: 3 },
-      },
-      {
-        breakpoint: 959,
-        settings: { slidesToShow: 2 },
-      },
-      {
-        breakpoint: 600,
-        settings: { slidesToShow: 1 },
-      },
-    ],
+    align: 'start',
+    slideSpacing: '24px',
+    slidesToShow: { xs: 1, sm: 2, md: 3, lg: 4 },
   });
 
   return (
@@ -66,40 +53,27 @@ export default function AboutTeam() {
       </m.div>
 
       <Box sx={{ position: 'relative' }}>
-        <CarouselArrows
-          filled
-          shape="rounded"
-          onNext={carousel.onNext}
-          onPrev={carousel.onPrev}
-          leftButtonProps={{
-            sx: {
-              left: 24,
-              ...(_carouselsMembers.length < 5 && { display: 'none' }),
-            },
+        <CarouselArrowFloatButtons
+          {...carousel.arrows}
+          options={carousel.options}
+          slotProps={{
+            prevBtn: { sx: { left: { xs: -8, md: -40 } } },
+            nextBtn: { sx: { right: { xs: -8, md: -40 } } },
           }}
-          rightButtonProps={{
-            sx: {
-              right: 24,
-              ...(_carouselsMembers.length < 5 && { display: 'none' }),
-            },
-          }}
-        >
-          <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
-            {_carouselsMembers.map((member) => (
-              <Box
-                key={member.id}
-                component={m.div}
-                variants={varFade().in}
-                sx={{
-                  px: 1.5,
-                  py: { xs: 8, md: 10 },
-                }}
-              >
-                <MemberCard member={member} />
-              </Box>
-            ))}
-          </Carousel>
-        </CarouselArrows>
+        />
+
+        <Carousel carousel={carousel} sx={{ px: 0.5 }}>
+          {_carouselsMembers.map((member) => (
+            <Box
+              key={member.id}
+              component={m.div}
+              variants={varFade().in}
+              sx={{ py: { xs: 8, md: 10 } }}
+            >
+              <MemberCard member={member} />
+            </Box>
+          ))}
+        </Carousel>
       </Box>
 
       <Button

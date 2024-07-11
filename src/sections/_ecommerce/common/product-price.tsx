@@ -1,5 +1,7 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import Box from '@mui/material/Box';
-import Stack, { StackProps } from '@mui/material/Stack';
+import Stack from '@mui/material/Stack';
 
 import { fCurrency } from 'src/utils/format-number';
 
@@ -10,7 +12,7 @@ interface Props extends StackProps {
   priceSale?: number;
 }
 
-export default function ProductPrice({ price, priceSale = 0, sx, ...other }: Props) {
+export function ProductPrice({ price, priceSale = 0, sx, ...other }: Props) {
   return (
     <Stack direction="row" sx={{ typography: 'subtitle2', ...sx }} {...other}>
       {fCurrency(price)}

@@ -1,14 +1,15 @@
+import type { ITourProps } from 'src/types/zone/tour';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import { ITourProps } from 'src/types/zone/tour';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
-import TravelTourItem from '../list/travel-tour-item';
+import { TravelTourItem } from '../list/travel-tour-item';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +17,7 @@ type Props = {
   tours: ITourProps[];
 };
 
-export default function TravelLandingTourFeatured({ tours }: Props) {
+export function TravelLandingTourFeatured({ tours }: Props) {
   return (
     <Container
       sx={{

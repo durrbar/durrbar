@@ -3,8 +3,8 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
-import SvgColor from 'src/components/svg-color';
+import { Iconify } from 'src/components/iconify';
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ const STEPS = [
 
 // ----------------------------------------------------------------------
 
-export default function CareerLandingStep() {
+export function CareerLandingStep() {
   return (
     <Box
       sx={{

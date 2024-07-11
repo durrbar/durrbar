@@ -1,33 +1,18 @@
-// @mui
+import type { IPostItemsPagination } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
-import Pagination, { paginationClasses } from '@mui/material/Pagination';
-// types
-import { IPostItem, IPostItemsPagination } from 'src/types/blog';
-//
-import { PostItemSkeleton } from './post-skeleton';
-import PostItemHorizontal from './post-item-horizontal';
+import { paginationClasses } from '@mui/material/Pagination';
+
+import { PagePagination } from '../_components';
+import { PostItemHorizontal } from './post-item-horizontal';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   posts: IPostItemsPagination;
-  loading?: boolean;
-  onChangePage?: (event: React.ChangeEvent<unknown>, newPage: number) => void;
 };
 
-export default function PostListHorizontal({ posts, loading, onChangePage }: Props) {
-  const renderSkeleton = (
-    <>
-      {[...Array(16)].map((_, index) => (
-        <PostItemSkeleton key={index} variant="horizontal" />
-      ))}
-    </>
-  );
-
-  const renderList = (
-    <>{posts?.data?.map((post) => <PostItemHorizontal key={post.id} post={post} />)}</>
-  );
-
+export function PostListHorizontal({ posts }: Props) {
   return (
     <>
       <Box
@@ -38,16 +23,13 @@ export default function PostListHorizontal({ posts, loading, onChangePage }: Pro
           md: 'repeat(2, 1fr)',
         }}
       >
-        {loading ? renderSkeleton : renderList}
+        {posts?.data?.map((post) => <PostItemHorizontal key={post.id} post={post} />)}
       </Box>
 
-      {!loading && posts?.last_page > 1 && (
-        <Pagination
-          showFirstButton
-          showLastButton
-          count={posts?.last_page}
-          page={posts?.current_page}
-          onChange={onChangePage}
+      {posts?.last_page > 1 && (
+        <PagePagination
+          last_page={posts?.last_page}
+          current_page={posts?.current_page}
           sx={{
             mt: 8,
             [`& .${paginationClasses.ul}`]: {

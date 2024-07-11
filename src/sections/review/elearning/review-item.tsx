@@ -1,3 +1,5 @@
+import type { IReviewItemProp } from 'src/types/review';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
@@ -7,10 +9,11 @@ import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
-import Iconify from 'src/components/iconify';
-import { fDate } from 'src/utils/format-time';
-import { IReviewItemProp } from 'src/types/review';
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { fDate } from 'src/utils/format-time';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -25,7 +28,7 @@ interface Props extends IProps {
   hasReply?: boolean;
 }
 
-export default function ReviewItem({
+export function ReviewItem({
   name,
   rating,
   comment,
@@ -67,22 +70,22 @@ export default function ReviewItem({
             direction={{ xs: 'column', sm: 'row' }}
             justifyContent={{ sm: 'space-between' }}
           >
-            <Stack direction="row" spacing={0.5} >
+            <Stack direction="row" spacing={0.5}>
               <Typography variant="subtitle2">{name}</Typography>
               {isPurchased && (
-              <Stack
-                direction="row"
-                alignItems="center"
-                sx={{
-                  color: 'primary.main',
-                  typography: 'caption',
-                }}
-              >
-                <Iconify icon="ic:round-verified" width={16} />
-              </Stack>
-            )}
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  sx={{
+                    color: 'primary.main',
+                    typography: 'caption',
+                  }}
+                >
+                  <Iconify icon="ic:round-verified" width={16} />
+                </Stack>
+              )}
             </Stack>
-            
+
             {!hasReply && <Rating size="small" value={rating} precision={0.5} readOnly />}
           </Stack>
 

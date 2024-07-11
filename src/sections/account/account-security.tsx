@@ -1,16 +1,11 @@
 // @mui
 import Grid from '@mui/material/Unstable_Grid2';
+
 // types
-import { IUserAccountBillingHistory } from 'src/types/user';
-import { IPaymentCard } from 'src/types/payment';
-import { IAddressItem } from 'src/types/address';
-//
-import AccountBillingPlan from './account-billing-plan';
-import AccountBillingPayment from './account-billing-payment';
-import AccountBillingHistory from './account-billing-history';
-import AccountBillingAddress from './account-billing-address';
-import AccountChangePassword from './account-change-password';
+
 import AccountMFA from './account-mfa';
+//
+import AccountChangePassword from './account-change-password';
 // import AccountSecurityDevices from './account-security-devices';
 
 // ----------------------------------------------------------------------

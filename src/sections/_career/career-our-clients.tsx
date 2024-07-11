@@ -1,13 +1,15 @@
+import type { IBrandProps } from 'src/types/zone/brand';
+
+import Autoplay from 'embla-carousel-autoplay';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Paper from '@mui/material/Paper';
-import { useTheme } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
-import { IBrandProps } from 'src/types/zone/brand';
-import Carousel, { useCarousel } from 'src/components/carousel';
+import { Image } from 'src/components/image';
+import { Carousel, useCarousel } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
@@ -15,27 +17,15 @@ type Props = {
   brands: IBrandProps[];
 };
 
-export default function CareerOurClients({ brands }: Props) {
-  const theme = useTheme();
-
-  const carousel = useCarousel({
-    slidesToShow: 6,
-    slidesToScroll: 1,
-    autoplay: true,
-    speed: 5000,
-    autoplaySpeed: 5000,
-    cssEase: 'linear',
-    responsive: [
-      {
-        breakpoint: theme.breakpoints.values.md,
-        settings: { slidesToShow: 4 },
-      },
-      {
-        breakpoint: theme.breakpoints.values.sm,
-        settings: { slidesToShow: 2 },
-      },
-    ],
-  });
+export function CareerOurClients({ brands }: Props) {
+  const carousel = useCarousel(
+    {
+      slidesToShow: 6,
+      slidesToScroll: 1,
+      loop: true,
+    },
+    [Autoplay({ playOnInit: false, delay: 2000 })]
+  );
 
   return (
     <Container
@@ -61,7 +51,7 @@ export default function CareerOurClients({ brands }: Props) {
         </Typography>
       </Stack>
 
-      <Carousel {...carousel.carouselSettings}>
+      <Carousel carousel={carousel}>
         {brands.map((brand) => (
           <Box key={brand.id} sx={{ px: 1.5 }}>
             <Stack

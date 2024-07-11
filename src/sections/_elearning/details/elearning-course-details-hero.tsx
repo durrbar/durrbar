@@ -1,3 +1,5 @@
+import type { ICourseProps } from 'src/types/zone/course';
+
 import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
 import Link from '@mui/material/Link';
@@ -7,19 +9,21 @@ import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
+
+import { paths } from 'src/routes/paths-old';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+import { useResponsive } from 'src/hooks/use-responsive';
+
+import { fShortenNumber } from 'src/utils/format-number';
 
 import { _mock } from 'src/_mock/zone';
-import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
-import { ICourseProps } from 'src/types/zone/course';
-import { useBoolean } from 'src/hooks/use-boolean';
+
+import { Image } from 'src/components/image';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
 import { PlayerDialog } from 'src/components/player';
-import { useResponsive } from 'src/hooks/use-responsive';
-import { fShortenNumber } from 'src/utils/format-number';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 // ----------------------------------------------------------------------
 
@@ -27,7 +31,7 @@ type Props = {
   course: ICourseProps;
 };
 
-export default function ElearningCourseDetailsHero({ course }: Props) {
+export function ElearningCourseDetailsHero({ course }: Props) {
   const {
     slug,
     level,
@@ -44,8 +48,6 @@ export default function ElearningCourseDetailsHero({ course }: Props) {
     totalStudents,
     teachers = [],
   } = course;
-
-  const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
 
@@ -98,10 +100,10 @@ export default function ElearningCourseDetailsHero({ course }: Props) {
                   alt="hero"
                   src={coverUrl}
                   ratio={mdUp ? '3/4' : '4/3'}
-                  overlay={`linear-gradient(to bottom, ${alpha(
-                    theme.palette.common.black,
-                    0
-                  )} 0%, ${theme.palette.common.black} 75%)`}
+                  // overlay={`linear-gradient(to bottom, ${alpha(
+                  //   theme.palette.common.black,
+                  //   0
+                  // )} 0%, ${theme.palette.common.black} 75%)`}
                 />
               </Stack>
             </Grid>

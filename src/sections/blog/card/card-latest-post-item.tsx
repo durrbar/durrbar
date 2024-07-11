@@ -1,16 +1,18 @@
+import type { IPostItem } from 'src/types/blog';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
-import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
-import { IPostItem } from 'src/types/blog';
-import { fDate } from 'src/utils/format-time';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import TextMaxLine from 'src/components/text-max-line';
 
-import PostTimeBlock from '../common/post-time-block';
+import { fDate } from 'src/utils/format-time';
+
+import { Image } from 'src/components/image';
+import { TextMaxLine } from 'src/components/text-max-line';
+
+import { PostTimeBlock } from '../common';
 
 // ----------------------------------------------------------------------
 
@@ -20,9 +22,7 @@ type Props = {
   largePost?: boolean;
 };
 
-export default function CardLatestPostItem({ post, order, largePost }: Props) {
-  const theme = useTheme();
-
+export function CardLatestPostItem({ post, order, largePost }: Props) {
   return (
     <Stack
       spacing={2}
@@ -38,13 +38,13 @@ export default function CardLatestPostItem({ post, order, largePost }: Props) {
         src={post.cover.url}
         alt={post.title}
         ratio={(largePost && '3/4') || (order && '4/3') || '1/1'}
-        overlay={
-          largePost
-            ? `linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-                theme.palette.common.black
-              } 100%)`
-            : ''
-        }
+        // overlay={
+        //   largePost
+        //     ? `linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
+        //         theme.palette.common.black
+        //       } 100%)`
+        //     : ''
+        // }
         sx={{ borderRadius: 2 }}
       />
 
@@ -61,7 +61,7 @@ export default function CardLatestPostItem({ post, order, largePost }: Props) {
         }}
       >
         <PostTimeBlock
-          createdAt={fDate(post.created_at)}
+          createdAt={new Date(fDate(post.created_at) as string)}
           // duration={post.duration}
           sx={{
             ...(largePost && {

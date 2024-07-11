@@ -1,12 +1,13 @@
+import type { IPricingMarketingProps } from 'src/types/zone/pricing';
+
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-import Image from 'src/components/image';
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
-import { IPricingMarketingProps } from 'src/types/zone/pricing';
+import { Image } from 'src/components/image';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +15,7 @@ type Props = {
   plan: IPricingMarketingProps;
 };
 
-export default function PricingMarketingCard({ plan }: Props) {
+export function PricingMarketingCard({ plan }: Props) {
   const basicLicense = plan.license === 'Basic';
 
   const starterLicense = plan.license === 'Starter';

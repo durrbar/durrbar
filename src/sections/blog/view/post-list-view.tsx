@@ -1,90 +1,55 @@
 'use client';
 
-import { useCallback, useState } from 'react';
-// @mui
+// types
+// import type { IPostFilters, IPostFilterValue } from 'src/types/blog';
+
+import type { IPostItemsPagination } from 'src/types/blog';
+
+import { useState, useCallback } from 'react';
+
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
-// routes
-import { paths } from 'src/routes/paths';
+
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-// hooks
-import { endpoints } from 'src/utils/axios';
-import { useDebounce } from 'src/hooks/use-debounce';
-import { useSearchParams, useRouter } from 'src/routes/hooks';
+import { useRouter, useSearchParams } from 'src/routes/hooks';
+
 import { formUrlQuery, removeKeysFromQuery } from 'src/utils/query-string';
-// api
-import { useGetPosts, useSearchPosts } from 'src/api/blog';
-// components;
-import Iconify from 'src/components/iconify';
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-// types
-import { IPostFilters, IPostFilterValue } from 'src/types/blog';
-//
-import PostSort from '../post-sort';
-import PostSearch from '../common/post-search';
-import PostListHorizontal from '../post-list-horizontal';
-//
+
 import { POST_SORT_OPTIONS } from 'src/constants/_blog';
+import { DashboardContent } from 'src/layouts/dashboard';
+
+import { Iconify } from 'src/components/iconify';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
+
+import { PostSort } from '../post-sort';
+import { PostSearch } from '../common/post-search';
+import { PostListHorizontal } from '../post-list-horizontal';
 
 // ----------------------------------------------------------------------
 
-const defaultFilters: IPostFilters = {
-  'filter[publish]': '',
+// const defaultFilters: IPostFilters = {
+//   'filter[publish]': '',
+// };
+
+// ----------------------------------------------------------------------
+
+type Props = {
+  posts: IPostItemsPagination;
 };
 
-// ----------------------------------------------------------------------
-
-export default function PostListView() {
-  const settings = useSettingsContext();
-
+export function PostListView({ posts }: Props) {
   const [sortBy, setSortBy] = useState({ value: 'created_at', label: 'Latest' });
 
   const [filterBy, setFilterBy] = useState({ publish: 'all' });
 
-  const [filters, setFilters] = useState(defaultFilters);
-
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const debouncedQuery = useDebounce(searchQuery);
+  // const [filters, setFilters] = useState(defaultFilters);
 
   const router = useRouter();
 
   const searchParams = useSearchParams();
-
-  // Construct the URL with query parameters
-  const queryString = new URLSearchParams(searchParams).toString();
-
-  const URL = endpoints.post.dashboard.concat('?', queryString);
-
-  const { posts, postsLoading } = useGetPosts(URL);
-
-  const { searchResults, searchLoading } = useSearchPosts(debouncedQuery);
-
-  const handleChangePage = useCallback(
-    (event: React.ChangeEvent<unknown>, newPage: number) => {
-      if (newPage === 1) {
-        const newUrl = removeKeysFromQuery({
-          params: searchParams.toString(),
-          keysToRemove: ['page'],
-        });
-
-        router.push(newUrl, { scroll: false });
-      } else {
-        const newUrl = formUrlQuery({
-          params: searchParams.toString(),
-          key: 'page',
-          value: newPage as unknown as string,
-        });
-
-        router.push(newUrl, { scroll: false });
-      }
-    },
-    [router, searchParams]
-  );
 
   const handleSortBy = useCallback(
     (newValue: string, label: string) => {
@@ -110,27 +75,23 @@ export default function PostListView() {
     [router, searchParams]
   );
 
-  const handleFilters = useCallback(
-    (name: string, value: IPostFilterValue) => {
-      setFilters((prevState) => ({
-        ...prevState,
-        [name]: value,
-      }));
+  // const handleFilters = useCallback(
+  //   (name: string, value: IPostFilterValue) => {
+  //     setFilters((prevState) => ({
+  //       ...prevState,
+  //       [name]: value,
+  //     }));
 
-      const newUrl = formUrlQuery({
-        params: searchParams.toString(),
-        key: name,
-        value,
-      });
+  //     const newUrl = formUrlQuery({
+  //       params: searchParams.toString(),
+  //       key: name,
+  //       value,
+  //     });
 
-      router.push(newUrl, { scroll: false });
-    },
-    [router, searchParams]
-  );
-
-  const handleSearch = useCallback((inputValue: string) => {
-    setSearchQuery(inputValue);
-  }, []);
+  //     router.push(newUrl, { scroll: false });
+  //   },
+  //   [router, searchParams]
+  // );
 
   const handleFilterPublish = useCallback(
     (event: React.SyntheticEvent, newValue: string) => {
@@ -157,7 +118,7 @@ export default function PostListView() {
   );
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="List"
         links={[
@@ -198,13 +159,7 @@ export default function PostListView() {
         }}
       >
         <Stack sx={{ width: { xs: 1, sm: 260 } }}>
-          <PostSearch
-            query={debouncedQuery}
-            results={searchResults}
-            onSearch={handleSearch}
-            loading={searchLoading}
-            hrefItem={(title: string) => paths.dashboard.post.details(title)}
-          />
+          <PostSearch />
         </Stack>
 
         <PostSort sort={sortBy} onSort={handleSortBy} sortOptions={POST_SORT_OPTIONS} />
@@ -222,7 +177,7 @@ export default function PostListView() {
         ))}
       </Tabs>
 
-      <PostListHorizontal posts={posts} loading={postsLoading} onChangePage={handleChangePage} />
-    </Container>
+      <PostListHorizontal posts={posts} />
+    </DashboardContent>
   );
 }

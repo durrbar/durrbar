@@ -13,7 +13,7 @@ type Props = {
   onChangeSameBilling: VoidFunction;
 };
 
-export default function TravelCheckOutShippingForm({ sameBilling, onChangeSameBilling }: Props) {
+export function TravelCheckOutShippingForm({ sameBilling, onChangeSameBilling }: Props) {
   return (
     <Stack spacing={5}>
       <div>

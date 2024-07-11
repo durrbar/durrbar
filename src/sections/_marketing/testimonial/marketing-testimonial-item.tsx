@@ -1,8 +1,9 @@
+import type { StackProps } from '@mui/material/Stack';
+import type { ITestimonialProps } from 'src/types/zone/testimonial';
+
+import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
-import Stack, { StackProps } from '@mui/material/Stack';
-
-import { ITestimonialProps } from 'src/types/zone/testimonial';
 
 // ----------------------------------------------------------------------
 
@@ -10,24 +11,15 @@ interface Props extends StackProps {
   testimonial: ITestimonialProps;
 }
 
-export default function TestimonialItem({ testimonial, ...other }: Props) {
+export function TestimonialItem({ testimonial, ...other }: Props) {
   return (
-    <Stack
-      spacing={{
-        xs: 5,
-        md: 10,
-      }}
-      direction={{
-        xs: 'column',
-        md: 'row',
-      }}
-      {...other}
-    >
+    <Stack spacing="5" direction="column" {...other}>
       <Typography
         sx={{
-          fontSize: { md: 20 },
+          mb: 5,
           lineHeight: 1.75,
-          textAlign: { xs: 'center', md: 'left' },
+          textAlign: 'center',
+          fontSize: { md: 20 },
         }}
       >
         {testimonial.review}

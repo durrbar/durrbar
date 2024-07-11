@@ -1,6 +1,9 @@
 'use client';
 
-import { Box, Divider, Typography } from '@mui/material';
+import { Stack, Divider, Typography } from '@mui/material';
+
+import { ComponentBlock } from 'src/sections/_components/component-block';
+
 import AccountChangePassword from '../security/account-change-password';
 import AccountTwoFactorAuthentication from '../security/account-two-factor-authentication';
 
@@ -8,12 +11,18 @@ import AccountTwoFactorAuthentication from '../security/account-two-factor-authe
 
 export default function AccountSecurityView() {
   return (
-    <>
-      <AccountChangePassword />
+    <Stack spacing={6} sx={{ mb: 2.5 }}>
+      <Typography variant="h5"> Security </Typography>
 
-      <Divider sx={{ my: 3, borderStyle: 'dashed' }} />
+      <ComponentBlock title="Change Password">
+        <AccountChangePassword />
+      </ComponentBlock>
 
-      <AccountTwoFactorAuthentication />
-    </>
+      <Divider sx={{ borderStyle: 'dashed' }} />
+
+      <ComponentBlock title="Two Factor Authentication">
+        <AccountTwoFactorAuthentication />
+      </ComponentBlock>
+    </Stack>
   );
 }

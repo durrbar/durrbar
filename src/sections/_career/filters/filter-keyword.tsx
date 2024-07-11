@@ -1,10 +1,12 @@
+import type { Theme, SxProps } from '@mui/material/styles';
+
 import TextField from '@mui/material/TextField';
-import { Theme, SxProps } from '@mui/material/styles';
 import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { _jobTitles } from 'src/_mock/zone';
-import Iconify from 'src/components/iconify';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +16,7 @@ type Props = {
   sx?: SxProps<Theme>;
 };
 
-export default function FilterKeyword({ filterKeyword, onChangeKeyword, sx }: Props) {
+export function FilterKeyword({ filterKeyword, onChangeKeyword, sx }: Props) {
   return (
     <Autocomplete
       sx={{ width: 1 }}

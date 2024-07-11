@@ -1,6 +1,8 @@
+import type { IProductItem } from 'src/types/product';
+
 import { useEffect, useCallback } from 'react';
-import { Controller, useForm } from 'react-hook-form';
-// @mui
+import { useForm, Controller } from 'react-hook-form';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -10,42 +12,32 @@ import Divider from '@mui/material/Divider';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import { formHelperTextClasses } from '@mui/material/FormHelperText';
-// routes
-import { paths } from 'src/routes/paths';
+
+import { paths } from 'src/routes/paths-old';
 import { useRouter } from 'src/routes/hooks';
-// utils
+
 import { fShortenNumber } from 'src/utils/format-number';
-// components
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
 import { ColorPicker } from 'src/components/color-utils';
-import FormProvider, { RHFSelect } from 'src/components/hook-form';
-// types
-import { IProductItem } from 'src/types/product';
-import { ICheckoutItem } from 'src/types/checkout';
-//
-import IncrementerButton from '../../common/incrementer-button';
-import ProductPrice from '../../common/product-price';
+import { Form, RHFSelect } from 'src/components/hook-form';
+
+import { useCheckoutContext } from 'src/sections/root/checkout/context';
+
+import { ProductPrice } from '../../common/product-price';
+import { IncrementerButton } from '../../common/incrementer-button';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   product: IProductItem;
-  items?: ICheckoutItem[];
-  disabledActions?: boolean;
-  onGotoStep?: (step: number) => void;
-  onAddCart?: (cartItem: ICheckoutItem) => void;
 };
 
-export default function EcommerceProductDetailsSummary({
-  items,
-  product,
-  onAddCart,
-  onGotoStep,
-  disabledActions,
-  ...other
-}: Props) {
+export function EcommerceProductDetailsSummary({ product, ...other }: Props) {
   const router = useRouter();
+
+  const { items, onAddToCart, onGotoStep } = useCheckoutContext();
 
   const {
     id,
@@ -100,7 +92,7 @@ export default function EcommerceProductDetailsSummary({
   const onSubmit = handleSubmit(async (data) => {
     try {
       if (!existProduct) {
-        onAddCart?.({
+        onAddToCart?.({
           ...data,
           colors: [values.colors],
           subTotal: data.price * data.quantity,
@@ -115,7 +107,7 @@ export default function EcommerceProductDetailsSummary({
 
   const handleAddCart = useCallback(() => {
     try {
-      onAddCart?.({
+      onAddToCart?.({
         ...values,
         colors: [values.colors],
         subTotal: values.price * values.quantity,
@@ -123,7 +115,7 @@ export default function EcommerceProductDetailsSummary({
     } catch (error) {
       console.error(error);
     }
-  }, [onAddCart, values]);
+  }, [onAddToCart, values]);
 
   const renderShare = (
     <Stack direction="row" spacing={3} justifyContent="center">
@@ -254,7 +246,7 @@ export default function EcommerceProductDetailsSummary({
     <Stack direction="row" spacing={2}>
       <Button
         fullWidth
-        disabled={isMaxQuantity || disabledActions}
+        disabled={isMaxQuantity || !available}
         size="large"
         color="warning"
         variant="contained"
@@ -265,7 +257,7 @@ export default function EcommerceProductDetailsSummary({
         Add to Cart
       </Button>
 
-      <Button fullWidth size="large" type="submit" variant="contained" disabled={disabledActions}>
+      <Button fullWidth size="large" type="submit" variant="contained" disabled={!available}>
         Buy Now
       </Button>
     </Stack>
@@ -314,7 +306,7 @@ export default function EcommerceProductDetailsSummary({
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack spacing={3} sx={{ pt: 3 }} {...other}>
         <Stack spacing={2} alignItems="flex-start">
           {renderLabels}
@@ -346,6 +338,6 @@ export default function EcommerceProductDetailsSummary({
 
         {renderShare}
       </Stack>
-    </FormProvider>
+    </Form>
   );
 }

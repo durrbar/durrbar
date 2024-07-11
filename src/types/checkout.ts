@@ -1,4 +1,4 @@
-import { IAddressItem } from './address';
+import type { IAddressItem } from './address';
 
 // ----------------------------------------------------------------------
 
@@ -46,7 +46,7 @@ export type ICheckoutValue = {
 export type CheckoutContextProps = ICheckoutValue & {
   completed: boolean;
   //
-  onAddToCart: (newItem: Omit<ICheckoutItem, 'subTotal'>) => void;
+  onAddToCart: (newItem: ICheckoutItem) => void;
   onDeleteCart: (itemId: string) => void;
   //
   onIncreaseQuantity: (itemId: string) => void;

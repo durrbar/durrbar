@@ -1,21 +1,25 @@
+import type { IProductReview } from 'src/types/product';
+
+import { useState } from 'react';
+
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import Rating from '@mui/material/Rating';
-import Typography from '@mui/material/Typography';
-import TextField from '@mui/material/TextField';
 import Divider from '@mui/material/Divider';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import { Box, InputAdornment } from '@mui/material';
 
-import Iconify from 'src/components/iconify';
-import { fDate } from 'src/utils/format-time';
-import { IReviewItemProp } from 'src/types/review';
-import { useAuthContext } from 'src/auth/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
-import ProductReviewNewEditForm from 'src/sections/product/product-review-new-edit-form';
-import { Box, IconButton, InputAdornment } from '@mui/material';
-import { useCallback, useState } from 'react';
-import { set } from 'lodash';
-import { IProductReview } from 'src/types/product';
+
+import { fDate } from 'src/utils/format-time';
+
+import { Iconify } from 'src/components/iconify';
+
+import { ProductReviewNewEditForm } from 'src/sections/product/product-review-new-edit-form';
+
+// import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
@@ -30,7 +34,7 @@ interface Props extends IProps {
   hasReply?: boolean;
 }
 
-export default function ReviewItem({
+export function ReviewItem({
   id,
   name,
   rating,
@@ -45,7 +49,7 @@ export default function ReviewItem({
 }: Props) {
   const editReview = useBoolean();
 
-  const { user } = useAuthContext();
+  // const { user } = useAuthContext();
 
   const openReply = useBoolean();
 
@@ -53,17 +57,17 @@ export default function ReviewItem({
 
   const [reply, setReply] = useState<string>('');
 
-  const renderButton = (
-    <Stack spacing={0.5} direction="row">
-      <IconButton size="small" color="warning" onClick={editReview.onTrue}>
-        <Iconify icon="solar:pen-bold" />
-      </IconButton>
+  // const renderButton = (
+  //   <Stack spacing={0.5} direction="row">
+  //     <IconButton size="small" color="warning" onClick={editReview.onTrue}>
+  //       <Iconify icon="solar:pen-bold" />
+  //     </IconButton>
 
-      <IconButton size="small" color="error" onClick={editReview.onTrue}>
-        <Iconify icon="solar:trash-bin-trash-bold" />
-      </IconButton>
-    </Stack>
-  );
+  //     <IconButton size="small" color="error" onClick={editReview.onTrue}>
+  //       <Iconify icon="solar:trash-bin-trash-bold" />
+  //     </IconButton>
+  //   </Stack>
+  // );
 
   return (
     <>
@@ -239,7 +243,7 @@ export default function ReviewItem({
           id: id as string,
           rating: rating as number,
           comment: comment as string,
-          attachments: attachments,
+          attachments,
         }}
         open={editReview.value}
         onClose={editReview.onFalse}

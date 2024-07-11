@@ -1,21 +1,24 @@
 'use client';
 
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import Stack from '@mui/material/Stack';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
-import EmptyContent from 'src/components/empty-content';
-import { customShadows } from 'src/theme/custom-shadows';
+
+// import { customShadows } from 'src/theme/custom-shadows';
+
+import { Iconify } from 'src/components/iconify';
+import { EmptyContent } from 'src/components/empty-content';
+
+import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
 import CartList from '../cart/cart-list';
 import CartSummary from '../cart/cart-summary';
-import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
 // ----------------------------------------------------------------------
 
@@ -44,8 +47,8 @@ export default function CartView() {
               sx={{
                 p: 5,
                 borderRadius: 2,
-                border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
-                boxShadow: customShadows(theme.palette.mode).z1,
+                border: () => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+                // boxShadow: customShadows(theme.palette.mode).z1,
               }}
             >
               <EmptyContent

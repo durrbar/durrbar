@@ -13,7 +13,7 @@ type Props = {
   onChangeRating: (event: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
-export default function FilterRating({ filterRating, onChangeRating }: Props) {
+export function FilterRating({ filterRating, onChangeRating }: Props) {
   return (
     <RadioGroup value={filterRating} onChange={onChangeRating}>
       <Stack spacing={2} alignItems="flex-start">

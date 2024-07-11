@@ -1,18 +1,17 @@
 'use client';
 
-// @mui
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-//
-import PaymentSummary from '../payment-summary';
-import PaymentMethods from '../payment-methods';
-import PaymentBillingAddress from '../payment-billing-address';
+
+import { PaymentSummary } from '../payment-summary';
+import { PaymentMethods } from '../payment-methods';
+import { PaymentBillingAddress } from '../payment-billing-address';
 
 // ----------------------------------------------------------------------
 
-export default function PaymentView() {
+export function PaymentView() {
   return (
     <Container
       sx={{

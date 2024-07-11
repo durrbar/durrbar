@@ -1,7 +1,7 @@
 // ----------------------------------------------------------------------
 
-import { ICommentPagination } from "./comment";
-import { ITagItem } from "./tag";
+import type { ITagItem } from "./tag";
+import type { ICommentPagination } from "./comment";
 
 export type IPostFilterValue = string;
 

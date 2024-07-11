@@ -1,7 +1,9 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import Radio from '@mui/material/Radio';
+import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
 import RadioGroup from '@mui/material/RadioGroup';
-import Stack, { StackProps } from '@mui/material/Stack';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
 // ----------------------------------------------------------------------
@@ -13,7 +15,7 @@ type Props = StackProps & {
   onChangeRating: (event: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
-export default function FilterRating({ filterRating, onChangeRating, ...other }: Props) {
+export function FilterRating({ filterRating, onChangeRating, ...other }: Props) {
   return (
     <Stack {...other}>
       <RadioGroup value={filterRating} onChange={onChangeRating}>

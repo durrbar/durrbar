@@ -1,55 +1,56 @@
-import * as Yup from 'yup';
-import { useCallback, useState } from 'react';
-import { useForm, Controller } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { z as zod } from 'zod';
+import { useCallback } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import imageCompression from 'browser-image-compression';
+import { isValidPhoneNumber } from 'react-phone-number-input/input';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { InputAdornment, LinearProgress, MenuItem } from '@mui/material';
-// locales
-import { useLocales } from 'src/locales';
-// hooks
-import { useAuthContext } from 'src/auth/hooks';
-// utils
+import LoadingButton from '@mui/lab/LoadingButton';
+import { MenuItem, InputAdornment } from '@mui/material';
+
+import axios from 'src/utils/axios-old';
 import { fData } from 'src/utils/format-number';
-import axios from 'src/utils/axios';
-// components
-import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, { RHFTextField, RHFUploadAvatar, RHFSelect } from 'src/components/hook-form';
-//
-import imageCompression from 'browser-image-compression';
-import Iconify from 'src/components/iconify';
-import { fFullDateTime } from 'src/utils/format-time';
+import { fDateTime } from 'src/utils/format-time';
+
+import { allLangs, useTranslate } from 'src/locales';
+
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+import { Form, Field } from 'src/components/hook-form';
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
+
+import { useAuthContext } from 'src/auth/hooks';
 
 // ----------------------------------------------------------------------
 
 export default function AccountGeneral() {
-  const { enqueueSnackbar } = useSnackbar();
-
   const { user } = useAuthContext();
 
-  const locales = useLocales();
+  const locales = useTranslate();
 
-  const [progress, setProgress] = useState<number>();
+  // const [progress, setProgress] = useState<number>();
 
-  const UpdateUserSchema = Yup.object().shape({
-    photo: Yup.mixed<any>().nullable(),
-    firstName: Yup.string().required('First Name is required'),
-    lastName: Yup.string().required('Last Name is required'),
-    displayName: Yup.string().required('Display Name is required'),
-    userName: Yup.string(),
-    birthdate: Yup.mixed<any>().nullable().required('Birth Date date is required'),
-    gender: Yup.string().required('Gender is required'),
-    website: Yup.string(),
-    locale: Yup.string(),
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-    phoneNumber: Yup.string().required('Phone number is required'),
-    address: Yup.string().required('Address is required'),
+  const UpdateUserSchema = zod.object({
+    // photo: zod.mixed<any>().nullable(),
+    firstName: zod.string().min(1, { message: 'First Name is required!' }),
+    lastName: zod.string().min(1, { message: 'Last Name is required!' }),
+    displayName: zod.string().min(1, { message: 'Display Name is required!' }),
+    userName: zod.string(),
+    // birthdate: zod.mixed<any>().nullable().required('Birth Date date is required'),
+    gender: zod.string().min(1, { message: 'Gender is required' }),
+    website: zod.string(),
+    locale: zod.string(),
+    email: zod
+      .string()
+      .min(1, { message: 'Email is required!' })
+      .email({ message: 'Email must be a valid email address!' }),
+    phoneNumber: schemaHelper.phoneNumber({ isValidPhoneNumber }),
+    address: zod.string().min(1, { message: 'Address is required!' }),
   });
 
   const defaultValues = {
@@ -58,7 +59,7 @@ export default function AccountGeneral() {
     lastName: user?.attributes?.family_name || '',
     displayName: user?.displayName || '',
     userName: user?.attributes?.preferred_username || '',
-    birthdate: (fFullDateTime(user?.attributes?.birthdate) as any) || '',
+    birthdate: (fDateTime(user?.attributes?.birthdate) as any) || '',
     gender: user?.attributes?.gender || '',
     website: user?.attributes?.website || '',
     locale: user?.attributes?.locale || '',
@@ -68,13 +69,11 @@ export default function AccountGeneral() {
   };
 
   const methods = useForm({
-    // @ts-ignore
-    resolver: yupResolver(UpdateUserSchema),
+    resolver: zodResolver(UpdateUserSchema),
     defaultValues,
   });
 
   const {
-    control,
     setValue,
     handleSubmit,
     formState: { isSubmitting },
@@ -90,7 +89,7 @@ export default function AccountGeneral() {
         locales.onChangeLang(data.locale);
       }
 
-      enqueueSnackbar('Update success!');
+      toast.success('Update success!');
     } catch (error) {
       console.error(error);
     }
@@ -132,7 +131,7 @@ export default function AccountGeneral() {
           });
 
           setValue('photo', newFile, { shouldValidate: true });
-          enqueueSnackbar('Upload success!');
+          toast.success('Upload success!');
         } catch (error) {
           console.error(error);
         }
@@ -143,11 +142,11 @@ export default function AccountGeneral() {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
         <Grid xs={12} md={4}>
           <Card sx={{ py: 10, px: 3, textAlign: 'center' }}>
-            <RHFUploadAvatar
+            <Field.UploadAvatar
               name="photo"
               maxSize={3145728}
               onDrop={handleDrop}
@@ -166,9 +165,9 @@ export default function AccountGeneral() {
                     Allowed *.jpeg, *.jpg, *.png, *.gif
                     <br /> max size of {fData(3145728)}
                   </Typography>
-                  {!!progress && progress > 0 && (
+                  {/* {!!progress && progress > 0 && (
                     <LinearProgress sx={{ my: 1, mx: 3 }} variant="determinate" value={progress} />
-                  )}
+                  )} */}
                 </div>
               }
             />
@@ -186,57 +185,40 @@ export default function AccountGeneral() {
                 sm: 'repeat(2, 1fr)',
               }}
             >
-              <RHFTextField name="firstName" label="First Name" />
-              <RHFTextField name="lastName" label="Last Name" />
-              <RHFTextField name="displayName" label="Display Name" />
-              <RHFTextField
+              <Field.Text name="firstName" label="First Name" />
+              <Field.Text name="lastName" label="Last Name" />
+              <Field.Text name="displayName" label="Display Name" />
+              <Field.Text
                 name="userName"
                 label="Username"
                 InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
+                  startAdornment: (
+                    <InputAdornment position="start">
                       <Iconify icon="fontisto:at" />
                     </InputAdornment>
                   ),
                 }}
               />
-              <Controller
-                name="birthdate"
-                control={control}
-                render={({ field, fieldState: { error } }) => (
-                  <DatePicker
-                    {...field}
-                    label="Birth Date"
-                    format="MM/dd/yyyy"
-                    slotProps={{
-                      textField: {
-                        fullWidth: true,
-                        error: !!error,
-                        helperText: error?.message,
-                      },
-                    }}
-                  />
-                )}
-              />
-              <RHFSelect name="gender" label="Gender">
+              <Field.DatePicker label="Birth Date" name="birthdate" format="MM/dd/yyyy" />
+              <Field.Select name="gender" label="Gender">
                 <MenuItem value="male">Male</MenuItem>
                 <MenuItem value="female">Female</MenuItem>
                 <MenuItem value="other">Other</MenuItem>
-              </RHFSelect>
-              <RHFTextField name="email" label="Email Address" />
-              <RHFTextField name="phoneNumber" label="Phone Number" />
-              <RHFTextField name="website" label="Website" />
-              <RHFSelect name="locale" label="Language">
-                {locales.allLangs.map((option) => (
+              </Field.Select>
+              <Field.Text name="email" label="Email Address" />
+              <Field.Text name="phoneNumber" label="Phone Number" />
+              <Field.Text name="website" label="Website" />
+              <Field.Select name="locale" label="Language">
+                {allLangs.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
                     {option.label}
                   </MenuItem>
                 ))}
-              </RHFSelect>
+              </Field.Select>
             </Box>
 
             <Stack spacing={3} alignItems="flex-end" sx={{ mt: 3 }}>
-              <RHFTextField name="address" multiline rows={4} label="Address" />
+              <Field.Text name="address" multiline rows={4} label="Address" />
 
               <LoadingButton type="submit" variant="contained" loading={isSubmitting}>
                 Save Changes
@@ -245,6 +227,6 @@ export default function AccountGeneral() {
           </Card>
         </Grid>
       </Grid>
-    </FormProvider>
+    </Form>
   );
 }

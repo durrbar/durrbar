@@ -1,7 +1,7 @@
+import type { IProductItemCompareProps } from 'src/types/zone/product';
+
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
-
-import { IProductItemCompareProps } from 'src/types/zone/product';
 
 import CompareItem from './compare-item';
 

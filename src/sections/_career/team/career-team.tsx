@@ -1,10 +1,10 @@
+import type { ITeamMemberProps } from 'src/types/zone/team';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import { ITeamMemberProps } from 'src/types/zone/team';
-
-import CareerTeamItem from './career-team-item';
+import { CareerTeamItem } from './career-team-item';
 
 // ----------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ type Props = {
   members: ITeamMemberProps[];
 };
 
-export default function CareerTeam({ members }: Props) {
+export function CareerTeam({ members }: Props) {
   return (
     <Stack
       sx={{

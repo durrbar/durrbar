@@ -1,3 +1,5 @@
+import type { IJobProps } from 'src/types/zone/job';
+
 import { useState, useCallback } from 'react';
 
 import Card from '@mui/material/Card';
@@ -8,15 +10,16 @@ import Checkbox from '@mui/material/Checkbox';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import Label from 'src/components/label';
-import Image from 'src/components/image';
-import { IJobProps } from 'src/types/zone/job';
-import Iconify from 'src/components/iconify';
-import { fDate } from 'src/utils/format-time';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
+
+import { fDate } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
-import TextMaxLine from 'src/components/text-max-line';
+
+import { Label } from 'src/components/label';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +27,7 @@ type Props = {
   job: IJobProps;
 };
 
-export default function CareerJobItem({ job }: Props) {
+export function CareerJobItem({ job }: Props) {
   const { slug, type, level, salary, location, urgent, createdAt, favorited, experience, company } =
     job;
 

@@ -1,23 +1,26 @@
+import type { StackProps } from '@mui/material/Stack';
+import type { IProductFiltersProps } from 'src/types/zone/product';
+
 import { useState, useCallback } from 'react';
 
+import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
 import Button from '@mui/material/Button';
 import Collapse from '@mui/material/Collapse';
 import Typography from '@mui/material/Typography';
-import Stack, { StackProps } from '@mui/material/Stack';
 
-import Iconify from 'src/components/iconify';
 import { useBoolean } from 'src/hooks/use-boolean';
-import { IProductFiltersProps } from 'src/types/zone/product';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import FilterTag from './filter-tag';
-import FilterPrice from './filter-price';
-import FilterBrand from './filter-brand';
-import FilterStock from './filter-stock';
-import FilterRating from './filter-rating';
-import FilterShipping from './filter-shipping';
-import FilterCategory from './filter-category';
+import { Iconify } from 'src/components/iconify';
+
+import { FilterTag } from './filter-tag';
+import { FilterPrice } from './filter-price';
+import { FilterBrand } from './filter-brand';
+import { FilterStock } from './filter-stock';
+import { FilterRating } from './filter-rating';
+import { FilterShipping } from './filter-shipping';
+import { FilterCategory } from './filter-category';
 
 // ----------------------------------------------------------------------
 
@@ -55,7 +58,7 @@ type Props = {
   onClose: VoidFunction;
 };
 
-export default function EcommerceFilters({ open, onClose }: Props) {
+export function EcommerceFilters({ open, onClose }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const [filters, setFilters] = useState<IProductFiltersProps>(defaultValues);

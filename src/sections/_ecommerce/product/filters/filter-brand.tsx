@@ -1,5 +1,7 @@
+import type { StackProps } from '@mui/material/Stack';
+
+import Stack from '@mui/material/Stack';
 import Checkbox from '@mui/material/Checkbox';
-import Stack, { StackProps } from '@mui/material/Stack';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
 // ----------------------------------------------------------------------
@@ -10,7 +12,7 @@ interface Props extends StackProps {
   onChangeBrand: (name: string) => void;
 }
 
-export default function FilterBrand({ options, filterBrand, onChangeBrand, ...other }: Props) {
+export function FilterBrand({ options, filterBrand, onChangeBrand, ...other }: Props) {
   return (
     <Stack {...other}>
       {options.map((option) => (

@@ -1,9 +1,9 @@
+import type { IPostItemsPagination } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
-import { IPostItemsPagination } from 'src/types/blog';
-
-import StandardPostItem from './standard-post-item';
+import { StandardPostItem } from './standard-post-item';
 
 // ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ type Props = {
   posts: IPostItemsPagination;
 };
 
-export default function StandardPosts({ posts }: Props) {
+export function StandardPosts({ posts }: Props) {
   return (
     <>
       <Box

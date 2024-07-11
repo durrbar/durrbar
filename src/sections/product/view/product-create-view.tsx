@@ -1,22 +1,18 @@
 'use client';
 
-// @mui
-import Container from '@mui/material/Container';
-// routes
-import { paths } from 'src/routes/paths';
-// components
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-//
-import ProductNewEditForm from '../product-new-edit-form';
+import { paths } from 'src/routes/paths-old';
+
+import { DashboardContent } from 'src/layouts/dashboard';
+
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
+
+import { ProductNewEditForm } from '../product-new-edit-form';
 
 // ----------------------------------------------------------------------
 
-export default function ProductCreateView() {
-  const settings = useSettingsContext();
-
+export function ProductCreateView() {
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="Create a new product"
         links={[
@@ -36,6 +32,6 @@ export default function ProductCreateView() {
       />
 
       <ProductNewEditForm />
-    </Container>
+    </DashboardContent>
   );
 }

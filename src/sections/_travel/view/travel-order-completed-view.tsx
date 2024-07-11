@@ -5,20 +5,23 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { _tours } from 'src/_mock/zone';
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
+
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import TravelOrderCompletedInfo from '../order-completed/travel-order-completed-info';
-import TravelOrderCompletedSummary from '../order-completed/travel-order-completed-summary';
+import { _tours } from 'src/_mock/zone';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+
+import { TravelOrderCompletedInfo } from '../order-completed/travel-order-completed-info';
+import { TravelOrderCompletedSummary } from '../order-completed/travel-order-completed-summary';
 
 // ----------------------------------------------------------------------
 
 const _mockTour = _tours[1];
 
-export default function TravelOrderCompletedView() {
+export function TravelOrderCompletedView() {
   const mdUp = useResponsive('up', 'md');
 
   return (

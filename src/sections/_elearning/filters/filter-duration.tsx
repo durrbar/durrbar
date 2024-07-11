@@ -1,7 +1,9 @@
+import type { SelectChangeEvent } from '@mui/material/Select';
+
+import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
 import Checkbox, { checkboxClasses } from '@mui/material/Checkbox';
 
 // ----------------------------------------------------------------------
@@ -15,7 +17,7 @@ type Props = {
   onChangeDuration: (event: SelectChangeEvent<string[]>) => void;
 };
 
-export default function FilterDuration({ filterDuration, onChangeDuration }: Props) {
+export function FilterDuration({ filterDuration, onChangeDuration }: Props) {
   return (
     <FormControl fullWidth hiddenLabel>
       <Select

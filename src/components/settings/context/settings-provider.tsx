@@ -1,41 +1,37 @@
+// @ts-nocheck
+
 'use client';
 
-import isEqual from 'lodash/isEqual';
-import { useMemo, useCallback, useState } from 'react';
-// hooks
+import { useMemo, useState, useCallback, createContext } from 'react';
+
+import { useCookies } from 'src/hooks/use-cookies';
 import { useLocalStorage } from 'src/hooks/use-local-storage';
-//
-import { SettingsValueProps } from '../types';
-import { SettingsContext } from './settings-context';
+
+import { STORAGE_KEY, defaultSettings } from '../config-settings';
+
+import type { SettingsState, SettingsContextValue, SettingsProviderProps } from '../types';
 
 // ----------------------------------------------------------------------
 
-type SettingsProviderProps = {
-  children: React.ReactNode;
-  defaultSettings: SettingsValueProps;
-};
+export const SettingsContext = createContext<SettingsContextValue | undefined>(undefined);
 
-export function SettingsProvider({ children, defaultSettings }: SettingsProviderProps) {
+export const SettingsConsumer = SettingsContext.Consumer;
+
+// ----------------------------------------------------------------------
+
+export function SettingsProvider({
+  children,
+  settings,
+  caches = 'localStorage',
+}: SettingsProviderProps) {
+  const cookies = useCookies<SettingsState>(STORAGE_KEY, settings, defaultSettings);
+
+  const localStorage = useLocalStorage<SettingsState>(STORAGE_KEY, settings);
+
+  const values = caches === 'cookie' ? cookies : localStorage;
+
   const [openDrawer, setOpenDrawer] = useState(false);
 
-  const [settings, setSettings] = useLocalStorage('settings', defaultSettings);
-
-  const onUpdate = useCallback(
-    (name: string, value: string | boolean) => {
-      setSettings((prevState: SettingsValueProps) => ({
-        ...prevState,
-        [name]: value,
-      }));
-    },
-    [setSettings]
-  );
-
-  // Reset
-  const onReset = useCallback(() => {
-    setSettings(defaultSettings);
-  }, [defaultSettings, setSettings]);
-
-  // Drawer
   const onToggleDrawer = useCallback(() => {
     setOpenDrawer((prev) => !prev);
   }, []);
@@ -44,21 +40,27 @@ export function SettingsProvider({ children, defaultSettings }: SettingsProvider
     setOpenDrawer(false);
   }, []);
 
-  const canReset = !isEqual(settings, defaultSettings);
-
   const memoizedValue = useMemo(
     () => ({
-      ...settings,
-      onUpdate,
-      // Reset
-      canReset,
-      onReset,
-      // Drawer
-      open: openDrawer,
-      onToggle: onToggleDrawer,
-      onClose: onCloseDrawer,
+      ...values.state,
+      canReset: values.canReset,
+      onReset: values.resetState,
+      onUpdate: values.setState,
+      onUpdateField: values.setField,
+      openDrawer,
+      onCloseDrawer,
+      onToggleDrawer,
     }),
-    [onReset, onUpdate, settings, canReset, openDrawer, onCloseDrawer, onToggleDrawer]
+    [
+      values.canReset,
+      values.resetState,
+      values.setField,
+      values.setState,
+      values.state,
+      openDrawer,
+      onCloseDrawer,
+      onToggleDrawer,
+    ]
   );
 
   return <SettingsContext.Provider value={memoizedValue}>{children}</SettingsContext.Provider>;

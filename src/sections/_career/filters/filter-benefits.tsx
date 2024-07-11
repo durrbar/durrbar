@@ -1,11 +1,14 @@
+import type { SelectChangeEvent } from '@mui/material/Select';
+
+import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
 import Checkbox, { checkboxClasses } from '@mui/material/Checkbox';
 
-import { JOB_BENEFIT_OPTIONS } from 'src/_mock/zone';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { JOB_BENEFIT_OPTIONS } from 'src/_mock/zone';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +17,7 @@ type Props = {
   onChangeJobBenefits: (event: SelectChangeEvent<string[]>) => void;
 };
 
-export default function FilterBenefits({ filterBenefits, onChangeJobBenefits }: Props) {
+export function FilterBenefits({ filterBenefits, onChangeJobBenefits }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   return (

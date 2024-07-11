@@ -1,5 +1,6 @@
 'use client';
 
+import { useForm } from 'react-hook-form';
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
@@ -10,18 +11,18 @@ import Table from '@mui/material/Table';
 import Switch from '@mui/material/Switch';
 import TableRow from '@mui/material/TableRow';
 import TableBody from '@mui/material/TableBody';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 import TableContainer from '@mui/material/TableContainer';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import TablePagination from '@mui/material/TablePagination';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 
 import { _productsTable } from 'src/_mock/zone';
-import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
+
+import { Iconify } from 'src/components/iconify';
+import { Scrollbar } from 'src/components/scrollbar';
+import { Form, Field } from 'src/components/hook-form';
 
 import { stableSort, getComparator } from '../utils';
 import EcommerceAccountOrdersTableRow from '../order/account-orders-table-row';
@@ -120,6 +121,8 @@ export default function AccountOrdersPage() {
 
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - _productsTable.length) : 0;
 
+  const methods = useForm();
+
   return (
     <>
       <Typography variant="h5" sx={{ mb: 3 }}>
@@ -137,25 +140,31 @@ export default function AccountOrdersPage() {
           <Tab key={category} value={category} label={category} />
         ))}
       </Tabs>
-
-      <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mt: 5, mb: 3 }}>
-        <TextField
-          fullWidth
-          hiddenLabel
-          placeholder="Search..."
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Iconify icon="carbon:search" width={24} sx={{ color: 'text.disabled' }} />
-              </InputAdornment>
-            ),
-          }}
-        />
-        <Stack spacing={2} direction={{ xs: 'column', md: 'row' }} alignItems="center">
-          <DatePicker label="Start Date" sx={{ width: 1, minWidth: 180 }} />
-          <DatePicker label="End Date" sx={{ width: 1, minWidth: 180 }} />
+      <Form methods={methods}>
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mt: 5, mb: 3 }}>
+          <Field.Text
+            name="search"
+            fullWidth
+            hiddenLabel
+            placeholder="Search..."
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Iconify icon="carbon:search" width={24} sx={{ color: 'text.disabled' }} />
+                </InputAdornment>
+              ),
+            }}
+          />
+          <Stack spacing={2} direction={{ xs: 'column', md: 'row' }} alignItems="center">
+            <Field.DatePicker
+              name="start_date"
+              label="Start Date"
+              sx={{ width: 1, minWidth: 180 }}
+            />
+            <Field.DatePicker name="end_date" label="End Date" sx={{ width: 1, minWidth: 180 }} />
+          </Stack>
         </Stack>
-      </Stack>
+      </Form>
 
       <TableContainer
         sx={{

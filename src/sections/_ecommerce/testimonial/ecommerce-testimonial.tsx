@@ -1,14 +1,16 @@
+import type { ITestimonialProps } from 'src/types/zone/testimonial';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
-import { useTheme } from '@mui/material/styles';
+// import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
-import { ITestimonialProps } from 'src/types/zone/testimonial';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
 
-import TestimonialItem from './ecommerce-testimonial-item';
+import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
+
+import { TestimonialItem } from './ecommerce-testimonial-item';
 
 // ----------------------------------------------------------------------
 
@@ -16,32 +18,27 @@ type Props = {
   testimonials: ITestimonialProps[];
 };
 
-export default function EcommerceTestimonial({ testimonials }: Props) {
-  const theme = useTheme();
+export function EcommerceTestimonial({ testimonials }: Props) {
+  // const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
-    dots: !mdUp,
+    // dots: !mdUp,
     slidesToShow: 4,
     slidesToScroll: 1,
-    ...CarouselDots({
-      sx: {
-        mt: 8,
-      },
-    }),
-    responsive: [
-      {
-        // Down md
-        breakpoint: theme.breakpoints.values.md,
-        settings: { slidesToShow: 2, slidesToScroll: 3 },
-      },
-      {
-        // Down sm
-        breakpoint: theme.breakpoints.values.sm,
-        settings: { slidesToShow: 1, slidesToScroll: 1 },
-      },
-    ],
+    // responsive: [
+    //   {
+    //     // Down md
+    //     breakpoint: theme.breakpoints.values.md,
+    //     settings: { slidesToShow: 2, slidesToScroll: 3 },
+    //   },
+    //   {
+    //     // Down sm
+    //     breakpoint: theme.breakpoints.values.sm,
+    //     settings: { slidesToShow: 1, slidesToScroll: 1 },
+    //   },
+    // ],
   });
 
   return (
@@ -56,17 +53,10 @@ export default function EcommerceTestimonial({ testimonials }: Props) {
           Popular Reviews
         </Typography>
 
-        {mdUp && (
-          <CarouselArrows
-            spacing={2}
-            justifyContent="center"
-            onNext={carousel.onNext}
-            onPrev={carousel.onPrev}
-          />
-        )}
+        {mdUp && <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />}
       </Stack>
 
-      <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
+      <Carousel carousel={carousel}>
         {testimonials.map((testimonial) => (
           <Box key={testimonial.id} sx={{ px: 1.5 }}>
             <TestimonialItem testimonial={testimonial} />

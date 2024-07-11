@@ -1,18 +1,21 @@
-import { useEffect, useState } from 'react';
-// @mui
+import { useState, useEffect } from 'react';
+
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import CardHeader from '@mui/material/CardHeader';
-import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import SecurityIcon from '@mui/icons-material/Security';
-// hooks
+
+// import { useRouter } from 'src/routes/hooks';
+
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useRouter } from 'src/routes/hooks';
+
+import { toast } from 'src/components/snackbar';
+
 import { useAuthContext } from 'src/auth/hooks';
-import { useSnackbar } from 'src/components/snackbar';
-//
+import { enableMFA, disableMFA } from 'src/auth/context';
+
 import AccountMFACardDialog from './account-mfa-card-dialog';
 //
 
@@ -21,15 +24,13 @@ import AccountMFACardDialog from './account-mfa-card-dialog';
 export default function AccountMFA() {
   const newCard = useBoolean();
 
-  const { user, enableMFA, disableMFA } = useAuthContext();
-
-  const { enqueueSnackbar } = useSnackbar();
+  const { user } = useAuthContext();
 
   const [mfa, setMfa] = useState<boolean>(false);
 
   console.log('AccountMFA [mfa, setMfa]', mfa);
 
-  const router = useRouter();
+  // const router = useRouter();
 
   const searchParams = new URLSearchParams({ returnTo: window.location.pathname }).toString();
 
@@ -40,20 +41,20 @@ export default function AccountMFA() {
     }
   }, [user?.has2FA]);
 
-  async function enableSmsType() {
-    try {
-      setMfa(true);
-      enqueueSnackbar('Update success!');
-    } catch (error) {
-      console.log('error setting up MFA type', error);
-      enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: 'error' });
-    }
-  }
+  // async function enableSmsType() {
+  //   try {
+  //     setMfa(true);
+  //     enqueueSnackbar('Update success!');
+  //   } catch (error) {
+  //     console.log('error setting up MFA type', error);
+  //     enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: 'error' });
+  //   }
+  // }
 
   async function handleEnableMFA() {
     await enableMFA(searchParams);
     setMfa(true);
-    enqueueSnackbar('Update success!');
+    toast('Update success!');
   }
 
   async function disableMFAType() {
@@ -62,10 +63,10 @@ export default function AccountMFA() {
       // const user = await Auth.currentAuthenticatedUser();
       await disableMFA(searchParams);
       setMfa(false);
-      enqueueSnackbar('Update success!');
+      toast('Update success!');
     } catch (error) {
       console.log('error setting up MFA type', error);
-      enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: 'error' });
+      toast.error(typeof error === 'string' ? error : error.message);
     }
   }
 
@@ -84,13 +85,16 @@ export default function AccountMFA() {
             addition you&apos;ll need to provide a 6 digit code.
           </Typography>
           {mfa === false ? (
-            <>
-              <Button type="button" onClick={handleEnableMFA} variant="outlined" color="primary">
-                Enable MFA
-              </Button>
-            </>
+            <Button
+              type="button"
+              onClick={() => handleEnableMFA()}
+              variant="outlined"
+              color="primary"
+            >
+              Enable MFA
+            </Button>
           ) : (
-            <Button type="button" onClick={disableMFAType} variant="outlined" color="error">
+            <Button type="button" onClick={() => disableMFAType()} variant="outlined" color="error">
               Disable
             </Button>
           )}

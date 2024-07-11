@@ -1,35 +1,36 @@
 'use client';
 
-import * as Yup from 'yup';
+import { z as zod } from 'zod';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
-// routes
-import { paths } from 'src/routes/paths';
+
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 import { useParams, useRouter, useSearchParams } from 'src/routes/hooks';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useCountdownSeconds } from 'src/hooks/use-countdown';
-// auth
-import { useAuthContext } from 'src/auth/hooks';
-// assets
+
 import { SentIcon } from 'src/assets/icons';
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField, RHFCode } from 'src/components/hook-form';
+
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
+
+import { useAuthContext } from 'src/auth/hooks';
+import { forgotPassword, updatePassword } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function NewPasswordView() {
-  const { newPassword, forgotPassword } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const router = useRouter();
 
@@ -45,15 +46,22 @@ export default function NewPasswordView() {
 
   const { countdown, counting, startCountdown } = useCountdownSeconds(60);
 
-  const VerifySchema = Yup.object().shape({
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-    password: Yup.string()
-      .min(6, 'Password must be at least 6 characters')
-      .required('Password is required'),
-    password_confirmation: Yup.string()
-      .required('Confirm password is required')
-      .oneOf([Yup.ref('password')], 'Passwords must match'),
-  });
+  const VerifySchema = zod
+    .object({
+      email: zod
+        .string()
+        .min(1, { message: 'Email is required!' })
+        .email({ message: 'Email must be a valid email address!' }),
+      password: zod
+        .string()
+        .min(1, { message: 'Password is required!' })
+        .min(6, { message: 'Password must be at least 6 characters!' }),
+      password_confirmation: zod.string().min(1, { message: 'Confirm password is required!' }),
+    })
+    .refine((data) => data.password === data.password_confirmation, {
+      message: 'Passwords do not match!',
+      path: ['confirmPassword'],
+    });
 
   const defaultValues = {
     email: email || '',
@@ -63,7 +71,7 @@ export default function NewPasswordView() {
 
   const methods = useForm({
     mode: 'onChange',
-    resolver: yupResolver(VerifySchema),
+    resolver: zodResolver(VerifySchema),
     defaultValues,
   });
 
@@ -77,7 +85,8 @@ export default function NewPasswordView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await newPassword?.(data.email, token as string, data.password, data.password_confirmation);
+      await updatePassword?.(data.email, token as string, data.password, data.password_confirmation);
+      await checkUserSession?.();
 
       router.push(paths.auth.login);
     } catch (error) {
@@ -89,10 +98,11 @@ export default function NewPasswordView() {
     try {
       startCountdown();
       await forgotPassword?.(values.email);
+      await checkUserSession?.();
     } catch (error) {
       console.error(error);
     }
-  }, [forgotPassword, startCountdown, values.email]);
+  }, [checkUserSession, startCountdown, values.email]);
 
   const renderForm = (
     <Stack spacing={3} alignItems="center">
@@ -193,10 +203,10 @@ export default function NewPasswordView() {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       {renderHead}
 
       {renderForm}
-    </FormProvider>
+    </Form>
   );
 }

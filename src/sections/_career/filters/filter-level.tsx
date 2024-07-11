@@ -1,7 +1,9 @@
+import type { SelectChangeEvent } from '@mui/material/Select';
+
+import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
 import Checkbox, { checkboxClasses } from '@mui/material/Checkbox';
 
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -24,7 +26,7 @@ type Props = {
   onChangeJobType: (event: SelectChangeEvent<string[]>) => void;
 };
 
-export default function FilterLevel({ filterLevel, onChangeJobType }: Props) {
+export function FilterLevel({ filterLevel, onChangeJobType }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   return (

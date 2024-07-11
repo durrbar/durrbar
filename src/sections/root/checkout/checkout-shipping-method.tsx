@@ -1,16 +1,17 @@
+import type { PaperProps } from '@mui/material/Paper';
+import type { ICheckoutDeliveryOption } from 'src/types/checkout';
+
 import { Controller, useFormContext } from 'react-hook-form';
 
 import Box from '@mui/material/Box';
 import Radio from '@mui/material/Radio';
 import Stack from '@mui/material/Stack';
+import Paper from '@mui/material/Paper';
 import { alpha } from '@mui/material/styles';
 import RadioGroup from '@mui/material/RadioGroup';
-import Paper, { PaperProps } from '@mui/material/Paper';
 import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormControlLabel';
 
-import Iconify from 'src/components/iconify';
-// types
-import { ICheckoutDeliveryOption } from 'src/types/checkout';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -35,17 +36,15 @@ export default function EcommerceCheckoutShippingMethod({ options, onApplyShippi
             gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
           >
             {options.map((option) => (
-              <>
-                <OptionItem
-                  key={option.value}
-                  option={option}
-                  selected={field.value === option.value}
-                  onClick={() => {
-                    field.onChange(option.value);
-                    onApplyShipping(option.value);
-                  }}
-                />
-              </>
+              <OptionItem
+                key={option.value}
+                option={option}
+                selected={field.value === option.value}
+                onClick={() => {
+                  field.onChange(option.value);
+                  onApplyShipping(option.value);
+                }}
+              />
             ))}
           </Box>
         </RadioGroup>

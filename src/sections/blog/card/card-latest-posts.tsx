@@ -1,3 +1,5 @@
+import type { IPostItem } from 'src/types/blog';
+
 import Box from '@mui/material/Box';
 import Masonry from '@mui/lab/Masonry';
 import Stack from '@mui/material/Stack';
@@ -5,15 +7,15 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
+
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import PostItemMobile from '../common/post-item-mobile';
+import { Iconify } from 'src/components/iconify';
 
-import CardLatestPostItem from './card-latest-post-item';
-import { IPostItem } from 'src/types/blog';
+import { PostItemMobile } from '../common';
+import { CardLatestPostItem } from './card-latest-post-item';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +23,7 @@ type Props = {
   posts: IPostItem[];
 };
 
-export default function CardLatestPosts({ posts }: Props) {
+export function CardLatestPosts({ posts }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const latestPost = posts?.[0];
@@ -90,7 +92,7 @@ export default function CardLatestPosts({ posts }: Props) {
             <CardLatestPostItem post={latestPost} largePost />
 
             <Masonry columns={{ xs: 1, md: 2 }} spacing={4}>
-              {posts.map((post, index) => (
+              {posts.slice(1).map((post, index) => (
                 <CardLatestPostItem key={post.id} post={post} order={index % 2} />
               ))}
             </Masonry>

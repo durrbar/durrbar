@@ -1,13 +1,13 @@
-// @mui
+import type { StackProps } from '@mui/material/Stack';
+import type { IUserTableFilters, IUserTableFilterValue } from 'src/types/user';
+
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Stack, { StackProps } from '@mui/material/Stack';
-// types
-import { IUserTableFilters, IUserTableFilterValue } from 'src/types/user';
-// components
-import Iconify from 'src/components/iconify';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 

@@ -1,12 +1,14 @@
+import type { BoxProps } from '@mui/material/Box';
+
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import Box, { BoxProps } from '@mui/material/Box';
-import { alpha, useTheme } from '@mui/material/styles';
+// import { alpha, useTheme } from '@mui/material/styles';
 
-import Image from 'src/components/image';
+import { Image } from 'src/components/image';
 
-import { AdvertisementProps } from './types';
+import type { AdvertisementProps } from './types';
 
 // ----------------------------------------------------------------------
 
@@ -14,8 +16,8 @@ interface Props extends BoxProps {
   advertisement: AdvertisementProps;
 }
 
-export default function Advertisement({ advertisement, sx, ...other }: Props) {
-  const theme = useTheme();
+export function Advertisement({ advertisement, sx, ...other }: Props) {
+  // const theme = useTheme();
 
   return (
     <Box sx={{ position: 'relative', borderRadius: 2, overflow: 'hidden', ...sx }} {...other}>
@@ -47,9 +49,9 @@ export default function Advertisement({ advertisement, sx, ...other }: Props) {
         alt="advertisement"
         src={advertisement.imageUrl}
         ratio="1/1"
-        overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-          theme.palette.common.black
-        } 100%)`}
+        // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
+        //   theme.palette.common.black
+        // } 100%)`}
       />
     </Box>
   );

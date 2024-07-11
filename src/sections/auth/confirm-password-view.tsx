@@ -1,35 +1,33 @@
 'use client';
 
-import * as Yup from 'yup';
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
 
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
-import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-// routes
-import { paths } from 'src/routes/paths';
-import { useRouter, useSearchParams } from 'src/routes/hooks';
-import { RouterLink } from 'src/routes/components';
-// auth
-import { useAuthContext } from 'src/auth/hooks';
-// assets
-import { PasswordIcon } from 'src/assets/icons';
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { useLocales } from 'src/locales';
-import { useBoolean } from 'src/hooks/use-boolean';
+import LoadingButton from '@mui/lab/LoadingButton';
 import { Button, IconButton, InputAdornment } from '@mui/material';
+
+import { useRouter, useSearchParams } from 'src/routes/hooks';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+
+import { useTranslate } from 'src/locales';
+import { PasswordIcon } from 'src/assets/icons';
+
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
+
+import { useAuthContext } from 'src/auth/hooks';
+import { confirmPassword } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function ConfirmPasswordView() {
-  const { confirmPassword } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
-  const { t } = useLocales();
+  const { t } = useTranslate('auth');
 
   const router = useRouter();
 
@@ -39,8 +37,11 @@ export default function ConfirmPasswordView() {
 
   const returnTo = searchParams.get('returnTo');
 
-  const ConfirmPasswordSchema = Yup.object().shape({
-    password: Yup.string().required('Password is required'),
+  const ConfirmPasswordSchema = zod.object({
+    password: zod
+      .string()
+      .min(1, { message: 'Password is required!' })
+      .min(6, { message: 'Password must be at least 6 characters!' }),
   });
 
   const defaultValues = {
@@ -48,7 +49,7 @@ export default function ConfirmPasswordView() {
   };
 
   const methods = useForm({
-    resolver: yupResolver(ConfirmPasswordSchema),
+    resolver: zodResolver(ConfirmPasswordSchema),
     defaultValues,
   });
 
@@ -60,6 +61,8 @@ export default function ConfirmPasswordView() {
   const onSubmit = handleSubmit(async (data) => {
     try {
       await confirmPassword?.(data.password);
+
+      await checkUserSession?.();
 
       router.push(returnTo as string);
     } catch (error) {
@@ -126,10 +129,10 @@ export default function ConfirmPasswordView() {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       {renderHead}
 
       {renderForm}
-    </FormProvider>
+    </Form>
   );
 }

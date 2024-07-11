@@ -1,4 +1,8 @@
+
+import type { IDateValue } from "./common";
+
 // ----------------------------------------------------------------------
+
 
 export type IJobFilterValue = string | string[];
 
@@ -38,9 +42,9 @@ export type IJobItem = {
   title: string;
   content: string;
   publish: string;
-  createdAt: Date;
+  createdAt: IDateValue;
   skills: string[];
-  expiredDate: Date;
+  expiredDate: IDateValue;
   totalViews: number;
   experience: string;
   salary: IJobSalary;

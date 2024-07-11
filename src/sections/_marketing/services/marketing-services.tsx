@@ -5,10 +5,11 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +22,7 @@ const LISTS = [
 
 // ----------------------------------------------------------------------
 
-export default function MarketingServices() {
+export function MarketingServices() {
   return (
     <Container
       sx={{
