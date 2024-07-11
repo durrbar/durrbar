@@ -52,7 +52,7 @@ export default function AccountMFA() {
   // }
 
   async function handleEnableMFA() {
-    await enableMFA(searchParams);
+    await enableMFA();
     setMfa(true);
     toast('Update success!');
   }
@@ -61,7 +61,7 @@ export default function AccountMFA() {
     // Select NOMFA as preferred
     try {
       // const user = await Auth.currentAuthenticatedUser();
-      await disableMFA(searchParams);
+      await disableMFA();
       setMfa(false);
       toast('Update success!');
     } catch (error) {
