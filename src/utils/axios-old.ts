@@ -4,6 +4,8 @@ import axios from 'axios';
 
 import { HOST_API, BACKEND_URL } from 'src/config-global';
 
+import { paramCase } from './change-case';
+
 // ----------------------------------------------------------------------
 
 const axiosInstanceB = axios.create({ baseURL: HOST_API });
@@ -31,7 +33,6 @@ const axiosInstance = axios.create({
   baseURL: BACKEND_URL,
   headers: {
     'X-Requested-With': 'XMLHttpRequest',
-    // 'Authorization': `Bearer 53|SoJy1byWBO4Yi6bw3EIu721l6QttKRyB7GVqwEHE4999704b`
   },
   withCredentials: true,
   withXSRFToken: true
@@ -72,7 +73,7 @@ export const endpoints = {
   auth: {
     login: '/api/v1/auth/login',
     loginCallback: '/api/v1/auth/login/callback',
-    loginProvider: '/api/v1/auth/login/redirect/{provider}',
+    loginProvider: (provider: string) => `/api/v1/auth/login/redirect/${provider}`,
     register: '/api/v1/auth/register',
     logout: '/api/v1/auth/logout',
 
@@ -107,12 +108,15 @@ export const endpoints = {
     labels: '/api/mail/labels',
   },
   post: {
-    dashboard: '/api/v1/dashboard/posts',
-    list: '/api/v1/posts',
-    details: '/api/v1/posts',
+    root: '/api/v1/posts',
     latest: '/api/v1/post/latest',
     search: '/api/v1/post/search',
-    featureds: '/api/v1/post/featureds'
+    featureds: '/api/v1/post/featureds',
+    details: (slug: string) => `/api/v1/posts/${paramCase(slug)}`,
+    dashboard: {
+      root: `/api/v1/dashboard/posts`,
+      details: (id: string) => `/api/v1/dashboard/posts/${paramCase(id)}`,
+    },
   },
   product: {
     create: '/api/product',

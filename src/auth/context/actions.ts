@@ -1,9 +1,6 @@
 'use server';
 
 import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
-
-import { paths } from 'src/routes/paths-old';
 
 import axios from 'src/utils/axios-new';
 import { endpoints } from 'src/utils/axios-old';
@@ -11,10 +8,6 @@ import { endpoints } from 'src/utils/axios-old';
 import { CONFIG } from 'src/config-global';
 
 // ----------------------------------------------------------------------
-
-const passwordConfirm = paths.auth.confirmPassword;
-
-const passwordConfirmAPI = endpoints.user.confirmPassword;
 
 export type SignInParams = {
     email: string;
@@ -32,10 +25,25 @@ export type SignUpParams = {
 
 const authToken = CONFIG.auth.token;
 
+export async function csrf() {
+    await axios.get('/sanctum/csrf-cookie');
+}
+
 export async function checkAuth() {
     const res = await axios.get(endpoints.user.me);
 
     return JSON.stringify(res.data);
+}
+
+export async function setSessionCookie() {
+    const plusSevenDays = 7 * 24 * 60 * 60 * 1000;
+
+    cookies().set('durrbar_session', '54|EWTWz8OloAvZKLnzhVDnCn3qTEp47ACHIdoq1pzp1c480482', {
+        httpOnly: true,
+        sameSite: 'lax',
+        // secure: true,
+        expires: Date.now() + plusSevenDays,
+    });
 }
 
 export async function credentialLogin({ email, password }: SignInParams) {
@@ -58,20 +66,26 @@ export async function credentialLogin({ email, password }: SignInParams) {
             secure: true,
             expires: Date.now() + plusSevenDays,
         });
-
-        return JSON.stringify(res.data);
     } catch (error) {
         console.error('Error during sign in:', error);
-        throw error;
+        throw new Error(error.message || error);
     }
 }
 
 export async function loginWithFacebook() {
-    //
+    try {
+        return (`http://localhost:8000${endpoints.auth.loginProvider('facebook')}`)
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 export async function loginWithGoogle() {
-    //
+    try {
+        return (`http://localhost:8000${endpoints.auth.loginProvider('google')}`)
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 export async function registerUser({
@@ -80,7 +94,7 @@ export async function registerUser({
     password_confirmation,
     name,
     first_name,
-    last_name
+    last_name,
 }: SignUpParams) {
     const params = {
         name,
@@ -88,7 +102,7 @@ export async function registerUser({
         password,
         last_name,
         first_name,
-        password_confirmation
+        password_confirmation,
     };
 
     try {
@@ -108,11 +122,9 @@ export async function registerUser({
             secure: true,
             expires: Date.now() + plusSevenDays,
         });
-
-        return JSON.stringify(res.data);
     } catch (error) {
         console.error('Error during sign up:', error);
-        throw error;
+        throw new Error(error.message || error);
     }
 }
 
@@ -123,27 +135,30 @@ export async function logoutUser() {
         cookies().delete(authToken);
     } catch (error) {
         console.error('Error during sign out:', error);
-        throw error;
+        throw new Error(error.message || error);
     }
 }
 
 // CHANGE PASSWORD
-export async function changePassword(oldPassword: string, newPassword: string, password_confirmation: string) {
+export async function changePassword(
+    oldPassword: string,
+    newPassword: string,
+    password_confirmation: string
+) {
     const data = {
         oldPassword,
         newPassword,
-        password_confirmation
+        password_confirmation,
     };
 
     // await csrf();
-    await axios
-        .post(endpoints.user.changePassword, data)
-        .then((res) => res.data)
-        .catch((error) => {
-            if (error.response.status !== 409) throw error;
+    try {
+        const res = await axios.post(endpoints.user.changePassword, data);
 
-            redirect('/auth/verify-email');
-        });
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 // NEW PASSWORD
@@ -161,14 +176,13 @@ export async function updatePassword(
     };
 
     // await csrf();
-    await axios
-        .post(endpoints.auth.newPassword, data)
-        .then((res) => res.data)
-        .catch((error) => {
-            if (error.response.status !== 409) throw error;
+    try {
+        const res = await axios.post(endpoints.auth.newPassword, data);
 
-            redirect('/auth/verify-email');
-        });
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 // FORGOT PASSWORD
@@ -178,14 +192,13 @@ export async function forgotPassword(email: string) {
     };
 
     // await csrf();
-    await axios
-        .post(endpoints.auth.forgotPassword, data)
-        .then((res) => res.data)
-        .catch((error) => {
-            if (error.response.status !== 409) throw error;
+    try {
+        const res = await axios.post(endpoints.auth.forgotPassword, data);
 
-            redirect('/auth/verify-email');
-        });
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 // CONFIRM PASSWORD
@@ -194,20 +207,24 @@ export async function confirmPassword(password: string) {
         password,
     };
 
-    // await csrf();
-    axios
-        .post(endpoints.user.confirmPassword, data)
-        .then((res) => res.data)
-        .catch((error) => {
-            if (error.response.status !== 409) throw error;
-        });
+    try {
+        const res = await axios.post(endpoints.user.confirmPassword, data);
+
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 export async function resendCodeRegister() {
     // await csrf();
-    const res = await axios.post(endpoints.auth.resendCodeEmailVerification);
+    try {
+        const res = await axios.post(endpoints.auth.resendCodeEmailVerification);
 
-    console.log('resendCodeRegister', res);
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 export async function confirmRegister(email: string, code: string) {
@@ -217,9 +234,13 @@ export async function confirmRegister(email: string, code: string) {
 //
 export async function updateProfileInfo(data: Record<string, any>) {
     // await csrf();
-    const res = await axios.put(endpoints.user.updateProfileInfo, data);
+    try {
+        const res = await axios.put(endpoints.user.updateProfileInfo, data);
 
-    console.log('updateProfileInfo', res);
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 // MFA LOGIN
@@ -228,103 +249,67 @@ export async function loginWithMFA(code: string) {
         code,
     };
     // await csrf();
-    const res = await axios
-        .post(endpoints.auth.login, data)
-        .then((response) => response.data)
-        .catch((error) => {
-            console.log(error);
-        });
+    try {
+        const res = await axios.post(endpoints.auth.login, data);
 
-    // const { user } = res.data;
-    console.log('res', res);
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 // MFA ENABLE
-export async function enableMFA(returnTo?: string) {
-    // await csrf();
-    axios
-        .post(endpoints.user.twoFactorAuthentication)
-        .then((res) => res.data)
-        .catch((error) => {
-            console.error(error);
-            if (error?.message === 'Password confirmation required.') {
-                if (returnTo) {
-                    const href = `${passwordConfirm}?${returnTo}`;
-                    redirect(href);
-                }
-            }
-        });
+export async function enableMFA() {
+    try {
+        const res = await axios.post(endpoints.user.twoFactorAuthentication);
+
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 // MFA DISENABLE
-export async function disableMFA(returnTo?: string) {
-    // await csrf();
-    const res = await axios
-        .delete(endpoints.user.twoFactorAuthentication)
-        .then((response) => response.data)
-        .catch((error) => {
-            console.error(error);
-            if (error?.message === 'Password confirmation required.') {
-                if (returnTo) {
-                    const href = `${passwordConfirm}?${returnTo}`;
-                    redirect(href);
-                }
-            }
-        });
+export async function disableMFA() {
+    try {
+        const res = await axios.delete(endpoints.user.twoFactorAuthentication);
 
-    console.log('res', res);
-    return res;
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 // MFA CONFIRM
-export async function confirmMFA(code: string, returnTo?: string) {
+export async function confirmMFA(code: string) {
     // await csrf();
-    const res = await axios
-        .post(endpoints.user.confirmedTwoFactorAuthentication, code)
-        .then((response) => response.data)
-        .catch((error) => {
-            console.error(error);
-            if (error?.message === 'Password confirmation required.') {
-                if (returnTo) {
-                    const href = `${passwordConfirm}?${returnTo}`;
-                    redirect(href);
-                }
-            }
-        });
+    try {
+        const res = await axios.post(endpoints.user.confirmedTwoFactorAuthentication, code);
 
-    console.log('res', res);
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 // MFA QR CODE
-export async function mfaQrCode(returnTo?: string) {
-    const res = await axios
-        .get(endpoints.user.twoFactorQrCode)
-        .then((response) => response.data)
-        .catch((error) => {
-            console.error(error);
-            if (error?.message === 'Password confirmation required.') {
-                if (returnTo) {
-                    const href = `${passwordConfirmAPI}?${returnTo}`;
-                    redirect(href);
-                }
-            }
-        });
-    console.log('res', res);
+export async function mfaQrCode() {
+    try {
+        const res = await axios.get(endpoints.user.twoFactorQrCode);
+
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }
 
 // MFA RECOVERY CODES
-export async function mfaRecoveryCodes(returnTo?: string) {
-    const res = await axios
-        .get(endpoints.user.twoFactorQrCode)
-        .then((response) => response.data)
-        .catch((error) => {
-            console.error(error);
-            if (error?.message === 'Password confirmation required.') {
-                if (returnTo) {
-                    const href = `${passwordConfirmAPI}?${returnTo}`;
-                    redirect(href);
-                }
-            }
-        });
-    console.log('res', res);
+export async function mfaRecoveryCodes() {
+    try {
+        const res = await axios.get(endpoints.user.twoFactorQrCode);
+
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
 }

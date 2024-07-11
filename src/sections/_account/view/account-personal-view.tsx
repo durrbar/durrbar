@@ -4,14 +4,20 @@ import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
 import { useMemo, useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { isValidPhoneNumber } from 'react-phone-number-input/input';
 
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { MenuItem, InputAdornment } from '@mui/material';
 
 import { fDate, fDateTime } from 'src/utils/format-time';
 
-import { Form, Field } from 'src/components/hook-form';
+import { allLangs, useTranslate } from 'src/locales';
+
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+import { Form, Field, schemaHelper } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
 import { updateProfileInfo } from 'src/auth/context';
@@ -25,13 +31,17 @@ const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
 export default function AccountPersonalView() {
   const { user, checkUserSession } = useAuthContext();
 
+  const locales = useTranslate();
+
   const AccountPersonalSchema = zod.object({
     first_name: zod.string().min(1, { message: 'First name is required' }),
     last_name: zod.string().min(1, { message: 'Last name is required' }),
     email: zod.string().min(1, { message: 'Email address is required' }),
-    phone: zod.string().min(1, { message: 'Phone number is required' }),
-    birthday: zod.date({ message: 'Birthday is required' }),
+    phone: schemaHelper.phoneNumber({ isValidPhoneNumber }),
+    birthday: schemaHelper.date({ message: { required_error: 'Birthday is required' } }),
     gender: zod.string().min(1, { message: 'Gender is required' }),
+    locale: zod.string(),
+    user_name: zod.string(),
   });
 
   const defaultValues = useMemo(
@@ -43,6 +53,8 @@ export default function AccountPersonalView() {
       phone: (user?.phone as string) || '',
       birthday: (fDateTime(user?.birthday) as string) || null,
       gender: (user?.gender as string) || 'Male',
+      locale: user?.locale || '',
+      user_name: user?.user_name || '',
     }),
     [user]
   );
@@ -65,11 +77,16 @@ export default function AccountPersonalView() {
   }, [defaultValues, reset, user]);
   const onSubmit = handleSubmit(async (data) => {
     try {
-      data.birthday = fDate(data.birthday) as string;
+      const isUserLocale = Boolean(data?.locale);
+      data.birthday = fDate(data.birthday, 'YYYY-MM-DD') as string;
       await updateProfileInfo(data);
+      if (isUserLocale) {
+        locales.onChangeLang(data.locale);
+      }
       await checkUserSession?.();
       reset();
-      console.log('DATA', data);
+
+      toast.success('Update successfully!');
     } catch (error) {
       console.error(error);
     }
@@ -91,9 +108,21 @@ export default function AccountPersonalView() {
 
         <Field.Text name="last_name" label="Last Name" />
 
+        <Field.Text
+          name="user_name"
+          label="Username"
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Iconify icon="fontisto:at" />
+              </InputAdornment>
+            ),
+          }}
+        />
+
         <Field.Text name="email" label="Email Address" />
 
-        <Field.Text name="phone" label="Phone Number" />
+        <Field.Phone name="phone" label="Phone Number" />
 
         <Field.DatePicker label="Birthday" name="birthday" />
 
@@ -102,6 +131,14 @@ export default function AccountPersonalView() {
             <option key={option} value={option}>
               {option}
             </option>
+          ))}
+        </Field.Select>
+
+        <Field.Select name="locale" label="Language">
+          {allLangs.map((option) => (
+            <MenuItem key={option.value} value={option.value}>
+              {option.label}
+            </MenuItem>
           ))}
         </Field.Select>
       </Box>

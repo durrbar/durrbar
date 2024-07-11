@@ -123,7 +123,7 @@ export default function AccountAddressView() {
         </Stack>
       </Stack>
 
-      <CustomPopover open={popover.open} onClose={popover.onClose}>
+      <CustomPopover open={popover.open} anchorEl={popover.anchorEl} onClose={popover.onClose}>
         <MenuItem
           onClick={() => {
             addressUpdateForm.onTrue();

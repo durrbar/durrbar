@@ -6,7 +6,6 @@ import { useMemo, useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -57,9 +56,9 @@ export default function AccountChangePassword() {
       reset(defaultValues);
     }
   }, [defaultValues, reset, user]);
+
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
       await changePassword(data?.current_password, data?.password, data?.password_confirmation);
       await checkUserSession?.();
       reset();
@@ -71,8 +70,6 @@ export default function AccountChangePassword() {
   return (
     <Form methods={methods} onSubmit={onSubmit}>
       <Stack spacing={3} sx={{ mb: 2.5 }}>
-        <Typography variant="h5"> Change Password </Typography>
-
         <Stack spacing={2.5}>
           <Field.Text
             name="current_password"

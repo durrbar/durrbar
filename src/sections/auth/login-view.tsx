@@ -84,19 +84,25 @@ export default function LoginView() {
 
   const handleGoogleLogin = async () => {
     try {
-      await loginWithGoogle?.();
+      const link = await loginWithGoogle?.();
+
+      router.push(link)
       await checkUserSession?.();
     } catch (error) {
       console.error(error);
+      setErrorMsg(typeof error?.data === 'string' ? error?.data : error?.data?.message);
     }
   };
 
   const handleFacebookLogin = async () => {
     try {
-      await loginWithFacebook?.();
+      const link = await loginWithFacebook?.();
+
+      router.push(link)
       await checkUserSession?.();
     } catch (error) {
       console.error(error);
+      setErrorMsg(typeof error?.data === 'string' ? error?.data : error?.data?.message);
     }
   };
 

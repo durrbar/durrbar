@@ -41,7 +41,7 @@ export function CommentForm() {
     formState: { isSubmitting },
   } = methods;
 
-  const url = endpoints.post.details.concat('/', `${id}`).concat('/comments');
+  const url = endpoints.post.details(id as string).concat('/comments');
 
   const onSubmit = handleSubmit(async (data) => {
     try {

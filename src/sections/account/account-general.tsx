@@ -192,8 +192,8 @@ export default function AccountGeneral() {
                 name="userName"
                 label="Username"
                 InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
+                  startAdornment: (
+                    <InputAdornment position="start">
                       <Iconify icon="fontisto:at" />
                     </InputAdornment>
                   ),

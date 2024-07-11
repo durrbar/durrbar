@@ -4,6 +4,7 @@ import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
 import { useMemo, useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { isValidPhoneNumber } from 'react-phone-number-input/input';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -14,15 +15,10 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 
-import { countries } from 'src/assets/data';
-
-import { Iconify } from 'src/components/iconify';
 import {
   Form,
-  RHFCheckbox,
-  RHFTextField,
-  RHFRadioGroup,
-  RHFAutocomplete,
+  Field,
+  schemaHelper,
 } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
@@ -39,11 +35,11 @@ export function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
     id: zod.string().uuid(),
     name: zod.string().min(1, { message: 'Fullname is required' }),
     email: zod.string().min(1, { message: 'Email address is requires' }),
-    phone: zod.string().min(1, { message: 'Phone number is required' }),
+    phone: schemaHelper.phoneNumber({ isValidPhoneNumber }),
     address: zod.string().min(1, { message: 'Address is required' }),
     city: zod.string().min(1, { message: 'City is required' }),
     state: zod.string(),
-    country: zod.string().min(1, { message: 'Country is required' }),
+    country: schemaHelper.objectOrNull({ message: { required_error: 'Country is required' } }),
     zip_code: zod.string().min(1, { message: 'Zip code is required' }),
     // not required
     address_type: zod.string(),
@@ -114,7 +110,7 @@ export function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
 
         <DialogContent dividers>
           <Stack spacing={3}>
-            <RHFRadioGroup
+            <Field.RadioGroup
               row
               name="address_type"
               options={[
@@ -123,7 +119,7 @@ export function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
               ]}
             />
 
-            <RHFTextField name="name" label="Full Name" />
+            <Field.Text name="name" label="Full Name" />
             <Box
               rowGap={3}
               columnGap={2}
@@ -133,12 +129,12 @@ export function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
                 sm: 'repeat(2, 1fr)',
               }}
             >
-              <RHFTextField name="email" label="Email" />
+              <Field.Text name="email" label="Email" />
 
-              <RHFTextField name="phone" label="Phone Number" />
+              <Field.Phone name="phone" label="Phone Number" />
             </Box>
 
-            <RHFTextField name="address" label="Address" />
+            <Field.Text name="address" label="Address" />
 
             <Box
               rowGap={3}
@@ -149,42 +145,16 @@ export function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
                 sm: 'repeat(3, 1fr)',
               }}
             >
-              <RHFTextField name="city" label="Town / City" />
+              <Field.Text name="city" label="Town / City" />
 
-              <RHFTextField name="state" label="State" />
+              <Field.Text name="state" label="State" />
 
-              <RHFTextField name="zip_code" label="Zip/Code" />
+              <Field.Text name="zip_code" label="Zip/Code" />
             </Box>
 
-            <RHFAutocomplete
-              name="country"
-              label="Country"
-              options={countries.map((country) => country.label)}
-              getOptionLabel={(option) => option}
-              renderOption={(props, option) => {
-                const { code, label, phone } = countries.filter(
-                  (country) => country.label === option
-                )[0];
+            <Field.CountrySelect name="country" label="Country" />
 
-                if (!label) {
-                  return null;
-                }
-
-                return (
-                  <li {...props} key={label}>
-                    <Iconify
-                      key={label}
-                      icon={`circle-flags:${code.toLowerCase()}`}
-                      width={28}
-                      sx={{ mr: 1 }}
-                    />
-                    {label} ({code}) +{phone}
-                  </li>
-                );
-              }}
-            />
-
-            <RHFCheckbox name="primary" label="Use this address as default." />
+            <Field.Checkbox name="primary" label="Use this address as default." />
           </Stack>
         </DialogContent>
 

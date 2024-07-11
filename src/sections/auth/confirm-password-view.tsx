@@ -42,7 +42,6 @@ export default function ConfirmPasswordView() {
       .string()
       .min(1, { message: 'Password is required!' })
       .min(6, { message: 'Password must be at least 6 characters!' }),
-    newPassword: zod.string().min(1, { message: 'New password is required!' }),
   });
 
   const defaultValues = {

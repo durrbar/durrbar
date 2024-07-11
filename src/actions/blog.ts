@@ -12,7 +12,7 @@ type PostsData = {
 };
 
 export function useGetPosts() {
-  const url = endpoints.post.list;
+  const url = endpoints.post.root;
 
   const { data, isLoading, error, isValidating } = useSWR<PostsData>(url, fetcher);
 
@@ -37,7 +37,7 @@ type PostData = {
 };
 
 export function useGetPost(title: string) {
-  const url = title ? [endpoints.post.details, { params: { title } }] : '';
+  const url = title ? [endpoints.post.details(title)] : '';
 
   const { data, isLoading, error, isValidating } = useSWR<PostData>(url, fetcher);
 
@@ -107,7 +107,7 @@ export function useSearchPosts(query: string) {
 }
 
 export async function createPost(postData: IPostItem) {
-  const URL = endpoints.post.dashboard;
+  const URL = endpoints.post.dashboard.root;
 
   /**
    * Work on server
@@ -132,17 +132,17 @@ export async function createPost(postData: IPostItem) {
 }
 
 export async function updatePost(postData: Partial<IPostItem>, id: string) {
-  const URL = endpoints.post.dashboard;
+  const URL = endpoints.post.dashboard.details(id);
 
   /**
    * Work on server
    */
   // const response = 
-  await axios.put(URL.concat('/', id), postData);
+  await axios.put(URL, postData);
   /**
    * Work in local
    */
-  mutate(URL.concat('/', id));
+  mutate(URL);
   // mutate(
   //   URL,
   //   (currentData: any) => {
@@ -162,12 +162,12 @@ export async function updatePost(postData: Partial<IPostItem>, id: string) {
 }
 
 export async function deletePost(postId: string) {
-  const URL = endpoints.post.dashboard;
+  const URL = endpoints.post.dashboard.details(postId);
 
   /**
    * Work on server
    */
-  await axios.delete(URL.concat('/', postId));
+  await axios.delete(URL);
 
   /**
    * Work in local

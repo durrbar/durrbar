@@ -19,7 +19,7 @@ export const metadata = { title: `Post list - ${CONFIG.site.name}` };
 export default async function PostListHomePage({ searchParams }: Props) {
   const queryString = new URLSearchParams(searchParams).toString();
 
-  const URL = `${endpoints.post.list}?${queryString}`;
+  const URL = `${endpoints.post.root}?${queryString}`;
 
   const { posts }: { posts: IPostItemsPagination } = await getPosts(URL);
 

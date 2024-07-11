@@ -20,7 +20,7 @@ export async function generateMetadata(
   { params: { id }, searchParams }: Props,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  const URL = `${endpoints.post.details}/${id}`;
+  const URL = `${endpoints.post.details(id)}`;
 
   const { post } = await getPost(URL);
 
@@ -40,7 +40,7 @@ export async function generateMetadata(
 export default async function PostPage({ params: { id }, searchParams }: Props) {
   const queryString = new URLSearchParams(searchParams).toString();
 
-  const URL = `${endpoints.post.details}/${id}`;
+  const URL = `${endpoints.post.details(id)}`;
 
   const { post }: { post: IPostItem } = await getPost(URL);
 

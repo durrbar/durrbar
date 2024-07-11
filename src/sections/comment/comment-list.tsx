@@ -25,7 +25,7 @@ export function CommentList({ comments }: Props) {
 
   const { id } = params;
 
-  const URL = endpoints.post.details.concat('/', `${id}`);
+  const URL = endpoints.post.details(id as string);
 
   const CURL = URL.concat('/comments');
 
