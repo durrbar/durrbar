@@ -2,13 +2,13 @@ import type { AxiosRequestConfig } from 'axios';
 
 import axios from 'axios';
 
-import { HOST_API, BACKEND_URL } from 'src/config-global';
+import { CONFIG } from 'src/config-global';
 
 import { paramCase } from './change-case';
 
 // ----------------------------------------------------------------------
 
-const axiosInstanceB = axios.create({ baseURL: HOST_API });
+const axiosInstanceB = axios.create({ baseURL: CONFIG.site.hostApi });
 
 axiosInstanceB.interceptors.response.use(
   (res) => res,
@@ -30,7 +30,7 @@ export const fetcherB = async (args: string | [string, AxiosRequestConfig]) => {
 // ----------------------------------------------------------------------
 
 const axiosInstance = axios.create({
-  baseURL: BACKEND_URL,
+  baseURL: CONFIG.site.backendUrl,
   headers: {
     'X-Requested-With': 'XMLHttpRequest',
   },
