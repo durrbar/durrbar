@@ -74,14 +74,14 @@ export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
 
               <PostAuthor author={post?.author} />
 
-              {post?.total_comments && (
+              {post?.totalComments && (
                 <Stack sx={{ mx: 'auto' }} width={1}>
                   <Divider />
                   <Stack direction="row" sx={{ mb: 3, mt: 5 }}>
                     <Typography variant="h4">Comments</Typography>
 
                     <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
-                      ({comments?.total})
+                      ({comments?.meta?.total})
                     </Typography>
                   </Stack>
                   <Stack spacing={5}>

@@ -47,7 +47,7 @@ export function PostSidebar({
 
   const renderAuthor = author && (
     <Stack spacing={2} direction="row" sx={{ mb: { md: 5 } }}>
-      <Avatar src={author.photo_url} sx={{ width: 64, height: 64 }} />
+      <Avatar src={author.avatarUrl} sx={{ width: 64, height: 64 }} />
 
       <Stack>
         <Typography variant="h5">{author.name}</Typography>
@@ -114,7 +114,7 @@ export function PostSidebar({
 
       <Stack direction="row" flexWrap="wrap" spacing={1}>
         {popularTags.map((tag) => (
-          <Chip key={tag} label={tag} variant="soft" size="small" onClick={() => {}} />
+          <Chip key={tag} label={tag} variant="soft" size="small" onClick={() => { }} />
         ))}
       </Stack>
     </Stack>

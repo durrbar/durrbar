@@ -32,7 +32,7 @@ import {
 
 export const _mock = {
   id: (index: number) => _id[index],
-  time: (index: number) => new Date(fSub({ days: index, hours: index })),
+  time: (index: number) => fSub({ days: index, hours: index }),
   boolean: (index: number) => _booleans[index],
   role: (index: number) => _roles[index],
   // Text

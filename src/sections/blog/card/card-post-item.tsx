@@ -8,8 +8,6 @@ import Typography from '@mui/material/Typography';
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
-import { fDate } from 'src/utils/format-time';
-
 import { Image } from 'src/components/image';
 
 import { PostTimeBlock } from '../common';
@@ -49,7 +47,7 @@ export function CardPostItem({ post, index }: Props) {
         }}
       >
         <PostTimeBlock
-          createdAt={new Date(fDate(post.created_at) as string)}
+          createdAt={post.createdAt}
           // duration={post.duration}
           sx={{
             ...(noImage && { color: 'grey.500' }),
@@ -93,7 +91,7 @@ export function CardPostItem({ post, index }: Props) {
             }),
           }}
         >
-          <Avatar src={post?.author?.photo_url} sx={{ mr: 1 }} />
+          <Avatar src={post?.author?.avatarUrl} sx={{ mr: 1 }} />
           {post?.author?.name}
         </Stack>
       </Stack>

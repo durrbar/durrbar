@@ -26,10 +26,10 @@ export function PostListHorizontal({ posts }: Props) {
         {posts?.data?.map((post) => <PostItemHorizontal key={post.id} post={post} />)}
       </Box>
 
-      {posts?.last_page > 1 && (
+      {posts?.meta?.lastPage > 1 && (
         <PagePagination
-          last_page={posts?.last_page}
-          current_page={posts?.current_page}
+          lastPage={posts?.meta?.lastPage}
+          currentPage={posts?.meta?.currentPage}
           sx={{
             mt: 8,
             [`& .${paginationClasses.ul}`]: {

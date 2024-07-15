@@ -1,11 +1,23 @@
 import type { IErrorType } from './error';
+import type { IDateValue } from './common';
 import type { IAddressItem } from './address';
 
 // ----------------------------------------------------------------------
 
 export type IProductFilterValue = string | string[] | number | number[];
 
+// Merge with IProductFiltersProps
 export type IProductFilters = {
+  filterTag: string[];
+  filterStock: boolean;
+  filterBrand: string[];
+  filterShipping: string[];
+  filterCategories: string;
+  filterRating: string | null;
+  filterPrice: {
+    start: number;
+    end: number;
+  };
   rating: string;
   gender: string[];
   category: string;
@@ -31,7 +43,7 @@ export type IProductReview = {
   avatarUrl: string;
   isPurchased: boolean;
   attachments?: string[];
-  postedAt: Date;
+  postedAt: IDateValue;
 };
 
 export type IRatingItem = {
@@ -65,7 +77,7 @@ export type IProductItem = {
   subDescription: string;
   priceSale?: number;
   reviews: IProductReview[];
-  createdAt: Date;
+  createdAt: IDateValue;
   ratings: {
     name: string;
     starCount: number;
@@ -79,6 +91,45 @@ export type IProductItem = {
     enabled: boolean;
     content: string;
   };
+};
+
+// New types from the third set
+export type IProductItemHeroProps = {
+  title: string;
+  caption: string;
+  coverUrl: string;
+  label: string;
+};
+
+export type IProductItemCompareProps = {
+  id: string;
+  name: string;
+  price: number;
+  coverUrl: string;
+  details: string[];
+  ratingNumber: number;
+};
+
+export type IProductFiltersProps = {
+  filterTag: string[];
+  filterStock: boolean;
+  filterBrand: string[];
+  filterShipping: string[];
+  filterCategories: string;
+  filterRating: string | null;
+  filterPrice: {
+    start: number;
+    end: number;
+  };
+};
+
+export type IProductOrderProps = {
+  id: string;
+  item: string;
+  price: number;
+  status: string;
+  orderId: string;
+  deliveryDate: IDateValue;
 };
 
 export type IProductTableFilterValue = string | string[];
@@ -155,8 +206,8 @@ export type IProductState = {
     loading: boolean;
     error: IErrorType;
   };
-}
+};
 
-export type IProductCategory = { label: string; icon: string; path: string }
+export type IProductCategory = { label: string; icon: string; path: string };
 
-export type IProductBrand = { logo: string; name: string; description: string; path: string }
+export type IProductBrand = { logo: string; name: string; description: string; path: string };

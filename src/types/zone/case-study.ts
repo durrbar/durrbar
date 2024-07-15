@@ -1,3 +1,4 @@
+import type { IDateValue } from '../common';
 import type { ISocialLinks } from './socials';
 
 // ----------------------------------------------------------------------
@@ -7,7 +8,7 @@ export type ICaseStudyProps = {
   title: string;
   content: string;
   heroUrl: string;
-  createdAt: Date;
+  createdAt: IDateValue;
   website: string;
   category: string;
   coverUrl: string;

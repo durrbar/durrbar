@@ -1,4 +1,5 @@
 import type { IPostItem } from 'src/types/blog';
+import type { IDateValue } from 'src/types/common';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -34,13 +35,13 @@ export function PostItem({ post, index }: Props) {
 
   const {
     id,
-    cover: { url: cover_url },
+    cover: { url: coverUrl },
     title,
-    total_views,
-    total_comments,
-    total_shares,
+    totalViews,
+    totalComments,
+    totalShares,
     author,
-    created_at,
+    createdAt,
   } = post;
 
   const latestPost = index === 0 || index === 1 || index === 2;
@@ -50,7 +51,7 @@ export function PostItem({ post, index }: Props) {
       <Card>
         <Avatar
           alt={author.name}
-          src={author.photo_url}
+          src={author.avatarUrl}
           sx={{
             top: 24,
             left: 24,
@@ -62,16 +63,16 @@ export function PostItem({ post, index }: Props) {
         <PostContent
           id={id}
           title={title}
-          createdAt={created_at}
-          totalViews={total_views}
-          totalShares={total_shares}
-          totalComments={total_comments}
+          createdAt={createdAt}
+          totalViews={totalViews}
+          totalShares={totalShares}
+          totalComments={totalComments}
           index={index}
         />
 
         <Image
           alt={title}
-          src={cover_url}
+          src={coverUrl}
           // overlay={alpha(theme.palette.grey[900], 0.48)}
           sx={{
             width: 1,
@@ -98,7 +99,7 @@ export function PostItem({ post, index }: Props) {
 
         <Avatar
           alt={author.name}
-          src={author.photo_url}
+          src={author.avatarUrl}
           sx={{
             left: 24,
             zIndex: 9,
@@ -107,16 +108,16 @@ export function PostItem({ post, index }: Props) {
           }}
         />
 
-        <Image alt={title} src={cover_url} ratio="4/3" />
+        <Image alt={title} src={coverUrl} ratio="4/3" />
       </Box>
 
       <PostContent
         id={id}
         title={title}
-        totalViews={total_views}
-        totalComments={total_comments}
-        totalShares={total_shares}
-        createdAt={created_at}
+        totalViews={totalViews}
+        totalComments={totalComments}
+        totalShares={totalShares}
+        createdAt={createdAt}
       />
     </Card>
   );
@@ -131,7 +132,7 @@ type PostContentProps = {
   totalViews: number;
   totalShares: number;
   totalComments: number;
-  createdAt: Date | string | number;
+  createdAt: IDateValue;
 };
 
 export function PostContent({

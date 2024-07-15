@@ -10,8 +10,6 @@ import { useTheme } from '@mui/material/styles';
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
-import { fDate } from 'src/utils/format-time';
-
 import { Image } from 'src/components/image';
 import { varHover, varTranHover } from 'src/components/animate';
 
@@ -42,9 +40,9 @@ export function ZoomLatestPostItem({ post }: Props) {
           src={post.cover.url}
           alt={post.title}
           ratio="3/4"
-          // overlay={`linear-gradient(to top, ${alpha(theme.palette.common.black, 0)} 0%, ${
-          //   theme.palette.common.black
-          // } 75%)`}
+        // overlay={`linear-gradient(to top, ${alpha(theme.palette.common.black, 0)} 0%, ${
+        //   theme.palette.common.black
+        // } 75%)`}
         />
       </m.div>
 
@@ -61,7 +59,7 @@ export function ZoomLatestPostItem({ post }: Props) {
       >
         <Stack spacing={2}>
           <PostTimeBlock
-            createdAt={new Date(fDate(post.created_at) as string)}
+            createdAt={post.createdAt}
             duration={post.duration}
             sx={{ color: 'inherit', opacity: 0.72 }}
           />
@@ -78,7 +76,7 @@ export function ZoomLatestPostItem({ post }: Props) {
         </Stack>
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-          <Avatar src={post?.author?.photo_url} sx={{ mr: 1 }} />
+          <Avatar src={post?.author?.avatarUrl} sx={{ mr: 1 }} />
           {post.author.name}
         </Stack>
       </Stack>

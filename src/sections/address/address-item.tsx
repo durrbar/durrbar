@@ -18,7 +18,7 @@ type Props = PaperProps &
   };
 
 export function AddressItem({ addressData, action, sx, ...other }: Props) {
-  const { name, email, city, state, address, zip_code, country, address_type, phone, primary } =
+  const { name, email, city, state, address, zipCode, country, addressType, phone, primary } =
     addressData;
 
   return (
@@ -37,9 +37,9 @@ export function AddressItem({ addressData, action, sx, ...other }: Props) {
         <Stack direction="row" alignItems="center">
           <Typography variant="subtitle2">
             {name}
-            {address_type && (
+            {addressType && (
               <Box component="span" sx={{ ml: 0.5, typography: 'body2', color: 'text.secondary' }}>
-                ({address_type})
+                ({addressType})
               </Box>
             )}
           </Typography>
@@ -57,7 +57,7 @@ export function AddressItem({ addressData, action, sx, ...other }: Props) {
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           {address}, {city}
-          {state && `, ${state}`}&nbsp;-&nbsp;{zip_code}
+          {state && `, ${state}`}&nbsp;-&nbsp;{zipCode}
           <br />
           {country}
         </Typography>

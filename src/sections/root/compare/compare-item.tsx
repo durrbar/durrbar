@@ -1,4 +1,4 @@
-import type { IProductItemCompareProps } from 'src/types/zone/product';
+import type { IProductItemCompareProps } from 'src/types/product';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';

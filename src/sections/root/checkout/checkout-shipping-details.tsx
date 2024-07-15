@@ -176,7 +176,7 @@ type OptionItemProps = PaperProps & {
 };
 
 function OptionItem({ option, selected, ...other }: OptionItemProps) {
-  const { primary, address, city, state, zip_code, country, phone } = option;
+  const { primary, address, city, state, zipCode, country, phone } = option;
 
   const renderLabel = (
     <Stack
@@ -192,7 +192,7 @@ function OptionItem({ option, selected, ...other }: OptionItemProps) {
     >
       <Stack direction="row" flexGrow={1} spacing={3}>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {address}, {city}&nbsp;-&nbsp;{zip_code}
+          {address}, {city}&nbsp;-&nbsp;{zipCode}
           <br />
           {state && `${state},`}&nbsp;{country}
           <br />

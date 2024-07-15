@@ -29,3 +29,14 @@ export type ISocialLink = {
   linkedin: string;
   twitter: string;
 };
+
+export type IPagination = {
+  total: number;
+  perPage: number;
+  currentPage: number;
+  lastPage: number;
+  firstPageUrl: string;
+  lastPageUrl: string;
+  nextPageUrl: string | null;
+  prevPageUrl: string | null;
+}

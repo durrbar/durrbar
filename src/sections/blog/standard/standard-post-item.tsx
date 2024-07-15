@@ -28,11 +28,11 @@ export function StandardPostItem({ post }: Props) {
 
       <Stack direction="row" spacing={3} sx={{ p: 3 }}>
         <Stack sx={{ textAlign: 'center' }}>
-          <Typography variant="subtitle2">{fDate(post.created_at, 'MMM')}</Typography>
+          <Typography variant="subtitle2">{fDate(post.createdAt, 'MMM')}</Typography>
 
           <Divider sx={{ mt: 1, mb: 0.5 }} />
 
-          <Typography variant="h3">{fDate(post.created_at, 'dd')}</Typography>
+          <Typography variant="h3">{fDate(post.createdAt, 'dd')}</Typography>
         </Stack>
 
         <Stack spacing={1}>
@@ -47,7 +47,7 @@ export function StandardPostItem({ post }: Props) {
           </TextMaxLine>
 
           <Stack spacing={1.5} direction="row" alignItems="center" sx={{ pt: 1.5 }}>
-            <Avatar src={post.author.photo_url} sx={{ width: 40, height: 40 }} />
+            <Avatar src={post.author.avatarUrl} sx={{ width: 40, height: 40 }} />
             <Stack>
               <Typography variant="body2">{post.author.name}</Typography>
               <Typography variant="caption" sx={{ color: 'text.disabled' }}>

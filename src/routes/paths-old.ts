@@ -49,6 +49,7 @@ export const paths = {
     newPassword: `${ROOTS.AUTH}/new-password`,
     forgotPassword: `${ROOTS.AUTH}/forgot-password`,
     confirmPassword: `${ROOTS.AUTH}/confirm-password`,
+    twoFactorChallenge: `${ROOTS.AUTH}/two-factor-challenge`,
   },
 
   // ROOT

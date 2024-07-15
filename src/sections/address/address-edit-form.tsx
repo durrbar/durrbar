@@ -40,9 +40,9 @@ export function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
     city: zod.string().min(1, { message: 'City is required' }),
     state: zod.string(),
     country: schemaHelper.objectOrNull({ message: { required_error: 'Country is required' } }),
-    zip_code: zod.string().min(1, { message: 'Zip code is required' }),
+    zipCode: zod.string().min(1, { message: 'Zip code is required' }),
     // not required
-    address_type: zod.string(),
+    addressType: zod.string(),
     primary: zod.boolean(),
   });
 
@@ -54,10 +54,10 @@ export function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
       city: address?.city || '',
       state: address?.state || '',
       address: address?.address || '',
-      zip_code: address?.zip_code || '',
+      zipCode: address?.zipCode || '',
       primary: address?.primary || false,
       phone: address?.phone || '',
-      address_type: address?.address_type || 'Home',
+      addressType: address?.addressType || 'Home',
       country: address?.country || '',
     }),
     [address]
@@ -89,9 +89,9 @@ export function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
     //   city,
     //   state,
     //   address,
-    //   zip_code,
+    //   zipCode,
     //   country,
-    //   address_type,
+    //   addressType,
     //   phone,
     //   primary,
     // } = data;
@@ -112,7 +112,7 @@ export function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
           <Stack spacing={3}>
             <Field.RadioGroup
               row
-              name="address_type"
+              name="addressType"
               options={[
                 { label: 'Home', value: 'Home' },
                 { label: 'Office', value: 'Office' },
@@ -149,7 +149,7 @@ export function AddressEditForm({ open, onClose, onUpdate, address }: Props) {
 
               <Field.Text name="state" label="State" />
 
-              <Field.Text name="zip_code" label="Zip/Code" />
+              <Field.Text name="zipCode" label="Zip/Code" />
             </Box>
 
             <Field.CountrySelect name="country" label="Country" />

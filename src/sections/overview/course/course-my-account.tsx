@@ -24,7 +24,7 @@ export function CourseMyAccount({ ...other }: CardProps) {
     <AnimateAvatar
       width={96}
       slotProps={{
-        avatar: { src: user?.photo_url, alt: user?.name },
+        avatar: { src: user?.photoURL, alt: user?.displayName },
         overlay: {
           border: 2,
           spacing: 3,
@@ -33,7 +33,7 @@ export function CourseMyAccount({ ...other }: CardProps) {
       }}
       sx={{ mb: 2 }}
     >
-      {user?.name?.charAt(0).toUpperCase()}
+      {user?.displayName?.charAt(0).toUpperCase()}
     </AnimateAvatar>
   );
 
@@ -43,7 +43,7 @@ export function CourseMyAccount({ ...other }: CardProps) {
         {renderAvatar}
 
         <Typography variant="subtitle1" noWrap sx={{ mb: 0.5 }}>
-          {user?.name}
+          {user?.displayName}
         </Typography>
 
         <Box

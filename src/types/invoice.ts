@@ -26,7 +26,7 @@ export type IInvoice = {
   sent: number;
   taxes: number;
   status: string;
-  subtotal: number;
+  subTotal: number;
   discount: number;
   shipping: number;
   totalAmount: number;

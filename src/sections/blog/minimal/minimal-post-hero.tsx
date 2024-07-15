@@ -60,7 +60,7 @@ export function MinimalPostHero({ post }: Props) {
               </Typography>
 
               <Typography variant="caption" sx={{ opacity: 0.72 }}>
-                {fDate(post?.created_at, formatStr.split.dateTime)}
+                {fDate(post?.createdAt, formatStr.split.dateTime)}
               </Typography>
 
               <Stack direction="row">

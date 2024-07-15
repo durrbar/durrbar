@@ -1,5 +1,5 @@
 import type { IErrorType } from './error';
-import type { IDateValue } from './common';
+import type { IDateValue, ISocialLink } from './common';
 
 // ----------------------------------------------------------------------
 
@@ -37,7 +37,7 @@ export type IUserProfile = {
   company: string;
   totalFollowers: number;
   totalFollowing: number;
-  socialLinks: IUserSocialLink;
+  socialLinks: ISocialLink; // Using ISocialLink as in the second set
 };
 
 export type IUserProfileFollower = {
@@ -51,7 +51,7 @@ export type IUserProfileGallery = {
   id: string;
   title: string;
   imageUrl: string;
-  postedAt: IDateValue;
+  postedAt: IDateValue; // Using IDateValue as in the second set
 };
 
 export type IUserProfileFriend = {
@@ -65,7 +65,7 @@ export type IUserProfilePost = {
   id: string;
   media: string;
   message: string;
-  createdAt: IDateValue;
+  createdAt: IDateValue; // Using IDateValue as in the second set
   personLikes: {
     name: string;
     avatarUrl: string;
@@ -73,7 +73,7 @@ export type IUserProfilePost = {
   comments: {
     id: string;
     message: string;
-    createdAt: IDateValue;
+    createdAt: IDateValue; // Using IDateValue as in the second set
     author: {
       id: string;
       name: string;
@@ -96,8 +96,8 @@ export type IUserCard = {
 export type IUserItem = {
   id: string;
   name: string;
-  family_name: string,
-  given_name: string,
+  lastName: string;
+  firstName: string;
   city: string;
   role: string;
   email: string;
@@ -108,7 +108,6 @@ export type IUserItem = {
   zipCode: string;
   company: string;
   avatarUrl: string;
-  avatarS3Url?: string;
   phoneNumber: string;
   isVerified: boolean;
 };
@@ -130,8 +129,8 @@ export type IUserAccount = {
 export type IUserAccountBillingHistory = {
   id: string;
   price: number;
-  createdAt: IDateValue;
   invoiceNumber: string;
+  createdAt: IDateValue; // Using IDateValue as in the second set
 };
 
 export type IUserAccountChangePassword = {
@@ -140,11 +139,10 @@ export type IUserAccountChangePassword = {
   confirmNewPassword: string;
 };
 
-
 export type IUserAccountSecurityDevice = {
   id: string;
   name: string;
-}
+};
 
 export type IUserAccountData = {
   devices: IUserAccountSecurityDevice[];
@@ -158,4 +156,4 @@ export type IUserAccountData = {
     loading: boolean;
     error: IErrorType;
   };
-}
+};

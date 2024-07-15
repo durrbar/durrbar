@@ -73,7 +73,7 @@ export function AccountDrawer({ data = [], sx, ...other }: AccountDrawerProps) {
     <AnimateAvatar
       width={96}
       slotProps={{
-        avatar: { src: user?.photo_url, alt: user?.name },
+        avatar: { src: user?.photoURL, alt: user?.displayName },
         overlay: {
           border: 2,
           spacing: 3,
@@ -90,8 +90,8 @@ export function AccountDrawer({ data = [], sx, ...other }: AccountDrawerProps) {
       <AccountButton
         open={open}
         onClick={handleOpenDrawer}
-        photoURL={user?.photo_url}
-        displayName={user?.name}
+        photoURL={user?.photoURL}
+        displayName={user?.displayName}
         sx={sx}
         {...other}
       />
@@ -115,7 +115,7 @@ export function AccountDrawer({ data = [], sx, ...other }: AccountDrawerProps) {
             {renderAvatar}
 
             <Typography variant="subtitle1" noWrap sx={{ mt: 2 }}>
-              {user?.name}
+              {user?.displayName}
             </Typography>
 
             <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }} noWrap>
@@ -132,7 +132,7 @@ export function AccountDrawer({ data = [], sx, ...other }: AccountDrawerProps) {
                 <Avatar
                   alt={_mock.fullName(index + 1)}
                   src={_mock.image.avatar(index + 1)}
-                  onClick={() => {}}
+                  onClick={() => { }}
                 />
               </Tooltip>
             ))}

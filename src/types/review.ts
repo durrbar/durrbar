@@ -1,19 +1,15 @@
-// ----------------------------------------------------------------------
-
 import type { IUserItem } from "./user";
+import type { IDateValue } from "./common";
+
+// ----------------------------------------------------------------------
 
 export type IReviewReplyComment = {
   id: string;
   userID: string;
   user: IUserItem;
   comment: string;
-  createdAt: Date;
+  createdAt: IDateValue;
   tagUser?: string;
-};
-
-export type IReviewReplyComments = {
-  items: IReviewReplyComment[];
-  nextToken: null | string;
 };
 
 export type IReviewItem = {
@@ -22,20 +18,12 @@ export type IReviewItem = {
   rating: number;
   comment: string;
   helpful: number;
-  createdAt: Date;
+  createdAt: IDateValue;
   user: IUserItem;
   parentID: string;
   isPurchased?: boolean;
   attachments?: string[];
-  replyComments?: {
-    items: IReviewReplyComment[];
-    nextToken: null | string;
-  };
-};
-
-export type IReviewItems = {
-  items: IReviewItem[],
-  nextToken: null | string;
+  replyComments?: IReviewReplyComment[];
 };
 
 export type IReviewItemProp = {
@@ -43,19 +31,14 @@ export type IReviewItemProp = {
   userID: string;
   name: string;
   rating: number;
-  createdAt: Date;
+  createdAt: IDateValue;
   comment: string;
   helpful: number;
   user: IUserItem;
   avatarUrl: string;
-  given_name: string;
-  family_name: string;
+  firstName: string;
+  lastName: string;
   isPurchased?: boolean;
   attachments?: string[];
-  replyComment: IReviewReplyComments[];
-};
-
-export type IReviewItemsProp = {
-  items: IReviewItemProp[],
-  nextToken: null | string;
+  replyComments: IReviewReplyComment[];
 };

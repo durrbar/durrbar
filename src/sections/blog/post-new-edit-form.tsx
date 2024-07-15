@@ -56,13 +56,13 @@ export function PostNewEditForm({ currentPost }: Props) {
     title: zod.string().min(1, { message: 'Title is required!' }),
     description: zod.string().min(1, { message: 'Description is required!' }),
     content: schemaHelper.editor().min(100, { message: 'Content must be at least 100 characters' }),
-    cover_url: schemaHelper.file({ message: { required_error: 'Cover is required!' } }),
+    coverUrl: schemaHelper.file({ message: { required_error: 'Cover is required!' } }),
     tags: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
-    meta_keywords: zod.string().array().nonempty({ message: 'Meta keywords is required!' }),
+    metaKeywords: zod.string().array().nonempty({ message: 'Meta keywords is required!' }),
     duration: zod.string().min(1, { message: 'Duration is required' }),
     publish: zod.string().min(1),
-    meta_title: zod.string().min(1),
-    meta_description: zod.string(),
+    metaTitle: zod.string().min(1),
+    metaDescription: zod.string(),
   });
 
   const defaultValues = useMemo(
@@ -70,13 +70,13 @@ export function PostNewEditForm({ currentPost }: Props) {
       title: currentPost?.title || '',
       description: currentPost?.description || '',
       content: currentPost?.content || '',
-      cover_url: currentPost?.cover?.url || null,
+      coverUrl: currentPost?.cover?.url || null,
       tags: (currentPost && currentPost?.tags?.map((option) => option.name.en)) || [],
-      meta_keywords:
-        (currentPost && (JSON.parse(currentPost?.meta_keywords as string) as string[])) || [],
-      meta_title: currentPost?.meta_title || '',
+      metaKeywords:
+        (currentPost && (JSON.parse(currentPost?.metaKeywords as string) as string[])) || [],
+      metaTitle: currentPost?.metaTitle || '',
       publish: currentPost?.publish || '',
-      meta_description: currentPost?.meta_description || '',
+      metaDescription: currentPost?.metaDescription || '',
       duration: currentPost?.duration || '',
     }),
 
@@ -152,14 +152,14 @@ export function PostNewEditForm({ currentPost }: Props) {
           uploadKey: res?.data?.path,
         });
 
-        setValue('cover_url', newFile.uploadKey, { shouldValidate: true });
+        setValue('coverUrl', newFile.uploadKey, { shouldValidate: true });
       }
     },
     [setValue]
   );
 
   const handleRemoveFile = useCallback(() => {
-    setValue('cover_url', null);
+    setValue('coverUrl', null);
   }, [setValue]);
 
   const renderDetails = (
@@ -192,7 +192,7 @@ export function PostNewEditForm({ currentPost }: Props) {
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Cover</Typography>
               <Field.Upload
-                name="cover_url"
+                name="coverUrl"
                 maxSize={3145728}
                 onDrop={handleDrop}
                 onDelete={handleRemoveFile}
@@ -251,10 +251,10 @@ export function PostNewEditForm({ currentPost }: Props) {
               }
             />
 
-            <RHFTextField name="meta_title" label="Meta title" />
+            <RHFTextField name="metaTitle" label="Meta title" />
 
             <RHFTextField
-              name="meta_description"
+              name="metaDescription"
               label="Meta description"
               fullWidth
               multiline
@@ -262,7 +262,7 @@ export function PostNewEditForm({ currentPost }: Props) {
             />
 
             <RHFAutocomplete
-              name="meta_keywords"
+              name="metaKeywords"
               label="Meta keywords"
               placeholder="+ Keywords"
               multiple
@@ -343,9 +343,9 @@ export function PostNewEditForm({ currentPost }: Props) {
         content={values.content}
         description={values.description}
         coverUrl={
-          typeof values.cover_url === 'string'
-            ? values.cover_url
-            : `${(values.cover_url as unknown as SingleFilePreviewProps)?.file}`
+          typeof values.coverUrl === 'string'
+            ? values.coverUrl
+            : `${(values.coverUrl as unknown as SingleFilePreviewProps)?.file}`
         }
         //
         open={preview.value}

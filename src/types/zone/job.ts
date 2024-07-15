@@ -1,5 +1,6 @@
 import type { MapOfficeProps } from 'src/components/zone/map';
 
+import type { IDateValue } from '../common';
 import type { ISocialLinks } from './socials';
 import type { ICountriesProps } from './contact';
 
@@ -31,10 +32,10 @@ export type IJobProps = {
   type: string;
   slug: string;
   level: string;
-  deadline: Date;
+  deadline: IDateValue;
   urgent: boolean;
   content: string;
-  createdAt: Date;
+  createdAt: IDateValue;
   category: string;
   location: string;
   skills: string[];

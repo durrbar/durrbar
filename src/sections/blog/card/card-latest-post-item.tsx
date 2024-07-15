@@ -7,8 +7,6 @@ import Typography from '@mui/material/Typography';
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
-import { fDate } from 'src/utils/format-time';
-
 import { Image } from 'src/components/image';
 import { TextMaxLine } from 'src/components/text-max-line';
 
@@ -61,7 +59,7 @@ export function CardLatestPostItem({ post, order, largePost }: Props) {
         }}
       >
         <PostTimeBlock
-          createdAt={new Date(fDate(post.created_at) as string)}
+          createdAt={post.createdAt}
           // duration={post.duration}
           sx={{
             ...(largePost && {

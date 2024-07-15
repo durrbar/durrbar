@@ -16,7 +16,7 @@ import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
-import { formUrlQuery, removeKeysFromQuery } from 'src/utils/query-string';
+import { addKeysToQuery, removeKeysFromQuery } from 'src/utils/query-string';
 
 import { POST_SORT_OPTIONS } from 'src/constants/_blog';
 import { DashboardContent } from 'src/layouts/dashboard';
@@ -61,7 +61,7 @@ export function PostListView({ posts }: Props) {
 
         router.push(newUrl, { scroll: false });
       } else {
-        const newUrl = formUrlQuery({
+        const newUrl = addKeysToQuery({
           params: searchParams.toString(),
           key: 'sort',
           value: newValue,
@@ -82,7 +82,7 @@ export function PostListView({ posts }: Props) {
   //       [name]: value,
   //     }));
 
-  //     const newUrl = formUrlQuery({
+  //     const newUrl = addKeysToQuery({
   //       params: searchParams.toString(),
   //       key: name,
   //       value,
@@ -103,7 +103,7 @@ export function PostListView({ posts }: Props) {
 
         router.push(newUrl, { scroll: false });
       } else {
-        const newUrl = formUrlQuery({
+        const newUrl = addKeysToQuery({
           params: searchParams.toString(),
           key: 'filter[publish]',
           value: newValue,

@@ -34,27 +34,27 @@ export default function AccountPersonalView() {
   const locales = useTranslate();
 
   const AccountPersonalSchema = zod.object({
-    first_name: zod.string().min(1, { message: 'First name is required' }),
-    last_name: zod.string().min(1, { message: 'Last name is required' }),
+    firstName: zod.string().min(1, { message: 'First name is required' }),
+    lastName: zod.string().min(1, { message: 'Last name is required' }),
     email: zod.string().min(1, { message: 'Email address is required' }),
-    phone: schemaHelper.phoneNumber({ isValidPhoneNumber }),
+    phoneNumber: schemaHelper.phoneNumber({ isValidPhoneNumber }),
     birthday: schemaHelper.date({ message: { required_error: 'Birthday is required' } }),
     gender: zod.string().min(1, { message: 'Gender is required' }),
     locale: zod.string(),
-    user_name: zod.string(),
+    userName: zod.string(),
   });
 
   const defaultValues = useMemo(
     () => ({
-      first_name: (user?.first_name as string) || '',
-      last_name: (user?.last_name as string) || '',
-      name: `${user?.first_name as string} ${user?.last_name as string}`,
+      firstName: (user?.firstName as string) || '',
+      lastName: (user?.lastName as string) || '',
+      name: `${user?.firstName as string} ${user?.lastName as string}`,
       email: (user?.email as string) || '',
-      phone: (user?.phone as string) || '',
+      phoneNumber: (user?.phoneNumber as string) || '',
       birthday: (fDateTime(user?.birthday) as string) || null,
       gender: (user?.gender as string) || 'Male',
       locale: user?.locale || '',
-      user_name: user?.user_name || '',
+      userName: user?.userName || '',
     }),
     [user]
   );
@@ -104,12 +104,12 @@ export default function AccountPersonalView() {
         display="grid"
         gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
       >
-        <Field.Text name="first_name" label="First Name" />
+        <Field.Text name="firstName" label="First Name" />
 
-        <Field.Text name="last_name" label="Last Name" />
+        <Field.Text name="lastName" label="Last Name" />
 
         <Field.Text
-          name="user_name"
+          name="userName"
           label="Username"
           InputProps={{
             startAdornment: (
@@ -122,7 +122,7 @@ export default function AccountPersonalView() {
 
         <Field.Text name="email" label="Email Address" />
 
-        <Field.Phone name="phone" label="Phone Number" />
+        <Field.Phone name="phoneNumber" label="Phone Number" />
 
         <Field.DatePicker label="Birthday" name="birthday" />
 

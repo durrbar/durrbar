@@ -23,12 +23,10 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useTranslate } from 'src/locales';
 
 import { Iconify } from 'src/components/iconify';
-import { Form, RHFTextField } from 'src/components/hook-form';
+import { Form, Field } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
 import { credentialLogin, loginWithGoogle, loginWithFacebook } from 'src/auth/context';
-
-
 
 // ----------------------------------------------------------------------
 
@@ -52,11 +50,13 @@ export default function LoginView() {
       .string()
       .min(1, { message: t('auth.password.required') })
       .min(6, { message: 'Password must be at least 6 characters!' }),
+    remember: zod.boolean(),
   });
 
   const defaultValues = {
     email: '',
     password: '',
+    remember: true,
   };
 
   const methods = useForm({
@@ -72,7 +72,14 @@ export default function LoginView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await credentialLogin?.({ email: data.email, password: data.password });
+      const res = await credentialLogin?.({
+        email: data.email,
+        password: data.password,
+        remember: data.remember,
+      });
+
+      if (res?.two_factor) router.push(paths.auth.twoFactorChallenge);
+
       await checkUserSession?.();
 
       router.refresh();
@@ -86,7 +93,7 @@ export default function LoginView() {
     try {
       const link = await loginWithGoogle?.();
 
-      router.push(link)
+      router.push(link);
       await checkUserSession?.();
     } catch (error) {
       console.error(error);
@@ -98,7 +105,7 @@ export default function LoginView() {
     try {
       const link = await loginWithFacebook?.();
 
-      router.push(link)
+      router.push(link);
       await checkUserSession?.();
     } catch (error) {
       console.error(error);
@@ -124,9 +131,9 @@ export default function LoginView() {
     <Stack spacing={3}>
       {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
 
-      <RHFTextField name="email" label={t('auth.email.label')} />
+      <Field.Text name="email" label={t('auth.email.label')} />
 
-      <RHFTextField
+      <Field.Text
         name="password"
         label={t('auth.password.label')}
         type={password.value ? 'text' : 'password'}
@@ -141,16 +148,23 @@ export default function LoginView() {
         }}
       />
 
-      <Link
-        component={RouterLink}
-        href={paths.auth.forgotPassword}
-        variant="body2"
-        color="inherit"
-        underline="always"
-        sx={{ alignSelf: 'flex-end' }}
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        sx={{ display: 'flex', alignItems: 'center' }}
       >
-        {t('auth.forgetPassword.text')}
-      </Link>
+        <Field.Checkbox name="remember" label="Remember me" />
+
+        <Link
+          component={RouterLink}
+          href={paths.auth.forgotPassword}
+          variant="body2"
+          color="inherit"
+          underline="always"
+        >
+          {t('auth.forgetPassword.text')}
+        </Link>
+      </Stack>
 
       <LoadingButton
         fullWidth

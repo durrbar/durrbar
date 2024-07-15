@@ -9,8 +9,6 @@ import Avatar from '@mui/material/Avatar';
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
-import { fDate } from 'src/utils/format-time';
-
 import { Image } from 'src/components/image';
 import { TextMaxLine } from 'src/components/text-max-line';
 import { varHover, varTranHover } from 'src/components/animate';
@@ -38,9 +36,9 @@ export function ZoomFeaturedPostItem({ post, largePost }: Props) {
           src={post.cover.url}
           alt={post.title}
           ratio="1/1"
-          // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-          //   theme.palette.common.black
-          // } 75%)`}
+        // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
+        //   theme.palette.common.black
+        // } 75%)`}
         />
       </m.div>
 
@@ -58,7 +56,7 @@ export function ZoomFeaturedPostItem({ post, largePost }: Props) {
         }}
       >
         <PostTimeBlock
-          createdAt={new Date(fDate(post.created_at) as string)}
+          createdAt={post.createdAt}
           duration={post.duration}
           sx={{ color: 'inherit', opacity: 0.72 }}
         />
@@ -80,7 +78,7 @@ export function ZoomFeaturedPostItem({ post, largePost }: Props) {
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2', pt: 1.5 }}>
           <Avatar
-            src={post?.author?.photo_url}
+            src={post?.author?.avatarUrl}
             sx={{
               mr: 1,
               width: 32,

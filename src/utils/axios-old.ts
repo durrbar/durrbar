@@ -71,18 +71,18 @@ export const endpoints = {
   kanban: '/api/kanban',
   calendar: '/api/calendar',
   auth: {
-    login: '/api/v1/auth/login',
+    login: '/api/v1/login',
     loginCallback: '/api/v1/auth/login/callback',
     loginProvider: (provider: string) => `/api/v1/auth/login/redirect/${provider}`,
-    register: '/api/v1/auth/register',
-    logout: '/api/v1/auth/logout',
+    register: '/api/v1/register',
+    logout: '/api/v1/logout',
 
     forgotPassword: '/api/v1/auth/forgot-password',
     newPassword: '/api/v1/auth/reset-password',
 
     resendCodeEmailVerification: '/api/v1/auth/email/verification-notification',
 
-    twoFactorChallenge: '/api/v1/auth/two-factor-challenge',
+    twoFactorChallenge: '/api/v1/two-factor-challenge',
   },
   user: {
     me: '/api/v1/user/me',

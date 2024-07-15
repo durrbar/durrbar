@@ -8,8 +8,6 @@ import Typography from '@mui/material/Typography';
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
-import { fDate } from 'src/utils/format-time';
-
 import { Image } from 'src/components/image';
 import { TextMaxLine } from 'src/components/text-max-line';
 
@@ -28,7 +26,7 @@ export function MinimalLatestPostItem({ post }: Props) {
 
       <Stack spacing={1}>
         <PostTimeBlock
-          createdAt={new Date(fDate(post.created_at) as string)}
+          createdAt={post.createdAt}
           duration={post.duration}
         />
 
@@ -40,7 +38,7 @@ export function MinimalLatestPostItem({ post }: Props) {
       </Stack>
 
       <Stack spacing={1} direction="row" alignItems="center">
-        <Avatar src={post.author.photo_url} alt={post.author.name} sx={{ width: 32, height: 32 }} />
+        <Avatar src={post.author.avatarUrl} alt={post.author.name} sx={{ width: 32, height: 32 }} />
         <Typography variant="body2">{post.author.name}</Typography>
       </Stack>
     </Stack>

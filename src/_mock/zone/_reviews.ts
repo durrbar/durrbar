@@ -10,8 +10,8 @@ const users = [...Array(12)].map((_, index) => ({
 
 const user = [...Array(12)].map((_, index) => ({
   id: _mock.id(index),
-  given_name: _mock.firstName(index),
-  family_name: _mock.lastName(index),
+  firstName: _mock.firstName(index),
+  lastName: _mock.lastName(index),
   avatarUrl: _mock.image.avatar(index),
   name: _mock.fullName(index),
   city: "string",
@@ -169,34 +169,31 @@ export const _reviews2 = [
     isPurchased: true,
     rating: 3.5,
     helpful: 32,
-    replyComments: {
-      items:
-        [
-          {
-            id: _mock.id(1),
-            userID: _mock.id(4),
-            user: user[0],
-            comment: _mock.sentence(2),
-            createdAt: _mock.time(2),
-          },
-          {
-            id: _mock.id(2),
-            userID: _mock.id(4),
-            user: user[3],
-            comment: _mock.sentence(3),
-            tagUser: users[1].name,
-            createdAt: _mock.time(3),
-          },
-          {
-            id: _mock.id(3),
-            userID: _mock.id(4),
-            user: user[2],
-            comment: _mock.sentence(4),
-            createdAt: _mock.time(4),
-          },
-        ],
-      nextToken: null,
-    }
+    replyComments:
+      [
+        {
+          id: _mock.id(1),
+          userID: _mock.id(4),
+          user: user[0],
+          comment: _mock.sentence(2),
+          createdAt: _mock.time(2),
+        },
+        {
+          id: _mock.id(2),
+          userID: _mock.id(4),
+          user: user[3],
+          comment: _mock.sentence(3),
+          tagUser: users[1].name,
+          createdAt: _mock.time(3),
+        },
+        {
+          id: _mock.id(3),
+          userID: _mock.id(4),
+          user: user[2],
+          comment: _mock.sentence(4),
+          createdAt: _mock.time(4),
+        },
+      ]
   },
   {
     id: _mock.id(4),
@@ -208,8 +205,8 @@ export const _reviews2 = [
     isPurchased: true,
     rating: 4.5,
     helpful: 0,
-    replyComments: {
-      items: [
+    replyComments:
+      [
         {
           id: _mock.id(5),
           userID: users[6].id,
@@ -224,9 +221,7 @@ export const _reviews2 = [
           comment: _mock.sentence(8),
           createdAt: _mock.time(8),
         },
-      ],
-      nextToken: null,
-    }
+      ]
   },
   {
     id: _mock.id(7),
@@ -238,10 +233,7 @@ export const _reviews2 = [
     isPurchased: true,
     rating: 4.5,
     helpful: 10,
-    replyComments: {
-      items: [],
-      nextToken: null,
-    },
+    replyComments: [],
   },
   {
     id: _mock.id(8),
@@ -253,9 +245,6 @@ export const _reviews2 = [
     isPurchased: true,
     rating: 5,
     helpful: 0,
-    replyComments: {
-      items: [],
-      nextToken: null,
-    },
+    replyComments: [],
   },
 ];

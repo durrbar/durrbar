@@ -36,7 +36,23 @@ export function AuthProvider({ children }: Props) {
     try {
       const res = await axios.get(endpoints.user.me);
 
-      const { user } = res.data;
+      const { user: resUser } = res.data;
+
+      const user = {
+        id: resUser?.id,
+        displayName: resUser?.name,
+        email: resUser?.email,
+        photoURL: resUser?.avatarUrl,
+        phoneNumber: resUser?.phone,
+        about: resUser?.about,
+        role: resUser?.role,
+        isPublic: resUser?.isPublic,
+        birthday: resUser?.birthday,
+        gender: resUser?.gender,
+        has2FA: resUser?.has2FA,
+        firstName: resUser?.firstName,
+        lastName: resUser?.lastName,
+      };
 
       setState({ user: { ...user }, loading: false });
     } catch (error) {

@@ -1,9 +1,9 @@
-'use server';
+// 'use server';
 
-import { cookies } from 'next/headers';
+// import { cookies } from 'next/headers';
 
-import axios from 'src/utils/axios-new';
-import { endpoints } from 'src/utils/axios-old';
+// import axios from 'src/utils/axios-new';
+import axios, { endpoints } from 'src/utils/axios-old';
 
 import { CONFIG } from 'src/config-global';
 
@@ -12,6 +12,7 @@ import { CONFIG } from 'src/config-global';
 export type SignInParams = {
     email: string;
     password: string;
+    remember: boolean
 };
 
 export type SignUpParams = {
@@ -23,7 +24,25 @@ export type SignUpParams = {
     last_name: string;
 };
 
-const authToken = CONFIG.auth.token;
+// const authToken = CONFIG.auth.token;
+
+// export async function setCookies(setCookieHeaders?: string[]) {
+//     if (setCookieHeaders) {
+//         setCookieHeaders.forEach((cookieString: string) => {
+//             // Parse the cookie string to get the cookie name and value
+//             const [cookieNameValue, ...cookieAttributes] = cookieString.split('; ');
+//             const [cookieName, cookieValue] = cookieNameValue.split('=');
+
+//             // Set the cookie using next/headers
+//             cookies().set({
+//                 name: cookieName,
+//                 value: cookieValue,
+//                 httpOnly: cookieAttributes.includes('HttpOnly'),
+//                 path: '/',
+//             });
+//         });
+//     }
+// }
 
 export async function csrf() {
     await axios.get('/sanctum/csrf-cookie');
@@ -35,37 +54,15 @@ export async function checkAuth() {
     return JSON.stringify(res.data);
 }
 
-export async function setSessionCookie() {
-    const plusSevenDays = 7 * 24 * 60 * 60 * 1000;
-
-    cookies().set('durrbar_session', '54|EWTWz8OloAvZKLnzhVDnCn3qTEp47ACHIdoq1pzp1c480482', {
-        httpOnly: true,
-        sameSite: 'lax',
-        // secure: true,
-        expires: Date.now() + plusSevenDays,
-    });
-}
-
-export async function credentialLogin({ email, password }: SignInParams) {
+export async function credentialLogin({ email, password, remember }: SignInParams) {
     try {
-        const params = { email, password };
+        const params = { email, password, remember };
+
+        await csrf()
 
         const res = await axios.post(endpoints.auth.login, params);
 
-        const { access_token } = res.data;
-
-        if (!access_token) {
-            throw new Error('Access token not found in response');
-        }
-
-        const plusSevenDays = 7 * 24 * 60 * 60 * 1000;
-
-        cookies().set(authToken, access_token, {
-            httpOnly: true,
-            sameSite: 'lax',
-            secure: true,
-            expires: Date.now() + plusSevenDays,
-        });
+        return res.data
     } catch (error) {
         console.error('Error during sign in:', error);
         throw new Error(error.message || error);
@@ -74,7 +71,7 @@ export async function credentialLogin({ email, password }: SignInParams) {
 
 export async function loginWithFacebook() {
     try {
-        return (`http://localhost:8000${endpoints.auth.loginProvider('facebook')}`)
+        return (`${CONFIG.site.backendUrl}${endpoints.auth.loginProvider('facebook')}`)
     } catch (error) {
         throw new Error(error.message || error);
     }
@@ -82,7 +79,7 @@ export async function loginWithFacebook() {
 
 export async function loginWithGoogle() {
     try {
-        return (`http://localhost:8000${endpoints.auth.loginProvider('google')}`)
+        return (`${CONFIG.site.backendUrl}${endpoints.auth.loginProvider('google')}`)
     } catch (error) {
         throw new Error(error.message || error);
     }
@@ -106,22 +103,7 @@ export async function registerUser({
     };
 
     try {
-        const res = await axios.post(endpoints.auth.register, params);
-
-        const { access_token } = res.data;
-
-        if (!access_token) {
-            throw new Error('Access token not found in response');
-        }
-
-        const plusSevenDays = 7 * 24 * 60 * 60 * 1000;
-
-        cookies().set(authToken, access_token, {
-            httpOnly: true,
-            sameSite: 'lax',
-            secure: true,
-            expires: Date.now() + plusSevenDays,
-        });
+        await axios.post(endpoints.auth.register, params);
     } catch (error) {
         console.error('Error during sign up:', error);
         throw new Error(error.message || error);
@@ -131,8 +113,6 @@ export async function registerUser({
 export async function logoutUser() {
     try {
         await axios.post(endpoints.auth.logout);
-
-        cookies().delete(authToken);
     } catch (error) {
         console.error('Error during sign out:', error);
         throw new Error(error.message || error);
@@ -244,13 +224,10 @@ export async function updateProfileInfo(data: Record<string, any>) {
 }
 
 // MFA LOGIN
-export async function loginWithMFA(code: string) {
-    const data = {
-        code,
-    };
+export async function loginWithMFA(data: Record<string, any>) {
     // await csrf();
     try {
-        const res = await axios.post(endpoints.auth.login, data);
+        const res = await axios.post(endpoints.auth.twoFactorChallenge, data);
 
         return res.data;
     } catch (error) {
@@ -306,7 +283,18 @@ export async function mfaQrCode() {
 // MFA RECOVERY CODES
 export async function mfaRecoveryCodes() {
     try {
-        const res = await axios.get(endpoints.user.twoFactorQrCode);
+        const res = await axios.get(endpoints.user.twoFactorRecoveryCodes);
+
+        return res.data;
+    } catch (error) {
+        throw new Error(error.message || error);
+    }
+}
+
+// MFA RECOVERY CODES
+export async function regenerateRecoveryCodes() {
+    try {
+        const res = await axios.post(endpoints.user.twoFactorRecoveryCodes);
 
         return res.data;
     } catch (error) {

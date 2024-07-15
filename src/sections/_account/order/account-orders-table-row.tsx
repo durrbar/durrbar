@@ -1,4 +1,4 @@
-import type { IProductOrderProps } from 'src/types/zone/product';
+import type { IProductOrderProps } from 'src/types/product';
 
 import { useState, useCallback } from 'react';
 

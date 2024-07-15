@@ -1,5 +1,5 @@
 import type { StackProps } from '@mui/material/Stack';
-import type { IProductFiltersProps } from 'src/types/zone/product';
+import type { IProductFiltersProps } from 'src/types/product';
 
 import { useState, useCallback } from 'react';
 

@@ -1,3 +1,4 @@
+import type { IDateValue } from '../common';
 import type { IAuthorProps } from './author';
 import type { ISocialLinks } from './socials';
 
@@ -13,7 +14,7 @@ export type IBlogPostProps = {
   title: string;
   heroUrl: string;
   tags?: string[];
-  createdAt: Date;
+  createdAt: IDateValue;
   category: string;
   coverUrl: string;
   duration: string;

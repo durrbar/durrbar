@@ -41,6 +41,16 @@ const defaultFilters: IProductFilters = {
   rating: '',
   category: 'all',
   priceRange: [0, 200],
+  filterTag: [],
+  filterStock: false,
+  filterBrand: [],
+  filterShipping: [],
+  filterCategories: '',
+  filterRating: null,
+  filterPrice: {
+    start: 0,
+    end: 0
+  }
 };
 
 // ----------------------------------------------------------------------

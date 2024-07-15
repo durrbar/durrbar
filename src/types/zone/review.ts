@@ -1,6 +1,7 @@
-// ----------------------------------------------------------------------
-
 import type { IUserItem } from "../user";
+import type { IDateValue } from "../common";
+
+// ----------------------------------------------------------------------
 
 type IReviewUsers = {
   id: string;
@@ -12,7 +13,7 @@ type IReviewReplyComment = {
   id: string;
   userId: string;
   message: string;
-  createdAt: Date;
+  createdAt: IDateValue;
   tagUser?: string;
 };
 
@@ -20,7 +21,7 @@ export type IReviewItemProp = {
   id: string;
   name: string;
   rating: number;
-  createdAt: Date;
+  createdAt: IDateValue;
   message: string;
   helpful: number;
   avatarUrl: string;
@@ -38,5 +39,5 @@ export type IProductReview = {
   isPurchased: boolean;
   attachments?: string[];
   productID: string;
-  createdAt: Date;
+  createdAt: IDateValue;
 };

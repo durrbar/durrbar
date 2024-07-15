@@ -26,7 +26,7 @@ export function PostAuthor({ author }: Props) {
         py: { xs: 5, md: 4 },
       }}
     >
-      <Avatar src={author?.photo_url} sx={{ width: 96, height: 96 }} />
+      <Avatar src={author?.avatarUrl} sx={{ width: 96, height: 96 }} />
 
       <Stack spacing={2}>
         <Stack
@@ -58,7 +58,7 @@ export function PostAuthor({ author }: Props) {
         </Typography>
 
         <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-          Member since {fDate(author?.created_at)}
+          Member since {fDate(author?.createdAt)}
         </Typography>
       </Stack>
     </Stack>

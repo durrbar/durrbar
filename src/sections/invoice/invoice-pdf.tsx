@@ -84,7 +84,7 @@ export function InvoicePDF({ invoice, currentStatus }: Props) {
     dueDate,
     discount,
     shipping,
-    subtotal,
+    subTotal,
     invoiceTo,
     createDate,
     totalAmount,
@@ -199,7 +199,7 @@ export function InvoicePDF({ invoice, currentStatus }: Props) {
           ))}
 
           {[
-            { name: 'Subtotal', value: subtotal },
+            { name: 'Subtotal', value: subTotal },
             { name: 'Shipping', value: -shipping },
             { name: 'Discount', value: -discount },
             { name: 'Taxes', value: taxes },

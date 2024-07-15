@@ -90,7 +90,7 @@ export function PostDetailsView({ post }: { post: IPostItem }) {
                     checkedIcon={<Iconify icon="solar:heart-bold" />}
                   />
                 }
-                label={fShortenNumber(post.total_favorites)}
+                label={fShortenNumber(post.totalFavorites)}
                 sx={{ mr: 1 }}
               />
 
@@ -113,7 +113,7 @@ export function PostDetailsView({ post }: { post: IPostItem }) {
             <Typography variant="h4">Comments</Typography>
 
             <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
-              ({post.total_comments})
+              ({post.totalComments})
             </Typography>
           </Stack>
 

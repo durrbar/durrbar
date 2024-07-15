@@ -1,7 +1,6 @@
-// ----------------------------------------------------------------------
-
 import type { ITagItem } from "./tag";
 import type { ICommentPagination } from "./comment";
+import type { IDateValue, IPagination } from "./common";
 
 export type IPostFilterValue = string;
 
@@ -14,21 +13,21 @@ export type IPostFilters = {
 export type IPostHero = {
   title: string;
   coverUrl: string;
-  createdAt?: Date;
+  createdAt?: IDateValue;
   author?: {
     name: string;
-    photo_url: string;
+    avatarUrl: string;
   };
 };
 
 
 export type IPostAuthor = {
   name: string;
-  photo_url: string;
+  avatarUrl: string;
   role: string;
   about: string;
   quotes: string;
-  created_at: string;
+  createdAt: string;
 }
 
 
@@ -41,36 +40,24 @@ export type IPostItem = {
   content: string;
   duration: string;
   cover: { path: string, url: string };
-  meta_title: string;
-  total_views: number;
-  total_shares: number;
+  metaTitle: string;
+  totalViews: number;
+  totalShares: number;
   description: string;
-  total_favorites: number;
-  meta_keywords: string;
-  meta_description: string;
-  total_comments: number;
+  totalFavorites: number;
+  metaKeywords: string;
+  metaDescription: string;
+  totalComments: number;
   comments: ICommentPagination;
-  created_at: Date;
+  createdAt: IDateValue;
   favoritePerson: {
     name: string;
-    photo_url: string;
+    avatarUrl: string;
   }[];
   author: IPostAuthor;
 };
 
 export type IPostItemsPagination = {
-  total: number;
-  per_page: number;
-  current_page: number;
-  last_page: number;
-  first_page_url: string;
-  last_page_url: string;
-  next_page_url: null | string;
-  prev_page_url: null | string;
-  path: string;
-  from: number;
-  to: number;
-  links: { url: null | string; label: string; active: boolean }[
-  ];
   data: IPostItem[];
+  meta: IPagination;
 }

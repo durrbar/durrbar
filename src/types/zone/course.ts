@@ -1,4 +1,4 @@
-//
+import type { IDateValue } from '../common';
 import type { ISocialLinks } from './socials';
 import type { ICountriesProps } from './contact';
 
@@ -35,7 +35,7 @@ export type ICourseProps = {
   slug: string;
   price: number;
   level: string;
-  createdAt: Date;
+  createdAt: IDateValue;
   coverUrl: string;
   category: string;
   skills: string[];

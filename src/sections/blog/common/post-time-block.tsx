@@ -1,3 +1,4 @@
+import type { IDateValue } from 'src/types/common';
 import type { StackProps } from '@mui/material/Stack';
 
 import Box from '@mui/material/Box';
@@ -8,7 +9,7 @@ import { fDate } from 'src/utils/format-time';
 // ----------------------------------------------------------------------
 
 interface Props extends StackProps {
-  createdAt: Date;
+  createdAt: IDateValue;
   duration?: string;
 }
 

@@ -65,7 +65,7 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await loginWithMFA?.(data?.code);
+      await loginWithMFA?.({ code: data?.code });
       await checkUserSession?.();
 
       router.push(redirectPath);

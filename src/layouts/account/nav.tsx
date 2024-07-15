@@ -114,7 +114,7 @@ export default function Nav({ open, onClose }: Props) {
           <AnimateAvatar
             width={64}
             slotProps={{
-              avatar: { src: user?.photo_url, alt: user?.name },
+              avatar: { src: user?.photoURL, alt: user?.displayName },
               overlay: {
                 border: 1,
                 spacing: 2,
@@ -122,7 +122,7 @@ export default function Nav({ open, onClose }: Props) {
               },
             }}
           >
-            {user?.name?.charAt(0).toUpperCase()}
+            {user?.displayName?.charAt(0).toUpperCase()}
           </AnimateAvatar>
 
           <Stack
@@ -142,7 +142,7 @@ export default function Nav({ open, onClose }: Props) {
 
         <Stack spacing={0.5}>
           <TextMaxLine variant="subtitle1" line={1}>
-            {user?.name}
+            {user?.displayName}
           </TextMaxLine>
           <TextMaxLine variant="body2" line={1} sx={{ color: 'text.secondary' }}>
             {user?.email}
@@ -201,7 +201,7 @@ export default function Nav({ open, onClose }: Props) {
         </Drawer>
       )}
 
-      <UploadPhoto onClose={formOpen.onFalse} open={formOpen.value} photo_url={user?.photo_url} />
+      <UploadPhoto onClose={formOpen.onFalse} open={formOpen.value} photoURL={user?.photoURL} />
     </>
   );
 }

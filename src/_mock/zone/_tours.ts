@@ -94,8 +94,8 @@ export const _tours = [...Array(12)].map((_, index) => {
     totalReviews: _mock.number.nativeL(index),
     priceSale: (index === 2 && 89.99) || (index === 5 && 69.99) || 0,
     available: {
-      start: new Date(fAdd({ months: 2 })),
-      end: new Date(fAdd({ months: 4 })),
+      start: fAdd({ months: 2 }),
+      end: fAdd({ months: 4 }),
     },
     shareLinks: {
       facebook: `facebook/user-name`,

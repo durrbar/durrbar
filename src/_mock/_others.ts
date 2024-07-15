@@ -29,7 +29,7 @@ export const _addressBooks = [...Array(24)].map((_, index) => ({
   address: "Kid Max Zone",
   city: "Barguna",
   state: "Barisal",
-  zip_code: "8700",
+  zipCode: "8700",
   country: "Bangladesh",
   phone: _mock.phoneNumber(index),
   company: _mock.companyName(index + 1),

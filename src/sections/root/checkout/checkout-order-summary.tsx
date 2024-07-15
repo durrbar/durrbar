@@ -27,7 +27,7 @@ import { IncrementerButton } from '../../_ecommerce/common';
 type Props = {
   tax: number;
   total: number;
-  subtotal: number;
+  subTotal: number;
   shippingCharge: number;
   discount: number;
   items?: ICheckoutItem[];
@@ -41,7 +41,7 @@ type Props = {
 export default function EcommerceCheckoutOrderSummary({
   tax,
   total,
-  subtotal,
+  subTotal,
   shippingCharge,
   discount,
   items,
@@ -83,7 +83,7 @@ export default function EcommerceCheckoutOrderSummary({
       )}
 
       <Stack spacing={2}>
-        <Row label="Subtotal" value={subtotal ? fCurrency(subtotal) : '0'} />
+        <Row label="Subtotal" value={subTotal ? fCurrency(subTotal) : '0'} />
 
         <Row
           label="Shipping"

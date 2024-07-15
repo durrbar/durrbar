@@ -1,3 +1,4 @@
+import type { IDateValue } from '../common';
 import type { IAuthorProps } from './author';
 import type { ISocialLinks } from './socials';
 
@@ -8,7 +9,7 @@ export type ITourProps = {
   slug: string;
   price: number;
   heroUrl: string;
-  createdAt: Date;
+  createdAt: IDateValue;
   coverUrl: string;
   location: string;
   duration: string;
@@ -25,8 +26,8 @@ export type ITourProps = {
   tourGuide: IAuthorProps;
   shareLinks: ISocialLinks;
   available: {
-    start: Date;
-    end: Date;
+    start: IDateValue;
+    end: IDateValue;
   };
   program: {
     label: string;

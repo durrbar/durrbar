@@ -58,7 +58,7 @@ export function InvoiceDetails({ invoice }: Props) {
         </TableCell>
         <TableCell width={120} sx={{ typography: 'subtitle2' }}>
           <Box sx={{ mt: 2 }} />
-          {fCurrency(invoice?.subtotal)}
+          {fCurrency(invoice?.subTotal)}
         </TableCell>
       </StyledTableRow>
 

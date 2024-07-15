@@ -28,9 +28,9 @@ export default function AccountAddressNewForm({ onCreate }: Props) {
     city: zod.string().min(1, { message: 'City is required' }),
     state: zod.string(),
     country: zod.string().min(1, { message: 'Country is required' }),
-    zip_code: zod.string().min(1, { message: 'Zip code is required' }),
+    zipCode: zod.string().min(1, { message: 'Zip code is required' }),
     // not required
-    address_type: zod.string(),
+    addressType: zod.string(),
     primary: zod.boolean(),
   });
 
@@ -40,10 +40,10 @@ export default function AccountAddressNewForm({ onCreate }: Props) {
     city: '',
     state: '',
     address: '',
-    zip_code: '',
+    zipCode: '',
     primary: false,
     phone: '',
-    address_type: 'Home',
+    addressType: 'Home',
     country: '',
   };
 
@@ -60,7 +60,7 @@ export default function AccountAddressNewForm({ onCreate }: Props) {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    const { name, email, city, state, address, zip_code, country, address_type, phone, primary } =
+    const { name, email, city, state, address, zipCode, country, addressType, phone, primary } =
       data;
     try {
       onCreate({
@@ -70,8 +70,8 @@ export default function AccountAddressNewForm({ onCreate }: Props) {
         city,
         state,
         country,
-        zip_code,
-        address_type,
+        zipCode,
+        addressType,
         phone,
         primary,
       });
@@ -86,7 +86,7 @@ export default function AccountAddressNewForm({ onCreate }: Props) {
       <Stack spacing={3}>
         <Field.RadioGroup
           row
-          name="address_type"
+          name="addressType"
           options={[
             { label: 'Home', value: 'Home' },
             { label: 'Office', value: 'Office' },
@@ -124,7 +124,7 @@ export default function AccountAddressNewForm({ onCreate }: Props) {
 
           <Field.Text name="state" label="State" />
 
-          <Field.Text name="zip_code" label="Zip/Code" />
+          <Field.Text name="zipCode" label="Zip/Code" />
         </Box>
 
         <Field.CountrySelect

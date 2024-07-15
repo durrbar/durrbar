@@ -1,3 +1,5 @@
+import type { IDateValue } from "../common";
+
 // ----------------------------------------------------------------------
 
 export type ITestimonialProps = {
@@ -6,6 +8,6 @@ export type ITestimonialProps = {
   role: string;
   review: string;
   avatarUrl: string;
-  createdAt: Date;
+  createdAt: IDateValue;
   ratingNumber: number;
 };

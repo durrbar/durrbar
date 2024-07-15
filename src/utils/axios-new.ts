@@ -11,6 +11,7 @@ const axiosInstance = axios.create({
     baseURL: CONFIG.site.backendUrl,
     headers: {
         'X-Requested-With': 'XMLHttpRequest',
+        'Content-Type': 'application/json',
     },
     withCredentials: true,
     withXSRFToken: true

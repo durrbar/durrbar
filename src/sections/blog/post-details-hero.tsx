@@ -122,7 +122,7 @@ export function PostDetailsHero({ title, author, coverUrl, createdAt }: IPostHer
             >
               <Avatar
                 alt={author.name}
-                src={author.photo_url}
+                src={author.avatarUrl}
                 sx={{ width: 64, height: 64, mr: 2 }}
               />
 

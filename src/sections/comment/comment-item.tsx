@@ -1,3 +1,4 @@
+import type { IDateValue } from 'src/types/common';
 import type { ICommentItem } from 'src/types/comment';
 
 import { useState } from 'react';
@@ -25,11 +26,11 @@ import { useAuthContext } from 'src/auth/hooks';
 type Props = {
   id: string;
   name: string;
-  avatar_url: string;
-  user_id: string;
+  avatarUrl: string;
+  userId: string;
   message: string;
   tagUser?: string;
-  created_at: Date;
+  createdAt: IDateValue;
   hasReply?: boolean;
   onCreate: (data: Partial<ICommentItem>, commentId?: string) => void;
   onDelete: (commentId: string) => void;
@@ -38,11 +39,11 @@ type Props = {
 export function CommentItem({
   id,
   name,
-  avatar_url,
-  user_id,
+  avatarUrl,
+  userId,
   message,
   tagUser,
-  created_at,
+  createdAt,
   hasReply,
   onCreate,
   onDelete,
@@ -63,7 +64,7 @@ export function CommentItem({
         }),
       }}
     >
-      <Avatar alt={name} src={avatar_url} sx={{ mr: 2, width: 48, height: 48 }} />
+      <Avatar alt={name} src={avatarUrl} sx={{ mr: 2, width: 48, height: 48 }} />
 
       <Stack
         flexGrow={1}
@@ -77,7 +78,7 @@ export function CommentItem({
         </Typography>
 
         <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-          {fDate(created_at, formatStr.dateTime)}
+          {fDate(createdAt, formatStr.dateTime)}
         </Typography>
 
         <Typography variant="body2" sx={{ mt: 1 }}>
@@ -132,7 +133,7 @@ export function CommentItem({
           </Button>
         )}
 
-        {user && user.id === user_id && (
+        {user && user.id === userId && (
           <IconButton
             color="error"
             onClick={() => {
