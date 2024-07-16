@@ -1,4 +1,4 @@
-import type { IBlogPostProps } from 'src/types/zone/blog';
+import type { IPostItem } from 'src/types/blog';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -12,8 +12,8 @@ import { Iconify } from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 type Props = {
-  prevPost?: IBlogPostProps;
-  nextPost?: IBlogPostProps;
+  prevPost?: IPostItem;
+  nextPost?: IPostItem;
 };
 
 export function PostPrevAndNext({ prevPost, nextPost }: Props) {

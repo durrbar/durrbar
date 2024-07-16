@@ -1,6 +1,6 @@
 // ----------------------------------------------------------------------
 
-export type ICountriesProps = {
+export type ICountries = {
   code: string;
   label: string;
   phone: string;

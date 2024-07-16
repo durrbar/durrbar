@@ -1,4 +1,4 @@
-import type { IProductOrderProps } from 'src/types/product';
+import type { IProductOrder } from 'src/types/product';
 
 import { useState, useCallback } from 'react';
 
@@ -20,7 +20,7 @@ import { Iconify } from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 type Props = {
-  row: IProductOrderProps;
+  row: IProductOrder;
   selected: boolean;
   onSelectRow: VoidFunction;
 };

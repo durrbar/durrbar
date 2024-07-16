@@ -1,4 +1,4 @@
-import type { ITestimonialProps } from 'src/types/zone/testimonial';
+import type { ITestimonial } from 'src/types/testimonial';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -15,7 +15,7 @@ import { TestimonialItem } from './ecommerce-testimonial-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  testimonials: ITestimonialProps[];
+  testimonials: ITestimonial[];
 };
 
 export function EcommerceTestimonial({ testimonials }: Props) {

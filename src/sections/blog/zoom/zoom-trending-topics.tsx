@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 
 // import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _mock } from 'src/_mock/zone';
+import { _mock } from 'src/_mock';
 
 import { Carousel, useCarousel } from 'src/components/carousel';
 

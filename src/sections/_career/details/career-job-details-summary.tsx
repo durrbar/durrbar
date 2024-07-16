@@ -1,4 +1,4 @@
-import type { IJobProps } from 'src/types/zone/job';
+import type { IJobItem } from 'src/types/job';
 
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
@@ -12,7 +12,7 @@ import { Markdown } from 'src/components/zone/markdown';
 // ----------------------------------------------------------------------
 
 type Props = {
-  job: IJobProps;
+  job: IJobItem;
 };
 
 export function CareerJobDetailsSummary({ job }: Props) {
@@ -27,7 +27,7 @@ export function CareerJobDetailsSummary({ job }: Props) {
 
         <Stack direction="row" flexWrap="wrap" spacing={1}>
           {skills.map((skill) => (
-            <Chip key={skill} label={skill} size="small" variant="soft" onClick={() => {}} />
+            <Chip key={skill} label={skill} size="small" variant="soft" onClick={() => { }} />
           ))}
         </Stack>
       </Stack>

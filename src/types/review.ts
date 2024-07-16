@@ -5,22 +5,25 @@ import type { IDateValue } from "./common";
 
 export type IReviewReplyComment = {
   id: string;
-  userID: string;
+  userId: string;
   user: IUserItem;
-  comment: string;
+  message: string;
   createdAt: IDateValue;
   tagUser?: string;
 };
 
+// ----------------------------------------------------------------------
+
 export type IReviewItem = {
   id: string;
-  userID: string;
+  userId: string;
   rating: number;
-  comment: string;
+  message: string;
   helpful: number;
   createdAt: IDateValue;
   user: IUserItem;
-  parentID: string;
+  parentId?: string; // Optional for replies
+  productId?: string; // Optional for product reference
   isPurchased?: boolean;
   attachments?: string[];
   replyComments?: IReviewReplyComment[];
@@ -28,16 +31,12 @@ export type IReviewItem = {
 
 export type IReviewItemProp = {
   id: string;
-  userID: string;
   name: string;
   rating: number;
   createdAt: IDateValue;
-  comment: string;
+  message: string;
   helpful: number;
-  user: IUserItem;
   avatarUrl: string;
-  firstName: string;
-  lastName: string;
   isPurchased?: boolean;
   attachments?: string[];
   replyComments: IReviewReplyComment[];

@@ -13,7 +13,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import { _mock } from 'src/_mock/zone';
+import { _mock } from 'src/_mock';
 import { HEADER } from 'src/layouts/config-layout';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 import ElearningHeroIllustration from 'src/assets/zone/illustrations/elearning-hero-illustration';

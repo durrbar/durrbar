@@ -1,13 +1,13 @@
-import type { IDateValue } from "../common";
+import type { IDateValue } from "./common";
 
 // ----------------------------------------------------------------------
 
-export type ITestimonialProps = {
+export type ITestimonial = {
   id: string;
   name: string;
   role: string;
   review: string;
   avatarUrl: string;
-  createdAt: IDateValue;
   ratingNumber: number;
+  createdAt: IDateValue;
 };

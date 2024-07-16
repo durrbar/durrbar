@@ -1,6 +1,5 @@
-import type { IDateValue } from '../common';
-import type { ISocialLinks } from './socials';
-import type { ICountriesProps } from './contact';
+import type { ICountries } from './contact';
+import type { IDateValue, ISocialLink } from './common';
 
 // ----------------------------------------------------------------------
 
@@ -50,7 +49,7 @@ export type ICourseProps = {
   totalQuizzes: number;
   totalReviews: number;
   totalStudents: number;
-  shareLinks: ISocialLinks;
+  shareLinks: ISocialLink;
   lessons: ICourseLessonProp[];
   teachers: ICourseTeacherProp[];
 };
@@ -61,5 +60,5 @@ export type ICourseFiltersProps = {
   filterDuration: string[];
   filterCategories: string[];
   filterRating: string | null;
-  filterLanguage: ICountriesProps[];
+  filterLanguage: ICountries[];
 };

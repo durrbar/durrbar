@@ -11,7 +11,7 @@ import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths-old';
 
-import { _tags, _categories } from 'src/_mock/zone';
+import { _tags, _categories } from 'src/_mock';
 
 import { Markdown } from 'src/components/markdown';
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';

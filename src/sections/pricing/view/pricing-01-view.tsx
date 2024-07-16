@@ -10,7 +10,7 @@ import Typography from '@mui/material/Typography';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import ToggleButton, { toggleButtonClasses } from '@mui/material/ToggleButton';
 
-import { _pricing01 } from 'src/_mock/zone';
+import { _pricing01 } from 'src/_mock';
 
 import { Pricing01Card } from '../01/pricing-01-card';
 

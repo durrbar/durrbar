@@ -1,4 +1,4 @@
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -14,7 +14,7 @@ import { TravelTourItem } from '../list/travel-tour-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  tours: ITourProps[];
+  tours: ITourItem[];
 };
 
 export function TravelLandingTourFeatured({ tours }: Props) {

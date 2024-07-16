@@ -1,5 +1,5 @@
 import type { StackProps } from '@mui/material/Stack';
-import type { ITestimonialProps } from 'src/types/zone/testimonial';
+import type { ITestimonial } from 'src/types/testimonial';
 
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 // ----------------------------------------------------------------------
 
 interface Props extends StackProps {
-  testimonial: ITestimonialProps;
+  testimonial: ITestimonial;
 }
 
 export function TestimonialItem({ testimonial, ...other }: Props) {

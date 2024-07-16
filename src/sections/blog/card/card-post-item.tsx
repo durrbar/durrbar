@@ -33,7 +33,7 @@ export function CardPostItem({ post, index }: Props) {
       }}
     >
       {!noImage && (
-        <Image src={post.cover.url} alt={post.title} ratio={smallImage ? '4/3' : '1/1'} />
+        <Image src={post.coverUrl} alt={post.title} ratio={smallImage ? '4/3' : '1/1'} />
       )}
 
       <Stack

@@ -1,4 +1,4 @@
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import { useEffect } from 'react';
 
@@ -24,7 +24,7 @@ import { Carousel, useCarousel } from 'src/components/carousel';
 // ----------------------------------------------------------------------
 
 type Props = {
-  tours: ITourProps[];
+  tours: ITourItem[];
 };
 
 export function TravelLandingHero({ tours }: Props) {
@@ -102,7 +102,7 @@ export function TravelLandingHero({ tours }: Props) {
 // ----------------------------------------------------------------------
 
 type CarouselItemProps = {
-  tour: ITourProps;
+  tour: ITourItem
 };
 
 function CarouselItem({ tour }: CarouselItemProps) {
@@ -207,7 +207,7 @@ function CarouselItem({ tour }: CarouselItemProps) {
 // ----------------------------------------------------------------------
 
 type ThumbnailItemProps = {
-  tour: ITourProps;
+  tour: ITourItem;
   selected?: boolean;
 };
 

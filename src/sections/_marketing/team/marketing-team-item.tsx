@@ -1,5 +1,5 @@
+import type { ITeamMember } from 'src/types/team';
 import type { StackProps } from '@mui/material/Stack';
-import type { ITeamMemberProps } from 'src/types/zone/team';
 
 import { m } from 'framer-motion';
 
@@ -9,7 +9,7 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import { alpha, styled } from '@mui/material/styles';
 
-import { _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock';
 import { bgGradient } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
@@ -39,7 +39,7 @@ const StyledOverlay = styled('div')(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 interface TeamMarketingMemberProps extends StackProps {
-  member: ITeamMemberProps;
+  member: ITeamMember;
 }
 
 export function MarketingTeamItem({ member, ...other }: TeamMarketingMemberProps) {

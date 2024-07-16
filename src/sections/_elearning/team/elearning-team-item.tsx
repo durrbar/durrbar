@@ -1,4 +1,4 @@
-import type { ITeamMemberProps } from 'src/types/zone/team';
+import type { ITeamMember } from 'src/types/team';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import { alpha, styled } from '@mui/material/styles';
 
-import { _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock';
 import { bgGradient } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
@@ -36,7 +36,7 @@ const StyledOverlay = styled('div')(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 type Props = {
-  member: ITeamMemberProps;
+  member: ITeamMember;
 };
 
 export function ElearningTeamItem({ member }: Props) {

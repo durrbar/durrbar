@@ -2,7 +2,7 @@
 
 import type { IPostItem } from 'src/types/blog';
 
-import { _testimonials } from 'src/_mock/zone';
+import { _testimonials } from 'src/_mock';
 
 import { MinimalLatestPosts } from 'src/sections/blog/minimal';
 

@@ -1,4 +1,4 @@
-import type { ICourseProps } from 'src/types/zone/course';
+import type { ICourseProps } from 'src/types/course';
 
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
@@ -55,7 +55,7 @@ export function ElearningCourseDetailsSummary({ course }: Props) {
 
         <Stack direction="row" flexWrap="wrap" spacing={1}>
           {course.skills?.map((skill) => (
-            <Chip key={skill} label={skill} size="small" variant="soft" onClick={() => {}} />
+            <Chip key={skill} label={skill} size="small" variant="soft" onClick={() => { }} />
           ))}
         </Stack>
       </Stack>

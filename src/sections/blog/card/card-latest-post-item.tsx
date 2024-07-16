@@ -33,7 +33,7 @@ export function CardLatestPostItem({ post, order, largePost }: Props) {
       }}
     >
       <Image
-        src={post.cover.url}
+        src={post.coverUrl}
         alt={post.title}
         ratio={(largePost && '3/4') || (order && '4/3') || '1/1'}
         // overlay={

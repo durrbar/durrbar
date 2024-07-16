@@ -27,7 +27,7 @@ export function CarouselFeaturedPostItem({ post }: Props) {
       }}
       sx={{ bgcolor: 'background.default', borderRadius: 2 }}
     >
-      <Image src={post.cover.url} alt={post.title} sx={{ flexGrow: 1, height: { md: 560 } }} />
+      <Image src={post.coverUrl} alt={post.title} sx={{ flexGrow: 1, height: { md: 560 } }} />
 
       <Stack
         justifyContent="space-between"

@@ -2,7 +2,6 @@ import { fSub } from 'src/utils/format-time';
 
 import { CONFIG } from 'src/config-global';
 
-//
 import {
   _id,
   _ages,
@@ -25,10 +24,12 @@ import {
   _firstNames,
   _fullAddress,
   _courseNames,
+  _courseTitle,
   _companyNames,
   _productNames,
   _descriptions,
   _phoneNumbers,
+  _testimonialReviews,
 } from './assets';
 
 // ----------------------------------------------------------------------
@@ -47,7 +48,9 @@ export const _mock = {
   tourName: (index: number) => _tourNames[index],
   productName: (index: number) => _productNames[index],
   sentence: (index: number) => _sentences[index],
+  courseTitle: (index: number) => _courseTitle[index],
   description: (index: number) => _descriptions[index],
+  testimonialReviews: (index: number) => _testimonialReviews[index],
   // Contact
   email: (index: number) => _emails[index],
   phoneNumber: (index: number) => _phoneNumbers[index],
@@ -76,5 +79,12 @@ export const _mock = {
     company: (index: number) => `${assetURL}/assets/images/company/company-${index + 1}.webp`,
     product: (index: number) => `${assetURL}/assets/images/m-product/product-${index + 1}.webp`,
     portrait: (index: number) => `${assetURL}/assets/images/portrait/portrait-${index + 1}.webp`,
+    career: (index: number) => `${assetURL}/assets/images/career/career_${index + 1}.jpg`,
+    marketing: (index: number) => `${assetURL}/assets/images/marketing/marketing_${index + 1}.jpg`,
   },
+  video: (index: number) =>
+    [
+      `https://www.dropbox.com/s/odzycivuo9cy5rg/video_01.mp4?dl=0`,
+      `https://www.dropbox.com/s/7cx04n8rr4w5rbg/video_02.mp4?dl=0`,
+    ][index],
 };

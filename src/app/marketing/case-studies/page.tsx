@@ -1,5 +1,5 @@
+import { _testimonials } from 'src/_mock';
 import { CONFIG } from 'src/config-global';
-import { _testimonials } from 'src/_mock/zone';
 import { getLatestPosts } from 'src/actions/blog-ssr';
 import { getCaseStudyies } from 'src/actions/case-study-ssr';
 
@@ -17,7 +17,7 @@ export default async function MarketingCaseStudiesPage() {
     <MarketingCaseStudiesView
       caseStudies={caseStudies}
       testimonials={_testimonials}
-      latestPosts={latest}
+      latestPosts={latest.slice(0, 4)}
     />
   );
 }

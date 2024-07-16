@@ -1,5 +1,5 @@
-import type { IJobFiltersProps } from 'src/types/zone/job';
-import type { ICountriesProps } from 'src/types/zone/contact';
+import type { ICountries } from 'src/types/contact';
+import type { IJobFiltersProps } from 'src/types/job';
 
 import { useState, useCallback } from 'react';
 
@@ -17,7 +17,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import { _brands } from 'src/_mock/zone';
+import { _brands } from 'src/_mock';
 import { HEADER } from 'src/layouts/config-layout';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 import CareerHeroIllustration from 'src/assets/zone/illustrations/career-hero-illustration';
@@ -53,7 +53,7 @@ export function CareerLandingHero() {
   );
 
   const handleChangeLocation = useCallback(
-    (newValue: ICountriesProps | null) => {
+    (newValue: ICountries | null) => {
       setFilters({
         ...filters,
         filterLocation: newValue,

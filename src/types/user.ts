@@ -98,14 +98,9 @@ export type IUserItem = {
   name: string;
   lastName: string;
   firstName: string;
-  city: string;
   role: string;
   email: string;
-  state: string;
   status: string;
-  address: string;
-  country: string;
-  zipCode: string;
   company: string;
   avatarUrl: string;
   phoneNumber: string;

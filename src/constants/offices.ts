@@ -1,4 +1,4 @@
-import { _mock } from "src/_mock/zone";
+import { _mock } from "src/_mock";
 
 const LAT_LONG = [
     [22.16040802001953, 90.12010955810547],

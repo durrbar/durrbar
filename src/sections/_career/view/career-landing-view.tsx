@@ -9,7 +9,7 @@ import {
   _jobsByCompanies,
   _jobsByCountries,
   _jobsByCategories,
-} from 'src/_mock/zone';
+} from 'src/_mock';
 
 import { CardLatestPosts } from 'src/sections/blog/card/card-latest-posts';
 

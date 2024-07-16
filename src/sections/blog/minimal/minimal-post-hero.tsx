@@ -10,7 +10,7 @@ import IconButton from '@mui/material/IconButton';
 
 import { fDate, formatStr } from 'src/utils/format-time';
 
-import { _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
@@ -30,7 +30,7 @@ export function MinimalPostHero({ post }: Props) {
         position: 'relative',
         ...bgGradient({
           color: `0deg, ${varAlpha(theme.vars.palette.common.blackChannel, 0.1)}, ${varAlpha(theme.vars.palette.common.blackChannel, 0.1)}`,
-          imgUrl: post?.cover?.url,
+          imgUrl: post?.coverUrl,
         }),
       }}
     >

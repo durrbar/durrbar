@@ -77,7 +77,7 @@ export function CarouselFeaturedPosts({ posts }: Props) {
             <Image
               key={post.id}
               alt="post cover"
-              src={post.cover.url}
+              src={post.coverUrl}
               // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
               //   theme.palette.common.black
               // } 75%)`}

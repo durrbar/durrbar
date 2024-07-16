@@ -1,9 +1,8 @@
-import type { IDateValue } from '../common';
-import type { ISocialLinks } from './socials';
+import type { IDateValue, ISocialLink } from './common';
 
 // ----------------------------------------------------------------------
 
-export type ICaseStudyProps = {
+export type ICaseStudy = {
   id: string;
   title: string;
   content: string;
@@ -14,5 +13,5 @@ export type ICaseStudyProps = {
   coverUrl: string;
   description: string;
   galleryImgs: string[];
-  socialLinks?: ISocialLinks;
+  socialLinks?: ISocialLink;
 };

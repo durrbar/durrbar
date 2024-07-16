@@ -1,4 +1,4 @@
-import type { IJobByCountryProps } from 'src/types/zone/job';
+import type { IJobByCountryProps } from 'src/types/job';
 
 import { useRef } from 'react';
 import { m } from 'framer-motion';
@@ -134,7 +134,9 @@ export function CareerLandingConnections({ countries }: Props) {
           ))}
         </Carousel>
 
-        <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />
+        <Stack sx={{ alignItems: 'center' }}>
+          <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />
+        </Stack>
       </Box>
     </Box>
   );

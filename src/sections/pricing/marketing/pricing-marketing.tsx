@@ -1,4 +1,4 @@
-import type { IPricingMarketingProps } from 'src/types/zone/pricing';
+import type { IPricingMarketing } from 'src/types/pricing';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -11,7 +11,7 @@ import { PricingMarketingCard } from './pricing-marketing-card';
 // ----------------------------------------------------------------------
 
 type Props = {
-  plans: IPricingMarketingProps[];
+  plans: IPricingMarketing[];
 };
 
 export function PricingMarketing({ plans }: Props) {

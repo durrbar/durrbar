@@ -53,7 +53,7 @@ export function CarouselLandingPostItem({ post }: Props) {
       </Stack>
 
       <Image
-        src={post.cover.url}
+        src={post.coverUrl}
         alt={post.title}
         // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
         //   theme.palette.common.black

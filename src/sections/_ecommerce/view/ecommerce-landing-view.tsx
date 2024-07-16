@@ -2,7 +2,7 @@
 
 import type { IProductItem, IProductBrand, IProductCategory } from 'src/types/product';
 
-import { _testimonials } from 'src/_mock/zone';
+import { _testimonials } from 'src/_mock';
 
 import { EcommerceTestimonial } from '../testimonial';
 import {

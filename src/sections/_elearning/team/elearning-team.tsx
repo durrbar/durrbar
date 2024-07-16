@@ -1,4 +1,4 @@
-import type { ITeamMemberProps } from 'src/types/zone/team';
+import type { ITeamMember } from 'src/types/team';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -11,7 +11,7 @@ import { ElearningTeamItem } from './elearning-team-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  members: ITeamMemberProps[];
+  members: ITeamMember[];
 };
 
 export function ElearningTeam({ members }: Props) {

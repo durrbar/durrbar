@@ -1,4 +1,4 @@
-import type { ITestimonialProps } from 'src/types/zone/testimonial';
+import type { ITestimonial } from 'src/types/testimonial';
 
 import Autoplay from 'embla-carousel-autoplay';
 
@@ -20,7 +20,7 @@ import { TestimonialItem } from './marketing-testimonial-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  testimonials: ITestimonialProps[];
+  testimonials: ITestimonial[];
 };
 
 export function MarketingTestimonial({ testimonials }: Props) {

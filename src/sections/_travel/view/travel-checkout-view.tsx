@@ -16,7 +16,7 @@ import Typography from '@mui/material/Typography';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { _tours } from 'src/_mock/zone';
+import { _tours } from 'src/_mock';
 
 import { Form } from 'src/components/hook-form';
 

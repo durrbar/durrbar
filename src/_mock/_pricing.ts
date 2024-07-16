@@ -1,6 +1,10 @@
+import type { IPricing01, IPricing02, IPricingHome, IPricingMarketing } from "src/types/pricing";
+
 // ----------------------------------------------------------------------
 
-export const _pricingHome = [
+
+
+export const _pricingHome: IPricingHome[] = [
   {
     license: 'Standard',
     price: '59',
@@ -47,7 +51,7 @@ export const _pricingHome = [
   },
 ];
 
-export const _pricingMarketing = [
+export const _pricingMarketing: IPricingMarketing[] = [
   {
     license: 'Basic',
     price: '29',
@@ -82,7 +86,7 @@ export const _pricingMarketing = [
   },
 ];
 
-export const _pricing01 = [
+export const _pricing01: IPricing01[] = [
   {
     license: 'Basic',
     price: 'Free',
@@ -121,7 +125,7 @@ export const _pricing01 = [
   },
 ];
 
-export const _pricing02 = [
+export const _pricing02: IPricing02[] = [
   {
     license: 'Start',
     caption: 'Next 3 months',

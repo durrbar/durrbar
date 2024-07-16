@@ -33,7 +33,7 @@ export function PostItemMobile({
     >
       <Image
         alt={post.title}
-        src={post.cover.url}
+        src={post.coverUrl}
         sx={{
           width: 80,
           height: 80,

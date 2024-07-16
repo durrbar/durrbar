@@ -1,6 +1,6 @@
 // ----------------------------------------------------------------------
 
-export type IPricingHomeProps = {
+export type IPricingHome = {
   license: string;
   price: string;
   icons: string[];
@@ -11,7 +11,7 @@ export type IPricingHomeProps = {
   }[];
 };
 
-export type IPricingMarketingProps = {
+export type IPricingMarketing = {
   license: string;
   price: string;
   caption: string;
@@ -19,7 +19,7 @@ export type IPricingMarketingProps = {
   options: string[];
 };
 
-export type IPricing01Props = {
+export type IPricing01 = {
   license: string;
   price: string;
   icon: string;
@@ -29,7 +29,7 @@ export type IPricing01Props = {
   }[];
 };
 
-export type IPricing02Props = {
+export type IPricing02 = {
   license: string;
   price: string;
   caption?: string;

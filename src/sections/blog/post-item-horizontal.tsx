@@ -41,7 +41,7 @@ export function PostItemHorizontal({ post }: Props) {
     title,
     author,
     publish,
-    cover,
+    coverUrl,
     createdAt,
     totalViews,
     totalShares,
@@ -119,7 +119,7 @@ export function PostItemHorizontal({ post }: Props) {
               src={author.avatarUrl}
               sx={{ position: 'absolute', top: 16, right: 16, zIndex: 9 }}
             />
-            <Image alt={title} src={cover?.url} sx={{ height: 1, borderRadius: 1.5 }} />
+            <Image alt={title} src={coverUrl} sx={{ height: 1, borderRadius: 1.5 }} />
           </Box>
         )}
       </Stack>

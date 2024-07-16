@@ -6,7 +6,7 @@ import Box from '@mui/material/Box';
 import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 
-import { _tours, _testimonials } from 'src/_mock/zone';
+import { _tours, _testimonials } from 'src/_mock';
 
 import { TravelNewsletter } from '../travel-newsletter';
 import { TravelFilters } from '../filters/travel-filters';

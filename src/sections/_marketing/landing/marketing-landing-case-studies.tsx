@@ -1,4 +1,4 @@
-import type { ICaseStudyProps } from 'src/types/zone/case-study';
+import type { ICaseStudy } from 'src/types/case-study';
 
 import { m } from 'framer-motion';
 
@@ -24,7 +24,7 @@ import { varHover, varTranHover } from 'src/components/animate';
 // ----------------------------------------------------------------------
 
 type Props = {
-  caseStudies: ICaseStudyProps[];
+  caseStudies: ICaseStudy[];
 };
 
 export function MarketingLandingCaseStudies({ caseStudies }: Props) {
@@ -122,7 +122,7 @@ export function MarketingLandingCaseStudies({ caseStudies }: Props) {
 // ----------------------------------------------------------------------
 
 type LargeItemProps = {
-  caseStudy: ICaseStudyProps;
+  caseStudy: ICaseStudy;
 };
 
 function LargeItem({ caseStudy }: LargeItemProps) {
@@ -174,7 +174,7 @@ function LargeItem({ caseStudy }: LargeItemProps) {
 // ----------------------------------------------------------------------
 
 type SmallItemProps = {
-  caseStudy: ICaseStudyProps;
+  caseStudy: ICaseStudy;
   square?: boolean;
 };
 
@@ -217,7 +217,7 @@ function SmallItem({ caseStudy, square }: SmallItemProps) {
             alt="cover"
             src={caseStudy.coverUrl}
             ratio={(square && '1/1') || (mdUp && '3/4') || '1/1'}
-            // overlay={alpha(theme.palette.grey[900], 0.48)}
+          // overlay={alpha(theme.palette.grey[900], 0.48)}
           />
         </m.div>
       </Paper>

@@ -9,7 +9,7 @@ import IconButton from '@mui/material/IconButton';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { _faqsSupport } from 'src/_mock/zone';
+import { _faqsSupport } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 

@@ -35,7 +35,7 @@ export function PostItem({ post, index }: Props) {
 
   const {
     id,
-    cover: { url: coverUrl },
+    coverUrl,
     title,
     totalViews,
     totalComments,

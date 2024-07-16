@@ -32,7 +32,7 @@ export default function AccountMFA() {
 
   // const router = useRouter();
 
-  const searchParams = new URLSearchParams({ returnTo: window.location.pathname }).toString();
+  // const searchParams = new URLSearchParams({ returnTo: window.location.pathname }).toString();
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/exhaustive-deps

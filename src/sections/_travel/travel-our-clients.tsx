@@ -1,4 +1,4 @@
-import type { IBrandProps } from 'src/types/zone/brand';
+import type { IBrand } from 'src/types/brand';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -10,7 +10,7 @@ import { SvgColor } from 'src/components/svg-color';
 // ----------------------------------------------------------------------
 
 type Props = {
-  brands: IBrandProps[];
+  brands: IBrand[];
 };
 
 export function TravelOurClients({ brands }: Props) {

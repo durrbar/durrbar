@@ -1,4 +1,4 @@
-import type { IPostAuthor } from 'src/types/blog';
+import type { IAuthor } from 'src/types/common';
 
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
@@ -7,14 +7,14 @@ import IconButton from '@mui/material/IconButton';
 
 import { fDate } from 'src/utils/format-time';
 
-import { _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  author: IPostAuthor;
+  author: IAuthor;
 };
 
 export function PostAuthor({ author }: Props) {

@@ -1,4 +1,4 @@
-import type { ITestimonialProps } from 'src/types/zone/testimonial';
+import type { ITestimonial } from 'src/types/testimonial';
 
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -14,7 +14,7 @@ import { TestimonialItem } from './travel-testimonial-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  testimonials: ITestimonialProps[];
+  testimonials: ITestimonial[];
 };
 
 export function TravelTestimonial({ testimonials }: Props) {

@@ -1,4 +1,4 @@
-import type { IJobProps } from 'src/types/zone/job';
+import type { IJobItem } from 'src/types/job';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -12,7 +12,7 @@ import { Iconify } from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 type Props = {
-  job: IJobProps;
+  job: IJobItem;
 };
 
 export function CareerJobDetailsInfo({ job }: Props) {
@@ -46,7 +46,7 @@ export function CareerJobDetailsInfo({ job }: Props) {
           <Stack>
             <Typography variant="subtitle2"> Offered Salary (month) </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {typeof salary === 'number' ? fCurrency(salary) : salary}
+              {typeof salary.price === 'number' ? fCurrency(salary.price) : salary.price}
             </Typography>
           </Stack>
         </Stack>

@@ -1,6 +1,6 @@
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
-import { _tours } from 'src/_mock/zone';
+import { _tours } from 'src/_mock';
 
 // ----------------------------------------------------------------------
 
@@ -11,11 +11,11 @@ export async function getTours() {
 // ----------------------------------------------------------------------
 
 export async function getTour(id: string) {
-    return _tours.find((tour) => tour.id === id) as ITourProps;
+    return _tours.find((tour) => tour.id === id) as ITourItem;
 }
 
 // ----------------------------------------------------------------------
 
 export async function getSimilarTours() {
-    return _tours.slice(-3);
+    return _tours.slice(-4);
 }

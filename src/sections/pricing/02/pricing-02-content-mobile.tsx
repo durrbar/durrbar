@@ -1,4 +1,4 @@
-import type { IPricing02Props } from 'src/types/zone/pricing';
+import type { IPricing02 } from 'src/types/pricing';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -13,7 +13,7 @@ import { Iconify } from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 type Props = {
-  plan: IPricing02Props;
+  plan: IPricing02;
 };
 
 export function Pricing02ContentMobile({ plan }: Props) {

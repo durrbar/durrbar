@@ -1,4 +1,4 @@
-import type { ICaseStudyProps } from 'src/types/zone/case-study';
+import type { ICaseStudy } from 'src/types/case-study';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -8,14 +8,14 @@ import IconButton from '@mui/material/IconButton';
 
 import { fDate } from 'src/utils/format-time';
 
-import { _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  caseStudy: ICaseStudyProps;
+  caseStudy: ICaseStudy;
 };
 
 export function MarketingCaseStudyDetailsSummary({ caseStudy }: Props) {

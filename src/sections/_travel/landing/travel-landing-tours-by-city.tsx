@@ -1,4 +1,4 @@
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -20,7 +20,7 @@ import { TextMaxLine } from 'src/components/text-max-line';
 // ----------------------------------------------------------------------
 
 type Props = {
-  tours: ITourProps[];
+  tours: ITourItem[];
 };
 
 export function TravelLandingToursByCity({ tours }: Props) {
@@ -93,7 +93,7 @@ export function TravelLandingToursByCity({ tours }: Props) {
 // ----------------------------------------------------------------------
 
 type TourItemProps = {
-  tour: ITourProps;
+  tour: ITourItem;
 };
 
 function TourItem({ tour }: TourItemProps) {

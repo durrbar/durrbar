@@ -1,11 +1,11 @@
-import type { ISocialLinks } from './socials';
+import type { ISocialLink } from "./common";
 
 // ----------------------------------------------------------------------
 
-export type ITeamMemberProps = {
+export type ITeamMember = {
   id: string;
   name: string;
   role: string;
   photo: string;
-  socialLinks?: ISocialLinks;
+  socialLinks?: ISocialLink;
 };

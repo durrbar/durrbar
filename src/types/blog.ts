@@ -1,6 +1,8 @@
 import type { ITagItem } from "./tag";
 import type { ICommentPagination } from "./comment";
-import type { IDateValue, IPagination } from "./common";
+import type { IAuthor, IDateValue, IPagination, ISocialLink } from "./common";
+
+// ----------------------------------------------------------------------
 
 export type IPostFilterValue = string;
 
@@ -20,16 +22,7 @@ export type IPostHero = {
   };
 };
 
-
-export type IPostAuthor = {
-  name: string;
-  avatarUrl: string;
-  role: string;
-  about: string;
-  quotes: string;
-  createdAt: string;
-}
-
+// ----------------------------------------------------------------------
 
 export type IPostItem = {
   id: string;
@@ -39,7 +32,7 @@ export type IPostItem = {
   publish: string;
   content: string;
   duration: string;
-  cover: { path: string, url: string };
+  coverUrl: string;
   metaTitle: string;
   totalViews: number;
   totalShares: number;
@@ -50,14 +43,26 @@ export type IPostItem = {
   totalComments: number;
   comments: ICommentPagination;
   createdAt: IDateValue;
-  favoritePerson: {
+  favoritePerson?: {
     name: string;
     avatarUrl: string;
   }[];
-  author: IPostAuthor;
+  author: IAuthor;
+  category: string;
+  favorited: boolean;
+  shareLinks?: ISocialLink;
 };
+
+// ----------------------------------------------------------------------
 
 export type IPostItemsPagination = {
   data: IPostItem[];
   meta: IPagination;
-}
+};
+
+// ----------------------------------------------------------------------
+
+export type IBlogCategory = {
+  label: string;
+  path: string;
+};

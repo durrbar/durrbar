@@ -1,4 +1,4 @@
-import type { IProductItemCompareProps } from 'src/types/product';
+import type { IProductItemCompare } from 'src/types/product';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -15,7 +15,7 @@ import { Image } from 'src/components/image';
 // ----------------------------------------------------------------------
 
 type Props = {
-  product: IProductItemCompareProps;
+  product: IProductItemCompare;
 };
 
 export default function CompareItem({ product }: Props) {

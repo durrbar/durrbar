@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _pricing02 } from 'src/_mock/zone';
+import { _pricing02 } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 

@@ -31,7 +31,7 @@ export function StandardFeaturedPost({ post }: Props) {
       <Container>
         <Stack direction={{ xs: 'column', md: 'row' }}>
           <Image
-            src={post.cover.url}
+            src={post.coverUrl}
             alt={post.title}
             sx={{ flexGrow: 1, height: 560, borderRadius: 2 }}
           />

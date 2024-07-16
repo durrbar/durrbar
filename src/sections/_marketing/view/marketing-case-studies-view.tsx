@@ -1,8 +1,8 @@
 'use client';
 
 import type { IPostItem } from 'src/types/blog';
-import type { ICaseStudyProps } from 'src/types/zone/case-study';
-import type { ITestimonialProps } from 'src/types/zone/testimonial';
+import type { ICaseStudy } from 'src/types/case-study';
+import type { ITestimonial } from 'src/types/testimonial';
 
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
@@ -18,8 +18,8 @@ import { MarketingLandingFreeSEO } from '../landing/marketing-landing-free-seo';
 // ----------------------------------------------------------------------
 
 type Props = {
-  caseStudies: ICaseStudyProps[];
-  testimonials: ITestimonialProps[];
+  caseStudies: ICaseStudy[];
+  testimonials: ITestimonial[];
   latestPosts: IPostItem[];
 };
 

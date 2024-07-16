@@ -53,15 +53,8 @@ export default function UserNewEditForm({ currentUser }: Props) {
       .min(1, { message: 'Email is required!' })
       .email({ message: 'Email must be a valid email address!' }),
     phoneNumber: schemaHelper.phoneNumber({ isValidPhoneNumber }),
-    country: schemaHelper.objectOrNull<string | null>({
-      message: { required_error: 'Country is required!' },
-    }),
-    address: zod.string().min(1, { message: 'Address is required!' }),
     company: zod.string().min(1, { message: 'Company is required!' }),
-    state: zod.string().min(1, { message: 'State is required!' }),
-    city: zod.string().min(1, { message: 'City is required!' }),
     role: zod.string().min(1, { message: 'Role is required!' }),
-    zipCode: zod.string().min(1, { message: 'Zip code is required!' }),
     // Not required
     status: zod.string(),
     isVerified: zod.boolean(),
@@ -70,14 +63,9 @@ export default function UserNewEditForm({ currentUser }: Props) {
   const defaultValues = useMemo(
     () => ({
       name: currentUser?.name || '',
-      city: currentUser?.city || '',
       role: currentUser?.role || '',
       email: currentUser?.email || '',
-      state: currentUser?.state || '',
       status: currentUser?.status || '',
-      address: currentUser?.address || '',
-      country: currentUser?.country || '',
-      zipCode: currentUser?.zipCode || '',
       company: currentUser?.company || '',
       avatarUrl: currentUser?.avatarUrl || null,
       phoneNumber: currentUser?.phoneNumber || '',
@@ -273,10 +261,6 @@ export default function UserNewEditForm({ currentUser }: Props) {
                 }}
               />
 
-              <RHFTextField name="state" label="State/Region" />
-              <RHFTextField name="city" label="City" />
-              <RHFTextField name="address" label="Address" />
-              <RHFTextField name="zipCode" label="Zip/Code" />
               <RHFTextField name="company" label="Company" />
               <RHFTextField name="role" label="Role" />
             </Box>

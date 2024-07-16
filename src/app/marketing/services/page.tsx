@@ -11,7 +11,7 @@ export default async function MarketingServicesPage() {
 
   const { latest } = await getLatestPosts();
 
-  return <MarketingServicesView latestPosts={latest} />;
+  return <MarketingServicesView latestPosts={latest.slice(0, 4)} />;
 }
 
 const dynamic = CONFIG.isStaticExport ? 'auto' : 'force-dynamic';

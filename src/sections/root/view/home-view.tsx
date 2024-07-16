@@ -64,7 +64,7 @@ export default function HomeView({ latestPosts, products }: Props) {
 
         {latestPosts?.length > 0 && (
           <MinimalLatestPosts
-            posts={latestPosts.slice(0, 4)}
+            posts={latestPosts}
             btnText="Latest Updates"
             btnHref="/news"
           />

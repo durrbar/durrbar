@@ -19,7 +19,7 @@ export function ReviewList({ reviews }: Props) {
           id,
           rating,
           helpful,
-          comment,
+          message,
           createdAt,
           replyComments,
           user: { avatarUrl, name },
@@ -33,7 +33,7 @@ export function ReviewList({ reviews }: Props) {
               name={name}
               avatarUrl={avatarUrl}
               createdAt={createdAt}
-              comment={comment}
+              message={message}
               rating={rating}
               helpful={helpful}
             />
@@ -44,7 +44,7 @@ export function ReviewList({ reviews }: Props) {
                   key={reply.id}
                   tagUser={reply.tagUser}
                   createdAt={reply.createdAt}
-                  comment={reply.comment}
+                  message={reply.message}
                   name={reply.user.name}
                   avatarUrl={reply.user.avatarUrl}
                   hasReply

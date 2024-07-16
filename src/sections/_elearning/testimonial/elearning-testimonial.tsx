@@ -1,4 +1,4 @@
-import type { ITestimonialProps } from 'src/types/zone/testimonial';
+import type { ITestimonial } from 'src/types/testimonial';
 
 import { useEffect } from 'react';
 import Autoplay from 'embla-carousel-autoplay';
@@ -16,7 +16,7 @@ import { TestimonialItemContent, TestimonialItemThumbnail } from './testimonial-
 // ----------------------------------------------------------------------
 
 type Props = {
-  testimonials: ITestimonialProps[];
+  testimonials: ITestimonial[];
 };
 
 export function ElearningTestimonial({ testimonials }: Props) {

@@ -1,4 +1,4 @@
-import type { ICaseStudyProps } from 'src/types/zone/case-study';
+import type { ICaseStudy } from 'src/types/case-study';
 
 import { useState, useCallback } from 'react';
 
@@ -12,7 +12,7 @@ import { MarketingCaseStudyItem } from './marketing-case-study-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  caseStudies: ICaseStudyProps[];
+  caseStudies: ICaseStudy[];
 };
 
 export function MarketingCaseStudyList({ caseStudies }: Props) {
@@ -76,7 +76,7 @@ export function MarketingCaseStudyList({ caseStudies }: Props) {
 
 // ----------------------------------------------------------------------
 
-function applyFilter(arr: ICaseStudyProps[], category: string) {
+function applyFilter(arr: ICaseStudy[], category: string) {
   if (category !== 'All') {
     arr = arr.filter((project) => project.category === category);
   }

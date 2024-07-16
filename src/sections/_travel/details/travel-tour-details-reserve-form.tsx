@@ -1,5 +1,5 @@
 import type { Dayjs } from 'dayjs';
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import { useState, useCallback } from 'react';
 
@@ -22,7 +22,7 @@ import { FilterGuests } from '../filters/filter-guests';
 // ----------------------------------------------------------------------
 
 type Props = {
-  tour: ITourProps;
+  tour: ITourItem;
 };
 
 export function TravelTourDetailsReserveForm({ tour }: Props) {

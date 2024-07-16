@@ -1,4 +1,4 @@
-import type { IBrandProps } from 'src/types/zone/brand';
+import type { IBrand } from 'src/types/brand';
 
 import Autoplay from 'embla-carousel-autoplay';
 
@@ -12,7 +12,7 @@ import { Carousel, useCarousel } from 'src/components/carousel';
 // ----------------------------------------------------------------------
 
 type Props = {
-  brands: IBrandProps[];
+  brands: IBrand[];
 };
 
 export function ElearningOurClients({ brands }: Props) {

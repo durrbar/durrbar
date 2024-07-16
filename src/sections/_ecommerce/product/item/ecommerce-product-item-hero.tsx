@@ -1,4 +1,4 @@
-import type { IProductItemHeroProps } from 'src/types/product';
+import type { IProductItemHero } from 'src/types/product';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -16,7 +16,7 @@ import { TextMaxLine } from 'src/components/text-max-line';
 // ----------------------------------------------------------------------
 
 type Props = {
-  product: IProductItemHeroProps;
+  product: IProductItemHero;
 };
 
 export function EcommerceProductItemHero({ product }: Props) {

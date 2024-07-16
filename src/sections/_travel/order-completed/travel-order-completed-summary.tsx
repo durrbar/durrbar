@@ -1,6 +1,3 @@
-// @ts-nocheck
-
-import type { IconifyProps } from 'src/components/iconify';
 
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
@@ -45,7 +42,7 @@ export function TravelOrderCompletedSummary() {
 // ----------------------------------------------------------------------
 
 type LineItemProps = {
-  icon: IconifyProps;
+  icon: string;
   label: string;
   value: any;
 };

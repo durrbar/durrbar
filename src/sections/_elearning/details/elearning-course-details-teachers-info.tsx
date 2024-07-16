@@ -1,4 +1,4 @@
-import type { ICourseTeacherProp } from 'src/types/zone/course';
+import type { ICourseTeacherProp } from 'src/types/course';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';

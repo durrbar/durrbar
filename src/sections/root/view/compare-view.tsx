@@ -6,7 +6,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
-import { _productsCompare } from 'src/_mock/zone';
+import { _productsCompare } from 'src/_mock';
 
 import CompareList from '../compare/compare-list';
 

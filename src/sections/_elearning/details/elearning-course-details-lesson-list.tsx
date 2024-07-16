@@ -1,4 +1,4 @@
-import type { ICourseLessonProp } from 'src/types/zone/course';
+import type { ICourseLessonProp } from 'src/types/course';
 
 import { useState, useCallback } from 'react';
 

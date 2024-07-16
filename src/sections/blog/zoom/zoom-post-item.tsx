@@ -32,7 +32,7 @@ export function ZoomPostItem({ post }: Props) {
     >
       <m.div variants={varHover(1.25)} transition={varTranHover()}>
         <Image
-          src={post.cover.url}
+          src={post.coverUrl}
           alt={post.title}
           ratio="3/4"
         // overlay={`linear-gradient(to top, ${alpha(theme.palette.common.black, 0)} 0%, ${

@@ -1,4 +1,4 @@
-import type { ICourseLessonProp } from 'src/types/zone/course';
+import type { ICourseLessonProp } from 'src/types/course';
 
 import Typography from '@mui/material/Typography';
 import AccordionDetails from '@mui/material/AccordionDetails';

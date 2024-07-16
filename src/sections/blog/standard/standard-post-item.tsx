@@ -24,7 +24,7 @@ type Props = {
 export function StandardPostItem({ post }: Props) {
   return (
     <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
-      <Image src={post.cover.url} alt={post.title} ratio="1/1" />
+      <Image src={post.coverUrl} alt={post.title} ratio="1/1" />
 
       <Stack direction="row" spacing={3} sx={{ p: 3 }}>
         <Stack sx={{ textAlign: 'center' }}>

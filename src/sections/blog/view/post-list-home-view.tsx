@@ -5,7 +5,7 @@ import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 
-import { _tags, _categories } from 'src/_mock/zone';
+import { _tags, _categories } from 'src/_mock';
 
 import { PostSidebar, PostSearchMobile } from '../common';
 import { TravelNewsletter } from '../../_travel/travel-newsletter';

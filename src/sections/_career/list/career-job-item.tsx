@@ -1,4 +1,4 @@
-import type { IJobProps } from 'src/types/zone/job';
+import type { IJobItem } from 'src/types/job';
 
 import { useState, useCallback } from 'react';
 
@@ -24,11 +24,11 @@ import { TextMaxLine } from 'src/components/text-max-line';
 // ----------------------------------------------------------------------
 
 type Props = {
-  job: IJobProps;
+  job: IJobItem;
 };
 
 export function CareerJobItem({ job }: Props) {
-  const { slug, type, level, salary, location, urgent, createdAt, favorited, experience, company } =
+  const { slug, type, level, salary, locations, urgent, createdAt, favorited, experience, company } =
     job;
 
   const [favorite, setFavorite] = useState(favorited);
@@ -82,7 +82,7 @@ export function CareerJobItem({ job }: Props) {
             sx={{ typography: 'body2', color: 'text.secondary' }}
           >
             <Iconify icon="carbon:location" width={18} sx={{ mr: 0.5 }} />
-            {location}
+            {typeof locations === 'string' ? job.locations : job.locations.join(', ')}
           </Stack>
         </Stack>
 
@@ -121,7 +121,7 @@ export function CareerJobItem({ job }: Props) {
         <Grid xs={6}>
           <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
             <Iconify icon="carbon:money" sx={{ mr: 1 }} />
-            {typeof salary === 'number' ? fCurrency(salary) : salary}
+            {typeof salary.price === 'number' ? fCurrency(salary.price) : salary.price}
           </Stack>
         </Grid>
 

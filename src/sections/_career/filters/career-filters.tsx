@@ -1,6 +1,6 @@
-import type { IJobFiltersProps } from 'src/types/zone/job';
+import type { ICountries } from 'src/types/contact';
+import type { IJobFiltersProps } from 'src/types/job';
 import type { SelectChangeEvent } from '@mui/material/Select';
-import type { ICountriesProps } from 'src/types/zone/contact';
 
 import { useState, useCallback } from 'react';
 
@@ -62,7 +62,7 @@ export function CareerFilters() {
   );
 
   const handleChangeLocation = useCallback(
-    (newValue: ICountriesProps | null) => {
+    (newValue: ICountries | null) => {
       setFilters({
         ...filters,
         filterLocation: newValue,

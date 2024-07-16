@@ -1,4 +1,4 @@
-import type { ITeamMemberProps } from 'src/types/zone/team';
+import type { ITeamMember } from 'src/types/team';
 
 import { useRef } from 'react';
 
@@ -26,7 +26,7 @@ import { MarketingTeamItem } from './marketing-team-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  members: ITeamMemberProps[];
+  members: ITeamMember[];
 };
 
 export function MarketingTeam({ members }: Props) {

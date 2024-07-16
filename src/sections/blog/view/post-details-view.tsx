@@ -52,7 +52,7 @@ export function PostDetailsView({ post }: { post: IPostItem }) {
           publishOptions={POST_PUBLISH_OPTIONS}
         />
 
-        <PostDetailsHero title={post?.title} coverUrl={post?.cover?.url} />
+        <PostDetailsHero title={post?.title} coverUrl={post?.coverUrl} />
 
         <Stack
           sx={{

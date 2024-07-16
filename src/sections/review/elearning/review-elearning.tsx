@@ -7,7 +7,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { _reviews2 } from 'src/_mock/zone';
+import { _reviews2 } from 'src/_mock';
 
 import { ReviewList } from './review-list';
 import { ReviewSummary } from './review-summary';

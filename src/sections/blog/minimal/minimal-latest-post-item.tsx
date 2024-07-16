@@ -22,7 +22,7 @@ type Props = {
 export function MinimalLatestPostItem({ post }: Props) {
   return (
     <Stack spacing={2.5}>
-      <Image src={post.cover.url} alt={post.title} ratio="1/1" sx={{ borderRadius: 2 }} />
+      <Image src={post.coverUrl} alt={post.title} ratio="1/1" sx={{ borderRadius: 2 }} />
 
       <Stack spacing={1}>
         <PostTimeBlock

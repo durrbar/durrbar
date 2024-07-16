@@ -153,8 +153,8 @@ export default function AboutTestimonials() {
 type TestimonialCardProps = StackProps & {
   testimonial: {
     name: string;
-    content: string;
-    postedDate: string;
+    review: string;
+    createdAt: string;
     avatarUrl: string;
     ratingNumber: number;
   };
@@ -163,7 +163,7 @@ type TestimonialCardProps = StackProps & {
 function TestimonialCard({ testimonial, sx, ...other }: TestimonialCardProps) {
   const theme = useTheme();
 
-  const { name, ratingNumber, postedDate, content, avatarUrl } = testimonial;
+  const { name, ratingNumber, createdAt, review, avatarUrl } = testimonial;
 
   return (
     <Stack
@@ -179,7 +179,7 @@ function TestimonialCard({ testimonial, sx, ...other }: TestimonialCardProps) {
     >
       <Iconify icon="mingcute:quote-left-fill" width={40} sx={{ opacity: 0.48 }} />
 
-      <Typography variant="body2">{content}</Typography>
+      <Typography variant="body2">{review}</Typography>
 
       <Rating value={ratingNumber} readOnly size="small" />
 
@@ -188,7 +188,7 @@ function TestimonialCard({ testimonial, sx, ...other }: TestimonialCardProps) {
 
         <ListItemText
           primary={name}
-          secondary={fDate(postedDate)}
+          secondary={fDate(createdAt)}
           primaryTypographyProps={{
             typography: 'subtitle2',
             mb: 0.5,

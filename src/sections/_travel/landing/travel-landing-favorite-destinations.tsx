@@ -1,4 +1,4 @@
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -26,7 +26,7 @@ const ROWS = [
 // ----------------------------------------------------------------------
 
 type Props = {
-  tours: ITourProps[];
+  tours: ITourItem[];
 };
 
 export function TravelLandingFavoriteDestinations({ tours }: Props) {
@@ -94,7 +94,7 @@ export function TravelLandingFavoriteDestinations({ tours }: Props) {
 // ----------------------------------------------------------------------
 
 type DestinationItemProps = {
-  tour: ITourProps;
+  tour: ITourItem;
   order: number;
 };
 
@@ -116,9 +116,9 @@ function DestinationItem({ tour, order }: DestinationItemProps) {
         alt={location}
         src={coverUrl}
         ratio={(!mdUp && '1/1') || (order && '1/1') || '4/6'}
-        // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-        //   theme.palette.common.black
-        // } 75%)`}
+      // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
+      //   theme.palette.common.black
+      // } 75%)`}
       />
 
       <Stack

@@ -1,3 +1,5 @@
+import type { IPostItem } from 'src/types/blog';
+
 import { CONFIG } from 'src/config-global';
 import { getLatestPosts } from 'src/actions/blog-ssr';
 
@@ -9,9 +11,9 @@ export const metadata = { title: `Marketing - ${CONFIG.site.name}` };
 
 export default async function MarketingLandingPage() {
 
-  const { latest } = await getLatestPosts();
+  const { latest }: { latest: IPostItem[] } = await getLatestPosts();
 
-  return <MarketingLandingView latestPosts={latest} />;
+  return <MarketingLandingView latestPosts={latest.slice(0, 4)} />;
 }
 
 const dynamic = CONFIG.isStaticExport ? 'auto' : 'force-dynamic';
