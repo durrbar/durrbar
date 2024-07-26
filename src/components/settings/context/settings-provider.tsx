@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 'use client';
 
 import { useMemo, useState, useCallback, createContext } from 'react';

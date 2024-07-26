@@ -1,18 +1,18 @@
 'use client';
 
 import type { IAddressItem } from 'src/types/address';
-import type { ICheckoutItem, ICheckoutValue } from 'src/types/checkout';
+import type { ICheckoutItem, ICheckoutState, CheckoutContextValue } from 'src/types/checkout';
 
-import { useMemo, useEffect, useCallback } from 'react';
+import { useMemo, Suspense, useEffect, useCallback, createContext } from 'react';
 
 import { paths } from 'src/routes/paths-old';
-import { useRouter } from 'src/routes/hooks';
+import { useRouter, useSearchParams } from 'src/routes/hooks';
 
-import { useLocalStorage } from 'src/hooks/use-local-storage';
+import { getStorage, useLocalStorage } from 'src/hooks/use-local-storage';
 
 import { PRODUCT_CHECKOUT_STEPS } from 'src/_mock/_product';
 
-import { CheckoutContext } from './checkout-context';
+import { SplashScreen } from 'src/components/loading-screen';
 
 // ----------------------------------------------------------------------
 
@@ -29,9 +29,13 @@ const discountS: IDiscount[] = [
 
 // ----------------------------------------------------------------------
 
-const STORAGE_KEY = 'checkout';
+export const CheckoutContext = createContext<CheckoutContextValue | undefined>(undefined);
 
-const initialState = {
+export const CheckoutConsumer = CheckoutContext.Consumer;
+
+const STORAGE_KEY = 'app-checkout';
+
+const initialState: ICheckoutState = {
   total: 0,
   items: [],
   subTotal: 0,
@@ -43,60 +47,96 @@ const initialState = {
   shippingAddress: null,
 };
 
+// ----------------------------------------------------------------------
+
 type Props = {
   children: React.ReactNode;
 };
 
 export function CheckoutProvider({ children }: Props) {
+  return (
+    <Suspense fallback={<SplashScreen />}>
+      <Container>{children}</Container>
+    </Suspense>
+  );
+}
+
+// ----------------------------------------------------------------------
+
+function Container({ children }: Props) {
   const router = useRouter();
 
-  const [values, setValues] = useLocalStorage(STORAGE_KEY, initialState);
+  const searchParams = useSearchParams();
 
-  const setValue = useCallback(
-    (name: string, value: number | IAddressItem | ICheckoutItem[]) => {
-      setValues((prevState: ICheckoutValue) => ({
-        ...prevState,
-        [name]: value,
-      }));
-    },
-    [setValues]
-  );
+  const activeStep = Number(searchParams.get('step'));
 
-  const onGetCart = useCallback(() => {
-    const totalItems: number = values.items.reduce(
+  const { state, setState, setField, canReset, resetState } = useLocalStorage(STORAGE_KEY, initialState);
+
+  const completed = state.activeStep === PRODUCT_CHECKOUT_STEPS.length;
+
+  const updateTotalField = useCallback(() => {
+    const totalItems: number = state.items.reduce(
       (total: number, item: ICheckoutItem) => total + item.quantity,
       0
     );
 
-    const subTotal: number = values.items.reduce(
+    const subTotal: number = state.items.reduce(
       (total: number, item: ICheckoutItem) => total + item.quantity * item.price,
       0
     );
 
-    setValue('subTotal', subTotal);
-    setValue('totalItems', totalItems);
-    setValue('shippingAddress', values.shippingAddress);
-    setValue('billingAddress', values.activeStep === 1 ? null : values.billingAddress);
-    setValue('discount', values.items.length ? values.discount : 0);
-    setValue('shippingCharge', values.items.length ? values.shippingCharge : 0);
-    setValue('total', values.subTotal - values.discount + values.shippingCharge);
+    setField('subTotal', subTotal);
+    setField('totalItems', totalItems);
+    setField('shippingAddress', state.shippingAddress);
+    setField('billingAddress', state.activeStep === 1 ? null : state.billingAddress);
+    setField('discount', state.items.length ? state.discount : 0);
+    setField('shippingCharge', state.items.length ? state.shippingCharge : 0);
+    setField('total', state.subTotal - state.discount + state.shippingCharge);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    values.items,
-    values.discount,
-    values.subTotal,
-    values.activeStep,
-    values.billingAddress,
-    values.shippingCharge,
+    state.items,
+    state.discount,
+    state.subTotal,
+    state.activeStep,
+    state.billingAddress,
+    state.shippingCharge,
   ]);
 
   useEffect(() => {
-    onGetCart();
-  }, [onGetCart]);
+    const restoredValue = getStorage(STORAGE_KEY);
+    if (restoredValue) {
+      updateTotalField();
+    }
+  }, [updateTotalField]);
+
+  const initialStep = useCallback(() => {
+    if (!activeStep) {
+      const href = createUrl('go', 0);
+      router.push(href);
+    }
+  }, [activeStep, router]);
+
+  const onBackStep = useCallback(() => {
+    const href = createUrl('back', activeStep);
+    router.push(href);
+  }, [activeStep, router]);
+
+  const onNextStep = useCallback(() => {
+    const href = createUrl('next', activeStep);
+    router.push(href);
+  }, [activeStep, router]);
+
+  const onGotoStep = useCallback(
+    (step: number) => {
+      const href = createUrl('go', step);
+      router.push(href);
+    },
+    [router]
+  );
 
   const onAddToCart = useCallback(
     (newItem: ICheckoutItem) => {
-      const updatedItems: ICheckoutItem[] = values.items.map((item: ICheckoutItem) => {
+      const updatedItems: ICheckoutItem[] = state.items.map((item: ICheckoutItem) => {
         if (item.id === newItem.id) {
           const colorsAdded = [...item.colors, ...newItem.colors];
 
@@ -111,38 +151,23 @@ export function CheckoutProvider({ children }: Props) {
         updatedItems.push(newItem);
       }
 
-      setValue('items', updatedItems);
+      setField('items', updatedItems);
     },
-    [setValue, values.items]
+    [setField, state.items]
   );
 
   const onDeleteCart = useCallback(
     (itemId: string) => {
-      const updatedItems = values.items.filter((item: ICheckoutItem) => item.id !== itemId);
+      const updatedItems = state.items.filter((item: ICheckoutItem) => item.id !== itemId);
 
-      setValue('items', updatedItems);
+      setField('items', updatedItems);
     },
-    [setValue, values.items]
-  );
-
-  const onBackStep = useCallback(() => {
-    setValue('activeStep', values.activeStep - 1);
-  }, [setValue, values.activeStep]);
-
-  const onNextStep = useCallback(() => {
-    setValue('activeStep', values.activeStep + 1);
-  }, [setValue, values.activeStep]);
-
-  const onGotoStep = useCallback(
-    (step: number) => {
-      setValue('activeStep', step);
-    },
-    [setValue]
+    [setField, state.items]
   );
 
   const onIncreaseQuantity = useCallback(
     (itemId: string) => {
-      const updatedItems = values.items.map((item: ICheckoutItem) => {
+      const updatedItems = state.items.map((item: ICheckoutItem) => {
         if (item.id === itemId) {
           return {
             ...item,
@@ -152,14 +177,14 @@ export function CheckoutProvider({ children }: Props) {
         return item;
       });
 
-      setValue('items', updatedItems);
+      setField('items', updatedItems);
     },
-    [setValue, values.items]
+    [setField, state.items]
   );
 
   const onDecreaseQuantity = useCallback(
     (itemId: string) => {
-      const updatedItems = values.items.map((item: ICheckoutItem) => {
+      const updatedItems = state.items.map((item: ICheckoutItem) => {
         if (item.id === itemId) {
           return {
             ...item,
@@ -169,23 +194,23 @@ export function CheckoutProvider({ children }: Props) {
         return item;
       });
 
-      setValue('items', updatedItems);
+      setField('items', updatedItems);
     },
-    [setValue, values.items]
+    [setField, state.items]
   );
 
   const onCreateBillingAddress = useCallback(
     (address: IAddressItem) => {
-      setValue('billingAddress', address);
+      setField('billingAddress', address);
     },
-    [setValue]
+    [setField]
   );
 
   const onCreateShippingAddress = useCallback(
     (address: IAddressItem) => {
-      setValue('shippingAddress', address);
+      setField('shippingAddress', address);
     },
-    [setValue]
+    [setField]
   );
 
   const findDis = (dis: IDiscount, code: string) => {
@@ -202,35 +227,38 @@ export function CheckoutProvider({ children }: Props) {
       const dis = discountS.find((disc) => findDis(disc, code));
       if (dis) {
         if (dis?.type === 'persent') {
-          setValue('discount', calculatePercentage(values.subTotal, dis.amount));
+          setField('discount', calculatePercentage(state.subTotal, dis.amount));
         } else if (dis.type === 'flat') {
-          setValue('discount', dis.amount);
+          setField('discount', dis.amount);
         }
       }
     },
-    [setValue, values.subTotal]
+    [setField, state.subTotal]
   );
 
   const onApplyShippingCharge = useCallback(
     (charge: number) => {
-      setValue('shippingCharge', charge);
+      setField('shippingCharge', charge);
     },
-    [setValue]
+    [setField]
   );
-
-  const completed = values.activeStep === PRODUCT_CHECKOUT_STEPS.length;
 
   // Reset
   const onReset = useCallback(() => {
     if (completed) {
-      setValues(initialState);
-      router.replace(paths.eCommerce.product.root);
+      resetState();
+      router.push(paths.eCommerce.product.root);
     }
-  }, [completed, router, setValues]);
+  }, [completed, resetState, router]);
 
   const memoizedValue = useMemo(
     () => ({
-      ...values,
+      ...state,
+      canReset,
+      onReset,
+      onUpdate: setState,
+      onUpdateField: setField,
+      //
       completed,
       //
       onAddToCart,
@@ -244,29 +272,24 @@ export function CheckoutProvider({ children }: Props) {
       onApplyDiscount,
       onApplyShippingCharge,
       //
+      activeStep,
+      initialStep,
       onBackStep,
       onNextStep,
       onGotoStep,
-      //
-      onReset,
     }),
-    [
-      completed,
-      onAddToCart,
-      onApplyDiscount,
-      onApplyShippingCharge,
-      onBackStep,
-      onCreateBillingAddress,
-      onCreateShippingAddress,
-      onDecreaseQuantity,
-      onDeleteCart,
-      onGotoStep,
-      onIncreaseQuantity,
-      onNextStep,
-      onReset,
-      values,
-    ]
+    [activeStep, canReset, completed, initialStep, onAddToCart, onApplyDiscount, onApplyShippingCharge, onBackStep, onCreateBillingAddress, onCreateShippingAddress, onDecreaseQuantity, onDeleteCart, onGotoStep, onIncreaseQuantity, onNextStep, onReset, setField, setState, state]
   );
 
   return <CheckoutContext.Provider value={memoizedValue}>{children}</CheckoutContext.Provider>;
+}
+
+// ----------------------------------------------------------------------
+
+function createUrl(type: 'back' | 'next' | 'go', activeStep: number) {
+  const step = { back: activeStep - 1, next: activeStep + 1, go: activeStep }[type];
+
+  const stepParams = new URLSearchParams({ step: `${step}` }).toString();
+
+  return `${paths.checkout}?${stepParams}`;
 }

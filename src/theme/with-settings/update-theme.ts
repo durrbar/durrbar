@@ -1,12 +1,10 @@
 import type { SettingsState } from 'src/components/settings';
 import type { Theme, Components } from '@mui/material/styles';
 
-import COLORS from '../core/colors.json';
-import PRIMARY_COLOR from './primary-color.json';
+import { grey as coreGreyPalette } from '../core/palette';
+import { createShadowColor } from '../core/custom-shadows';
 import { components as coreComponents } from '../core/components';
 import { hexToRgbChannel, createPaletteChannel } from '../styles';
-import { grey as coreGreyPalette, primary as corePrimaryPalette } from '../core/palette';
-import { createShadowColor, customShadows as coreCustomShadows } from '../core/custom-shadows';
 
 import type { ThemeComponents, ThemeUpdateOptions } from '../types';
 
@@ -31,7 +29,7 @@ export function updateCoreWithSettings(
         palette: {
           ...colorSchemes?.light?.palette,
           /** [1] */
-          primary: getPalettePrimary(settings.primaryColor),
+          primary: getPalettePrimary(),
           /** [2] */
           background: {
             ...colorSchemes?.light?.palette?.background,
@@ -44,17 +42,14 @@ export function updateCoreWithSettings(
         palette: {
           ...colorSchemes?.dark?.palette,
           /** [1] */
-          primary: getPalettePrimary(settings.primaryColor),
+          primary: getPalettePrimary(),
         },
       },
     },
     customShadows: {
       ...customShadows,
       /** [1] */
-      primary:
-        settings.primaryColor === 'default'
-          ? coreCustomShadows('light').primary
-          : createShadowColor(getPalettePrimary(settings.primaryColor).mainChannel),
+      primary: createShadowColor(getPalettePrimary().mainChannel),
     },
   };
 }
@@ -90,21 +85,20 @@ export function updateComponentsWithSettings(settings: SettingsState) {
 
 // ----------------------------------------------------------------------
 
-const PRIMARY_COLORS = {
-  default: COLORS.primary,
-  cyan: PRIMARY_COLOR.cyan,
-  purple: PRIMARY_COLOR.purple,
-  blue: PRIMARY_COLOR.blue,
-  orange: PRIMARY_COLOR.orange,
-  red: PRIMARY_COLOR.red,
-};
-
-function getPalettePrimary(primaryColorName: SettingsState['primaryColor']) {
+function getPalettePrimary() {
   /** [1] */
-  const selectedPrimaryColor = PRIMARY_COLORS[primaryColorName];
+  const selectedPrimaryColor = {
+    "lighter": "#CDE9FD",
+    "light": "#6BB1F8",
+    "main": "#0C68E9",
+    "dark": "#063BA7",
+    "darker": "#021D6F",
+    "contrastText": "#FFFFFF"
+  };
+
   const updatedPrimaryPalette = createPaletteChannel(selectedPrimaryColor);
 
-  return primaryColorName === 'default' ? corePrimaryPalette : updatedPrimaryPalette;
+  return updatedPrimaryPalette;
 }
 
 function getBackgroundDefault(contrast: SettingsState['contrast']) {
