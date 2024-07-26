@@ -30,7 +30,7 @@ export default function HomeBestExperience() {
         <m.div variants={varFade().inUp}>
           <Image
             alt="cover"
-            src="/assets/illustrations/delivery/home_delivery_isometric.svg"
+            src="/assets/illustrations/delivery/home-delivery-isometric.svg"
             sx={{ maxWidth: 720, mx: 'auto' }}
           />
         </m.div>

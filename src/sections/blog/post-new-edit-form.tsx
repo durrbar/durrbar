@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 import type { IPostItem } from 'src/types/blog';
 import type { SingleFilePreviewProps } from 'src/components/upload';
 
@@ -6,7 +5,6 @@ import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo, useEffect, useCallback } from 'react';
-import imageCompression from 'browser-image-compression';
 
 import Chip from '@mui/material/Chip';
 import Card from '@mui/material/Card';
@@ -24,7 +22,7 @@ import { useRouter } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import axios, { endpoints } from 'src/utils/axios-old';
+import { endpoints } from 'src/utils/axios-old';
 
 import { useGetTags } from 'src/actions/tag';
 import { createPost, updatePost } from 'src/actions/blog';
@@ -70,7 +68,7 @@ export function PostNewEditForm({ currentPost }: Props) {
       title: currentPost?.title || '',
       description: currentPost?.description || '',
       content: currentPost?.content || '',
-      coverUrl: currentPost?.coverUrl || null,
+      coverUrl: null,
       tags: (currentPost && currentPost?.tags?.map((option) => option.name.en)) || [],
       metaKeywords:
         (currentPost && (JSON.parse(currentPost?.metaKeywords as string) as string[])) || [],
@@ -106,9 +104,12 @@ export function PostNewEditForm({ currentPost }: Props) {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      currentPost
-        ? await updatePost(data as unknown as Partial<IPostItem>, currentPost?.id)
-        : await createPost(data as unknown as IPostItem);
+      // data.metaKeywords = JSON.stringify(data.metaKeywords)
+      if (currentPost) {
+        await updatePost(data as unknown as Partial<IPostItem>, currentPost?.id);
+      } else {
+        await createPost(data as unknown as IPostItem);
+      }
       reset();
       preview.onFalse();
       toast.success(currentPost ? 'Update success!' : 'Create success!');
@@ -120,43 +121,43 @@ export function PostNewEditForm({ currentPost }: Props) {
     }
   });
 
-  const handleDrop = useCallback(
-    async (acceptedFiles: File[]) => {
-      const file = acceptedFiles[0];
+  // const handleDrop = useCallback(
+  //   async (acceptedFiles: File[]) => {
+  //     const file = acceptedFiles[0];
 
-      const options = {
-        maxSizeMB: 0.2,
-        maxWidthOrHeight: 1080,
-        useWebWorker: true,
-      };
+  //     const options = {
+  //       maxSizeMB: 0.2,
+  //       maxWidthOrHeight: 1080,
+  //       useWebWorker: true,
+  //     };
 
-      if (file) {
-        const compressedFile = await imageCompression(file, options);
+  //     if (file) {
+  //       const compressedFile = await imageCompression(file, options);
 
-        const photo = new File([compressedFile], compressedFile.name, {
-          type: compressedFile.type,
-        });
+  //       const photo = new File([compressedFile], compressedFile.name, {
+  //         type: compressedFile.type,
+  //       });
 
-        // create a new FormData object and append the file to it
-        const formData = new FormData();
-        formData.append('photo', photo);
+  //       // create a new FormData object and append the file to it
+  //       const formData = new FormData();
+  //       formData.append('photo', photo);
 
-        const res = await axios.post('api/v1/dashboard/posts/image', formData, {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-          },
-        });
+  //       const res = await axios.post('api/v1/dashboard/posts/image', formData, {
+  //         headers: {
+  //           'Content-Type': 'multipart/form-data',
+  //         },
+  //       });
 
-        const newFile = Object.assign(compressedFile, {
-          file: URL.createObjectURL(compressedFile),
-          uploadKey: res?.data?.path,
-        });
+  //       const newFile = Object.assign(compressedFile, {
+  //         file: URL.createObjectURL(compressedFile),
+  //         uploadKey: res?.data?.path,
+  //       });
 
-        setValue('coverUrl', newFile.uploadKey, { shouldValidate: true });
-      }
-    },
-    [setValue]
-  );
+  //       setValue('coverUrl', newFile.uploadKey, { shouldValidate: true });
+  //     }
+  //   },
+  //   [setValue]
+  // );
 
   const handleRemoveFile = useCallback(() => {
     setValue('coverUrl', null);
@@ -194,7 +195,7 @@ export function PostNewEditForm({ currentPost }: Props) {
               <Field.Upload
                 name="coverUrl"
                 maxSize={3145728}
-                onDrop={handleDrop}
+                // onDrop={handleDrop}
                 onDelete={handleRemoveFile}
               />
             </Stack>
@@ -303,7 +304,7 @@ export function PostNewEditForm({ currentPost }: Props) {
             <Switch
               checked={values.publish === 'published'}
               onChange={(event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => {
-                checked ? setValue('publish', 'published') : setValue('publish', 'draft');
+                if (checked) { setValue('publish', 'published') } else { setValue('publish', 'draft') };
               }}
             />
           }

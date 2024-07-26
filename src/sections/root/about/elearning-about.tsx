@@ -80,7 +80,7 @@ export default function ElearningAbout() {
         <Grid xs={12} md={6} lg={6}>
           <Image
             alt="about"
-            src="/assets/images/course/course_about.jpg"
+            src="/assets/images/course/course-about.jpg"
             ratio="3/4"
             sx={{ borderRadius: 2 }}
           />

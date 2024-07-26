@@ -1,4 +1,4 @@
-import type { IPostItem } from 'src/types/blog';
+import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
 
 import { useMemo } from 'react';
 import useSWR, { mutate } from 'swr';
@@ -8,21 +8,20 @@ import axios, { fetcher, endpoints } from 'src/utils/axios-old';
 // ----------------------------------------------------------------------
 
 type PostsData = {
-  posts: IPostItem[];
+  posts: IPostItemsPagination;
 };
 
-export function useGetPosts() {
-  const url = endpoints.post.root;
+export function useGetPosts(URL: string) {
 
-  const { data, isLoading, error, isValidating } = useSWR<PostsData>(url, fetcher);
+  const { data, isLoading, error, isValidating } = useSWR<PostsData>(URL, fetcher);
 
   const memoizedValue = useMemo(
     () => ({
-      posts: data?.posts || [],
+      posts: data?.posts,
       postsLoading: isLoading,
       postsError: error,
       postsValidating: isValidating,
-      postsEmpty: !isLoading && !data?.posts.length,
+      postsEmpty: !isLoading && !data?.posts.data.length,
     }),
     [data?.posts, error, isLoading, isValidating]
   );
@@ -36,10 +35,9 @@ type PostData = {
   post: IPostItem;
 };
 
-export function useGetPost(title: string) {
-  const url = title ? [endpoints.post.details(title)] : '';
+export function useGetPost(URL: string) {
 
-  const { data, isLoading, error, isValidating } = useSWR<PostData>(url, fetcher);
+  const { data, isLoading, error, isValidating } = useSWR<PostData>(URL, fetcher);
 
   const memoizedValue = useMemo(
     () => ({
@@ -138,7 +136,7 @@ export async function updatePost(postData: Partial<IPostItem>, id: string) {
    * Work on server
    */
   // const response = 
-  await axios.put(URL, postData);
+  await axios.patchForm(URL, postData);
   /**
    * Work in local
    */

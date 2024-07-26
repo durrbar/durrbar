@@ -18,7 +18,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fDate } from 'src/utils/format-time';
 
-import { _testimonials } from 'src/_mock';
+import { _testimonials2 } from 'src/_mock';
 import { bgBlur, varAlpha, bgGradient, hideScrollY } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
@@ -88,7 +88,7 @@ export default function AboutTestimonials() {
       }}
     >
       <Masonry spacing={3} columns={{ xs: 1, md: 2 }} sx={{ ml: 0 }}>
-        {_testimonials.map((testimonial) => (
+        {_testimonials2.map((testimonial) => (
           <m.div key={testimonial.name} variants={varFade().inUp}>
             <TestimonialCard testimonial={testimonial} />
           </m.div>
@@ -102,7 +102,7 @@ export default function AboutTestimonials() {
       sx={{
         ...bgGradient({
           color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}`,
-          imgUrl: `/assets/images/about/testimonials.jpg`,
+          imgUrl: `/assets/images/about/testimonials.webp`,
         }),
         overflow: 'hidden',
         height: { md: 840 },

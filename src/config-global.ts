@@ -8,7 +8,7 @@ export type ConfigValue = {
     isStaticExport: boolean;
     site: {
         name: string;
-        hostApi: string;
+        // hostApi: string;
         backendUrl: string;
         serverUrl: string;
         assetURL: string;
@@ -49,7 +49,7 @@ export const CONFIG: ConfigValue = {
         serverUrl: process.env.NEXT_PUBLIC_SERVER_URL ?? '',
         assetURL: process.env.NEXT_PUBLIC_ASSET_URL ?? '',
         basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '',
-        hostApi: process.env.NEXT_PUBLIC_HOST_API ?? '',
+        // hostApi: process.env.NEXT_PUBLIC_HOST_API ?? '',
         backendUrl: process.env.NEXT_PUBLIC_BACKEND_URL ?? '',
         version: packageJson.version,
     },

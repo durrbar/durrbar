@@ -58,7 +58,7 @@ export function ElearningDownloadApp() {
             <Stack spacing={3} direction="row" alignItems="center">
               <SvgColor
                 src="/assets/icons/ic_qrcode.svg"
-                sx={{ width: 120, height: 120, color: 'grey.900' }}
+                sx={{ width: 120, height: 120 }}
               />
               <Typography variant="h6">
                 Scan QR code to
@@ -75,7 +75,7 @@ export function ElearningDownloadApp() {
         <Grid xs={12} md={6} lg={6}>
           <Image
             alt="mobile app"
-            src="/assets/images/course/course_download_app.png"
+            src="/assets/images/course/course-download-app.png"
             sx={{
               maxWidth: 564,
               filter: (theme) =>

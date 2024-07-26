@@ -2,16 +2,16 @@ import Box from '@mui/material/Box';
 import Timeline from '@mui/lab/Timeline';
 import TimelineDot from '@mui/lab/TimelineDot';
 import Container from '@mui/material/Container';
+import { useTheme } from '@mui/material/styles';
 import TimelineItem from '@mui/lab/TimelineItem';
 import Typography from '@mui/material/Typography';
 import TimelineContent from '@mui/lab/TimelineContent';
-import { alpha, useTheme } from '@mui/material/styles';
 import TimelineConnector from '@mui/lab/TimelineConnector';
 import TimelineSeparator from '@mui/lab/TimelineSeparator';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { bgGradient } from 'src/theme/styles';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
 
@@ -55,8 +55,8 @@ export function MarketingServicesHowItWork() {
     <Box
       sx={{
         ...bgGradient({
-          color: alpha(theme.palette.grey[900], 0.8),
-          imgUrl: '/assets/background/overlay_2.jpg',
+          color: `0deg, ${varAlpha(theme.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.palette.grey['900Channel'], 0.8)}`,
+          imgUrl: '/assets/background/background-2.jpg',
         }),
         color: 'common.white',
         py: { xs: 10, md: 15 },

@@ -54,7 +54,7 @@ export default function HomeVideo() {
   const renderImg = (
     <m.div variants={varFade().inUp}>
       <Image
-        src="/assets/images/about/vision.jpg"
+        src="/assets/images/about/vision.webp"
         alt="about-vision"
         // overlay={varAlpha(theme.palette.grey[900], 0.48)}
         sx={{
@@ -86,7 +86,7 @@ export default function HomeVideo() {
           key={logo}
           variants={varFade().in}
           alt={logo}
-          src={`/assets/icons/brands/ic_brand_${logo}.svg`}
+          src={`/assets/icons/brands/ic-brand-${logo}.svg`}
           sx={{
             m: { xs: 1.5, md: 2.5 },
             height: { xs: 20, md: 32 },

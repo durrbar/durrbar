@@ -3,8 +3,6 @@
 // types
 // import type { IPostFilters, IPostFilterValue } from 'src/types/blog';
 
-import type { IPostItemsPagination } from 'src/types/blog';
-
 import { useState, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
@@ -16,8 +14,10 @@ import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
+import { endpoints } from 'src/utils/axios-old';
 import { addKeysToQuery, removeKeysFromQuery } from 'src/utils/query-string';
 
+import { useGetPosts } from 'src/actions/blog';
 import { POST_SORT_OPTIONS } from 'src/constants/_blog';
 import { DashboardContent } from 'src/layouts/dashboard';
 
@@ -30,26 +30,20 @@ import { PostListHorizontal } from '../post-list-horizontal';
 
 // ----------------------------------------------------------------------
 
-// const defaultFilters: IPostFilters = {
-//   'filter[publish]': '',
-// };
+export function PostListView() {
+  const searchParams = useSearchParams()
 
-// ----------------------------------------------------------------------
+  const queryString = new URLSearchParams(searchParams).toString();
 
-type Props = {
-  posts: IPostItemsPagination;
-};
+  const URL = `${endpoints.post.dashboard.root}?${queryString}`;
 
-export function PostListView({ posts }: Props) {
+  const { posts } = useGetPosts(URL)
+
   const [sortBy, setSortBy] = useState({ value: 'created_at', label: 'Latest' });
 
   const [filterBy, setFilterBy] = useState({ publish: 'all' });
 
-  // const [filters, setFilters] = useState(defaultFilters);
-
   const router = useRouter();
-
-  const searchParams = useSearchParams();
 
   const handleSortBy = useCallback(
     (newValue: string, label: string) => {
@@ -74,24 +68,6 @@ export function PostListView({ posts }: Props) {
     },
     [router, searchParams]
   );
-
-  // const handleFilters = useCallback(
-  //   (name: string, value: IPostFilterValue) => {
-  //     setFilters((prevState) => ({
-  //       ...prevState,
-  //       [name]: value,
-  //     }));
-
-  //     const newUrl = addKeysToQuery({
-  //       params: searchParams.toString(),
-  //       key: name,
-  //       value,
-  //     });
-
-  //     router.push(newUrl, { scroll: false });
-  //   },
-  //   [router, searchParams]
-  // );
 
   const handleFilterPublish = useCallback(
     (event: React.SyntheticEvent, newValue: string) => {
@@ -177,7 +153,7 @@ export function PostListView({ posts }: Props) {
         ))}
       </Tabs>
 
-      <PostListHorizontal posts={posts} />
+      {posts && <PostListHorizontal posts={posts} />}
     </DashboardContent>
   );
 }

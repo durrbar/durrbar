@@ -11,7 +11,7 @@ export default function EcommerceCheckoutPersonalDetails() {
   const { user } = useAuthContext();
   return (
     <Stack spacing={3} sx={{ px: 3 }} direction="row" alignItems="center">
-      <Avatar src={user?.photo_url} alt={user?.name} sx={{ width: 100, height: 100 }} />
+      <Avatar src={user?.photoURL} alt={user?.displayName} sx={{ width: 100, height: 100 }} />
       <Stack
         direction="row"
         alignItems="center"
@@ -23,7 +23,7 @@ export default function EcommerceCheckoutPersonalDetails() {
       >
         <Stack spacing={0.5}>
           <TextMaxLine variant="subtitle1" line={1}>
-            {user?.name}
+            {user?.displayName}
           </TextMaxLine>
           <TextMaxLine variant="body2" line={1} sx={{ color: 'text.secondary' }}>
             {user?.email}

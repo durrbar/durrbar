@@ -1,7 +1,12 @@
+import type { IProductItem } from 'src/types/product';
+
 import { _mock } from './_mock';
+import { _tags } from './assets';
 
 
 // ----------------------------------------------------------------------
+
+const IMAGES = [...Array(8)].map((_, index) => _mock.image.product(index));
 
 export const PRODUCT_GENDER_OPTIONS = [
   { label: 'Men', value: 'Men' },
@@ -13,7 +18,7 @@ export const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
 
 export const PRODUCT_RATING_OPTIONS = ['up4Star', 'up3Star', 'up2Star', 'up1Star'];
 
-export const PRODUCT_COLOR_OPTIONS = [
+export const COLORS = [
   '#00AB55',
   '#000000',
   '#FFFFFF',
@@ -49,6 +54,26 @@ export const PRODUCT_SIZE_OPTIONS = [
   { value: '13', label: '13' },
 ];
 
+export const SIZES = ['6', '7', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12', '13'];
+
+const ATTACHMENTS = [...Array(20)].map((_, index) => _mock.image.product(index));
+
+const REVIEWS = [...Array(8)].map((_, index) => ({
+  id: _mock.id(index),
+  name: _mock.fullName(index),
+  postedAt: _mock.time(index),
+  comment: _mock.sentence(index),
+  isPurchased: _mock.boolean(index),
+  rating: _mock.number.rating(index),
+  avatarUrl: _mock.image.avatar(index),
+  helpful: _mock.number.nativeL(index),
+  attachments:
+    (index === 1 && ATTACHMENTS.slice(0, 1)) ||
+    (index === 3 && ATTACHMENTS.slice(2, 4)) ||
+    (index === 5 && ATTACHMENTS.slice(5, 8)) ||
+    [],
+}));
+
 export const PRODUCT_STOCK_OPTIONS = [
   { value: 'in stock', label: 'In stock' },
   { value: 'low stock', label: 'Low stock' },
@@ -81,33 +106,21 @@ export const PRODUCT_CATEGORY_GROUP_OPTIONS = [
 
 export const PRODUCT_CHECKOUT_STEPS = ['Cart', 'Billing & address', 'Payment'];
 
-export const ratings = [
-  {
-    "name": "1 Star",
-    "starCount": 9911,
-    "reviewCount": 1947
-  },
-  {
-    "name": "2 Star",
-    "starCount": 1947,
-    "reviewCount": 9124
-  },
-  {
-    "name": "3 Star",
-    "starCount": 9124,
-    "reviewCount": 6984
-  },
-  {
-    "name": "4 Star",
-    "starCount": 6984,
-    "reviewCount": 8488
-  },
-  {
-    "name": "5 Star",
-    "starCount": 8488,
-    "reviewCount": 2034
-  }
-];
+const NEW_LABELS = [...Array(20)].map((_, index) => ({
+  enabled: [1, 2, 3].includes(index),
+  content: 'NEW',
+}));
+
+const SALE_LABELS = [...Array(20)].map((_, index) => ({
+  enabled: [4, 5].includes(index),
+  content: 'SALE',
+}));
+
+const RATINGS = [...Array(5)].map((_, index) => ({
+  name: `${index + 1} Star`,
+  starCount: _mock.number.nativeL(index),
+  reviewCount: _mock.number.nativeL(index + 1),
+}));
 
 // ----------------------------------------------------------------------
 
@@ -138,7 +151,7 @@ const NAME = [
   'Allbirds Wool Runners',
 ];
 
-const CATEGORIES = [
+export const CATEGORIES = [
   'Electronics',
   'Fashion and Apparel',
   'Home and Garden',
@@ -220,35 +233,73 @@ export const _productsCompare = [
   ]) || ['Super Retina XDR (OLED)', '', 'A14 Bionic', '', 'IP68', '2017'],
 }));
 
-export const _products = [...Array(24)].map((_, index) => ({
-  id: _mock.id(index),
-  stock: 100,
-  name: NAME[index],
-  description: DESCRIPTION,
-  category: CATEGORIES[index],
-  price: _mock.number.price(index),
-  sold: _mock.number.nativeM(index),
-  caption: _mock.description(index),
-  coverUrl: _mock.image.product(index),
-  ratingNumber: _mock.number.rating(index),
-  totalReviews: _mock.number.nativeL(index),
-  label: ['sale', 'new', 'sale', 'sale'][index] || '',
-  priceSale:
-    [
-      _mock.number.price(1),
-      _mock.number.price(2),
-      _mock.number.price(3),
-      _mock.number.price(4),
-      _mock.number.price(5),
-    ][index] || 0,
-  images: [
-    _mock.image.product(1),
-    _mock.image.product(2),
-    _mock.image.product(3),
-    _mock.image.product(4),
-    _mock.image.product(5),
-    _mock.image.product(6),
-    _mock.image.product(7),
-    _mock.image.product(8),
-  ],
-}));
+export const _products: IProductItem[] = [...Array(20)].map((_, index) => {
+  const publish = index % 3 ? 'published' : 'draft';
+
+  const category = (index % 2 && 'Shose') || (index % 3 && 'Apparel') || 'Accessories';
+
+  const gender = (index % 2 && ['Men']) || (index % 3 && ['Women', 'Kids']) || ['Kids'];
+
+  const available = (index % 2 && 72) || (index % 3 && 10) || 0;
+
+  const inventoryType = (index % 2 && 'in stock') || (index % 3 && 'low stock') || 'out of stock';
+
+  const priceSale = index % 3 ? undefined : _mock.number.price(index);
+
+  return {
+    id: _mock.id(index),
+    gender,
+    publish,
+    category,
+    available,
+    priceSale,
+    taxes: 10,
+    quantity: 80,
+    sizes: SIZES,
+    inventoryType,
+    images: IMAGES,
+    ratings: RATINGS,
+    reviews: REVIEWS,
+    tags: _tags.slice(0, 5),
+    code: `38BEE27${index}`,
+    description: DESCRIPTION,
+    newLabel: NEW_LABELS[index],
+    sku: `WW75K521${index}YW/SV`,
+    createdAt: _mock.time(index),
+    saleLabel: SALE_LABELS[index],
+    name: _mock.productName(index),
+    price: _mock.number.price(index),
+    coverUrl: _mock.image.product(index),
+    totalRatings: _mock.number.rating(index),
+    totalSold: _mock.number.nativeM(index + 1),
+    totalReviews: _mock.number.nativeL(index + 1),
+    subDescription:
+      'Featuring the original ripple design inspired by Japanese bullet trains, the Nike Air Max 97 lets you push your style full-speed ahead.',
+    colors:
+      (index === 0 && COLORS.slice(0, 2)) ||
+      (index === 1 && COLORS.slice(1, 3)) ||
+      (index === 2 && COLORS.slice(2, 4)) ||
+      (index === 3 && COLORS.slice(3, 6)) ||
+      //
+      (index === 4 && COLORS.slice(4, 6)) ||
+      (index === 5 && COLORS.slice(5, 6)) ||
+      (index === 6 && COLORS.slice(0, 2)) ||
+      (index === 7 && COLORS.slice(4, 6)) ||
+      //
+      (index === 8 && COLORS.slice(2, 4)) ||
+      (index === 9 && COLORS.slice(2, 6)) ||
+      (index === 10 && COLORS.slice(3, 6)) ||
+      (index === 11 && COLORS.slice(2, 6)) ||
+      //
+      (index === 12 && COLORS.slice(2, 7)) ||
+      (index === 13 && COLORS.slice(4, 7)) ||
+      (index === 14 && COLORS.slice(0, 2)) ||
+      (index === 15 && COLORS.slice(5, 8)) ||
+      //
+      (index === 16 && COLORS.slice(4, 6)) ||
+      (index === 17 && COLORS.slice(5, 6)) ||
+      (index === 18 && COLORS.slice(0, 2)) ||
+      (index === 19 && COLORS.slice(4, 6)) ||
+      COLORS.slice(2, 6),
+  };
+});

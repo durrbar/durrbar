@@ -107,7 +107,7 @@ export function CareerJobItem({ job }: Props) {
         <Grid xs={6}>
           <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
             <Iconify icon="carbon:increase-level" sx={{ mr: 1 }} />
-            {`${experience} year exp`}
+            {experience}
           </Stack>
         </Grid>
 

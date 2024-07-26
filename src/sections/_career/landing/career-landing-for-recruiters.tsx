@@ -24,7 +24,7 @@ export function CareerLandingForRecruiters() {
       sx={{
         ...bgGradient({
           color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
-          imgUrl: '/assets/background/overlay_2.jpg',
+          imgUrl: '/assets/background/background-2.jpg',
         }),
         py: 10,
       }}

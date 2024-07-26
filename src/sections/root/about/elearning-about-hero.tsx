@@ -41,7 +41,7 @@ export default function ElearningAboutHero() {
           </Grid>
 
           <Grid xs={12} md={6} lg={6}>
-            <Image alt="courses-online" src="/assets/illustrations/illustration_courses_hero.svg" />
+            <Image alt="courses-online" src="/assets/illustrations/elearning/tips-and-trick.png" />
           </Grid>
         </Grid>
       </Container>

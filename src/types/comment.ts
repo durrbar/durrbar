@@ -14,7 +14,7 @@ export type ICommentItem = {
     createdAt: IDateValue;
     user: IUser;
     userId: string;
-    replies: (ICommentItem & { tagUser?: string })[];
+    replies?: (ICommentItem & { tagUser?: string })[];
 };
 
 export type ICommentPagination = {

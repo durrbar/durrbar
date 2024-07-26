@@ -84,7 +84,7 @@ export default function HomeLookingFor() {
               <Image
                 disabledEffect
                 alt="Delivery By Truck"
-                src="/assets/illustrations/delivery/transportation_delivery_by_truck.png"
+                src="/assets/illustrations/delivery/transportation-delivery-by-truck.png"
               />
             </m.div>
           </Grid>

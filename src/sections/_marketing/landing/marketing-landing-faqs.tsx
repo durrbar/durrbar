@@ -81,7 +81,7 @@ export function MarketingLandingFaqs() {
 
         {mdUp && (
           <Grid xs={12} md={6} lg={5}>
-            <Image alt="faqs" src="/assets/illustrations/illustration_faqs.svg" />
+            <Image alt="faqs" src="/assets/illustrations/support/customer-support.png" />
           </Grid>
         )}
       </Grid>

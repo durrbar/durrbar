@@ -17,8 +17,8 @@ import { orderBy } from 'src/utils/helper';
 import { DashboardContent } from 'src/layouts/dashboard';
 import { useGetProducts, useSearchProducts } from 'src/actions/product';
 import {
+  COLORS,
   PRODUCT_SORT_OPTIONS,
-  PRODUCT_COLOR_OPTIONS,
   PRODUCT_GENDER_OPTIONS,
   PRODUCT_RATING_OPTIONS,
   PRODUCT_CATEGORY_OPTIONS,
@@ -132,7 +132,7 @@ export function ProductShopView() {
           canReset={canReset}
           onResetFilters={handleResetFilters}
           //
-          colorOptions={PRODUCT_COLOR_OPTIONS}
+          colorOptions={COLORS}
           ratingOptions={PRODUCT_RATING_OPTIONS}
           genderOptions={PRODUCT_GENDER_OPTIONS}
           categoryOptions={['all', ...PRODUCT_CATEGORY_OPTIONS]}
@@ -228,7 +228,7 @@ function applyFilter({
 
   // FILTERS
   if (gender.length) {
-    inputData = inputData.filter((product) => gender.includes(product.gender));
+    inputData = inputData.filter((product) => product.gender.some((i) => gender.includes(i)));
   }
 
   if (category !== 'all') {

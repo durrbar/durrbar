@@ -118,7 +118,7 @@ export function TravelLandingIntroduce() {
 
         <Image
           alt="cover"
-          src="/assets/images/travel/travel_post_hero.jpg"
+          src="/assets/images/travel/travel-post-hero.jpg"
           width={1600}
           height={mdUp ? 900 : 1600}
           ratio={mdUp ? '16/9' : '1/1'}

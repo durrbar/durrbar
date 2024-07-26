@@ -4,14 +4,13 @@ import { memo } from 'react';
 import { m } from 'framer-motion';
 
 import Box from '@mui/material/Box';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { Image } from 'src/components/image';
 
 import Icon from './pattern/icon';
 import Shape from './pattern/shape';
-import Label from './pattern/label';
 import Pattern02 from './pattern/pattern-02';
 import Pattern01 from './pattern/pattern-01';
 
@@ -46,6 +45,8 @@ function ElearningHeroIllustration({ sx, ...other }: BoxProps) {
 
   const YELLOW = theme.palette.warning.main;
 
+  const RED = theme.palette.error.main;
+
   const BLUE = '#355EC9';
 
   const PURPLE = '#9B3AB1';
@@ -74,7 +75,7 @@ function ElearningHeroIllustration({ sx, ...other }: BoxProps) {
           visibleByDefault
           disabledEffect
           alt="teacher"
-          src="/assets/images/course/course_teacher_hero.png"
+          src="/assets/images/course/course-teacher-hero.png"
           sx={{ width: 546, height: 650 }}
         />
       </Box>
@@ -112,27 +113,18 @@ function ElearningHeroIllustration({ sx, ...other }: BoxProps) {
         component={m.div}
         sx={{ zIndex: 9, left: 120, bottom: 168, position: 'absolute' }}
       >
-        <Label
-          text="Python"
-          icon={
-            <Image
-              visibleByDefault
-              disabledEffect
-              alt="python"
-              src="/assets/icons/platforms/ic_python.svg"
-              sx={{ width: 56, height: 56 }}
-            />
-          }
-          sx={{
-            py: 1.75,
-            typography: 'h3',
-            color: '#2994FF',
-            boxShadow: `0px 24px 48px rgba(0, 0, 0, 0.24), inset 0px -4px 10px ${alpha(
-              theme.palette.grey[600],
-              0.48
-            )}`,
-          }}
+        <Icon
+          color={RED}
+          content={<Image
+            visibleByDefault
+            disabledEffect
+            alt="python"
+            src="/assets/icons/platforms/ic-python.svg"
+            sx={{ width: 28, height: 28 }}
+          />}
+          sx={{ transform: 'translateX(40px) scale(1.2) rotate(-15deg)' }}
         />
+
       </Box>
 
       {/* Icon */}

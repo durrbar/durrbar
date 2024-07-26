@@ -3,7 +3,7 @@
 import type { IPostItem } from 'src/types/blog';
 import type { IProductItem } from 'src/types/product';
 
-import { Suspense } from 'react';
+// import { Suspense } from 'react';
 
 import Box from '@mui/material/Box';
 
@@ -24,7 +24,7 @@ import HomeBestExperience from '../home/home-best-experience';
 // ----------------------------------------------------------------------
 
 type Props = {
-  products: IProductItem[];
+  products?: IProductItem[];
   latestPosts: IPostItem[];
 };
 
@@ -54,9 +54,9 @@ export default function HomeView({ latestPosts, products }: Props) {
         <HomeLookingFor />
 
         <HomeBestExperience />
-        <Suspense fallback={<p>Loading</p>}>
-          <EcommerceLandingFeaturedProducts products={products} />
-        </Suspense>
+        {/* <Suspense fallback={<p>Loading</p>}> */}
+        {products && <EcommerceLandingFeaturedProducts products={products} />}
+        {/* </Suspense> */}
 
         <HomeVideo />
 

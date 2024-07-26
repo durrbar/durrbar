@@ -57,7 +57,7 @@ export type IProductItem = {
   price: number;
   taxes: number;
   tags: string[];
-  gender: string;
+  gender: string[];
   sizes: string[];
   publish: string;
   coverUrl: string;

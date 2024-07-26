@@ -56,7 +56,7 @@ export function CareerJobDetailsInfo({ job }: Props) {
           <Stack>
             <Typography variant="subtitle2"> Experience </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {`${experience} year exp`}
+              {experience}
             </Typography>
           </Stack>
         </Stack>

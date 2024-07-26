@@ -44,7 +44,7 @@ export function ElearningLandingHero() {
         sx={{
           ...bgGradient({
             color: `0deg, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
-            imgUrl: '/assets/background/overlay_1.jpg',
+            imgUrl: '/assets/background/background-1.jpg',
           }),
           overflow: 'hidden',
           mt: { md: `-${HEADER.H_DESKTOP}px` },

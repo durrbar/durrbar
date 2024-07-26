@@ -50,40 +50,36 @@ export function CommentList({ comments }: Props) {
   return (
     <>
       <>
-        {comments?.data?.map((comment) => {
-          const hasReply = !!comment?.replies?.length;
-
-          return (
-            <Box key={comment?.id}>
-              <CommentItem
-                id={comment?.id}
-                name={comment?.user?.name}
-                message={comment?.content}
-                createdAt={comment?.createdAt}
-                avatarUrl={comment?.user?.avatarUrl}
-                userId={comment?.userId}
-                onCreate={handleCreateComment}
-                onDelete={handleDeleteComment}
-              />
-              {hasReply &&
-                comment?.replies.map((reply) => (
-                  <CommentItem
-                    key={reply.id}
-                    id={reply?.id}
-                    name={reply?.user?.name}
-                    message={reply?.content}
-                    createdAt={reply?.createdAt}
-                    avatarUrl={reply?.user?.avatarUrl}
-                    userId={reply?.userId}
-                    onCreate={handleCreateComment}
-                    onDelete={handleDeleteComment}
-                    tagUser={reply?.tagUser}
-                    hasReply
-                  />
-                ))}
-            </Box>
-          );
-        })}
+        {comments?.data?.map((comment) => (
+          <Box key={comment?.id}>
+            <CommentItem
+              id={comment?.id}
+              name={comment?.user?.name}
+              message={comment?.content}
+              createdAt={comment?.createdAt}
+              avatarUrl={comment?.user?.avatarUrl}
+              userId={comment?.userId}
+              onCreate={handleCreateComment}
+              onDelete={handleDeleteComment}
+            />
+            {!!comment?.replies?.length &&
+              comment?.replies.map((reply) => (
+                <CommentItem
+                  key={reply.id}
+                  id={reply?.id}
+                  name={reply?.user?.name}
+                  message={reply?.content}
+                  createdAt={reply?.createdAt}
+                  avatarUrl={reply?.user?.avatarUrl}
+                  userId={reply?.userId}
+                  onCreate={handleCreateComment}
+                  onDelete={handleDeleteComment}
+                  tagUser={reply?.tagUser}
+                  hasReply
+                />
+              ))}
+          </Box>
+        ))}
       </>
       <Stack sx={{ my: 5, mx: 'auto' }}>
         {lastPage > 1 && (

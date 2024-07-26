@@ -12,3 +12,7 @@ export default async function EcommerceProductsPage() {
 
   return <EcommerceProductsView products={products} />;
 }
+
+const dynamic = CONFIG.isStaticExport ? 'auto' : 'force-dynamic';
+
+export { dynamic };

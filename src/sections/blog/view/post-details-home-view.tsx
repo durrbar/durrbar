@@ -104,7 +104,7 @@ export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
               advertisement={{
                 title: 'Advertisement',
                 description: 'Duis leo. Donec orci lectus, aliquam ut, faucibus non',
-                imageUrl: '/assets/images/travel/travel_3.jpg',
+                imageUrl: '/assets/images/travel/travel-3.webp',
                 path: '',
               }}
             />

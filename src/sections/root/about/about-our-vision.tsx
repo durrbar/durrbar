@@ -18,9 +18,9 @@ export default function AboutOurVision() {
 
   const renderImg = (
     <Image
-      src="/assets/images/about/vision.jpg"
+      src="/assets/images/about/vision.webp"
       alt="about-vision"
-      // overlay={alpha(theme.palette.grey[900], 0.48)}
+    // overlay={alpha(theme.palette.grey[900], 0.48)}
     />
   );
 
@@ -45,7 +45,7 @@ export default function AboutOurVision() {
           key={logo}
           variants={varFade().in}
           alt={logo}
-          src={`/assets/icons/brands/ic_brand_${logo}.svg`}
+          src={`/assets/icons/brands/ic-brand-${logo}.svg`}
           sx={{
             m: { xs: 1.5, md: 2.5 },
             height: { xs: 20, md: 32 },
@@ -88,7 +88,7 @@ export default function AboutOurVision() {
 
           {renderLogo}
 
-          <Fab onClick={() => {}} sx={{ position: 'absolute', zIndex: 9 }}>
+          <Fab onClick={() => { }} sx={{ position: 'absolute', zIndex: 9 }}>
             <Iconify icon="solar:play-broken" width={24} />
           </Fab>
         </Box>

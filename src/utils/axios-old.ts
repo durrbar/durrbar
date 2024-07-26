@@ -8,27 +8,6 @@ import { paramCase } from './change-case';
 
 // ----------------------------------------------------------------------
 
-const axiosInstanceB = axios.create({ baseURL: CONFIG.site.hostApi });
-
-axiosInstanceB.interceptors.response.use(
-  (res) => res,
-  (error) => Promise.reject(new Error(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong'))
-);
-
-export { axiosInstanceB };
-
-// ----------------------------------------------------------------------
-
-export const fetcherB = async (args: string | [string, AxiosRequestConfig]) => {
-  const [url, config] = Array.isArray(args) ? args : [args];
-
-  const res = await axiosInstanceB.get(url, { ...config });
-
-  return res.data;
-};
-
-// ----------------------------------------------------------------------
-
 const axiosInstance = axios.create({
   baseURL: CONFIG.site.backendUrl,
   headers: {
@@ -72,15 +51,15 @@ export const endpoints = {
   calendar: '/api/calendar',
   auth: {
     login: '/api/v1/login',
-    loginCallback: '/api/v1/auth/login/callback',
-    loginProvider: (provider: string) => `/api/v1/auth/login/redirect/${provider}`,
+    loginCallback: '/api/v1/login/callback',
+    loginProvider: (provider: string) => `/api/v1/login/redirect/${provider}`,
     register: '/api/v1/register',
     logout: '/api/v1/logout',
 
-    forgotPassword: '/api/v1/auth/forgot-password',
-    newPassword: '/api/v1/auth/reset-password',
+    forgotPassword: '/api/v1/forgot-password',
+    newPassword: '/api/v1/reset-password',
 
-    resendCodeEmailVerification: '/api/v1/auth/email/verification-notification',
+    resendCodeEmailVerification: '/api/v1/email/verification-notification',
 
     twoFactorChallenge: '/api/v1/two-factor-challenge',
   },

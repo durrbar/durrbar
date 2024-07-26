@@ -86,7 +86,7 @@ export function MarketingServicesBenefits() {
             ))}
           </Stack>
 
-          {mdUp && <Image alt="benefits" src="/assets/illustrations/illustration_benefits.svg" />}
+          {mdUp && <Image alt="benefits" src="/assets/illustrations/marketing/store-traffic.png" />}
 
           <Stack spacing={{ xs: 4, md: 10 }}>
             {BENEFITS.slice(-3).map((benefit, index) => (

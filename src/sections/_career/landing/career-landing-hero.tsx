@@ -201,7 +201,7 @@ export function CareerLandingHero() {
       sx={{
         ...bgGradient({
           color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
-          imgUrl: '/assets/background/overlay_1.jpg',
+          imgUrl: '/assets/background/background-1.jpg',
         }),
         pt: 15,
         overflow: 'hidden',

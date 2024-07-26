@@ -1,5 +1,8 @@
-import { _mock } from "./_mock";
-import { _tags } from './assets';
+import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
+
+import { paramCase } from 'src/utils/change-case';
+
+import { _mock } from './_mock';
 
 // ----------------------------------------------------------------------
 
@@ -81,8 +84,31 @@ const base = (index: number) => ({
   favorited: _mock.boolean(index),
   createdAt: _mock.time(index),
   duration: '8 minutes read',
-  tags: _tags.slice(index + 1, index + 2),
+  slug: paramCase(_mock.postTitle(index)),
+  metaTitle: _mock.postTitle(index),
+  totalViews: 756,
+  totalShares: 4657,
+  totalFavorites: 4657,
+  metaKeywords: 'string',
+  metaDescription: _mock.description(index),
+  tags: [
+    {
+      id: _mock.id(index),
+      name: { key: 'string' },
+      slug: 'string',
+      type: null,
+      orderColumn: 2,
+      // createdAt: 2024-03-28T19:57:51.000000Z,
+      // updatedAt: 2024-03-28T19:57:51.000000Z,
+      pivot: {
+        taggablType: 'string',
+        taggableId: 'string',
+        tagId: 'string',
+      },
+    },
+  ],
   author: {
+    id: _mock.id(index),
     name: _mock.fullName(index),
     role: _mock.role(index),
     avatarUrl: _mock.image.avatar(index),
@@ -94,30 +120,56 @@ const base = (index: number) => ({
 
 // ----------------------------------------------------------------------
 
-export const _marketingPosts = [...Array(12)].map((_, index) => ({
-  ...base(index),
-  content: content('marketing'),
-  coverUrl: _mock.image.marketing(index),
-  heroUrl: `/assets/images/marketing/marketing_post_hero.jpg`,
-}));
+export const _posts: IPostItem[] = [...Array(12)].map((_, index) => {
+  const publish = index % 3 ? 'published' : 'draft';
 
-export const _travelPosts = [...Array(12)].map((_, index) => ({
-  ...base(index),
-  content: content('travel'),
-  coverUrl: _mock.image.travel(index),
-  heroUrl: `/assets/images/travel/travel_post_hero.jpg`,
-}));
+  return {
 
-export const _careerPosts = [...Array(12)].map((_, index) => ({
-  ...base(index),
-  content: content('career'),
-  coverUrl: _mock.image.career(index),
-  heroUrl: `/assets/images/career/career_post_hero.jpg`,
-}));
+    content: content('travel'),
+    coverUrl: _mock.image.course(index),
+    heroUrl: `/assets/images/course/course_post_hero.jpg`,
+    publish,
+    totalComments: 4657,
+    comments: {
+      data: [
+        {
+          id: _mock.id(index),
+          content: 'string',
+          createdAt: _mock.time(index),
+          user: {
+            id: _mock.id(index),
+            name: _mock.fullName(index),
+            avatarUrl: _mock.image.avatar(index),
+          },
+          userId: _mock.id(index),
+          // replies: (ICommentItem & { tagUser?: string })[];
+        },
+      ],
+      meta: {
+        total: 45,
+        perPage: 10,
+        currentPage: 1,
+        lastPage: 5,
+        firstPageUrl: 'string',
+        lastPageUrl: 'string',
+        nextPageUrl: 'string',
+        prevPageUrl: 'string',
+      },
+    },
+    ...base(index),
+  }
+});
 
-export const _coursePosts = [...Array(12)].map((_, index) => ({
-  ...base(index),
-  content: content('course'),
-  coverUrl: _mock.image.course(index),
-  heroUrl: `/assets/images/course/course_post_hero.jpg`,
-}));
+export const _postsPagination: IPostItemsPagination = {
+  data: _posts,
+  meta: {
+    total: 45,
+    perPage: 10,
+    currentPage: 1,
+    lastPage: 5,
+    firstPageUrl: 'string',
+    lastPageUrl: 'string',
+    nextPageUrl: 'string',
+    prevPageUrl: 'string',
+  },
+}

@@ -46,7 +46,7 @@ export function PostListHomeView({ featuredPosts, latestPosts, posts }: Props) {
               advertisement={{
                 title: 'Advertisement',
                 description: 'Duis leo. Donec orci lectus, aliquam ut, faucibus non',
-                imageUrl: '/assets/images/travel/travel_10.jpg',
+                imageUrl: '/assets/images/travel/travel-10.webp',
                 path: '',
               }}
             />
