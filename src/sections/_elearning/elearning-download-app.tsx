@@ -2,11 +2,13 @@ import type { StackProps } from '@mui/material/Stack';
 
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
+import { styled } from '@mui/material/styles';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { alpha, styled } from '@mui/material/styles';
 import Button, { buttonClasses } from '@mui/material/Button';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
@@ -17,9 +19,9 @@ import { SvgColor } from 'src/components/svg-color';
 const StyledAppStoreButton = styled(Button)(({ theme }) => ({
   flexShrink: 0,
   padding: '5px 12px',
-  color: theme.palette.common.white,
-  border: `solid 1px ${alpha(theme.palette.common.black, 0.24)}`,
-  background: `linear-gradient(180deg, ${theme.palette.grey[900]} 0%, ${theme.palette.common.black} 100%)`,
+  color: theme.vars.palette.common.white,
+  border: `solid 1px ${varAlpha(theme.vars.palette.common.black, 0.24)}`,
+  background: `linear-gradient(180deg, ${theme.vars.palette.grey[900]} 0%, ${theme.vars.palette.common.black} 100%)`,
   [`& .${buttonClasses.startIcon}`]: {
     marginLeft: 0,
   },
@@ -52,7 +54,7 @@ export function ElearningDownloadApp() {
               borderRadius: 2,
               mb: { xs: 8, md: 0 },
               px: { xs: 3, md: 5 },
-              border: (theme) => `solid 1px ${theme.palette.divider}`,
+              border: (theme) => `solid 1px ${theme.vars.palette.divider}`,
             }}
           >
             <Stack spacing={3} direction="row" alignItems="center">
@@ -79,7 +81,7 @@ export function ElearningDownloadApp() {
             sx={{
               maxWidth: 564,
               filter: (theme) =>
-                `drop-shadow(0 48px 80px ${alpha(theme.palette.common.black, 0.24)})`,
+                `drop-shadow(0 48px 80px ${varAlpha(theme.vars.palette.common.blackChannel, 0.24)})`,
             }}
           />
         </Grid>

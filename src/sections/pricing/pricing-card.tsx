@@ -5,9 +5,9 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
+import { varAlpha } from 'src/theme/styles';
 import { PlanFreeIcon, PlanStarterIcon, PlanPremiumIcon } from 'src/assets/icons';
 
 import { Label } from 'src/components/label';
@@ -118,8 +118,8 @@ export function PricingCard({ card, sx, ...other }: Props) {
         ...((starter || premium) && {
           boxShadow: (theme) => ({
             xs: theme.customShadows.card,
-            md: `-40px 40px 80px 0px ${alpha(
-              theme.palette.mode === 'light' ? theme.palette.grey[500] : theme.palette.common.black,
+            md: `-40px 40px 80px 0px ${varAlpha(
+              theme.palette.mode === 'light' ? theme.vars.palette.grey['500Channel'] : theme.vars.palette.common.blackChannel,
               0.16
             )}`,
           }),

@@ -16,7 +16,7 @@ import { Iconify } from 'src/components/iconify';
 
 const StyledOverlay = styled('div')(({ theme }) => ({
   ...bgGradient({
-    color: `${varAlpha(theme.palette.grey['900Channel'], 0.88)}, ${varAlpha(theme.palette.grey['900Channel'], 0.88)}`,
+    color: `${varAlpha(theme.vars.palette.grey['900Channel'], 0.88)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.88)}`,
   }),
   top: 0,
   left: 0,

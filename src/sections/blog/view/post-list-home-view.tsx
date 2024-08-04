@@ -24,13 +24,10 @@ export function PostListHomeView({ featuredPosts, latestPosts, posts }: Props) {
     <>
       <PostSearchMobile />
 
-      <ZoomFeaturedPosts posts={featuredPosts} />
-
-      <ZoomTrendingTopics />
-
       <Container
         sx={{
-          mt: { xs: 4, md: 10 },
+          mt: { xs: 4, md: 5 },
+          mb: { md: 5 }
         }}
       >
         <Grid container spacing={{ md: 8 }}>
@@ -53,6 +50,10 @@ export function PostListHomeView({ featuredPosts, latestPosts, posts }: Props) {
           </Grid>
         </Grid>
       </Container>
+
+      <ZoomTrendingTopics />
+
+      <ZoomFeaturedPosts posts={featuredPosts} />
 
       <TravelNewsletter />
     </>

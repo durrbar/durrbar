@@ -6,13 +6,14 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Radio from '@mui/material/Radio';
 import Button from '@mui/material/Button';
-import { alpha } from '@mui/material/styles';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormControlLabel';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -120,9 +121,9 @@ function OptionItem({ option, selected, isCredit, onOpen }: OptionItemProps) {
     <Box
       sx={{
         borderRadius: 1,
-        border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+        border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
         ...(selected && {
-          boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+          boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
         }),
       }}
     >

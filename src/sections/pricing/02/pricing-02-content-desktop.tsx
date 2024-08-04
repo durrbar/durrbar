@@ -29,7 +29,7 @@ export function Pricing02ContentDesktop({ plan }: Props) {
           sx={{
             height: 72,
             color: 'text.secondary',
-            borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
+            borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}`,
             ...(proLicense && {
               bgcolor: 'background.neutral',
             }),

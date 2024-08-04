@@ -32,11 +32,11 @@ function CareerHeroIllustration({ sx, ...other }: BoxProps) {
 
   const { offsetX, offsetY, onMouseMoveHandler, onMouseLeaveHandler } = useHoverParallax();
 
-  const BLUE = theme.palette.info.main;
+  const BLUE = theme.vars.palette.info.main;
 
-  const GREEN = theme.palette.success.main;
+  const GREEN = theme.vars.palette.success.main;
 
-  const YELLOW = theme.palette.warning.main;
+  const YELLOW = theme.vars.palette.warning.main;
 
   return (
     <Box

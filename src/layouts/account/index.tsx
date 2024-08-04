@@ -35,7 +35,7 @@ export default function AccountLayout({ children }: Props) {
           sx={{
             py: 2,
             mb: 5,
-            borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
+            borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}`,
           }}
         >
           <Container>

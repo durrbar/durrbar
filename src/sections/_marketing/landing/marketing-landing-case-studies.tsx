@@ -16,6 +16,8 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { varAlpha } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 import { TextMaxLine } from 'src/components/text-max-line';
@@ -217,7 +219,9 @@ function SmallItem({ caseStudy, square }: SmallItemProps) {
             alt="cover"
             src={caseStudy.coverUrl}
             ratio={(square && '1/1') || (mdUp && '3/4') || '1/1'}
-          // overlay={alpha(theme.palette.grey[900], 0.48)}
+            slotProps={{
+              overlay: { background: (theme) => varAlpha(theme.vars.palette.grey['900Channel'], 0.48) },
+            }}
           />
         </m.div>
       </Paper>

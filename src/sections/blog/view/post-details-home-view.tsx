@@ -61,8 +61,8 @@ export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
                 spacing={3}
                 sx={{
                   py: 3,
-                  borderTop: (theme) => `dashed 1px ${theme.palette.divider}`,
-                  borderBottom: (theme) => `dashed 1px ${theme.palette.divider}`,
+                  borderTop: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
+                  borderBottom: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
                 }}
               > */}
               <PostTags tags={post?.tags} />

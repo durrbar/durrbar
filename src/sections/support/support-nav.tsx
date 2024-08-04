@@ -29,7 +29,7 @@ const StyledButton = styled((props: ContactButtonStyleProps) => (
   ...theme.typography.subtitle2,
   padding: theme.spacing(2),
   borderRadius: theme.shape.borderRadius,
-  border: `solid 1px ${theme.palette.divider}`,
+  border: `solid 1px ${theme.vars.palette.divider}`,
 }));
 
 // ----------------------------------------------------------------------

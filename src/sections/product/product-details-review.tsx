@@ -83,10 +83,10 @@ export function ProductDetailsReview({
         py: 5,
         px: { xs: 3, md: 5 },
         borderLeft: (theme) => ({
-          md: `dashed 1px ${theme.palette.divider}`,
+          md: `dashed 1px ${theme.vars.palette.divider}`,
         }),
         borderRight: (theme) => ({
-          md: `dashed 1px ${theme.palette.divider}`,
+          md: `dashed 1px ${theme.vars.palette.divider}`,
         }),
       }}
     >

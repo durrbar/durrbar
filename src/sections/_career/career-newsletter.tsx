@@ -18,7 +18,7 @@ export function CareerNewsletter() {
     <Box
       sx={{
         ...bgGradient({
-          color: `0deg, ${varAlpha(theme.palette.grey['900Channel'], 0.88)}, ${varAlpha(theme.palette.grey['900Channel'], 0.88)}`,
+          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.88)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.88)}`,
           imgUrl: '/assets/images/career/career_newsletter.jpg',
         }),
         py: 15,

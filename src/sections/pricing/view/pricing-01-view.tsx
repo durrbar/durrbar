@@ -4,13 +4,13 @@ import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import ToggleButton, { toggleButtonClasses } from '@mui/material/ToggleButton';
 
 import { _pricing01 } from 'src/_mock';
+import { varAlpha } from 'src/theme/styles';
 
 import { Pricing01Card } from '../01/pricing-01-card';
 
@@ -54,7 +54,7 @@ export default function Pricing01View() {
           sx={{
             mx: 'auto',
             border: 0,
-            bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+            bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
             [`& .${toggleButtonClasses.root}`]: {
               m: 0,
               typography: 'overline',

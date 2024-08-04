@@ -8,6 +8,8 @@ import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { varAlpha } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 import { TextMaxLine } from 'src/components/text-max-line';
@@ -116,9 +118,12 @@ function DestinationItem({ tour, order }: DestinationItemProps) {
         alt={location}
         src={coverUrl}
         ratio={(!mdUp && '1/1') || (order && '1/1') || '4/6'}
-      // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-      //   theme.palette.common.black
-      // } 75%)`}
+        slotProps={{
+          overlay: {
+            background: (theme) =>
+              `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.common.black, 0)} 0%, ${theme.vars.palette.common.black} 75%)`,
+          },
+        }}
       />
 
       <Stack

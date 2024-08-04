@@ -110,7 +110,7 @@ export function DocsLayout({ sx, children, data }: DocsLayoutProps) {
               textAlign: 'center',
               display: 'flex',
               alignItems: 'center',
-              borderTop: (theme) => `dashed 1px ${theme.palette.divider}`,
+              borderTop: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
             }}
           >
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>

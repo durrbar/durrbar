@@ -11,11 +11,11 @@ import { useTheme } from '@mui/material/styles';
 function EmailInboxIcon({ ...other }: BoxProps) {
   const theme = useTheme();
 
-  const PRIMARY_MAIN = theme.palette.primary.main;
+  const PRIMARY_MAIN = theme.vars.palette.primary.main;
 
-  const WARNING_LIGHT = theme.palette.warning.light;
+  const WARNING_LIGHT = theme.vars.palette.warning.light;
 
-  const WARNING_DARK = theme.palette.warning.dark;
+  const WARNING_DARK = theme.vars.palette.warning.dark;
 
   return (
     <Box

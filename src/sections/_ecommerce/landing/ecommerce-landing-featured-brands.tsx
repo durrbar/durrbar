@@ -4,12 +4,13 @@ import type { IProductItem, IProductBrand } from 'src/types/product';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
 import { RouterLink } from 'src/routes/components';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -88,7 +89,7 @@ function BrandInfo({ logo, name, description, path, sx, ...other }: BrandInfoPro
         p: 5,
         borderRadius: 2,
         textAlign: 'center',
-        border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+        border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
         ...sx,
       }}
       {...other}

@@ -1,7 +1,5 @@
 'use client';
 
-import type { ReadonlyURLSearchParams } from 'next/navigation';
-
 import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
@@ -31,10 +29,9 @@ import { PostDetailsToolbar } from '../post-details-toolbar';
 
 type Props = {
   params: { title: string };
-  searchParams: ReadonlyURLSearchParams;
 };
 
-export function PostDetailsView({ params: { title }, searchParams }: Props) {
+export function PostDetailsView({ params: { title } }: Props) {
 
   const { post, postLoading } = useGetPost(endpoints.post.dashboard.details(title))
 
@@ -57,8 +54,8 @@ export function PostDetailsView({ params: { title }, searchParams }: Props) {
       <>
         <PostDetailsToolbar
           backLink={paths.dashboard.post.root}
-          editLink={paths.dashboard.post.edit(`${post?.title}`)}
-          liveLink={paths.post.details(`${post?.title}`)}
+          editLink={paths.dashboard.post.edit(`${post?.id}`)}
+          liveLink={paths.post.details(`${post?.slug}`)}
           publish={publish || ''}
           onChangePublish={handleChangePublish}
           publishOptions={POST_PUBLISH_OPTIONS}
@@ -83,8 +80,8 @@ export function PostDetailsView({ params: { title }, searchParams }: Props) {
             spacing={3}
             sx={{
               py: 3,
-              borderTop: (theme) => `dashed 1px ${theme.palette.divider}`,
-              borderBottom: (theme) => `dashed 1px ${theme.palette.divider}`,
+              borderTop: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
+              borderBottom: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
             }}
           >
             <Stack direction="row" flexWrap="wrap" spacing={1}>

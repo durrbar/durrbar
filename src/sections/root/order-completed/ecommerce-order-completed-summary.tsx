@@ -24,7 +24,7 @@ export default function EcommerceOrderCompletedSummary() {
       sx={{
         p: 5,
         borderRadius: 2,
-        border: (theme) => `dashed 1px ${theme.palette.divider}`,
+        border: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
       }}
     >
       <Typography variant="h5">Booking Details</Typography>

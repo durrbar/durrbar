@@ -4,9 +4,9 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Drawer from '@mui/material/Drawer';
 import Divider from '@mui/material/Divider';
+import { useTheme } from '@mui/material/styles';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemIcon from '@mui/material/ListItemIcon';
-import { alpha, useTheme } from '@mui/material/styles';
 import ListItemButton from '@mui/material/ListItemButton';
 
 import { paths } from 'src/routes/paths-old';
@@ -15,6 +15,8 @@ import { useRouter, useActiveLink } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { toast } from 'src/components/snackbar';
 import { Iconify } from 'src/components/iconify';
@@ -104,7 +106,7 @@ export default function Nav({ open, onClose }: Props) {
         width: 1,
         ...(mdUp && {
           width: 280,
-          border: `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+          border: `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
         }),
       }}
     >

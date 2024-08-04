@@ -5,10 +5,11 @@ import { m } from 'framer-motion';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
-import { useTheme } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { varHover, varTranHover } from 'src/components/animate';
@@ -22,8 +23,6 @@ type Props = {
 };
 
 export function ZoomLatestPostItem({ post }: Props) {
-  const theme = useTheme();
-
   return (
     <Stack
       component={m.div}
@@ -32,7 +31,7 @@ export function ZoomLatestPostItem({ post }: Props) {
         borderRadius: 2,
         overflow: 'hidden',
         position: 'relative',
-        boxShadow: theme.customShadows.z12,
+        boxShadow: (theme) => theme.customShadows.z12,
       }}
     >
       <m.div variants={varHover(1.25)} transition={varTranHover()}>
@@ -40,9 +39,12 @@ export function ZoomLatestPostItem({ post }: Props) {
           src={post.coverUrl}
           alt={post.title}
           ratio="3/4"
-        // overlay={`linear-gradient(to top, ${alpha(theme.palette.common.black, 0)} 0%, ${
-        //   theme.palette.common.black
-        // } 75%)`}
+          slotProps={{
+            overlay: {
+              background: (theme) =>
+                `linear-gradient(to top, ${varAlpha(theme.vars.palette.common.blackChannel, 0)} 0%, ${theme.vars.palette.common.black} 75%)`,
+            },
+          }}
         />
       </m.div>
 

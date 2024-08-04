@@ -174,7 +174,7 @@ export default function AccountOrdersPage() {
           },
           [`& .${tableCellClasses.root}`]: {
             bgcolor: 'background.default',
-            borderBottomColor: (theme) => theme.palette.divider,
+            borderBottomColor: (theme) => theme.vars.palette.divider,
           },
         }}
       >

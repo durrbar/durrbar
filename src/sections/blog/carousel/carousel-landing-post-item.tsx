@@ -10,6 +10,8 @@ import { RouterLink } from 'src/routes/components';
 
 import { fDate } from 'src/utils/format-time';
 
+import { varAlpha } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 
@@ -55,9 +57,12 @@ export function CarouselLandingPostItem({ post }: Props) {
       <Image
         src={post.coverUrl}
         alt={post.title}
-        // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-        //   theme.palette.common.black
-        // } 75%)`}
+        slotProps={{
+          overlay: {
+            background: (theme) =>
+              `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)} 0%, ${theme.vars.palette.common.black} 75%)`,
+          },
+        }}
         sx={{
           width: 1,
           height: { xs: 720, md: 960 },

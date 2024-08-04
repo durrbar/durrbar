@@ -36,6 +36,7 @@ export function MarketingServicesHero() {
           height: 48,
           borderRadius: 1,
           typography: 'body1',
+          color: 'text.disabled',
           bgcolor: 'common.white',
         }}
       />
@@ -53,6 +54,7 @@ export function MarketingServicesHero() {
           height: 48,
           borderRadius: 1,
           typography: 'body1',
+          color: 'text.disabled',
           bgcolor: 'common.white',
         }}
       />

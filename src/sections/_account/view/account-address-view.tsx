@@ -7,10 +7,11 @@ import { useState, useCallback } from 'react';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
-import { alpha, Button, Divider, MenuItem, Typography } from '@mui/material';
+import { Button, Divider, MenuItem, Typography } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import { varAlpha } from 'src/theme/styles';
 import { createAddress, updateAddress, deleteAddress, useGetAddresses } from 'src/actions/user/address';
 
 import { Iconify } from 'src/components/iconify';
@@ -74,7 +75,7 @@ export default function AccountAddressView() {
                     p: 2.5,
                     borderRadius: 2,
                     bgcolor: 'inherit',
-                    border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.16)}`,
+                    border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.16)}`,
                   }}
                 />
               ))

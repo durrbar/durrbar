@@ -1,11 +1,12 @@
 import type { ReactPlayerProps } from 'react-player';
 
 import Dialog from '@mui/material/Dialog';
-import { alpha } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import CircularProgress from '@mui/material/CircularProgress';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from '../iconify';
 import { StyledReactPlayer } from './styles';
@@ -37,10 +38,10 @@ export function PlayerDialog({ videoPath, open, onClose, ...other }: Props) {
           right: 24,
           zIndex: 9,
           position: 'fixed',
-          color: (theme) => alpha(theme.palette.common.white, 0.72),
-          bgcolor: (theme) => alpha(theme.palette.common.white, 0.08),
+          color: (theme) => varAlpha(theme.vars.palette.common.whiteChannel, 0.72),
+          bgcolor: (theme) => varAlpha(theme.vars.palette.common.whiteChannel, 0.08),
           '&:hover': {
-            bgcolor: (theme) => alpha(theme.palette.common.white, 0.16),
+            bgcolor: (theme) => varAlpha(theme.vars.palette.common.whiteChannel, 0.16),
           },
         }}
       >

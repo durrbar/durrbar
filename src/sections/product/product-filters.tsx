@@ -11,12 +11,13 @@ import Button from '@mui/material/Button';
 import Slider from '@mui/material/Slider';
 import Divider from '@mui/material/Divider';
 import Tooltip from '@mui/material/Tooltip';
-import { alpha } from '@mui/material/styles';
 import Checkbox from '@mui/material/Checkbox';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
@@ -358,7 +359,7 @@ function InputRange({ type, value, onFilters }: InputRangeProps) {
         sx={{
           maxWidth: 48,
           borderRadius: 0.75,
-          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+          bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
           [`& .${inputBaseClasses.input}`]: {
             pr: 1,
             py: 0.75,

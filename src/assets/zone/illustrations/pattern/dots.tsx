@@ -22,8 +22,8 @@ function Dot({ size = 24, color = 'primary', sx }: Props) {
         position: 'absolute',
         borderRadius: '50%',
         background: (theme) =>
-          `linear-gradient(to bottom, ${theme.palette[color].light}, ${theme.palette[color].main})`,
-        boxShadow: (theme) => `inset 0px -2px 4px ${theme.palette[color].darker}`,
+          `linear-gradient(to bottom, ${theme.vars.palette[color].light}, ${theme.vars.palette[color].main})`,
+        boxShadow: (theme) => `inset 0px -2px 4px ${theme.vars.palette[color].darker}`,
         ...sx,
       }}
     />

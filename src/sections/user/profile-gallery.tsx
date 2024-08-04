@@ -8,6 +8,8 @@ import ListItemText from '@mui/material/ListItemText';
 
 import { fDate } from 'src/utils/format-time';
 
+import { varAlpha } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 import { Lightbox, useLightBox } from 'src/components/lightbox';
@@ -75,9 +77,12 @@ export default function ProfileGallery({ gallery }: Props) {
               ratio="1/1"
               src={image.imageUrl}
               onClick={() => lightbox.onOpen(image.imageUrl)}
-              // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.grey[900], 0)} 0%, ${
-              //   theme.palette.grey[900]
-              // } 75%)`}
+              slotProps={{
+                overlay: {
+                  background: (theme) =>
+                    `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.grey['900Channel'], 0)} 0%, ${theme.vars.palette.grey['900']} 75%)`,
+                },
+              }}
             />
           </Card>
         ))}

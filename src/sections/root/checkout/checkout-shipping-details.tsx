@@ -10,12 +10,12 @@ import Stack from '@mui/material/Stack';
 import Paper from '@mui/material/Paper';
 import { Skeleton } from '@mui/material';
 import Switch from '@mui/material/Switch';
-import { alpha } from '@mui/material/styles';
 import Collapse from '@mui/material/Collapse';
 import Typography from '@mui/material/Typography';
 import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormControlLabel';
 
+import { varAlpha } from 'src/theme/styles';
 import { useGetAddresses } from 'src/actions/user';
 
 import { Iconify } from 'src/components/iconify';
@@ -223,9 +223,9 @@ function OptionItem({ option, selected, ...other }: OptionItemProps) {
         py: 3,
         pr: 2,
         borderRadius: 1,
-        border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+        border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
         ...(selected && {
-          boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+          boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
         }),
         [`& .${formControlLabelClasses.label}`]: {
           width: 1,

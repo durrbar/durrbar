@@ -7,6 +7,8 @@ import Typography from '@mui/material/Typography';
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
+import { varAlpha } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
 import { TextMaxLine } from 'src/components/text-max-line';
 
@@ -36,13 +38,15 @@ export function CardLatestPostItem({ post, order, largePost }: Props) {
         src={post.coverUrl}
         alt={post.title}
         ratio={(largePost && '3/4') || (order && '4/3') || '1/1'}
-        // overlay={
-        //   largePost
-        //     ? `linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-        //         theme.palette.common.black
-        //       } 100%)`
-        //     : ''
-        // }
+        slotProps={{
+          overlay: {
+            background: (theme) =>
+              largePost
+                ? `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)} 0%, ${theme.vars.palette.common.black
+                } 100%)`
+                : '',
+          },
+        }}
         sx={{ borderRadius: 2 }}
       />
 

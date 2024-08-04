@@ -59,7 +59,7 @@ export function EcommerceProductItemCountDown({ product, color = 'primary', sx }
           src={product.coverUrl}
           alt={product.coverUrl}
           sx={{
-            filter: `drop-shadow(20px 20px 24px ${varAlpha(theme.palette.common.blackChannel, 0.16)})`,
+            filter: `drop-shadow(20px 20px 24px ${varAlpha(theme.vars.palette.common.blackChannel, 0.16)})`,
             borderRadius: 1.5,
           }}
         />

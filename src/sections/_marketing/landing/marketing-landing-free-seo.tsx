@@ -21,12 +21,12 @@ import { Iconify } from 'src/components/iconify';
 const StyledInput = styled((props: TextFieldProps) => <TextField fullWidth {...props} />)(
   ({ theme }) => ({
     [`& .${inputBaseClasses.input}`]: {
-      color: theme.palette.common.white,
+      color: theme.vars.palette.common.white,
     },
     [`& .${inputLabelClasses.root}.${inputLabelClasses.shrink}`]: {
-      color: theme.palette.grey[500],
+      color: theme.vars.palette.grey[500],
       [`&.${inputLabelClasses.focused}`]: {
-        color: theme.palette.grey[500],
+        color: theme.vars.palette.grey[500],
       },
     },
   })

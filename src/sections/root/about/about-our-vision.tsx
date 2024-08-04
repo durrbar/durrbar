@@ -5,7 +5,8 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-// import { alpha, useTheme } from '@mui/material/styles';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
@@ -14,13 +15,12 @@ import { varFade, MotionViewport } from 'src/components/animate';
 // ----------------------------------------------------------------------
 
 export default function AboutOurVision() {
-  // const theme = useTheme();
 
   const renderImg = (
     <Image
       src="/assets/images/about/vision.webp"
       alt="about-vision"
-    // overlay={alpha(theme.palette.grey[900], 0.48)}
+      slotProps={{ overlay: { background: (theme) => varAlpha(theme.vars.palette.grey['900Channel'], 0.48) } }}
     />
   );
 

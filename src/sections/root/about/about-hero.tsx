@@ -55,7 +55,7 @@ const StyledIcon = styled('div', {
     position: 'absolute',
     width: 'calc(100% - 48px)',
     height: 'calc(100% - 48px)',
-    background: `conic-gradient(from 0deg at 50% 50%, ${theme.palette[color].main} 0deg, ${theme.palette[color].light} 360deg)`,
+    background: `conic-gradient(from 0deg at 50% 50%, ${theme.vars.palette[color].main} 0deg, ${theme.vars.palette[color].light} 360deg)`,
   },
   '& svg': {
     zIndex: 9,

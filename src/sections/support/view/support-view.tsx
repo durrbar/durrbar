@@ -80,7 +80,7 @@ export default function SupportView() {
           py: 1.5,
           px: 2.5,
           display: { md: 'none' },
-          borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
+          borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}`,
         }}
       >
         <IconButton onClick={mobileOpen.onTrue}>

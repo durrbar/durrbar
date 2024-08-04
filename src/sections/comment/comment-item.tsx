@@ -70,7 +70,7 @@ export function CommentItem({
         flexGrow={1}
         sx={{
           pb: 3,
-          borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
+          borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}`,
         }}
       >
         <Typography variant="subtitle2" sx={{ mb: 0.5 }}>

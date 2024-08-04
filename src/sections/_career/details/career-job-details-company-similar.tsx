@@ -36,7 +36,7 @@ export function CareerJobDetailsCompanySimilar({ jobs }: Props) {
           spacing={0.5}
           sx={{
             py: 2,
-            borderBottom: (theme) => `dashed 1px ${theme.palette.divider}`,
+            borderBottom: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
             '&:last-child': {
               borderBottom: 0,
             },

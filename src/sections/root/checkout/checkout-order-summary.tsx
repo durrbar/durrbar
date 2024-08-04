@@ -7,7 +7,6 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
@@ -15,6 +14,8 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { fPercent, fCurrency } from 'src/utils/format-number';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
@@ -61,7 +62,7 @@ export default function EcommerceCheckoutOrderSummary({
       sx={{
         p: 5,
         borderRadius: 2,
-        border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+        border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
       }}
     >
       <Typography variant="h6"> Order Summary </Typography>

@@ -83,7 +83,7 @@ export default function AuthBackgroundLayout({ children, sx }: Props) {
             sx={{
               ...bgGradient({
                 color: varAlpha(theme.vars.palette.background.defaultChannel, 0.9),
-                imgUrl: '/assets/background/overlay_1.jpg',
+                imgUrl: '/assets/background/background-1.jpg',
               }),
               px: 2,
               py: 12,

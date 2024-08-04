@@ -41,7 +41,7 @@ export function PaymentView() {
               p: { md: 5 },
               borderRadius: 2,
               border: (theme) => ({
-                md: `dashed 1px ${theme.palette.divider}`,
+                md: `dashed 1px ${theme.vars.palette.divider}`,
               }),
             }}
           >

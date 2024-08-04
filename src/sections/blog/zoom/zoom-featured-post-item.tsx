@@ -9,6 +9,8 @@ import Avatar from '@mui/material/Avatar';
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
+import { varAlpha } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
 import { TextMaxLine } from 'src/components/text-max-line';
 import { varHover, varTranHover } from 'src/components/animate';
@@ -36,9 +38,12 @@ export function ZoomFeaturedPostItem({ post, largePost }: Props) {
           src={post.coverUrl}
           alt={post.title}
           ratio="1/1"
-        // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-        //   theme.palette.common.black
-        // } 75%)`}
+          slotProps={{
+            overlay: {
+              background: (theme) =>
+                `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)} 0%, ${theme.vars.palette.common.black} 75%)`,
+            },
+          }}
         />
       </m.div>
 

@@ -3,10 +3,12 @@ import type { IProductItemHero } from 'src/types/product';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
-import { alpha, useTheme } from '@mui/material/styles';
+import { useTheme } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { Label } from 'src/components/label';
@@ -73,7 +75,7 @@ export function EcommerceProductItemHero({ product }: Props) {
           src={coverUrl}
           alt={coverUrl}
           sx={{
-            filter: `drop-shadow(20px 20px 24px ${alpha(theme.palette.common.black, 0.16)})`,
+            filter: `drop-shadow(20px 20px 24px ${varAlpha(theme.vars.palette.common.blackChannel, 0.16)})`,
             maxWidth: 400,
             ml: 'auto',
             borderRadius: 1.5,

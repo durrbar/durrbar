@@ -11,14 +11,13 @@ import Typography from '@mui/material/Typography';
 
 import useSWR from 'swr';
 
-import { alpha } from '@mui/material/styles';
-
 import { paths } from 'src/routes/paths-old';
 import { useRouter } from 'src/routes/hooks';
 
 import { fetcher, endpoints } from 'src/utils/axios-old';
 
 import { useTranslate } from 'src/locales';
+import { varAlpha } from 'src/theme/styles';
 
 import { toast } from 'src/components/snackbar';
 
@@ -109,7 +108,7 @@ export default function AccountTwoFactorAuthentication() {
           p: 3,
           mb: 2.5,
           borderRadius: 1,
-          border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+          border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
         }}
       >
         <Typography variant="h3">You have enabled two factor authentication.</Typography>
@@ -180,7 +179,7 @@ export default function AccountTwoFactorAuthentication() {
           p: 3,
           mb: 2.5,
           borderRadius: 1,
-          border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+          border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
         }}
       >
         {!user?.has2FA && 'Two Factor Authentication is not enabled!'}

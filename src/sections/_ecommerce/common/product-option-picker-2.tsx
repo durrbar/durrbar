@@ -3,8 +3,9 @@ import type { StackProps } from '@mui/material/Stack';
 import { forwardRef, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
-import { alpha } from '@mui/material/styles';
 import ButtonBase from '@mui/material/ButtonBase';
+
+import { varAlpha } from 'src/theme/styles';
 
 //
 
@@ -70,9 +71,9 @@ const ProductOptionPicker2 = forwardRef<HTMLDivElement, OptionsPickerProps>(
                 borderRadius: 1,
                 position: 'relative',
                 typography: 'subtitle2',
-                border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+                border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
                 ...(hasSelected && {
-                  boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+                  boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
                 }),
                 ...sx,
               }}
@@ -83,7 +84,7 @@ const ProductOptionPicker2 = forwardRef<HTMLDivElement, OptionsPickerProps>(
                   width={hasSelected ? 12 : 0}
                   icon="eva:checkmark-fill"
                   sx={{
-                    // color: (theme) => theme.palette.getContrastText(option),
+                    // color: (theme) => theme.vars.palette.getContrastText(option),
                     transition: (theme) =>
                       theme.transitions.create('all', {
                         duration: theme.transitions.duration.shortest,

@@ -15,5 +15,5 @@ export const metadata = { title: `Post details | Dashboard - ${CONFIG.site.name}
 
 export default async function PostDetailsPage({ params, searchParams }: Props) {
 
-  return <PostDetailsView params={params} searchParams={searchParams} />;
+  return <PostDetailsView params={params} />;
 }

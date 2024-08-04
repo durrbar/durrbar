@@ -83,7 +83,7 @@ export default function AccountBillingPlan({ cardList, addressBook, plans }: Pro
             cursor: 'default',
           }),
           ...(plan.subscription === selectedPlan && {
-            boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+            boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
           }),
         }}
       >

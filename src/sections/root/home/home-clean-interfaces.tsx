@@ -2,9 +2,10 @@ import { m } from 'framer-motion';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { varFade, MotionViewport } from 'src/components/animate';
@@ -36,7 +37,7 @@ export default function HomeCleanInterfaces() {
             textShadow: (theme) =>
               theme.palette.mode === 'light'
                 ? 'unset'
-                : `4px 4px 16px ${alpha(theme.palette.grey[800], 0.48)}`,
+                : `4px 4px 16px ${varAlpha(theme.vars.palette.grey['800Channel'], 0.48)}`,
           }}
         >
           Beautiful, modern and clean user interfaces

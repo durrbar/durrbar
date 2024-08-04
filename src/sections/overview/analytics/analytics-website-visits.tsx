@@ -27,8 +27,8 @@ export function AnalyticsWebsiteVisits({ title, subheader, chart, ...other }: Pr
   const theme = useTheme();
 
   const chartColors = chart.colors ?? [
-    hexAlpha(theme.palette.primary.dark, 0.8),
-    hexAlpha(theme.palette.warning.main, 0.8),
+    hexAlpha(theme.vars.palette.primary.dark, 0.8),
+    hexAlpha(theme.vars.palette.warning.main, 0.8),
   ];
 
   const chartOptions = useChart({

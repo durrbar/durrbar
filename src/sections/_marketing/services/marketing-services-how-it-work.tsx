@@ -55,7 +55,7 @@ export function MarketingServicesHowItWork() {
     <Box
       sx={{
         ...bgGradient({
-          color: `0deg, ${varAlpha(theme.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.palette.grey['900Channel'], 0.8)}`,
+          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
           imgUrl: '/assets/background/background-2.jpg',
         }),
         color: 'common.white',

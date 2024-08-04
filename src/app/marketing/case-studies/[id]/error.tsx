@@ -41,8 +41,8 @@ export default function Error({
         }
         sx={{
           py: 10,
-          border: (theme) => `dashed 1px ${theme.palette.error.main}`,
-          color: (theme) => theme.palette.primary.main,
+          border: (theme) => `dashed 1px ${theme.vars.palette.error.main}`,
+          color: (theme) => theme.vars.palette.primary.main,
         }}
       />
     </Container>

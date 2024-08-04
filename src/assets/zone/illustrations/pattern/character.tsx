@@ -14,17 +14,17 @@ interface Props extends BoxProps {
 function Character({ front = false, ...other }: Props) {
   const theme = useTheme();
 
-  const PRIMARY_MAIN = theme.palette.primary.main;
+  const PRIMARY_MAIN = theme.vars.palette.primary.main;
 
-  const PRIMARY_DARK = theme.palette.primary.dark;
+  const PRIMARY_DARK = theme.vars.palette.primary.dark;
 
-  const PRIMARY_DARKER = theme.palette.primary.darker;
+  const PRIMARY_DARKER = theme.vars.palette.primary.darker;
 
-  const SECONDARY_MAIN = theme.palette.secondary.main;
+  const SECONDARY_MAIN = theme.vars.palette.secondary.main;
 
-  const SECONDARY_DARK = theme.palette.secondary.dark;
+  const SECONDARY_DARK = theme.vars.palette.secondary.dark;
 
-  const SECONDARY_DARKER = theme.palette.secondary.darker;
+  const SECONDARY_DARKER = theme.vars.palette.secondary.darker;
 
   return (
     <Box {...other}>

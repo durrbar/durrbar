@@ -17,6 +17,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { fDate } from 'src/utils/format-time';
 import { fShortenNumber } from 'src/utils/format-number';
 
+import { varAlpha } from 'src/theme/styles';
 import { AvatarShape } from 'src/assets/illustrations';
 
 import { Image } from 'src/components/image';
@@ -33,16 +34,7 @@ type Props = {
 export function PostItem({ post, index }: Props) {
   const mdUp = useResponsive('up', 'md');
 
-  const {
-    id,
-    coverUrl,
-    title,
-    totalViews,
-    totalComments,
-    totalShares,
-    author,
-    createdAt,
-  } = post;
+  const { id, coverUrl, title, totalViews, totalComments, totalShares, author, createdAt } = post;
 
   const latestPost = index === 0 || index === 1 || index === 2;
 
@@ -73,7 +65,11 @@ export function PostItem({ post, index }: Props) {
         <Image
           alt={title}
           src={coverUrl}
-          // overlay={alpha(theme.palette.grey[900], 0.48)}
+          slotProps={{
+            overlay: {
+              background: (theme) => `${varAlpha(theme.vars.palette.grey['900Channel'], 0.48)}`,
+            },
+          }}
           sx={{
             width: 1,
             height: 360,

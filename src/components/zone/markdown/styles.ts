@@ -26,7 +26,7 @@ const StyledMarkdown = styled('div', {
 
   // Link
   a: {
-    color: theme.palette.primary.main,
+    color: theme.vars.palette.primary.main,
     textDecoration: 'none',
     '&:hover': {
       textDecoration: 'underline',
@@ -50,7 +50,7 @@ const StyledMarkdown = styled('div', {
     WebkitFlexShrink: 0,
     borderStyle: 'solid',
     borderBottomWidth: 'thin',
-    borderColor: theme.palette.divider,
+    borderColor: theme.vars.palette.divider,
   },
 
   // Blockquote
@@ -61,9 +61,9 @@ const StyledMarkdown = styled('div', {
     position: 'relative',
     fontFamily: 'Georgia, serif',
     padding: theme.spacing(3, 3, 3, 8),
-    color: theme.palette.text.secondary,
+    color: theme.vars.palette.text.secondary,
     borderRadius: theme.shape.borderRadius * 2,
-    backgroundColor: theme.palette.background.neutral,
+    backgroundColor: theme.vars.palette.background.neutral,
     [theme.breakpoints.up('md')]: {
       width: '80%',
     },
@@ -79,7 +79,7 @@ const StyledMarkdown = styled('div', {
       fontSize: '3em',
       content: '"\\201C"',
       position: 'absolute',
-      color: theme.palette.text.disabled,
+      color: theme.vars.palette.text.disabled,
     },
   },
 
@@ -92,13 +92,13 @@ const StyledMarkdown = styled('div', {
   table: {
     width: '100%',
     borderCollapse: 'collapse',
-    border: `1px solid ${theme.palette.divider}`,
+    border: `1px solid ${theme.vars.palette.divider}`,
     'th, td': {
       padding: theme.spacing(1),
-      border: `1px solid ${theme.palette.divider}`,
+      border: `1px solid ${theme.vars.palette.divider}`,
     },
     'tbody tr:nth-of-type(odd)': {
-      backgroundColor: theme.palette.background.neutral,
+      backgroundColor: theme.vars.palette.background.neutral,
     },
   },
 
@@ -115,11 +115,11 @@ const StyledMarkdown = styled('div', {
         height: 17,
         borderRadius: 3,
         position: 'absolute',
-        backgroundColor: theme.palette.grey[theme.palette.mode === 'light' ? 300 : 700],
+        backgroundColor: theme.vars.palette.grey[theme.palette.mode === 'light' ? 300 : 700],
       },
       '&:checked': {
         '&:before': {
-          backgroundColor: theme.palette.primary.main,
+          backgroundColor: theme.vars.palette.primary.main,
         },
         '&:after': {
           content: '""',
@@ -131,7 +131,7 @@ const StyledMarkdown = styled('div', {
           transform: 'rotate(45deg)',
           msTransform: 'rotate(45deg)',
           WebkitTransform: 'rotate(45deg)',
-          border: `solid ${theme.palette.common.white}`,
+          border: `solid ${theme.vars.palette.common.white}`,
           borderWidth: '0 2px 2px 0',
         },
       },

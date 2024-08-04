@@ -6,11 +6,12 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { fAdd } from 'src/utils/format-time';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 
@@ -137,7 +138,7 @@ function SpecialOfferCountdown({
           px: 2,
           py: 1,
           borderRadius: 1,
-          border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+          border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
         }}
       >
         {price}
@@ -155,7 +156,7 @@ function SpecialOfferCountdown({
           '& .value': {
             color: 'text.primary',
             bgcolor: 'transparent',
-            border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.32)}`,
+            border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.32)}`,
           },
           '& .label': { color: 'text.secondary' },
           '& .separator': { color: 'inherit' },

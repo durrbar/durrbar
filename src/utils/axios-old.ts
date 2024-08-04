@@ -88,9 +88,9 @@ export const endpoints = {
   },
   post: {
     root: '/api/v1/posts',
-    latest: '/api/v1/post/latest',
-    search: '/api/v1/post/search',
-    featureds: '/api/v1/post/featureds',
+    latest: '/api/v1/posts/latest',
+    search: '/api/v1/posts/search',
+    featureds: '/api/v1/posts/featureds',
     details: (slug: string) => `/api/v1/posts/${paramCase(slug)}`,
     dashboard: {
       root: `/api/v1/dashboard/posts`,

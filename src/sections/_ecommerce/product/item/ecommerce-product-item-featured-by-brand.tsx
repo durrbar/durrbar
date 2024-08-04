@@ -3,10 +3,11 @@ import type { IProductItem } from 'src/types/product';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import { alpha } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { TextMaxLine } from 'src/components/text-max-line';
@@ -27,7 +28,7 @@ export function EcommerceProductItemFeaturedByBrand({ product, sx, ...other }: P
       sx={{
         p: 2,
         borderRadius: 2,
-        border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+        border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
         ...sx,
       }}
       {...other}
