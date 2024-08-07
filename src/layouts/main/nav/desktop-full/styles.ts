@@ -21,7 +21,7 @@ export const StyledNavItem = styled(ListItemButton, {
     width: 6,
     height: 6,
     left: -12,
-    backgroundColor: theme.palette.primary.main,
+    backgroundColor: theme.vars.palette.primary.main,
   };
 
   return {
@@ -40,22 +40,22 @@ export const StyledNavItem = styled(ListItemButton, {
     // Sub item
     ...(subItem && {
       fontWeight: theme.typography.fontWeightRegular,
-      color: theme.palette.text.secondary,
+      color: theme.vars.palette.text.secondary,
     }),
     // Active
     ...(active && {
-      color: theme.palette.text.primary,
+      color: theme.vars.palette.text.primary,
       fontWeight: theme.typography.fontWeightBold,
       '&::before': dotActiveStyle,
     }),
     // Active sub item
     ...(active &&
       subItem && {
-      color: theme.palette.text.primary,
+      color: theme.vars.palette.text.primary,
       fontWeight: theme.typography.fontWeightSemiBold,
       '&::before': {
         ...dotActiveStyle,
-        color: theme.palette.primary.main,
+        color: theme.vars.palette.primary.main,
       },
     }),
     // Open
@@ -75,7 +75,7 @@ export const StyledMenu = styled(Paper)(({ theme }) => ({
   position: 'fixed',
   zIndex: theme.zIndex.modal,
   boxShadow: theme.customShadows.dialog,
-  backgroundColor: theme.palette.background.default,
+  backgroundColor: theme.vars.palette.background.default,
 }));
 
 // ----------------------------------------------------------------------
@@ -83,6 +83,6 @@ export const StyledMenu = styled(Paper)(({ theme }) => ({
 export const StyledSubheader = styled(ListSubheader)(({ theme }) => ({
   ...theme.typography.h6,
   padding: 0,
-  color: theme.palette.text.primary,
+  color: theme.vars.palette.text.primary,
   backgroundColor: 'transparent',
 }));

@@ -13,7 +13,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { fAdd } from 'src/utils/format-time';
 
-import { _mock } from 'src/_mock/zone';
+import { _mock } from 'src/_mock';
 
 import AccountVoucherItem from '../voucher/account-voucher-item';
 

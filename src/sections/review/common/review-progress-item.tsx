@@ -1,12 +1,13 @@
 import Box from '@mui/material/Box';
 import Radio from '@mui/material/Radio';
 import Stack from '@mui/material/Stack';
-import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import LinearProgress from '@mui/material/LinearProgress';
 import FormControlLabel, { formControlLabelClasses } from '@mui/material/FormControlLabel';
 
 import { fShortenNumber } from 'src/utils/format-number';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -52,7 +53,7 @@ export function ReviewProgressItem({ rating, totals, index }: Props) {
               height: 6,
               '&:before': {
                 opacity: 1,
-                bgcolor: (theme) => alpha(theme.palette.grey[500], 0.12),
+                bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.12),
               },
             }}
           />

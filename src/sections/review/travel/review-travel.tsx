@@ -7,7 +7,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { _tours, _reviews2 } from 'src/_mock/zone';
+import { _tours, _reviews2 } from 'src/_mock';
 
 import { ReviewList } from './review-list';
 import { ReviewToolbar } from './review-toolbar';
@@ -32,7 +32,7 @@ export function ReviewTravel() {
       <Container sx={{ overflow: 'hidden' }}>
         <Grid container spacing={8}>
           <Grid xs={12} md={5} lg={4}>
-            <ReviewTourGuideInfo tourGuide={_mockTour.tourGuide} />
+            <ReviewTourGuideInfo tourGuide={_mockTour.tourGuides[0]} />
           </Grid>
 
           <Grid xs={12} md={7} lg={8}>

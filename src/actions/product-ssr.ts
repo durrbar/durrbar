@@ -1,19 +1,15 @@
-import axios, { endpoints } from 'src/utils/axios';
+import type { IProductItem } from 'src/types/product';
+
+import { _products } from 'src/_mock';
 
 // ----------------------------------------------------------------------
 
 export async function getProducts() {
-  const res = await axios.get(endpoints.product.list);
-
-  return res.data;
+  return { products: _products };
 }
 
 // ----------------------------------------------------------------------
 
 export async function getProduct(id: string) {
-  const URL = id ? `${endpoints.product.details}?productId=${id}` : '';
-
-  const res = await axios.get(URL);
-
-  return res.data;
+  return { product: _products.find((product) => product.id === id) as IProductItem };
 }

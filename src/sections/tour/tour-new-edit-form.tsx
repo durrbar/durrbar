@@ -49,7 +49,7 @@ export const NewTourSchema = zod
       startDate: schemaHelper.date({ message: { required_error: 'Start date is required!' } }),
       endDate: schemaHelper.date({ message: { required_error: 'End date is required!' } }),
     }),
-    durations: zod.string().min(1, { message: 'Durations is required!' }),
+    duration: zod.string().min(1, { message: 'Duration is required!' }),
     destination: schemaHelper.objectOrNull<string | null>({
       message: { required_error: 'Destination is required!' },
     }),
@@ -80,7 +80,7 @@ export function TourNewEditForm({ currentTour }: Props) {
         startDate: currentTour?.available.startDate || null,
         endDate: currentTour?.available.endDate || null,
       },
-      durations: currentTour?.durations || '',
+      duration: currentTour?.duration || '',
       destination: currentTour?.destination || '',
       services: currentTour?.services || [],
       tags: currentTour?.tags || [],
@@ -228,7 +228,7 @@ export function TourNewEditForm({ currentTour }: Props) {
 
         <Stack spacing={1.5}>
           <Typography variant="subtitle2">Duration</Typography>
-          <Field.Text name="durations" placeholder="Ex: 2 days, 4 days 3 nights..." />
+          <Field.Text name="duration" placeholder="Ex: 2 days, 4 days 3 nights..." />
         </Stack>
 
         <Stack spacing={1.5}>

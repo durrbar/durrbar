@@ -1,4 +1,4 @@
-import type { ICourseProps } from 'src/types/zone/course';
+import type { ICourseProps } from 'src/types/course';
 
 import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
@@ -17,7 +17,8 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import { _mock } from 'src/_mock/zone';
+import { _mock } from 'src/_mock';
+import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { Label } from 'src/components/label';
@@ -100,10 +101,12 @@ export function ElearningCourseDetailsHero({ course }: Props) {
                   alt="hero"
                   src={coverUrl}
                   ratio={mdUp ? '3/4' : '4/3'}
-                  // overlay={`linear-gradient(to bottom, ${alpha(
-                  //   theme.palette.common.black,
-                  //   0
-                  // )} 0%, ${theme.palette.common.black} 75%)`}
+                  slotProps={{
+                    overlay: {
+                      background: (theme) =>
+                        `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)} 0%, ${theme.vars.palette.common.black} 75%)`,
+                    },
+                  }}
                 />
               </Stack>
             </Grid>

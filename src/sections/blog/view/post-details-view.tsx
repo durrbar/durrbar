@@ -1,7 +1,5 @@
 'use client';
 
-import type { IPostItem } from 'src/types/blog';
-
 import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
@@ -13,8 +11,10 @@ import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
 
 import { paths } from 'src/routes/paths-old';
 
+import { endpoints } from 'src/utils/axios-old';
 import { fShortenNumber } from 'src/utils/format-number';
 
+import { useGetPost } from 'src/actions/blog';
 import { POST_PUBLISH_OPTIONS } from 'src/_mock';
 import { DashboardContent } from 'src/layouts/dashboard';
 
@@ -27,7 +27,14 @@ import { PostDetailsToolbar } from '../post-details-toolbar';
 
 // ----------------------------------------------------------------------
 
-export function PostDetailsView({ post }: { post: IPostItem }) {
+type Props = {
+  params: { title: string };
+};
+
+export function PostDetailsView({ params: { title } }: Props) {
+
+  const { post, postLoading } = useGetPost(endpoints.post.dashboard.details(title))
+
   const [publish, setPublish] = useState('');
 
   const handleChangePublish = useCallback((newValue: string) => {
@@ -40,19 +47,21 @@ export function PostDetailsView({ post }: { post: IPostItem }) {
     }
   }, [post]);
 
+  const isPost = post && !postLoading;
+
   return (
     <DashboardContent>
       <>
         <PostDetailsToolbar
           backLink={paths.dashboard.post.root}
-          editLink={paths.dashboard.post.edit(`${post?.title}`)}
-          liveLink={paths.post.details(`${post?.title}`)}
+          editLink={paths.dashboard.post.edit(`${post?.id}`)}
+          liveLink={paths.post.details(`${post?.slug}`)}
           publish={publish || ''}
           onChangePublish={handleChangePublish}
           publishOptions={POST_PUBLISH_OPTIONS}
         />
 
-        <PostDetailsHero title={post?.title} coverUrl={post?.cover?.url} />
+        {isPost && <PostDetailsHero title={post?.title} coverUrl={post?.coverUrl} />}
 
         <Stack
           sx={{
@@ -62,25 +71,25 @@ export function PostDetailsView({ post }: { post: IPostItem }) {
           }}
         >
           <Typography variant="subtitle1" sx={{ mb: 5 }}>
-            {post.description}
+            {isPost && post.description}
           </Typography>
 
-          <Markdown children={post.content} />
+          {isPost && <Markdown children={post.content} />}
 
           <Stack
             spacing={3}
             sx={{
               py: 3,
-              borderTop: (theme) => `dashed 1px ${theme.palette.divider}`,
-              borderBottom: (theme) => `dashed 1px ${theme.palette.divider}`,
+              borderTop: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
+              borderBottom: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
             }}
           >
             <Stack direction="row" flexWrap="wrap" spacing={1}>
-              <PostTags tags={post?.tags} />
+              {isPost && <PostTags tags={post?.tags} />}
             </Stack>
 
             <Stack direction="row" alignItems="center">
-              <FormControlLabel
+              {isPost && <FormControlLabel
                 control={
                   <Checkbox
                     defaultChecked
@@ -90,9 +99,9 @@ export function PostDetailsView({ post }: { post: IPostItem }) {
                     checkedIcon={<Iconify icon="solar:heart-bold" />}
                   />
                 }
-                label={fShortenNumber(post.total_favorites)}
+                label={fShortenNumber(post.totalFavorites)}
                 sx={{ mr: 1 }}
-              />
+              />}
 
               <AvatarGroup
                 sx={{
@@ -113,7 +122,7 @@ export function PostDetailsView({ post }: { post: IPostItem }) {
             <Typography variant="h4">Comments</Typography>
 
             <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
-              ({post.total_comments})
+              {isPost && post?.totalComments}
             </Typography>
           </Stack>
 

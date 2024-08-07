@@ -4,7 +4,6 @@ import Box from '@mui/material/Box';
 import { Fab } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 // import { useBoolean } from 'src/hooks/use-boolean';
@@ -19,7 +18,6 @@ import { varFade, MotionViewport } from 'src/components/animate';
 // ----------------------------------------------------------------------
 
 export default function HomeVideo() {
-  const theme = useTheme();
 
   // const videoOpen = useBoolean();
 
@@ -43,23 +41,15 @@ export default function HomeVideo() {
     </Stack>
   );
 
-  // const renderImg = (
-  //   <Image
-  //     src={assetsUrl+`/assets/images/about/vision.jpg`}
-  //     alt="about-vision"
-  //     overlay={alpha(theme.palette.grey[900], 0.48)}
-  //   />
-  // );
-
   const renderImg = (
     <m.div variants={varFade().inUp}>
       <Image
-        src="/assets/images/about/vision.jpg"
+        src="/assets/images/about/vision.webp"
         alt="about-vision"
-        // overlay={varAlpha(theme.palette.grey[900], 0.48)}
+        slotProps={{ overlay: { background: (theme) => varAlpha(theme.vars.palette.grey['900Channel'], 0.48) } }}
         sx={{
           borderRadius: 2,
-          boxShadow: () => `-40px 40px 80px ${varAlpha(theme.vars.palette.common.black, 0.24)}`,
+          boxShadow: (theme) => `-40px 40px 80px ${varAlpha(theme.vars.palette.common.blackChannel, 0.24)}`,
         }}
       />
     </m.div>
@@ -86,7 +76,7 @@ export default function HomeVideo() {
           key={logo}
           variants={varFade().in}
           alt={logo}
-          src={`/assets/icons/brands/ic_brand_${logo}.svg`}
+          src={`/assets/icons/brands/ic-brand-${logo}.svg`}
           sx={{
             m: { xs: 1.5, md: 2.5 },
             height: { xs: 20, md: 32 },
@@ -103,7 +93,7 @@ export default function HomeVideo() {
           textAlign: 'center',
           pt: { xs: 10, md: 15 },
           pb: { xs: 10, md: 20 },
-          bgcolor: () => varAlpha(theme.vars.palette.grey['400Channel'], 0.04),
+          bgcolor: (theme) => varAlpha(theme.vars.palette.grey['400Channel'], 0.04),
         }}
       >
         <Container component={MotionViewport}>

@@ -48,9 +48,9 @@ export function AddressNewForm({ open, onClose, onCreate }: Props) {
     country: schemaHelper.objectOrNull<string | null>({
       message: { required_error: 'Country is required!' },
     }),
-    zip_code: zod.string().min(1, { message: 'Zip code is required!' }),
+    zipCode: zod.string().min(1, { message: 'Zip code is required!' }),
     // not required
-    address_type: zod.string(),
+    addressType: zod.string(),
     primary: zod.boolean(),
   });
 
@@ -60,10 +60,10 @@ export function AddressNewForm({ open, onClose, onCreate }: Props) {
     city: '',
     state: '',
     address: '',
-    zip_code: '',
+    zipCode: '',
     primary: true,
     phone: '',
-    address_type: 'Home',
+    addressType: 'Home',
     country: '',
   };
 
@@ -78,7 +78,7 @@ export function AddressNewForm({ open, onClose, onCreate }: Props) {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    const { name, email, city, state, address, zip_code, country, address_type, phone, primary } =
+    const { name, email, city, state, address, zipCode, country, addressType, phone, primary } =
       data;
     try {
       onCreate({
@@ -88,8 +88,8 @@ export function AddressNewForm({ open, onClose, onCreate }: Props) {
         city,
         state,
         country,
-        zip_code,
-        address_type,
+        zipCode,
+        addressType,
         phone,
         primary,
       });
@@ -108,7 +108,7 @@ export function AddressNewForm({ open, onClose, onCreate }: Props) {
           <Stack spacing={3}>
             <RHFRadioGroup
               row
-              name="address_type"
+              name="addressType"
               options={[
                 { label: 'Home', value: 'Home' },
                 { label: 'Office', value: 'Office' },
@@ -144,7 +144,7 @@ export function AddressNewForm({ open, onClose, onCreate }: Props) {
 
               <RHFTextField name="state" label="State" />
 
-              <RHFTextField name="zip_code" label="Zip/Code" />
+              <RHFTextField name="zipCode" label="Zip/Code" />
             </Box>
 
             <RHFAutocomplete

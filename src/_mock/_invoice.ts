@@ -40,9 +40,9 @@ export const _invoices = [...Array(20)].map((_, index) => {
 
   const shipping = _mock.number.price(index + 3);
 
-  const subtotal = ITEMS.reduce((accumulator, item) => accumulator + item.price * item.quantity, 0);
+  const subTotal = ITEMS.reduce((accumulator, item) => accumulator + item.price * item.quantity, 0);
 
-  const totalAmount = subtotal - shipping - discount + taxes;
+  const totalAmount = subTotal - shipping - discount + taxes;
 
   const status =
     (index % 2 && 'paid') || (index % 3 && 'pending') || (index % 4 && 'overdue') || 'draft';
@@ -53,7 +53,7 @@ export const _invoices = [...Array(20)].map((_, index) => {
     status,
     discount,
     shipping,
-    subtotal,
+    subTotal,
     totalAmount,
     items: ITEMS,
     invoiceNumber: `INV-199${index}`,

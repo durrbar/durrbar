@@ -1,4 +1,4 @@
-import type { ITestimonialProps } from 'src/types/zone/testimonial';
+import type { ITestimonial } from 'src/types/testimonial';
 
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
@@ -9,7 +9,7 @@ import { Iconify } from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 type TestimonialItemContentProps = {
-  testimonial: ITestimonialProps;
+  testimonial: ITestimonial;
 };
 
 export function TestimonialItemContent({ testimonial }: TestimonialItemContentProps) {
@@ -40,7 +40,7 @@ export function TestimonialItemContent({ testimonial }: TestimonialItemContentPr
 // ----------------------------------------------------------------------
 
 type TestimonialItemThumbnailProps = {
-  testimonial: ITestimonialProps;
+  testimonial: ITestimonial;
   selected?: boolean;
 };
 

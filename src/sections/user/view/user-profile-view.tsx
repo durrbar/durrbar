@@ -86,8 +86,8 @@ export default function UserProfileView() {
       >
         <ProfileCover
           role={_userAbout.role}
-          name={user?.name}
-          avatarUrl={user?.photo_url}
+          name={user?.displayName}
+          avatarUrl={user?.avatarUrl}
           coverUrl={_userAbout.coverUrl}
         />
 

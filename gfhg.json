@@ -58,4 +58,143 @@
   "totalReviews": 1947,
   "subDescription": "Featuring the original ripple design inspired by Japanese bullet trains, the Nike Air Max 97 lets you push your style full-speed ahead.",
   "colors": ["#00AB55", "#000000"]
+},
+
+
+{
+  id: '9b8ddc78-f39e-44ac-8eb5-bc8b6d16063a',
+  title: 'Exploring the Hidden Gems of [Destination]',
+  slug: 'exploring-the-hidden-gems-of-destination',
+  publish: 'draft',
+  featured: 1,
+  content: ,
+  author_id: '9b8ddc78-3dd2-4330-a0d2-ac870d3174a3',
+  description: ,
+  duration: '8 minutes read',
+  total_views: 3962,
+  total_shares: 8548,
+  total_favorites: 1213,
+  meta_title: 'Incidunt est esse deleniti fugit ullam.',
+  meta_keywords: '["Photography", "Design"]',
+  meta_description: 'Sint culpa iure corporis consequuntur unde qui.',
+  created_at: '2024-03-13T07:18:36.000000Z',
+  updated_at: '2024-04-01T04:20:52.000000Z',
+  deleted_at: null,
+  total_comments: 6,
+  author: {
+    id: '9b8ddc78-3dd2-4330-a0d2-ac870d3174a3',
+    phone: '880-19939-52289',
+    birthday: '1994-10-14',
+    gender: 'male',
+    first_name: 'Stacy',
+    last_name: 'Mueller',
+    email: 'zrutherford@example.net',
+    photo: '/uploads/user/avatar/402983227_1060150378742549_9108669481637609166_n_1720368384_668abd0078c63.jpg',
+    email_verified_at: '2024-03-13T07:18:35.000000Z',
+    two_factor_secret: null,
+    two_factor_recovery_codes: null,
+    two_factor_confirmed_at: null,
+    created_at: '2024-03-13T07:18:35.000000Z',
+    updated_at: '2024-03-13T07:18:35.000000Z',
+    photo_url: 'http://localhost:8000/storage/uploads/user/avatar/402983227_1060150378742549_9108669481637609166_n_1720368384_668abd0078c63.jpg',
+    name: 'Stacy Mueller'
+  },
+  cover: {
+    id: '9bb3d59b-b648-4f49-b63a-b72fe55d2e50',
+    imageable_type: 'post',
+    imageable_id: '9b8ddc78-f39e-44ac-8eb5-bc8b6d16063a',
+    path: 'uploads/post/cover/cover_3_1719505538_667d9282612be.jpg',
+    created_at: '2024-04-01T04:20:52.000000Z',
+    updated_at: '2024-04-01T04:20:52.000000Z',
+    deleted_at: null,
+    url: 'http://localhost:8000/storage/uploads/post/cover/cover_3_1719505538_667d9282612be.jpg'
+  },
+  tags: [
+    {
+      id: '9bac9804-9926-41d4-9667-b0da55c5f9b0',
+      name: [Object],
+      slug: [Object],
+      type: null,
+      order_column: 1,
+      created_at: '2024-03-28T13:57:51.000000Z',
+      updated_at: '2024-03-28T13:57:51.000000Z',
+      pivot: [Object]
+    },
+    {
+      id: '9bac9804-a808-44aa-84ec-5cc9e4e8cafd',
+      name: [Object],
+      slug: [Object],
+      type: null,
+      order_column: 2,
+      created_at: '2024-03-28T13:57:51.000000Z',
+      updated_at: '2024-03-28T13:57:51.000000Z',
+      pivot: [Object]
+    }
+  ]
+}
+
+
+comments {
+  current_page: 1,
+  data: [
+    {
+      id: '9c68a7f1-05f6-49ff-889e-bed487a1353c',
+      parent_id: null,
+      user_id: '9b6a346f-8d66-44f6-ad2f-025bda637a23',
+      commentable_type: 'post',
+      commentable_id: '9b8ddc78-f39e-44ac-8eb5-bc8b6d16063a',
+      content: 'ফফভদফ জফহ ইহিফগইওদের৮গ্যহ',
+      created_at: '2024-06-30T01:38:01.000000Z',
+      updated_at: '2024-06-30T01:38:01.000000Z',
+      deleted_at: null,
+      user: [Object],
+      replies: [Array]
+    },
+    {
+      id: '319f971a-6c58-3007-b477-6f793ed79ce8',
+      parent_id: '8cb29ed4-7fcd-3df5-8693-cbdac6bafbee',
+      user_id: '9b8ddc79-003a-49d0-bb3b-b21e20f0eb4a',
+      commentable_type: 'post',
+      commentable_id: '9b8ddc78-f39e-44ac-8eb5-bc8b6d16063a',
+      content: 'Minima dolorem eos aut quia voluptatibus pariatur. Blanditiis occaecati quis placeat quia enim. Error illum totam explicabo sunt quis nobis. Placeat dolore quos eaque sit. Explicabo impedit quo et sunt non.',
+      created_at: '2024-02-08T16:11:43.000000Z',
+      updated_at: '2023-06-23T06:47:26.000000Z',
+      deleted_at: null,
+      user: [Object],
+      replies: []
+    }
+  ],
+  first_page_url: 'http://localhost:8000/api/v1/posts/exploring-the-hidden-gems-of-destination/comments?page=1',
+  from: 1,
+  last_page: 3,
+  last_page_url: 'http://localhost:8000/api/v1/posts/exploring-the-hidden-gems-of-destination/comments?page=3',
+  links: [
+    { url: null, label: '&laquo; Previous', active: false },
+    {
+      url: 'http://localhost:8000/api/v1/posts/exploring-the-hidden-gems-of-destination/comments?page=1',
+      label: '1',
+      active: true
+    },
+    {
+      url: 'http://localhost:8000/api/v1/posts/exploring-the-hidden-gems-of-destination/comments?page=2',
+      label: '2',
+      active: false
+    },
+    {
+      url: 'http://localhost:8000/api/v1/posts/exploring-the-hidden-gems-of-destination/comments?page=3',
+      label: '3',
+      active: false
+    },
+    {
+      url: 'http://localhost:8000/api/v1/posts/exploring-the-hidden-gems-of-destination/comments?page=2',
+      label: 'Next &raquo;',
+      active: false
+    }
+  ],
+  next_page_url: 'http://localhost:8000/api/v1/posts/exploring-the-hidden-gems-of-destination/comments?page=2',
+  path: 'http://localhost:8000/api/v1/posts/exploring-the-hidden-gems-of-destination/comments',
+  per_page: 2,
+  prev_page_url: null,
+  to: 2,
+  total: 6
 }

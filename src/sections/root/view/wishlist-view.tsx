@@ -9,6 +9,8 @@ import Typography from '@mui/material/Typography';
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
+import { fCurrency } from 'src/utils/format-number';
+
 import { Iconify } from 'src/components/iconify';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
@@ -18,7 +20,7 @@ import CartList from '../cart/cart-list';
 // ----------------------------------------------------------------------
 
 export default function WishlistView() {
-  const { items, onDeleteCart, onDecreaseQuantity, onIncreaseQuantity } = useCheckoutContext();
+  const { items, onDeleteCart, onDecreaseQuantity, onIncreaseQuantity, total } = useCheckoutContext();
   return (
     <Container
       sx={{
@@ -63,7 +65,7 @@ export default function WishlistView() {
             sx={{ typography: 'h6' }}
           >
             <Box component="span"> Subtotal</Box>
-            $58.07
+            {fCurrency(total)}
           </Stack>
 
           <Button

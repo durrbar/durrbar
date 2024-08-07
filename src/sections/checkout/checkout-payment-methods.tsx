@@ -101,7 +101,7 @@ function OptionItem({
         mt: 2.5,
         cursor: 'pointer',
         ...(selected && {
-          boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+          boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
         }),
       }}
       {...other}

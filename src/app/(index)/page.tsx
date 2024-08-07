@@ -14,7 +14,7 @@ export default async function HomePage() {
   const { products } = await getProducts();
   const { latest } = await getLatestPosts();
 
-  return <HomeView products={products} latestPosts={latest} />;
+  return <HomeView latestPosts={latest.slice(0, 4)} products={products} />;
 }
 
 const dynamic = CONFIG.isStaticExport ? 'auto' : 'force-dynamic';

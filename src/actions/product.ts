@@ -3,7 +3,7 @@ import type { IProductItem } from 'src/types/product';
 import useSWR from 'swr';
 import { useMemo } from 'react';
 
-import { endpoints, fetcherB as fetcher } from 'src/utils/axios-old';
+import { fetcher, endpoints } from 'src/utils/axios';
 
 // ----------------------------------------------------------------------
 

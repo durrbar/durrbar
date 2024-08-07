@@ -18,7 +18,7 @@ import TablePagination from '@mui/material/TablePagination';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 
-import { _productsTable } from 'src/_mock/zone';
+import { _productsTable } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
@@ -174,7 +174,7 @@ export default function AccountOrdersPage() {
           },
           [`& .${tableCellClasses.root}`]: {
             bgcolor: 'background.default',
-            borderBottomColor: (theme) => theme.palette.divider,
+            borderBottomColor: (theme) => theme.vars.palette.divider,
           },
         }}
       >

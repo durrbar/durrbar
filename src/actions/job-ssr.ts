@@ -1,6 +1,6 @@
-import type { IJobProps } from 'src/types/zone/job';
+import type { IJobItem } from 'src/types/job';
 
-import { _jobs } from 'src/_mock/zone';
+import { _jobs } from 'src/_mock'
 
 // ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ export async function getJobs() {
 // ----------------------------------------------------------------------
 
 export async function getJob(id: string) {
-    return _jobs.find((job) => job.id === id) as IJobProps;
+    return _jobs.find((job) => job.id === id) as IJobItem;
 }
 
 // ----------------------------------------------------------------------

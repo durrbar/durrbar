@@ -29,7 +29,7 @@ export function CommentList({ comments }: Props) {
 
   const CURL = URL.concat('/comments');
 
-  const { current_page, last_page } = comments;
+  const { currentPage, lastPage } = comments.meta;
 
   const handleCreateComment = useCallback(
     (data: Partial<ICommentItem>, commentId?: string) => {
@@ -50,44 +50,40 @@ export function CommentList({ comments }: Props) {
   return (
     <>
       <>
-        {comments?.data?.map((comment) => {
-          const hasReply = !!comment?.replies?.length;
-
-          return (
-            <Box key={comment?.id}>
-              <CommentItem
-                id={comment?.id}
-                name={comment?.user?.name}
-                message={comment?.content}
-                created_at={comment?.created_at}
-                avatar_url={comment?.user?.photo_url}
-                user_id={comment?.user_id}
-                onCreate={handleCreateComment}
-                onDelete={handleDeleteComment}
-              />
-              {hasReply &&
-                comment?.replies.map((reply) => (
-                  <CommentItem
-                    key={reply.id}
-                    id={reply?.id}
-                    name={reply?.user?.name}
-                    message={reply?.content}
-                    created_at={reply?.created_at}
-                    avatar_url={reply?.user?.photo_url}
-                    user_id={reply?.user_id}
-                    onCreate={handleCreateComment}
-                    onDelete={handleDeleteComment}
-                    tagUser={reply?.tag_user}
-                    hasReply
-                  />
-                ))}
-            </Box>
-          );
-        })}
+        {comments?.data?.map((comment) => (
+          <Box key={comment?.id}>
+            <CommentItem
+              id={comment?.id}
+              name={comment?.user?.name}
+              message={comment?.content}
+              createdAt={comment?.createdAt}
+              avatarUrl={comment?.user?.avatarUrl}
+              userId={comment?.userId}
+              onCreate={handleCreateComment}
+              onDelete={handleDeleteComment}
+            />
+            {!!comment?.replies?.length &&
+              comment?.replies.map((reply) => (
+                <CommentItem
+                  key={reply.id}
+                  id={reply?.id}
+                  name={reply?.user?.name}
+                  message={reply?.content}
+                  createdAt={reply?.createdAt}
+                  avatarUrl={reply?.user?.avatarUrl}
+                  userId={reply?.userId}
+                  onCreate={handleCreateComment}
+                  onDelete={handleDeleteComment}
+                  tagUser={reply?.tagUser}
+                  hasReply
+                />
+              ))}
+          </Box>
+        ))}
       </>
       <Stack sx={{ my: 5, mx: 'auto' }}>
-        {last_page > 1 && (
-          <PagePagination last_page={last_page} current_page={current_page} scroll={false} />
+        {lastPage > 1 && (
+          <PagePagination lastPage={lastPage} currentPage={currentPage} scroll={false} />
         )}
       </Stack>
     </>

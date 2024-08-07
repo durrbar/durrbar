@@ -20,8 +20,8 @@ import { fShortenNumber } from 'src/utils/format-number';
 
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
+import { Form, Field } from 'src/components/hook-form';
 import { ColorPicker } from 'src/components/color-utils';
-import { Form, RHFSelect } from 'src/components/hook-form';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
@@ -172,7 +172,7 @@ export function EcommerceProductDetailsSummary({ product, ...other }: Props) {
         Size
       </Typography>
 
-      <RHFSelect
+      <Field.Select
         name="size"
         size="small"
         helperText={
@@ -194,7 +194,7 @@ export function EcommerceProductDetailsSummary({ product, ...other }: Props) {
             {size}
           </MenuItem>
         ))}
-      </RHFSelect>
+      </Field.Select>
     </Stack>
   );
 

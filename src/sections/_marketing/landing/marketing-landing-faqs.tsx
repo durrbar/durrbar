@@ -10,7 +10,7 @@ import AccordionSummary, { accordionSummaryClasses } from '@mui/material/Accordi
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _faqs } from 'src/_mock/zone';
+import { _faqs } from 'src/_mock';
 
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
@@ -81,7 +81,7 @@ export function MarketingLandingFaqs() {
 
         {mdUp && (
           <Grid xs={12} md={6} lg={5}>
-            <Image alt="faqs" src="/assets/illustrations/illustration_faqs.svg" />
+            <Image alt="faqs" src="/assets/illustrations/support/customer-support.png" />
           </Grid>
         )}
       </Grid>

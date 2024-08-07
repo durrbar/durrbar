@@ -35,7 +35,7 @@ export function BookingAvailable({ title, subheader, chart, ...other }: Props) {
 
   const chartSeries = (chart.series.filter((i) => i.label === 'Sold out')[0].value / total) * 100;
 
-  const chartColors = chart.colors ?? [theme.palette.primary.light, theme.palette.primary.main];
+  const chartColors = chart.colors ?? [theme.vars.palette.primary.light, theme.vars.palette.primary.main];
 
   const chartOptions = useChart({
     chart: { sparkline: { enabled: true } },

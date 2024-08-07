@@ -1,6 +1,6 @@
 'use client';
 
-import type { IJobProps } from 'src/types/zone/job';
+import type { IJobItem } from 'src/types/job';
 
 import { useEffect } from 'react';
 
@@ -15,7 +15,7 @@ import Typography from '@mui/material/Typography';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _mock, _socials } from 'src/_mock/zone';
+import { _mock, _socials } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 import { SplashScreen } from 'src/components/loading-screen';
@@ -32,8 +32,8 @@ import { CareerJobDetailsCompanySimilar } from '../details/career-job-details-co
 // ----------------------------------------------------------------------
 
 type Props = {
-  job: IJobProps;
-  similarJobs: IJobProps[];
+  job: IJobItem;
+  similarJobs: IJobItem[];
 };
 
 export function CareerJobView({ job, similarJobs }: Props) {
@@ -99,7 +99,7 @@ export function CareerJobView({ job, similarJobs }: Props) {
                       },
                     }}
                   >
-                    {social.label}
+                    {social.name}
                   </Button>
                 ))}
               </Stack>

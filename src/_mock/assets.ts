@@ -95,6 +95,25 @@ export const _fullAddress = [
   `4373 Emelia Valley Suite 596 - Columbia, NM / 42586`,
 ];
 
+export const _courseTitle = [
+  'Design Masterclass Course',
+  'Fitness For Beginners (2020)',
+  'The Secrets To Teaching Online',
+  'Learn How To Create A Course Online And Level Up Your Career',
+  'Create A Course Online Masterclass',
+  'Learn How To Create A Course Online And Level Up Your Career',
+  '2021 Complete Python Bootcamp From Zero to Hero in Python',
+  'Machine Learning A-Z™: Hands-On Python & R In Data Science',
+  'The Complete Digital Marketing Course - 12 Courses in 1',
+  'SEO beginners : how I get 1,000 visitors a day with SEO',
+  'Mega Digital Marketing Course A-Z: 12 Courses in 1 + Updates',
+  'Copywriting: Fundamentals For Beginners',
+  'Modern Copywriting: Writing copy that sells in 2021',
+  'Copywriting secrets - How to write copy that sells',
+  'Instagram Marketing 2021: Complete Guide To Instagram Growth',
+  'Python for Finance and Algorithmic Trading with QuantConnect',
+];
+
 // ----------------------------------------------------------------------
 
 export const _emails = [
@@ -670,4 +689,15 @@ export const _descriptions = [
   `Sunt totam facilis. Quam commodi voluptatem veniam. Tempora deleniti itaque fugit nihil voluptas.`,
   `Ipsam aliquam velit nobis repellendus officiis aut deserunt id et. Nihil sunt aut dolores aut. Dolores est ipsa quia et laborum quidem laborum accusamus id. Facilis odit quod hic laudantium saepe omnis nisi in sint. Sed cupiditate possimus id.`,
   `Magnam non eveniet optio optio ut aliquid atque. Velit libero aspernatur quis laborum consequatur laudantium. Tempora facere optio fugit accusantium ut. Omnis aspernatur reprehenderit autem esse ut ut enim voluptatibus.`,
+];
+
+// ----------------------------------------------------------------------
+
+export const _testimonialReviews = [
+  `Excellent Work! Thanks a lot!`,
+  `It's a very good dashboard and we are really liking the product . We've done some things, like migrate to TS and implementing a react useContext api, to fit our job methodology but the product is one of the best in terms of design and application architecture. The team did a really good job.`,
+  `Customer support is realy fast and helpful the desgin of this theme is looks amazing also the code is very clean and readble realy good job !`,
+  `Amazing, really good code quality and gives you a lot of examples for implementations.`,
+  `Got a few questions after purchasing the product. The owner responded very fast and very helpfull. Overall the code is excellent and works very good. 5/5 stars!`,
+  `CEO of Codealy.io here. We’ve built a developer assessment platform that makes sense - tasks are based on git repositories and run in virtual machines. We automate the pain points - storing candidates code, running it and sharing test results with the whole team, remotely. Bought this template as we need to provide an awesome dashboard for our early customers. I am super happy with purchase. The code is just as good as the design. Thanks!`,
 ];

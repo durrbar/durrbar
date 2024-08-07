@@ -3,10 +3,10 @@
 import type { IPostItem } from 'src/types/blog';
 
 import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 
-import { _tours, _testimonials } from 'src/_mock/zone';
+import { varAlpha } from 'src/theme/styles';
+import { _tours, _testimonials } from 'src/_mock';
 
 import { TravelNewsletter } from '../travel-newsletter';
 import { TravelFilters } from '../filters/travel-filters';
@@ -47,7 +47,7 @@ export function TravelLandingView({ latestPosts }: Props) {
               color: { md: 'common.white' },
               bgcolor: (theme) => ({
                 xs: 'background.neutral',
-                md: alpha(theme.palette.common.white, 0.08),
+                md: varAlpha(theme.vars.palette.common.whiteChannel, 0.08),
               }),
             }}
           />

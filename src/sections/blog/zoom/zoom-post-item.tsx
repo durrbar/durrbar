@@ -9,7 +9,7 @@ import Avatar from '@mui/material/Avatar';
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
-import { fDate } from 'src/utils/format-time';
+import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { TextMaxLine } from 'src/components/text-max-line';
@@ -34,12 +34,15 @@ export function ZoomPostItem({ post }: Props) {
     >
       <m.div variants={varHover(1.25)} transition={varTranHover()}>
         <Image
-          src={post.cover.url}
+          src={post.coverUrl}
           alt={post.title}
           ratio="3/4"
-          // overlay={`linear-gradient(to top, ${alpha(theme.palette.common.black, 0)} 0%, ${
-          //   theme.palette.common.black
-          // } 75%)`}
+          slotProps={{
+            overlay: {
+              background: (theme) => `linear-gradient(to top, ${varAlpha(theme.vars.palette.common.blackChannel, 0)} 0%, ${theme.vars.palette.common.black
+                } 75%)`
+            }
+          }}
         />
       </m.div>
 
@@ -56,7 +59,7 @@ export function ZoomPostItem({ post }: Props) {
         <Stack spacing={2}>
           <PostTimeBlock
             duration={post.duration}
-            createdAt={new Date(fDate(post.created_at) as string)}
+            createdAt={post.createdAt}
             sx={{ color: 'inherit', opacity: 0.72 }}
           />
 
@@ -70,7 +73,7 @@ export function ZoomPostItem({ post }: Props) {
         </Stack>
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-          <Avatar src={post.author.photo_url} sx={{ mr: 1 }} />
+          <Avatar src={post.author.avatarUrl} sx={{ mr: 1 }} />
           {post.author.name}
         </Stack>
       </Stack>

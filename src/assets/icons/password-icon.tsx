@@ -11,9 +11,9 @@ import { useTheme } from '@mui/material/styles';
 function PasswordIcon({ ...other }: BoxProps) {
   const theme = useTheme();
 
-  const PRIMARY_MAIN = theme.palette.primary.main;
+  const PRIMARY_MAIN = theme.vars.palette.primary.main;
 
-  const WARNING_LIGHT = theme.palette.warning.light;
+  const WARNING_LIGHT = theme.vars.palette.warning.light;
 
   return (
     <Box

@@ -1,4 +1,4 @@
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import { useState, useCallback } from 'react';
 
@@ -22,7 +22,7 @@ import { TextMaxLine } from 'src/components/text-max-line';
 // ----------------------------------------------------------------------
 
 type Props = {
-  tour: ITourProps;
+  tour: ITourItem;
 };
 
 export function TravelTourItem({ tour }: Props) {

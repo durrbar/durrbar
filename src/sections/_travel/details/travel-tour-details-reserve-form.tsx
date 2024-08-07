@@ -1,5 +1,5 @@
 import type { Dayjs } from 'dayjs';
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import { useState, useCallback } from 'react';
 
@@ -8,7 +8,6 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths-old';
@@ -16,13 +15,15 @@ import { useRouter } from 'src/routes/hooks';
 
 import { fCurrency } from 'src/utils/format-number';
 
+import { varAlpha } from 'src/theme/styles';
+
 import { FilterTime } from '../filters/filter-time';
 import { FilterGuests } from '../filters/filter-guests';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  tour: ITourProps;
+  tour: ITourItem;
 };
 
 export function TravelTourDetailsReserveForm({ tour }: Props) {
@@ -89,7 +90,7 @@ export function TravelTourDetailsReserveForm({ tour }: Props) {
               py: 0.5,
               px: 1.5,
               borderRadius: 1,
-              bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+              bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
             }}
           >
             <FilterTime
@@ -103,7 +104,7 @@ export function TravelTourDetailsReserveForm({ tour }: Props) {
               py: 0.5,
               px: 1.5,
               borderRadius: 1,
-              bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+              bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
             }}
           >
             <FilterGuests

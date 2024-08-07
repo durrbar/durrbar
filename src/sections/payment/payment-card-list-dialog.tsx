@@ -57,7 +57,7 @@ export function PaymentCardListDialog({ open, list, onClose, selected, onSelect 
           sx={{
             cursor: 'pointer',
             ...(selected(card.id) && {
-              boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+              boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
             }),
           }}
         />

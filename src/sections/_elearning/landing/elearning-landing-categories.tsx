@@ -1,4 +1,4 @@
-import type { ICourseByCategoryProps } from 'src/types/zone/course';
+import type { ICourseByCategoryProps } from 'src/types/course';
 
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';

@@ -1,4 +1,5 @@
-import type { IUserSocialLink } from 'src/types/user';
+
+import type { ISocialLink } from 'src/types/common';
 
 import { useForm } from 'react-hook-form';
 
@@ -14,7 +15,7 @@ import { Form, RHFTextField } from 'src/components/hook-form';
 // ----------------------------------------------------------------------
 
 type Props = {
-  socialLinks: IUserSocialLink;
+  socialLinks: ISocialLink;
 };
 
 export default function AccountSocialLinks({ socialLinks }: Props) {

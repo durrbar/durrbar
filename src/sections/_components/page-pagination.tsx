@@ -6,14 +6,14 @@ import Pagination from '@mui/material/Pagination';
 
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
-import { formUrlQuery, removeKeysFromQuery } from 'src/utils/query-string';
+import { addKeysToQuery, removeKeysFromQuery } from 'src/utils/query-string';
 
 type Props = PaginationProps & {
-  last_page?: number;
-  current_page?: number;
+  lastPage?: number;
+  currentPage?: number;
   scroll?: boolean;
 };
-export function PagePagination({ current_page, last_page, scroll, ...rest }: Props) {
+export function PagePagination({ currentPage, lastPage, scroll, ...rest }: Props) {
   const searchParams = useSearchParams();
 
   const router = useRouter();
@@ -28,7 +28,7 @@ export function PagePagination({ current_page, last_page, scroll, ...rest }: Pro
 
         router.push(newUrl, { scroll });
       } else {
-        const newUrl = formUrlQuery({
+        const newUrl = addKeysToQuery({
           params: searchParams.toString(),
           key: 'page',
           value: newPage as unknown as string,
@@ -41,8 +41,8 @@ export function PagePagination({ current_page, last_page, scroll, ...rest }: Pro
   );
   return (
     <Pagination
-      count={last_page}
-      page={current_page}
+      count={lastPage}
+      page={currentPage}
       showFirstButton
       showLastButton
       onChange={handleChangePage}

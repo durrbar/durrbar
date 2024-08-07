@@ -15,11 +15,11 @@ export default function FaqsList() {
       {_faqs.map((accordion) => (
         <Accordion key={accordion.id}>
           <AccordionSummary expandIcon={<Iconify icon="eva:arrow-ios-downward-fill" />}>
-            <Typography variant="subtitle1">{accordion.heading}</Typography>
+            <Typography variant="subtitle1">{accordion.question}</Typography>
           </AccordionSummary>
 
           <AccordionDetails>
-            <Typography>{accordion.detail}</Typography>
+            <Typography>{accordion.answer}</Typography>
           </AccordionDetails>
         </Accordion>
       ))}

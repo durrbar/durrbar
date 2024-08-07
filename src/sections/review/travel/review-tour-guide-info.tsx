@@ -1,4 +1,4 @@
-import type { IAuthorProps } from 'src/types/zone/author';
+import type { IAuthor } from 'src/types/common';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -11,14 +11,14 @@ import IconButton from '@mui/material/IconButton';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import { _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  tourGuide: IAuthorProps;
+  tourGuide: IAuthor;
 };
 
 export function ReviewTourGuideInfo({ tourGuide }: Props) {

@@ -14,7 +14,7 @@ type Props = {
 };
 
 export function ZoomPosts({ posts }: Props) {
-  const { current_page, last_page } = posts;
+  const { currentPage, lastPage } = posts.meta;
   return (
     <>
       <Box
@@ -32,10 +32,10 @@ export function ZoomPosts({ posts }: Props) {
         {posts?.data?.map((post) => <ZoomPostItem key={post.id} post={post} />)}
       </Box>
 
-      {last_page > 1 && (
+      {lastPage > 1 && (
         <PagePagination
-          last_page={last_page}
-          current_page={current_page}
+          lastPage={lastPage}
+          currentPage={currentPage}
           color="primary"
           sx={{
             mb: 10,

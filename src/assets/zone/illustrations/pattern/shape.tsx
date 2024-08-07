@@ -10,13 +10,13 @@ import { useTheme } from '@mui/material/styles';
 function Shape({ ...other }: BoxProps) {
   const theme = useTheme();
 
-  const PRIMARY_LIGHT = theme.palette.primary.light;
+  const PRIMARY_LIGHT = theme.vars.palette.primary.light;
 
-  const PRIMARY_MAIN = theme.palette.primary.main;
+  const PRIMARY_MAIN = theme.vars.palette.primary.main;
 
-  const SECONDARY_LIGHT = theme.palette.secondary.light;
+  const SECONDARY_LIGHT = theme.vars.palette.secondary.light;
 
-  const SECONDARY_MAIN = theme.palette.secondary.main;
+  const SECONDARY_MAIN = theme.vars.palette.secondary.main;
 
   return (
     <Box {...other}>

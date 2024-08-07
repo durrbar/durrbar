@@ -1,4 +1,4 @@
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
@@ -8,7 +8,7 @@ import { TravelTourItem } from './travel-tour-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  tours: ITourProps[];
+  tours: ITourItem[];
 };
 
 export function TravelTourList({ tours }: Props) {

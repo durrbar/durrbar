@@ -3,7 +3,7 @@ import TextField from '@mui/material/TextField';
 import Checkbox, { checkboxClasses } from '@mui/material/Checkbox';
 import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 
-import { _tags } from 'src/_mock/zone';
+import { _tags } from 'src/_mock';
 
 // ----------------------------------------------------------------------
 

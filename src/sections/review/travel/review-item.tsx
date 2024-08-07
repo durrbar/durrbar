@@ -27,7 +27,7 @@ type Props = Partial<IReviewItemProp> & {
 export function ReviewItem({
   name,
   rating,
-  comment,
+  message,
   tagUser,
   createdAt,
   hasReply,
@@ -82,7 +82,7 @@ export function ReviewItem({
 
           <Typography variant="body2">
             {tagUser && <strong>{`@${tagUser} `}</strong>}
-            {comment}
+            {message}
           </Typography>
 
           {!hasReply && (

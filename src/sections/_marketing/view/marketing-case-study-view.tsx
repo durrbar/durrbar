@@ -1,7 +1,7 @@
 'use client';
 
-import type { ICaseStudyProps } from 'src/types/zone/case-study';
-import type { ITestimonialProps } from 'src/types/zone/testimonial';
+import type { ICaseStudy } from 'src/types/case-study';
+import type { ITestimonial } from 'src/types/testimonial';
 
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
@@ -22,9 +22,9 @@ import { MarketingCaseStudyDetailsSummary } from '../details/marketing-case-stud
 // ----------------------------------------------------------------------
 
 type Props = {
-  caseStudy: ICaseStudyProps;
-  testimonials: ITestimonialProps[];
-  similarCaseStudies: ICaseStudyProps[];
+  caseStudy: ICaseStudy;
+  testimonials: ITestimonial[];
+  similarCaseStudies: ICaseStudy[];
 };
 
 export default function MarketingCaseStudyView({

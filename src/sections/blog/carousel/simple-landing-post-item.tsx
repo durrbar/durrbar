@@ -21,7 +21,7 @@ export function SimpleLandingPostItem({ post }: Props) {
   return (
     <div>
       <Typography variant="caption" sx={{ color: 'primary.main' }}>
-        {fDate(post.created_at)}
+        {fDate(post.createdAt)}
       </Typography>
 
       <Link

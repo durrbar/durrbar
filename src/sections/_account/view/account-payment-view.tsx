@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
-import { _mock } from 'src/_mock/zone';
+import { _mock } from 'src/_mock';
 
 import AccountPaymentCard from '../payment/account-payment-card';
 import AccountNewCardForm from '../payment/account-new-card-form';

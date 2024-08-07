@@ -19,17 +19,17 @@ import { SectionTitle } from './components/section-title';
 
 const CARDS = [
   {
-    icon: `/assets/3d/ecommerce/account.png`,
+    icon: `/assets/illustrations/account/account.png`,
     title: 'Account',
     description: `Create a personal account to get Durrbar's services by using web or mobile app.`,
   },
   {
-    icon: `/assets/3d/ecommerce/shopping_list.png`,
+    icon: `/assets/illustrations/ecommerce/shopping-list.png`,
     title: 'Order',
     description: `Select your needs from Durrbar's services and make order by using your personal account.`,
   },
   {
-    icon: `/assets/3d/ecommerce/fast_delivery.png`,
+    icon: `/assets/illustrations/delivery/fast-delivery.png`,
     title: 'Delivery',
     description: `Durrbar's representative will be at your door as soon as possible to provide services you order.`,
   },
@@ -83,11 +83,10 @@ export default function HomeMinimal() {
                 p: (theme) => theme.spacing(10, 5),
                 ...(index === 1 && {
                   boxShadow: (theme) => ({
-                    md: `-40px 40px 80px ${
-                      theme.palette.mode === 'light'
-                        ? varAlpha(theme.vars.palette.grey['500Channel'], 0.16)
-                        : varAlpha(theme.vars.palette.common.blackChannel, 0.4)
-                    }`,
+                    md: `-40px 40px 80px ${theme.palette.mode === 'light'
+                      ? varAlpha(theme.vars.palette.grey['500Channel'], 0.16)
+                      : varAlpha(theme.vars.palette.common.blackChannel, 0.4)
+                      }`,
                   }),
                 }),
               }}

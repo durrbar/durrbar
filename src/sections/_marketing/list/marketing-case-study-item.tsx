@@ -1,4 +1,4 @@
-import type { ICaseStudyProps } from 'src/types/zone/case-study';
+import type { ICaseStudy } from 'src/types/case-study';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -13,7 +13,7 @@ import { TextMaxLine } from 'src/components/text-max-line';
 // ----------------------------------------------------------------------
 
 type Props = {
-  project: ICaseStudyProps;
+  project: ICaseStudy;
 };
 
 export function MarketingCaseStudyItem({ project }: Props) {

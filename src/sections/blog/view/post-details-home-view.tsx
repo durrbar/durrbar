@@ -11,7 +11,7 @@ import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths-old';
 
-import { _tags, _categories } from 'src/_mock/zone';
+import { _tags, _categories } from 'src/_mock';
 
 import { Markdown } from 'src/components/markdown';
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
@@ -61,8 +61,8 @@ export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
                 spacing={3}
                 sx={{
                   py: 3,
-                  borderTop: (theme) => `dashed 1px ${theme.palette.divider}`,
-                  borderBottom: (theme) => `dashed 1px ${theme.palette.divider}`,
+                  borderTop: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
+                  borderBottom: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
                 }}
               > */}
               <PostTags tags={post?.tags} />
@@ -74,14 +74,14 @@ export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
 
               <PostAuthor author={post?.author} />
 
-              {post?.total_comments && (
+              {post?.totalComments && (
                 <Stack sx={{ mx: 'auto' }} width={1}>
                   <Divider />
                   <Stack direction="row" sx={{ mb: 3, mt: 5 }}>
                     <Typography variant="h4">Comments</Typography>
 
                     <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
-                      ({comments?.total})
+                      ({comments?.meta?.total})
                     </Typography>
                   </Stack>
                   <Stack spacing={5}>
@@ -104,7 +104,7 @@ export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
               advertisement={{
                 title: 'Advertisement',
                 description: 'Duis leo. Donec orci lectus, aliquam ut, faucibus non',
-                imageUrl: '/assets/images/travel/travel_3.jpg',
+                imageUrl: '/assets/images/travel/travel-3.webp',
                 path: '',
               }}
             />

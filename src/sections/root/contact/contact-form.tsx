@@ -10,7 +10,7 @@ import ToggleButton, { toggleButtonClasses } from '@mui/material/ToggleButton';
 
 import { fCurrency } from 'src/utils/format-number';
 
-import { _tags } from 'src/_mock/zone';
+import { _tags } from 'src/_mock';
 
 import { Form, RHFSlider, RHFTextField } from 'src/components/hook-form';
 

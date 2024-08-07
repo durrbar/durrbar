@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 import type { IPostItem } from 'src/types/blog';
 import type { SingleFilePreviewProps } from 'src/components/upload';
 
@@ -6,7 +5,6 @@ import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo, useEffect, useCallback } from 'react';
-import imageCompression from 'browser-image-compression';
 
 import Chip from '@mui/material/Chip';
 import Card from '@mui/material/Card';
@@ -24,7 +22,7 @@ import { useRouter } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import axios, { endpoints } from 'src/utils/axios-old';
+import { endpoints } from 'src/utils/axios-old';
 
 import { useGetTags } from 'src/actions/tag';
 import { createPost, updatePost } from 'src/actions/blog';
@@ -56,13 +54,13 @@ export function PostNewEditForm({ currentPost }: Props) {
     title: zod.string().min(1, { message: 'Title is required!' }),
     description: zod.string().min(1, { message: 'Description is required!' }),
     content: schemaHelper.editor().min(100, { message: 'Content must be at least 100 characters' }),
-    cover_url: schemaHelper.file({ message: { required_error: 'Cover is required!' } }),
+    coverUrl: schemaHelper.file({ message: { required_error: 'Cover is required!' } }),
     tags: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
-    meta_keywords: zod.string().array().nonempty({ message: 'Meta keywords is required!' }),
+    metaKeywords: zod.string().array().nonempty({ message: 'Meta keywords is required!' }),
     duration: zod.string().min(1, { message: 'Duration is required' }),
     publish: zod.string().min(1),
-    meta_title: zod.string().min(1),
-    meta_description: zod.string(),
+    metaTitle: zod.string().min(1),
+    metaDescription: zod.string(),
   });
 
   const defaultValues = useMemo(
@@ -70,13 +68,13 @@ export function PostNewEditForm({ currentPost }: Props) {
       title: currentPost?.title || '',
       description: currentPost?.description || '',
       content: currentPost?.content || '',
-      cover_url: currentPost?.cover?.url || null,
+      coverUrl: null,
       tags: (currentPost && currentPost?.tags?.map((option) => option.name.en)) || [],
-      meta_keywords:
-        (currentPost && (JSON.parse(currentPost?.meta_keywords as string) as string[])) || [],
-      meta_title: currentPost?.meta_title || '',
+      metaKeywords:
+        (currentPost && (JSON.parse(currentPost?.metaKeywords as string) as string[])) || [],
+      metaTitle: currentPost?.metaTitle || '',
       publish: currentPost?.publish || '',
-      meta_description: currentPost?.meta_description || '',
+      metaDescription: currentPost?.metaDescription || '',
       duration: currentPost?.duration || '',
     }),
 
@@ -106,9 +104,12 @@ export function PostNewEditForm({ currentPost }: Props) {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      currentPost
-        ? await updatePost(data as unknown as Partial<IPostItem>, currentPost?.id)
-        : await createPost(data as unknown as IPostItem);
+      // data.metaKeywords = JSON.stringify(data.metaKeywords)
+      if (currentPost) {
+        await updatePost(data as unknown as Partial<IPostItem>, currentPost?.id);
+      } else {
+        await createPost(data as unknown as IPostItem);
+      }
       reset();
       preview.onFalse();
       toast.success(currentPost ? 'Update success!' : 'Create success!');
@@ -120,46 +121,46 @@ export function PostNewEditForm({ currentPost }: Props) {
     }
   });
 
-  const handleDrop = useCallback(
-    async (acceptedFiles: File[]) => {
-      const file = acceptedFiles[0];
+  // const handleDrop = useCallback(
+  //   async (acceptedFiles: File[]) => {
+  //     const file = acceptedFiles[0];
 
-      const options = {
-        maxSizeMB: 0.2,
-        maxWidthOrHeight: 1080,
-        useWebWorker: true,
-      };
+  //     const options = {
+  //       maxSizeMB: 0.2,
+  //       maxWidthOrHeight: 1080,
+  //       useWebWorker: true,
+  //     };
 
-      if (file) {
-        const compressedFile = await imageCompression(file, options);
+  //     if (file) {
+  //       const compressedFile = await imageCompression(file, options);
 
-        const photo = new File([compressedFile], compressedFile.name, {
-          type: compressedFile.type,
-        });
+  //       const photo = new File([compressedFile], compressedFile.name, {
+  //         type: compressedFile.type,
+  //       });
 
-        // create a new FormData object and append the file to it
-        const formData = new FormData();
-        formData.append('photo', photo);
+  //       // create a new FormData object and append the file to it
+  //       const formData = new FormData();
+  //       formData.append('photo', photo);
 
-        const res = await axios.post('api/v1/dashboard/posts/image', formData, {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-          },
-        });
+  //       const res = await axios.post('api/v1/dashboard/posts/image', formData, {
+  //         headers: {
+  //           'Content-Type': 'multipart/form-data',
+  //         },
+  //       });
 
-        const newFile = Object.assign(compressedFile, {
-          file: URL.createObjectURL(compressedFile),
-          uploadKey: res?.data?.path,
-        });
+  //       const newFile = Object.assign(compressedFile, {
+  //         file: URL.createObjectURL(compressedFile),
+  //         uploadKey: res?.data?.path,
+  //       });
 
-        setValue('cover_url', newFile.uploadKey, { shouldValidate: true });
-      }
-    },
-    [setValue]
-  );
+  //       setValue('coverUrl', newFile.uploadKey, { shouldValidate: true });
+  //     }
+  //   },
+  //   [setValue]
+  // );
 
   const handleRemoveFile = useCallback(() => {
-    setValue('cover_url', null);
+    setValue('coverUrl', null);
   }, [setValue]);
 
   const renderDetails = (
@@ -192,9 +193,9 @@ export function PostNewEditForm({ currentPost }: Props) {
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Cover</Typography>
               <Field.Upload
-                name="cover_url"
+                name="coverUrl"
                 maxSize={3145728}
-                onDrop={handleDrop}
+                // onDrop={handleDrop}
                 onDelete={handleRemoveFile}
               />
             </Stack>
@@ -251,10 +252,10 @@ export function PostNewEditForm({ currentPost }: Props) {
               }
             />
 
-            <RHFTextField name="meta_title" label="Meta title" />
+            <RHFTextField name="metaTitle" label="Meta title" />
 
             <RHFTextField
-              name="meta_description"
+              name="metaDescription"
               label="Meta description"
               fullWidth
               multiline
@@ -262,7 +263,7 @@ export function PostNewEditForm({ currentPost }: Props) {
             />
 
             <RHFAutocomplete
-              name="meta_keywords"
+              name="metaKeywords"
               label="Meta keywords"
               placeholder="+ Keywords"
               multiple
@@ -303,7 +304,7 @@ export function PostNewEditForm({ currentPost }: Props) {
             <Switch
               checked={values.publish === 'published'}
               onChange={(event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => {
-                checked ? setValue('publish', 'published') : setValue('publish', 'draft');
+                if (checked) { setValue('publish', 'published') } else { setValue('publish', 'draft') };
               }}
             />
           }
@@ -343,9 +344,9 @@ export function PostNewEditForm({ currentPost }: Props) {
         content={values.content}
         description={values.description}
         coverUrl={
-          typeof values.cover_url === 'string'
-            ? values.cover_url
-            : `${(values.cover_url as unknown as SingleFilePreviewProps)?.file}`
+          typeof values.coverUrl === 'string'
+            ? values.coverUrl
+            : `${(values.coverUrl as unknown as SingleFilePreviewProps)?.file}`
         }
         //
         open={preview.value}

@@ -1,35 +1,33 @@
 'use client';
 
 import { z as zod } from 'zod';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useState, useCallback } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-import Link from '@mui/material/Link';
-import { Alert } from '@mui/material';
 import Stack from '@mui/material/Stack';
+import { Alert, Checkbox } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 
-// import { paths } from 'src/routes/paths';
-// import { RouterLink } from 'src/routes/components';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
-import { useCountdownSeconds } from 'src/hooks/use-countdown';
+import { useBoolean } from 'src/hooks/use-boolean';
 
-// import { EmailInboxIcon } from 'src/assets/icons';
 import { CONFIG } from 'src/config-global';
+import { EmailInboxIcon } from 'src/assets/icons';
 
-// import { Iconify } from 'src/components/iconify';
-import { Form, RHFCode } from 'src/components/hook-form';
+import { Form, Field } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
-import { loginWithMFA } from 'src/auth/context';
+import { csrf, loginWithMFA } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function LoginMFAVerifyView() {
   const router = useRouter();
+
+  const isCode = useBoolean(true);
 
   const { checkUserSession } = useAuthContext();
 
@@ -41,22 +39,30 @@ export default function LoginMFAVerifyView() {
 
   const redirectPath = returnTo ?? CONFIG?.auth?.redirectPath;
 
-  const { countdown, counting, startCountdown } = useCountdownSeconds(60);
+  const VerifyRecoverySchema = zod.object({
+    recovery_code: zod
+      .string()
+      .min(1, { message: 'Code is required!' })
+      .min(6, { message: 'Code must be at least 6 characters!' })
+      .optional(),
+  });
 
-  const VerifySchemaSchema = zod.object({
+  const VerifyCodeSchema = zod.object({
     code: zod
       .string()
       .min(1, { message: 'Code is required!' })
-      .min(6, { message: 'Code must be at least 6 characters!' }),
+      .min(6, { message: 'Code must be at least 6 characters!' })
+      .optional(),
   });
 
   const defaultValues = {
     code: '',
+    recovery_code: '',
   };
 
   const methods = useForm({
     mode: 'onChange',
-    resolver: zodResolver(VerifySchemaSchema),
+    resolver: zodResolver(isCode.value ? VerifyCodeSchema : VerifyRecoverySchema),
     defaultValues,
   });
 
@@ -68,7 +74,12 @@ export default function LoginMFAVerifyView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await loginWithMFA?.(data?.code);
+      await csrf();
+      if (isCode.value) {
+        await loginWithMFA?.({ code: data.code });
+      } else {
+        await loginWithMFA?.({ recovery_code: data.recovery_code });
+      }
       await checkUserSession?.();
 
       router.push(redirectPath);
@@ -79,20 +90,15 @@ export default function LoginMFAVerifyView() {
     }
   });
 
-  const handleResendCode = useCallback(async () => {
-    try {
-      startCountdown();
-      //   await resendCodeRegister?.(values.email);
-    } catch (error) {
-      console.error(error);
-    }
-  }, [startCountdown]);
-
   const renderForm = (
-    <Stack spacing={3} alignItems="center">
+    <Stack spacing={3} alignItems="center" minWidth="380px">
       {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
 
-      <RHFCode name="code" />
+      {isCode.value ? (
+        <Field.Code name="code" />
+      ) : (
+        <Field.Text name="recovery_code" label="Recovery Code" />
+      )}
 
       <LoadingButton
         fullWidth
@@ -105,50 +111,22 @@ export default function LoginMFAVerifyView() {
       </LoadingButton>
 
       <Typography variant="body2">
-        {`Don’t have a code? `}
-        <Link
-          variant="subtitle2"
-          onClick={handleResendCode}
-          sx={{
-            cursor: 'pointer',
-            ...(counting && {
-              color: 'text.disabled',
-              pointerEvents: 'none',
-            }),
-          }}
-        >
-          Resend code {counting && `(${countdown}s)`}
-        </Link>
+        <Checkbox checked={isCode.value} onChange={isCode.onToggle} />{' '}
+        {isCode.value ? 'Use Authenticator Code' : 'Use Recovery Code'}
       </Typography>
-
-      {/* <Link
-        component={RouterLink}
-        href={paths.auth.login}
-        color="inherit"
-        variant="subtitle2"
-        sx={{
-          alignItems: 'center',
-          display: 'inline-flex',
-        }}
-      >
-        <Iconify icon="eva:arrow-ios-back-fill" width={16} />
-        Return to sign in
-      </Link> */}
     </Stack>
   );
-
-  /*
 
   const renderSMSHead = (
     <>
       <EmailInboxIcon sx={{ height: 96 }} />
 
       <Stack spacing={1} sx={{ my: 5 }}>
-        <Typography variant="h3">Please check your Message App!</Typography>
+        <Typography variant="h3">Please check your Saved Codes!</Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          We sent a 6-digit confirmation code to your number, please enter the code in below box to
-          verify your login.
+          You may saved recovery codes, please enter one of the code in below box to verify your
+          login.
         </Typography>
       </Stack>
     </>
@@ -169,26 +147,9 @@ export default function LoginMFAVerifyView() {
     </>
   );
 
-  const renderDefault = (
-    <Link
-      component={RouterLink}
-      href={paths.auth.login}
-      color="inherit"
-      variant="subtitle2"
-      sx={{
-        alignItems: 'center',
-        display: 'inline-flex',
-      }}
-    >
-      <Iconify icon="eva:arrow-ios-back-fill" width={16} />
-      Return to sign in
-    </Link>
-  );
-
-  */
-
   return (
     <Form methods={methods} onSubmit={onSubmit}>
+      {isCode.value ? renderAuthenticatorHead : renderSMSHead}
       {renderForm}
     </Form>
   );

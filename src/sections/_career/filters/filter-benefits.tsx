@@ -8,7 +8,7 @@ import Checkbox, { checkboxClasses } from '@mui/material/Checkbox';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { JOB_BENEFIT_OPTIONS } from 'src/_mock/zone';
+import { JOB_BENEFIT_OPTIONS } from 'src/_mock';
 
 // ----------------------------------------------------------------------
 

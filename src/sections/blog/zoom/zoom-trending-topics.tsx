@@ -3,11 +3,11 @@ import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-// import { useResponsive } from 'src/hooks/use-responsive';
+import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _mock } from 'src/_mock/zone';
+import { _mock } from 'src/_mock';
 
-import { Carousel, useCarousel } from 'src/components/carousel';
+import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
 import { ZoomTrendingTopicItem } from './zoom-trending-topic-item';
 
@@ -34,10 +34,10 @@ export const TOPICS = [...Array(8)].map((_, index) => ({
 // ----------------------------------------------------------------------
 
 export function ZoomTrendingTopics() {
-  // const mdUp = useResponsive('up', 'md');
+  const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
-    slidesToShow: 4,
+    slidesToShow: mdUp ? 4 : 1,
     slidesToScroll: 1,
   });
 
@@ -66,15 +66,14 @@ export function ZoomTrendingTopics() {
           ))}
         </Carousel>
 
-        {/* {!mdUp && (
+        {!mdUp && (
           <CarouselArrowBasicButtons
             spacing={2}
             justifyContent="center"
-            onClickNext={carousel.arrows.onClickNext}
-            onClickPrev={carousel.arrows.onClickPrev}
+            {...carousel.arrows} options={carousel.options}
             sx={{ mt: 8, width: 1 }}
           />
-        )} */}
+        )}
       </Container>
     </Box>
   );

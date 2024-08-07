@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _pricing02 } from 'src/_mock/zone';
+import { _pricing02 } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -70,7 +70,7 @@ export default function Pricing02View() {
             xs={12}
             md={3}
             sx={{
-              borderTop: (theme) => `solid 1px ${theme.palette.divider}`,
+              borderTop: (theme) => `solid 1px ${theme.vars.palette.divider}`,
             }}
           >
             {_pricing02[0].options.map((option) => (
@@ -81,7 +81,7 @@ export default function Pricing02View() {
                 justifyContent="space-between"
                 sx={{
                   height: 72,
-                  borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
+                  borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}`,
                 }}
               >
                 <Typography variant="subtitle2">{option.title}</Typography>
@@ -102,7 +102,7 @@ export default function Pricing02View() {
               md={3}
               sx={{
                 borderTop: (theme) => ({
-                  md: `solid 1px ${theme.palette.divider}`,
+                  md: `solid 1px ${theme.vars.palette.divider}`,
                 }),
               }}
             >

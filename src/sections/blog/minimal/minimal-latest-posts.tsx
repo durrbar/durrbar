@@ -45,7 +45,7 @@ export function MinimalLatestPosts({
   return (
     <Box
       sx={{
-        bgcolor: 'background.neutral',
+        bgcolor: 'background.paper',
         py: { xs: 10, md: 15 },
       }}
     >

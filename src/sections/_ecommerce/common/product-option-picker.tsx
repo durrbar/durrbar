@@ -2,9 +2,10 @@ import type { StackProps } from '@mui/material/Stack';
 
 import Radio from '@mui/material/Radio';
 import Stack from '@mui/material/Stack';
-import { alpha } from '@mui/material/styles';
 import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
+
+import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
 
@@ -32,9 +33,9 @@ export function ProductOptionPicker({ value, options, onChange, sx }: Props) {
             borderRadius: 1,
             position: 'relative',
             typography: 'subtitle2',
-            border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+            border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
             ...(value === option.value && {
-              boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+              boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
             }),
             ...sx,
           }}

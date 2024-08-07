@@ -47,7 +47,7 @@ export function AccountPopover({ data = [], sx, ...other }: AccountPopoverProps)
       <AccountButton
         open={popover.open}
         onClick={popover.onOpen}
-        photoURL={user?.photo_url}
+        photoURL={user?.photoURL}
         displayName={user?.name}
         sx={sx}
         {...other}

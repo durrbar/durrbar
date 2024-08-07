@@ -78,7 +78,7 @@ function OptionItem({ option, selected, ...other }: OptionItemProps) {
         cursor: 'pointer',
         display: 'flex',
         ...(selected && {
-          boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+          boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
         }),
       }}
       {...other}

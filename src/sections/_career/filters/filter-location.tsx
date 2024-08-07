@@ -1,5 +1,5 @@
+import type { ICountries } from 'src/types/contact';
 import type { Theme, SxProps } from '@mui/material/styles';
-import type { ICountriesProps } from 'src/types/zone/contact';
 
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
@@ -12,8 +12,8 @@ import { Iconify } from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 type Props = {
-  filterLocation: ICountriesProps | null;
-  onChangeLocation: (newValue: ICountriesProps | null) => void;
+  filterLocation: ICountries | null;
+  onChangeLocation: (newValue: ICountries | null) => void;
   sx?: SxProps<Theme>;
 };
 

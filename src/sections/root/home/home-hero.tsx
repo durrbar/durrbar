@@ -13,6 +13,7 @@ import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { CONFIG } from 'src/config-global';
 import { secondaryFont } from 'src/theme/core';
 import { HEADER } from 'src/layouts/config-layout';
 import { bgBlur, varAlpha, bgGradient, textGradient } from 'src/theme/styles';
@@ -193,7 +194,7 @@ export default function HomeHero() {
               <Box
                 alt={image}
                 component="img"
-                src={`/assets/icons/glass/ic_glass_${image}.png`}
+                src={`${CONFIG.site.basePath}/assets/icons/glass/ic-glass-${image}.svg`}
                 sx={{ width: 30, height: 30 }}
               />
             </m.div>

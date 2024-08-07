@@ -4,12 +4,13 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Popover from '@mui/material/Popover';
 import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
@@ -50,7 +51,7 @@ export default function AccountPaymentCard({ card }: Props) {
           p: 3,
           pr: 1,
           borderRadius: 2,
-          border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+          border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
         }}
       >
         <Stack direction="row" alignItems="center" sx={{ typography: 'subtitle1' }}>

@@ -1,6 +1,6 @@
-import type { ICourseProps } from 'src/types/zone/course';
+import type { ICourseProps } from 'src/types/course';
 
-import { _courses } from 'src/_mock/zone';
+import { _courses } from 'src/_mock';
 
 // ----------------------------------------------------------------------
 

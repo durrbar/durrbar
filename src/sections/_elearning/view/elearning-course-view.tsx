@@ -1,6 +1,6 @@
 'use client';
 
-import type { ICourseProps } from 'src/types/zone/course';
+import type { ICourseProps } from 'src/types/course';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -12,7 +12,7 @@ import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _mock, _socials } from 'src/_mock/zone';
+import { _mock, _socials } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -81,7 +81,7 @@ export default function ElearningCourseView({ course, courseSimilar }: Props) {
                       },
                     }}
                   >
-                    {social.label}
+                    {social.name}
                   </Button>
                 ))}
               </Stack>

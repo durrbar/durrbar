@@ -1,6 +1,6 @@
 'use client';
 
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import { useEffect } from 'react';
 
@@ -16,7 +16,7 @@ import { paths } from 'src/routes/paths-old';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 import { SplashScreen } from 'src/components/loading-screen';
@@ -33,8 +33,8 @@ import { TravelTourDetailsReserveForm } from '../details/travel-tour-details-res
 // ----------------------------------------------------------------------
 
 type Props = {
-  tour: ITourProps;
-  similarTours: ITourProps[];
+  tour: ITourItem;
+  similarTours: ITourItem[];
 };
 
 export function TravelTourView({ similarTours, tour }: Props) {
@@ -101,7 +101,7 @@ export function TravelTourView({ similarTours, tour }: Props) {
                       },
                     }}
                   >
-                    {social.label}
+                    {social.name}
                   </Button>
                 ))}
               </Stack>

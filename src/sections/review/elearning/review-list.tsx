@@ -4,7 +4,6 @@ import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
 import { ReviewItem } from './review-item';
-import { ReviewReply } from './review-reply';
 
 // ----------------------------------------------------------------------
 
@@ -20,15 +19,13 @@ export function ReviewList({ reviews }: Props) {
           id,
           rating,
           helpful,
-          comment,
+          message,
           createdAt,
           replyComments,
-          user: { avatarUrl, family_name, given_name },
+          user: { avatarUrl, name },
         } = review;
 
-        const name = `${given_name} ${family_name}`;
-
-        const hasReply = !!replyComments && !!replyComments.items.length;
+        const hasReply = !!replyComments && !!replyComments.length;
 
         return (
           <Box key={id}>
@@ -36,12 +33,24 @@ export function ReviewList({ reviews }: Props) {
               name={name}
               avatarUrl={avatarUrl}
               createdAt={createdAt}
-              comment={comment}
+              message={message}
               rating={rating}
               helpful={helpful}
             />
             {hasReply &&
-              replyComments.items.map((reply) => <ReviewReply reply={reply} key={reply.id} />)}
+              replyComments.map((reply) =>
+              (
+                <ReviewItem
+                  key={reply.id}
+                  tagUser={reply.tagUser}
+                  createdAt={reply.createdAt}
+                  message={reply.message}
+                  name={reply.user.name}
+                  avatarUrl={reply.user.avatarUrl}
+                  hasReply
+                />
+              )
+              )}
           </Box>
         );
       })}

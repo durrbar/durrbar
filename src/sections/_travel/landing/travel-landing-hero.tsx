@@ -1,4 +1,4 @@
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import { useEffect } from 'react';
 
@@ -6,8 +6,8 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -24,7 +24,7 @@ import { Carousel, useCarousel } from 'src/components/carousel';
 // ----------------------------------------------------------------------
 
 type Props = {
-  tours: ITourProps[];
+  tours: ITourItem[];
 };
 
 export function TravelLandingHero({ tours }: Props) {
@@ -102,7 +102,7 @@ export function TravelLandingHero({ tours }: Props) {
 // ----------------------------------------------------------------------
 
 type CarouselItemProps = {
-  tour: ITourProps;
+  tour: ITourItem
 };
 
 function CarouselItem({ tour }: CarouselItemProps) {
@@ -114,7 +114,7 @@ function CarouselItem({ tour }: CarouselItemProps) {
         ...bgGradient({
           color: `to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)}, ${varAlpha(theme.vars.palette.common.blackChannel)} 75%`,
         }),
-        backgroundColor: alpha(theme.palette.common.black, 0.24),
+        backgroundColor: varAlpha(theme.vars.palette.common.blackChannel, 0.24),
         top: 0,
         left: 0,
         zIndex: 8,
@@ -207,7 +207,7 @@ function CarouselItem({ tour }: CarouselItemProps) {
 // ----------------------------------------------------------------------
 
 type ThumbnailItemProps = {
-  tour: ITourProps;
+  tour: ITourItem;
   selected?: boolean;
 };
 

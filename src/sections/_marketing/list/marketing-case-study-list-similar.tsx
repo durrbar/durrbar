@@ -1,4 +1,4 @@
-import type { ICaseStudyProps } from 'src/types/zone/case-study';
+import type { ICaseStudy } from 'src/types/case-study';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -18,7 +18,7 @@ import { MarketingCaseStudyItem } from './marketing-case-study-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  caseStudies: ICaseStudyProps[];
+  caseStudies: ICaseStudy[];
 };
 
 export function MarketingCaseStudyListSimilar({ caseStudies }: Props) {

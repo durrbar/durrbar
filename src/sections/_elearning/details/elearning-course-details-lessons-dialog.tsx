@@ -1,4 +1,4 @@
-import type { ICourseLessonProp } from 'src/types/zone/course';
+import type { ICourseLessonProp } from 'src/types/course';
 
 import Stack from '@mui/material/Stack';
 import Dialog from '@mui/material/Dialog';

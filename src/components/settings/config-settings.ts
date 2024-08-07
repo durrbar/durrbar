@@ -11,7 +11,6 @@ export const defaultSettings: SettingsState = {
   direction: 'ltr',
   contrast: 'default',
   navLayout: 'vertical',
-  primaryColor: 'blue',
   navColor: 'integrate',
   compactLayout: true,
   fontFamily: defaultFont,

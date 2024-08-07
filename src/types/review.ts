@@ -1,61 +1,43 @@
-// ----------------------------------------------------------------------
-
 import type { IUserItem } from "./user";
+import type { IDateValue } from "./common";
+
+// ----------------------------------------------------------------------
 
 export type IReviewReplyComment = {
   id: string;
-  userID: string;
+  userId: string;
   user: IUserItem;
-  comment: string;
-  createdAt: Date;
+  message: string;
+  createdAt: IDateValue;
   tagUser?: string;
 };
 
-export type IReviewReplyComments = {
-  items: IReviewReplyComment[];
-  nextToken: null | string;
-};
+// ----------------------------------------------------------------------
 
 export type IReviewItem = {
   id: string;
-  userID: string;
+  userId: string;
   rating: number;
-  comment: string;
+  message: string;
   helpful: number;
-  createdAt: Date;
+  createdAt: IDateValue;
   user: IUserItem;
-  parentID: string;
+  parentId?: string; // Optional for replies
+  productId?: string; // Optional for product reference
   isPurchased?: boolean;
   attachments?: string[];
-  replyComments?: {
-    items: IReviewReplyComment[];
-    nextToken: null | string;
-  };
-};
-
-export type IReviewItems = {
-  items: IReviewItem[],
-  nextToken: null | string;
+  replyComments?: IReviewReplyComment[];
 };
 
 export type IReviewItemProp = {
   id: string;
-  userID: string;
   name: string;
   rating: number;
-  createdAt: Date;
-  comment: string;
+  createdAt: IDateValue;
+  message: string;
   helpful: number;
-  user: IUserItem;
   avatarUrl: string;
-  given_name: string;
-  family_name: string;
   isPurchased?: boolean;
   attachments?: string[];
-  replyComment: IReviewReplyComments[];
-};
-
-export type IReviewItemsProp = {
-  items: IReviewItemProp[],
-  nextToken: null | string;
+  replyComments: IReviewReplyComment[];
 };

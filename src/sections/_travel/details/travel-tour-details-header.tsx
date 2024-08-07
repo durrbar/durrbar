@@ -1,4 +1,4 @@
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import { useState, useCallback } from 'react';
 
@@ -14,18 +14,18 @@ import Typography from '@mui/material/Typography';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import { _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  tour: ITourProps;
+  tour: ITourItem;
 };
 
 export function TravelTourDetailsHeader({ tour }: Props) {
-  const { slug, ratingNumber, totalReviews, location, favorited, tourGuide } = tour;
+  const { slug, ratingNumber, totalReviews, location, favorited, tourGuides } = tour;
 
   const [favorite, setFavorite] = useState(favorited);
 
@@ -89,14 +89,14 @@ export function TravelTourDetailsHeader({ tour }: Props) {
         </Stack>
 
         <Stack direction="row" alignItems="center">
-          <Avatar src={tourGuide?.avatarUrl} sx={{ width: 24, height: 24 }} />
+          <Avatar src={tourGuides[0]?.avatarUrl} sx={{ width: 24, height: 24 }} />
 
           <Typography variant="body2" sx={{ color: 'text.secondary', mx: 0.5 }}>
             Tour guide by
           </Typography>
 
           <Link variant="subtitle2" color="inherit">
-            {tourGuide?.name}
+            {tourGuides[0]?.name}
           </Link>
         </Stack>
       </Stack>
@@ -116,7 +116,7 @@ export function TravelTourDetailsHeader({ tour }: Props) {
         {_socials.map((social) => (
           <MenuItem key={social.value} onClick={handleClose}>
             <Iconify icon={social.icon} width={24} sx={{ mr: 1, color: social.color }} />
-            Share via {social.label}
+            Share via {social.name}
           </MenuItem>
         ))}
       </Popover>

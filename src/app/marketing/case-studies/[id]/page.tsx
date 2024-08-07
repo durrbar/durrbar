@@ -1,16 +1,16 @@
+import type { ICaseStudy } from 'src/types/case-study';
 import type { Metadata, ResolvingMetadata } from 'next';
-import type { ICaseStudyProps } from 'src/types/zone/case-study';
 
 import { CONFIG } from 'src/config-global';
-import { _caseStudies, _testimonials } from 'src/_mock/zone';
+import { _caseStudies, _testimonials } from 'src/_mock';
 import { getCaseStudy, getSimilarCaseStudyies } from 'src/actions/case-study-ssr';
 
 import MarketingCaseStudyView from 'src/sections/_marketing/view/marketing-case-study-view';
 
 // ----------------------------------------------------------------------
 
-async function findById(id: string, items: ICaseStudyProps[]) {
-  return items.find((item) => item.id === id) as ICaseStudyProps;
+async function findById(id: string, items: ICaseStudy[]) {
+  return items.find((item) => item.id === id) as ICaseStudy;
 }
 
 type Props = {

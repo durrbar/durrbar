@@ -8,7 +8,7 @@ import {
   _brandsColor,
   _testimonials,
   _coursesByCategories,
-} from 'src/_mock/zone';
+} from 'src/_mock';
 
 import { StandardLatestPosts } from 'src/sections/blog/standard/standard-latest-posts';
 

@@ -107,7 +107,7 @@ export function AddressListDialog({
 
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {address?.address}, {address?.city}
-            {address?.state && `, ${address?.state}`}&nbsp;-&nbsp;{address?.zip_code}
+            {address?.state && `, ${address?.state}`}&nbsp;-&nbsp;{address?.zipCode}
             <br />
             {address?.country}
           </Typography>
@@ -175,8 +175,7 @@ function applyFilter({ inputData, query }: { inputData: IAddressItem[]; query: s
 }
 
 function getFullAddress(address: IAddressItem) {
-  return `${address?.address}, ${address?.city}${
-    address?.state && `, ${address?.state}`
-  } - ${address?.zip_code}
+  return `${address?.address}, ${address?.city}${address?.state && `, ${address?.state}`
+    } - ${address?.zipCode}
   <br />${address?.country}`;
 }

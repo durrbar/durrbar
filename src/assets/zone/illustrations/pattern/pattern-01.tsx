@@ -34,11 +34,11 @@ function Pattern01({ sx, ...other }: BoxProps) {
   const theme = useTheme();
 
   const PURPLE = '#DC8CFF';
-  const BLUE = theme.palette.info.light;
-  const RED = theme.palette.error.light;
-  const CYAN = theme.palette.info.lighter;
-  const GREEN = theme.palette.success.light;
-  const ORANGE = theme.palette.warning.light;
+  const BLUE = theme.vars.palette.info.light;
+  const RED = theme.vars.palette.error.light;
+  const CYAN = theme.vars.palette.info.lighter;
+  const GREEN = theme.vars.palette.success.light;
+  const ORANGE = theme.vars.palette.warning.light;
 
   return (
     <Box sx={{ width: 1, height: 1, position: 'absolute', opacity: 0.32, ...sx }} {...other}>

@@ -1,7 +1,8 @@
-// ----------------------------------------------------------------------
-
 import type { ITagItem } from "./tag";
 import type { ICommentPagination } from "./comment";
+import type { IAuthor, IDateValue, IPagination, ISocialLink } from "./common";
+
+// ----------------------------------------------------------------------
 
 export type IPostFilterValue = string;
 
@@ -14,23 +15,14 @@ export type IPostFilters = {
 export type IPostHero = {
   title: string;
   coverUrl: string;
-  createdAt?: Date;
+  createdAt?: IDateValue;
   author?: {
     name: string;
-    photo_url: string;
+    avatarUrl: string;
   };
 };
 
-
-export type IPostAuthor = {
-  name: string;
-  photo_url: string;
-  role: string;
-  about: string;
-  quotes: string;
-  created_at: string;
-}
-
+// ----------------------------------------------------------------------
 
 export type IPostItem = {
   id: string;
@@ -40,37 +32,37 @@ export type IPostItem = {
   publish: string;
   content: string;
   duration: string;
-  cover: { path: string, url: string };
-  meta_title: string;
-  total_views: number;
-  total_shares: number;
+  coverUrl: string;
+  metaTitle: string;
+  totalViews: number;
+  totalShares: number;
   description: string;
-  total_favorites: number;
-  meta_keywords: string;
-  meta_description: string;
-  total_comments: number;
+  totalFavorites: number;
+  metaKeywords: string;
+  metaDescription: string;
+  totalComments: number;
   comments: ICommentPagination;
-  created_at: Date;
-  favoritePerson: {
+  createdAt: IDateValue;
+  favoritePerson?: {
     name: string;
-    photo_url: string;
+    avatarUrl: string;
   }[];
-  author: IPostAuthor;
+  author: IAuthor;
+  category: string;
+  favorited: boolean;
+  shareLinks?: ISocialLink;
 };
 
+// ----------------------------------------------------------------------
+
 export type IPostItemsPagination = {
-  total: number;
-  per_page: number;
-  current_page: number;
-  last_page: number;
-  first_page_url: string;
-  last_page_url: string;
-  next_page_url: null | string;
-  prev_page_url: null | string;
-  path: string;
-  from: number;
-  to: number;
-  links: { url: null | string; label: string; active: boolean }[
-  ];
   data: IPostItem[];
-}
+  meta: IPagination;
+};
+
+// ----------------------------------------------------------------------
+
+export type IBlogCategory = {
+  label: string;
+  path: string;
+};

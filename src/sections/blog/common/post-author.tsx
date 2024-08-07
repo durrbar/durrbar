@@ -1,4 +1,4 @@
-import type { IPostAuthor } from 'src/types/blog';
+import type { IAuthor } from 'src/types/common';
 
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
@@ -7,14 +7,14 @@ import IconButton from '@mui/material/IconButton';
 
 import { fDate } from 'src/utils/format-time';
 
-import { _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  author: IPostAuthor;
+  author: IAuthor;
 };
 
 export function PostAuthor({ author }: Props) {
@@ -26,7 +26,7 @@ export function PostAuthor({ author }: Props) {
         py: { xs: 5, md: 4 },
       }}
     >
-      <Avatar src={author?.photo_url} sx={{ width: 96, height: 96 }} />
+      <Avatar src={author?.avatarUrl} sx={{ width: 96, height: 96 }} />
 
       <Stack spacing={2}>
         <Stack
@@ -58,7 +58,7 @@ export function PostAuthor({ author }: Props) {
         </Typography>
 
         <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-          Member since {fDate(author?.created_at)}
+          Member since {fDate(author?.createdAt)}
         </Typography>
       </Stack>
     </Stack>

@@ -27,7 +27,7 @@ export default function EcommerceOrderList({ products }: Props) {
       sx={{
         overflow: 'unset',
         borderRadius: 2,
-        border: (theme) => `dashed 1px ${theme.palette.divider}`,
+        border: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
       }}
     >
       <Scrollbar>
@@ -35,7 +35,7 @@ export default function EcommerceOrderList({ products }: Props) {
           <TableHead
             sx={{
               backgroundColor: 'transparent',
-              borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
+              borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}`,
             }}
           >
             <TableRow>

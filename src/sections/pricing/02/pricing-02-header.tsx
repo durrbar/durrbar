@@ -1,4 +1,4 @@
-import type { IPricing02Props } from 'src/types/zone/pricing';
+import type { IPricing02 } from 'src/types/pricing';
 
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -9,7 +9,7 @@ import { Label } from 'src/components/label';
 // ----------------------------------------------------------------------
 
 type Props = {
-  plan: IPricing02Props;
+  plan: IPricing02;
 };
 
 export function Pricing02Header({ plan }: Props) {

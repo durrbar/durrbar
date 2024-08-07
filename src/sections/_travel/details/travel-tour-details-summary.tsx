@@ -1,7 +1,4 @@
-// @ts-nocheck
-
-import type { ITourProps } from 'src/types/zone/tour';
-import type { IconifyProps } from 'src/components/iconify';
+import type { ITourItem } from 'src/types/tour';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -10,14 +7,14 @@ import Typography from '@mui/material/Typography';
 
 import { fDate, formatStr } from 'src/utils/format-time';
 
-import { TOUR_SERVICE_OPTIONS } from 'src/_mock/zone';
+import { TOUR_SERVICE_OPTIONS } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  tour: ITourProps;
+  tour: ITourItem;
 };
 
 export function TravelTourDetailsSummary({ tour }: Props) {
@@ -26,7 +23,7 @@ export function TravelTourDetailsSummary({ tour }: Props) {
     services,
     location,
     duration,
-    tourGuide,
+    tourGuides,
     languages,
     highlights,
     description,
@@ -51,14 +48,14 @@ export function TravelTourDetailsSummary({ tour }: Props) {
           <OverviewItem
             icon="carbon:calendar"
             label="Available"
-            text={`${fDate(available.start, formatStr.split.date)} - ${fDate(available.end, formatStr.split.date)}`}
+            text={`${fDate(available.startDate, formatStr.split.date)} - ${fDate(available.endDate, formatStr.split.date)}`}
           />
-          <OverviewItem icon="carbon:user" label="Contact name" text={tourGuide?.name} />
+          <OverviewItem icon="carbon:user" label="Contact name" text={tourGuides[0]?.name} />
           <OverviewItem icon="carbon:location" label="Location" text={location} />
           <OverviewItem
             icon="carbon:mobile"
             label="Contact phone"
-            text={tourGuide?.phoneNumber || ''}
+            text={tourGuides[0]?.phoneNumber || ''}
           />
           <OverviewItem icon="carbon:time" label="Durations" text={duration} />
           <OverviewItem icon="carbon:translate" label="Languages" text={languages.join(', ')} />
@@ -135,7 +132,7 @@ export function TravelTourDetailsSummary({ tour }: Props) {
 type OverviewItemProp = {
   text: string;
   label: string;
-  icon: IconifyProps;
+  icon: string;
 };
 
 function OverviewItem({ icon, label, text = '-' }: OverviewItemProp) {

@@ -15,7 +15,7 @@ export function ZoomFeaturedPosts({ posts }: Props) {
   return (
     <Container
       sx={{
-        pt: { xs: 0, md: 5 },
+        pt: { xs: 5, md: 5 },
         pb: 10,
       }}
     >

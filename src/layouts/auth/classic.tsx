@@ -1,16 +1,12 @@
-// @mui
 import { Grid } from '@mui/material';
 import Stack from '@mui/material/Stack';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
-// hooks
 import { useResponsive } from 'src/hooks/use-responsive';
 
-// theme
-import { bgGradient } from 'src/theme/styles';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
-// components
 import { Logo } from 'src/components/logo';
 
 // ----------------------------------------------------------------------
@@ -58,18 +54,18 @@ export default function AuthClassicLayout({ children, image, title }: Props) {
       spacing={10}
       sx={{
         ...bgGradient({
-          color: alpha(
-            theme.palette.background.default,
+          color: varAlpha(
+            theme.vars.palette.background.defaultChannel,
             theme.palette.mode === 'light' ? 0.88 : 0.94
           ),
-          imgUrl: `/assets/background/overlay_2.jpg`,
+          imgUrl: `/assets/background/background-2.jpg`,
         }),
       }}
     >
       <Stack
         sx={{
           ...bgGradient({
-            color: alpha(theme.palette.grey[900], 0.5),
+            color: varAlpha(theme.vars.palette.grey['900Channel'], 0.5),
             imgUrl: image || `/assets/illustrations/auth/webpage-login-browser.png`,
           }),
           height: '100%',
@@ -81,8 +77,8 @@ export default function AuthClassicLayout({ children, image, title }: Props) {
           <Typography
             color={
               theme.palette.mode === 'light'
-                ? theme.palette.common.black
-                : theme.palette.common.white
+                ? theme.vars.palette.common.black
+                : theme.vars.palette.common.white
             }
             variant="h3"
             sx={{ maxWidth: 480, textAlign: 'center' }}

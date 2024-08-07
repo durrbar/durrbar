@@ -6,8 +6,6 @@ import Stack from '@mui/material/Stack';
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
-import { fDate } from 'src/utils/format-time';
-
 import { Image } from 'src/components/image';
 import { TextMaxLine } from 'src/components/text-max-line';
 
@@ -35,7 +33,7 @@ export function PostItemMobile({
     >
       <Image
         alt={post.title}
-        src={post.cover.url}
+        src={post.coverUrl}
         sx={{
           width: 80,
           height: 80,
@@ -50,7 +48,7 @@ export function PostItemMobile({
         </Link>
 
         <PostTimeBlock
-          createdAt={new Date(fDate(post.created_at) as string)}
+          createdAt={post.createdAt}
           duration={post.duration}
         />
       </Stack>

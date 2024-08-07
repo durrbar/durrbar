@@ -2,6 +2,7 @@ import type { Breakpoint } from '@mui/material/styles';
 import type { NavSectionProps } from 'src/components/nav-section';
 
 import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
 import { useTheme } from '@mui/material/styles';
 
 import { varAlpha, hideScrollY } from 'src/theme/styles';
@@ -10,6 +11,7 @@ import { Logo } from 'src/components/logo';
 import { Scrollbar } from 'src/components/scrollbar';
 import { NavSectionMini, NavSectionVertical } from 'src/components/nav-section';
 
+import { ThemeMode } from '../components/theme-mode';
 import { NavUpgrade } from '../components/nav-upgrade';
 import { NavToggleButton } from '../components/nav-toggle-button';
 
@@ -48,6 +50,12 @@ export function NavVertical({
         <NavSectionVertical data={data} sx={{ px: 2, flex: '1 1 auto' }} {...other} />
 
         {slots?.bottomArea ?? <NavUpgrade />}
+
+        <Divider variant='fullWidth' />
+
+        <Box sx={{ py: 2, display: 'flex', justifyContent: 'center' }}>
+          <ThemeMode />
+        </Box>
       </Scrollbar>
     </>
   );

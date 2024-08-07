@@ -7,8 +7,6 @@ import Avatar from '@mui/material/Avatar';
 import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
-import { fDate } from 'src/utils/format-time';
-
 import { Image } from 'src/components/image';
 import { TextMaxLine } from 'src/components/text-max-line';
 
@@ -29,7 +27,7 @@ export function CarouselFeaturedPostItem({ post }: Props) {
       }}
       sx={{ bgcolor: 'background.default', borderRadius: 2 }}
     >
-      <Image src={post.cover.url} alt={post.title} sx={{ flexGrow: 1, height: { md: 560 } }} />
+      <Image src={post.coverUrl} alt={post.title} sx={{ flexGrow: 1, height: { md: 560 } }} />
 
       <Stack
         justifyContent="space-between"
@@ -41,7 +39,7 @@ export function CarouselFeaturedPostItem({ post }: Props) {
       >
         <Stack spacing={1}>
           <PostTimeBlock
-            createdAt={new Date(fDate(post.created_at) as string)}
+            createdAt={post.createdAt}
             duration={post.duration}
           />
 
@@ -60,7 +58,7 @@ export function CarouselFeaturedPostItem({ post }: Props) {
         </Stack>
 
         <Stack direction="row" alignItems="center" sx={{ pt: 2, typography: 'body2' }}>
-          <Avatar src={post?.author?.photo_url} sx={{ mr: 1 }} />
+          <Avatar src={post?.author?.avatarUrl} sx={{ mr: 1 }} />
           {post.author.name}
         </Stack>
       </Stack>

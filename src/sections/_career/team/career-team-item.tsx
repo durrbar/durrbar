@@ -1,4 +1,4 @@
-import type { ITeamMemberProps } from 'src/types/zone/team';
+import type { ITeamMember } from 'src/types/team';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -6,7 +6,7 @@ import { styled } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 
-import { _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
@@ -16,7 +16,7 @@ import { Iconify } from 'src/components/iconify';
 
 const StyledOverlay = styled('div')(({ theme }) => ({
   ...bgGradient({
-    color: `${varAlpha(theme.palette.grey['900Channel'], 0.88)}, ${varAlpha(theme.palette.grey['900Channel'], 0.88)}`,
+    color: `${varAlpha(theme.vars.palette.grey['900Channel'], 0.88)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.88)}`,
   }),
   top: 0,
   left: 0,
@@ -35,7 +35,7 @@ const StyledOverlay = styled('div')(({ theme }) => ({
 // ----------------------------------------------------------------------
 
 type Props = {
-  member: ITeamMemberProps;
+  member: ITeamMember;
 };
 
 export function CareerTeamItem({ member }: Props) {

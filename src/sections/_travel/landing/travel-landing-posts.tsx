@@ -31,6 +31,7 @@ export function TravelLandingPosts({ latestPosts }: Props) {
   const mdUp = useResponsive('up', 'md');
 
   const carousel = useCarousel({
+    loop: true,
     slidesToShow: 1,
     slidesToScroll: 1,
   });
@@ -55,25 +56,34 @@ export function TravelLandingPosts({ latestPosts }: Props) {
           <CarouselArrowFloatButtons
             {...carousel.arrows}
             options={carousel.options}
-            slotProps={{ prevBtn: { sx: { left: 15 } }, nextBtn: { sx: { right: 15 } } }}
+            slotProps={{
+              prevBtn: {
+                sx: { borderRadius: 10, left: 20 },
+              },
+              nextBtn: {
+                sx: { borderRadius: 10, right: 20 },
+              },
+            }}
           />
           <Carousel carousel={carousel}>
             {latestPosts &&
               latestPosts.map((post) => <CarouselLandingPostItem key={post.id} post={post} />)}
           </Carousel>
 
-          <CarouselDotButtons
-            scrollSnaps={carousel.dots.scrollSnaps}
-            selectedIndex={carousel.dots.selectedIndex}
-            onClickDot={carousel.dots.onClickDot}
-            fallbackCount={5}
-            sx={{
-              color: 'primary.main',
-              bottom: 60,
-              position: 'absolute',
-              justifyContent: 'center',
-            }}
-          />
+          <Stack alignItems="center" sx={{ my: 5, mt: -5 }}>
+            <CarouselDotButtons
+              scrollSnaps={carousel.dots.scrollSnaps}
+              selectedIndex={carousel.dots.selectedIndex}
+              onClickDot={carousel.dots.onClickDot}
+              fallbackCount={5}
+              sx={{
+                color: 'primary.main',
+                bottom: 60,
+                position: 'absolute',
+                justifyContent: 'center',
+              }}
+            />
+          </Stack>
         </Box>
 
         <Box

@@ -27,7 +27,7 @@ export function NavUpgrade({ sx, ...other }: StackProps) {
     <Stack sx={{ px: 2, py: 5, textAlign: 'center', ...sx }} {...other}>
       <Stack alignItems="center">
         <Box sx={{ position: 'relative' }}>
-          <Avatar src={user?.photo_url} alt={user?.name} sx={{ width: 48, height: 48 }}>
+          <Avatar src={user?.photoURL} alt={user?.displayName} sx={{ width: 48, height: 48 }}>
             {user?.name?.charAt(0).toUpperCase()}
           </Avatar>
 
@@ -53,7 +53,7 @@ export function NavUpgrade({ sx, ...other }: StackProps) {
             noWrap
             sx={{ color: 'var(--layout-nav-text-primary-color)' }}
           >
-            {user?.name}
+            {user?.displayName}
           </Typography>
 
           <Typography

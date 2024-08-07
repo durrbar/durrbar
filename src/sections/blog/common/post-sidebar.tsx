@@ -1,6 +1,6 @@
+import type { IAuthor } from 'src/types/common';
 import type { StackProps } from '@mui/material/Stack';
-import type { IPostItem, IPostAuthor } from 'src/types/blog';
-import type { IBlogCategoryProps } from 'src/types/zone/blog';
+import type { IPostItem, IBlogCategory } from 'src/types/blog';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -14,7 +14,7 @@ import { paths } from 'src/routes/paths';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _socials } from 'src/_mock/zone';
+import { _socials } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -27,9 +27,9 @@ import type { AdvertisementProps } from '../../advertisement';
 // ----------------------------------------------------------------------
 
 interface Props extends StackProps {
-  author?: IPostAuthor;
+  author?: IAuthor;
   popularTags?: string[];
-  categories?: IBlogCategoryProps[];
+  categories?: IBlogCategory[];
   advertisement?: AdvertisementProps;
   recentPosts?: IPostItem[];
 }
@@ -47,7 +47,7 @@ export function PostSidebar({
 
   const renderAuthor = author && (
     <Stack spacing={2} direction="row" sx={{ mb: { md: 5 } }}>
-      <Avatar src={author.photo_url} sx={{ width: 64, height: 64 }} />
+      <Avatar src={author.avatarUrl} sx={{ width: 64, height: 64 }} />
 
       <Stack>
         <Typography variant="h5">{author.name}</Typography>
@@ -114,7 +114,7 @@ export function PostSidebar({
 
       <Stack direction="row" flexWrap="wrap" spacing={1}>
         {popularTags.map((tag) => (
-          <Chip key={tag} label={tag} variant="soft" size="small" onClick={() => {}} />
+          <Chip key={tag} label={tag} variant="soft" size="small" onClick={() => { }} />
         ))}
       </Stack>
     </Stack>

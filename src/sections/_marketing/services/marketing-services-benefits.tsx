@@ -86,7 +86,7 @@ export function MarketingServicesBenefits() {
             ))}
           </Stack>
 
-          {mdUp && <Image alt="benefits" src="/assets/illustrations/illustration_benefits.svg" />}
+          {mdUp && <Image alt="benefits" src="/assets/illustrations/marketing/store-traffic.png" />}
 
           <Stack spacing={{ xs: 4, md: 10 }}>
             {BENEFITS.slice(-3).map((benefit, index) => (
@@ -139,14 +139,14 @@ function BenefitItem({ benefit, reverse, index }: BenefitItemProps) {
           flexShrink: 0,
           borderRadius: '50%',
           background: (theme) =>
-            `linear-gradient(to bottom, ${theme.palette.primary.light}, ${theme.palette.primary.main})`,
+            `linear-gradient(to bottom, ${theme.vars.palette.primary.light}, ${theme.vars.palette.primary.main})`,
           ...(iconColor === 'secondary' && {
             background: (theme) =>
-              `linear-gradient(to bottom, ${theme.palette.secondary.light}, ${theme.palette.secondary.main})`,
+              `linear-gradient(to bottom, ${theme.vars.palette.secondary.light}, ${theme.vars.palette.secondary.main})`,
           }),
           ...(iconColor === 'success' && {
             background: (theme) =>
-              `linear-gradient(to bottom, ${theme.palette.success.light}, ${theme.palette.success.main})`,
+              `linear-gradient(to bottom, ${theme.vars.palette.success.light}, ${theme.vars.palette.success.main})`,
           }),
         }}
       />

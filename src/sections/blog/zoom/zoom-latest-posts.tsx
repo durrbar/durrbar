@@ -75,10 +75,19 @@ export function ZoomLatestPosts({ posts, loading }: Props) {
         <Box sx={{ position: 'relative' }}>
           <CarouselArrowFloatButtons
             {...carousel.arrows}
-            // options={carousel.options}
-            totalSlides={carousel.dots.dotCount}
-            selectedIndex={carousel.dots.selectedIndex + 1}
-            sx={{ right: 16, bottom: 16, position: 'absolute' }}
+            options={carousel.options}
+            slotProps={{
+              prevBtn: {
+                sx: {
+                  left: { xs: 2 },
+                },
+              },
+              nextBtn: {
+                sx: {
+                  right: { xs: 2 },
+                },
+              },
+            }}
           />
           <Carousel carousel={carousel}>
             {posts?.map((post) => (

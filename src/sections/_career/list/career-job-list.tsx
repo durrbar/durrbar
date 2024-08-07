@@ -1,4 +1,4 @@
-import type { IJobProps } from 'src/types/zone/job';
+import type { IJobItem } from 'src/types/job';
 
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
@@ -8,7 +8,7 @@ import { CareerJobItem } from './career-job-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  jobs: IJobProps[];
+  jobs: IJobItem[];
 };
 
 export function CareerJobList({ jobs }: Props) {

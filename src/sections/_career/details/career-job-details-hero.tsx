@@ -1,4 +1,4 @@
-import type { IJobProps } from 'src/types/zone/job';
+import type { IJobItem } from 'src/types/job';
 
 import { useState, useCallback } from 'react';
 
@@ -8,14 +8,14 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import Container from '@mui/material/Container';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths-old';
 
 import { fDate } from 'src/utils/format-time';
 
-import { bgGradient } from 'src/theme/styles';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
@@ -23,7 +23,7 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 // ----------------------------------------------------------------------
 
 type Props = {
-  job: IJobProps;
+  job: IJobItem;
 };
 
 export function CareerJobDetailsHero({ job }: Props) {
@@ -39,8 +39,8 @@ export function CareerJobDetailsHero({ job }: Props) {
     <Box
       sx={{
         ...bgGradient({
-          color: alpha(theme.palette.grey[900], 0.8),
-          imgUrl: '/assets/background/overlay_2.jpg',
+          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
+          imgUrl: '/assets/background/background-2.jpg',
         }),
         pt: 5,
         pb: 10,
@@ -84,7 +84,8 @@ export function CareerJobDetailsHero({ job }: Props) {
               </Stack>
 
               <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-                <Iconify icon="carbon:location" sx={{ mr: 1 }} /> {job.location}
+                <Iconify icon="carbon:location" sx={{ mr: 1 }} />
+                {typeof job.locations === 'string' ? job.locations : job.locations.join(', ')}
               </Stack>
             </Stack>
           </Stack>

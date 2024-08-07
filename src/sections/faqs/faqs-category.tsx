@@ -25,32 +25,32 @@ import { varFade, MotionViewport } from 'src/components/animate';
 const CATEGORIES = [
   {
     label: 'Managing your account',
-    icon: '/assets/icons/faqs/ic_account.svg',
+    icon: '/assets/illustrations/account/account.png',
     href: '#',
   },
   {
     label: 'Payment',
-    icon: '/assets/icons/faqs/ic_payment.svg',
+    icon: '/assets/illustrations/payment/credit-card.png',
     href: '#',
   },
   {
     label: 'Delivery',
-    icon: '/assets/icons/faqs/ic_delivery.svg',
+    icon: '/assets/illustrations/delivery/delivery-truck.png',
     href: '#',
   },
   {
     label: 'Problem with the Product',
-    icon: '/assets/icons/faqs/ic_package.svg',
+    icon: '/assets/illustrations/delivery/package-tracking.png',
     href: '#',
   },
   {
     label: 'Return & Refund',
-    icon: '/assets/icons/faqs/ic_refund.svg',
+    icon: '/assets/illustrations/delivery/replace-product.png',
     href: '#',
   },
   {
     label: 'Guarantees and assurances',
-    icon: '/assets/icons/faqs/ic_assurances.svg',
+    icon: '/assets/illustrations/delivery/package-security.png',
     href: '#',
   },
 ];
@@ -141,7 +141,6 @@ function CardDesktop({ category }: CardDesktopProps) {
 
       <Typography
         variant="subtitle2"
-        // @ts-ignore
         sx={{ ...maxLine({ line: 2, persistent: theme.typography.subtitle2 }) }}
       >
         {label}

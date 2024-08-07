@@ -25,10 +25,10 @@ import { useAuthContext } from 'src/auth/hooks';
 
 interface Props extends DialogProps {
     onClose: VoidFunction;
-    photo_url: string | File;
+    photoURL: string | File;
 }
 
-export default function UploadPhoto({ onClose, photo_url, ...other }: Props) {
+export default function UploadPhoto({ onClose, photoURL, ...other }: Props) {
     const { checkUserSession } = useAuthContext();
 
     const AccountPersonalSchema = zod.object({

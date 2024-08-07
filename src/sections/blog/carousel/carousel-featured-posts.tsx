@@ -3,6 +3,8 @@ import type { IPostItemsPagination } from 'src/types/blog';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 
+import { varAlpha } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
 import {
   Carousel,
@@ -77,10 +79,13 @@ export function CarouselFeaturedPosts({ posts }: Props) {
             <Image
               key={post.id}
               alt="post cover"
-              src={post.cover.url}
-              // overlay={`linear-gradient(to bottom, ${alpha(theme.palette.common.black, 0)} 0%, ${
-              //   theme.palette.common.black
-              // } 75%)`}
+              src={post.coverUrl}
+              slotProps={{
+                overlay: {
+                  background: (theme) =>
+                    `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)} 0%, ${theme.vars.palette.common.black} 75%)`,
+                },
+              }}
               sx={{ position: 'absolute', top: 0, width: 1, height: 1 }}
             />
           )

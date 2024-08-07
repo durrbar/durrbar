@@ -1,9 +1,10 @@
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { SvgColor } from 'src/components/svg-color';
 
@@ -96,9 +97,9 @@ function ServiceItem({ service, index }: ServiceItemProps) {
     <Card
       sx={{
         p: 2,
-        color: (theme) => theme.palette[COLORS[index]].darker,
-        bgcolor: (theme) => theme.palette[COLORS[index]].light,
-        boxShadow: (theme) => `-8px 12px 32px 0px ${alpha(theme.palette[COLORS[index]].main, 0.2)}`,
+        color: (theme) => theme.vars.palette[COLORS[index]].darker,
+        bgcolor: (theme) => theme.vars.palette[COLORS[index]].light,
+        boxShadow: (theme) => `-8px 12px 32px 0px ${varAlpha(theme.vars.palette[COLORS[index]].main, 0.2)}`,
         ...(index === 1 && {
           mb: { md: 2.5 },
         }),

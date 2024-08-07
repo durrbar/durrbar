@@ -1,4 +1,4 @@
-import type { IPricingHomeProps } from 'src/types/zone/pricing';
+import type { IPricingHome } from 'src/types/pricing';
 
 import { m } from 'framer-motion';
 
@@ -13,7 +13,7 @@ import { PricingHomeCard } from './pricing-home-card';
 // ----------------------------------------------------------------------
 
 type Props = {
-  plans: IPricingHomeProps[];
+  plans: IPricingHome[];
 };
 
 export function PricingHome({ plans }: Props) {

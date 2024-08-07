@@ -41,11 +41,11 @@ export function PostItemHorizontal({ post }: Props) {
     title,
     author,
     publish,
-    cover,
-    created_at,
-    total_views,
-    total_shares,
-    total_comments,
+    coverUrl,
+    createdAt,
+    totalViews,
+    totalShares,
+    totalComments,
     description,
   } = post;
 
@@ -63,7 +63,7 @@ export function PostItemHorizontal({ post }: Props) {
             </Label>
 
             <Box component="span" sx={{ typography: 'caption', color: 'text.disabled' }}>
-              {fDate(created_at)}
+              {fDate(createdAt)}
             </Box>
           </Stack>
 
@@ -96,17 +96,17 @@ export function PostItemHorizontal({ post }: Props) {
             >
               <Stack direction="row" alignItems="center">
                 <Iconify icon="eva:message-circle-fill" width={16} sx={{ mr: 0.5 }} />
-                {fShortenNumber(total_comments)}
+                {fShortenNumber(totalComments)}
               </Stack>
 
               <Stack direction="row" alignItems="center">
                 <Iconify icon="solar:eye-bold" width={16} sx={{ mr: 0.5 }} />
-                {fShortenNumber(total_views)}
+                {fShortenNumber(totalViews)}
               </Stack>
 
               <Stack direction="row" alignItems="center">
                 <Iconify icon="solar:share-bold" width={16} sx={{ mr: 0.5 }} />
-                {fShortenNumber(total_shares)}
+                {fShortenNumber(totalShares)}
               </Stack>
             </Stack>
           </Stack>
@@ -116,10 +116,10 @@ export function PostItemHorizontal({ post }: Props) {
           <Box sx={{ width: 180, height: 240, position: 'relative', flexShrink: 0, p: 1 }}>
             <Avatar
               alt={author.name}
-              src={author.photo_url}
+              src={author.avatarUrl}
               sx={{ position: 'absolute', top: 16, right: 16, zIndex: 9 }}
             />
-            <Image alt={title} src={cover?.url} sx={{ height: 1, borderRadius: 1.5 }} />
+            <Image alt={title} src={coverUrl} sx={{ height: 1, borderRadius: 1.5 }} />
           </Box>
         )}
       </Stack>

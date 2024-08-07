@@ -26,7 +26,7 @@ export default function FaqsHero() {
       sx={{
         ...bgGradient({
           color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
-          imgUrl: '/assets/images/faqs/hero.jpg',
+          imgUrl: '/assets/images/faqs/hero.webp',
         }),
         height: { md: 560 },
         py: { xs: 10, md: 0 },

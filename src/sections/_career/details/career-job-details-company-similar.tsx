@@ -1,4 +1,4 @@
-import type { IJobProps } from 'src/types/zone/job';
+import type { IJobItem } from 'src/types/job';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -13,7 +13,7 @@ import { fDate } from 'src/utils/format-time';
 // ----------------------------------------------------------------------
 
 type Props = {
-  jobs: IJobProps[];
+  jobs: IJobItem[];
 };
 
 export function CareerJobDetailsCompanySimilar({ jobs }: Props) {
@@ -36,7 +36,7 @@ export function CareerJobDetailsCompanySimilar({ jobs }: Props) {
           spacing={0.5}
           sx={{
             py: 2,
-            borderBottom: (theme) => `dashed 1px ${theme.palette.divider}`,
+            borderBottom: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
             '&:last-child': {
               borderBottom: 0,
             },

@@ -1,6 +1,6 @@
 'use client';
 
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import Container from '@mui/material/Container';
 
@@ -11,7 +11,7 @@ import { TravelFilters } from '../filters/travel-filters';
 // ----------------------------------------------------------------------
 
 type Props = {
-  tours: ITourProps[];
+  tours: ITourItem[];
 };
 
 export function TravelToursView({ tours }: Props) {

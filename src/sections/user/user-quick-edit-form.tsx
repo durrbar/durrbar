@@ -17,13 +17,11 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 
-import { countries } from 'src/assets/data';
 import { USER_STATUS_OPTIONS } from 'src/_mock';
 
 import { toast } from 'src/components/snackbar';
-import { Iconify } from 'src/components/iconify';
 import { schemaHelper } from 'src/components/hook-form/schema-helper';
-import { Form, RHFSelect, RHFTextField, RHFAutocomplete } from 'src/components/hook-form';
+import { Form, RHFSelect, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -39,15 +37,8 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
     email: zod
       .string()
       .min(1, { message: 'Email is required!' })
-      .email({ message: 'Email must be a valid email address!' }),
+      .email({ message: 'Email must be a valid email' }),
     phoneNumber: schemaHelper.phoneNumber({ isValidPhoneNumber }),
-    country: schemaHelper.objectOrNull<string | null>({
-      message: { required_error: 'Country is required!' },
-    }),
-    state: zod.string().min(1, { message: 'State is required!' }),
-    city: zod.string().min(1, { message: 'City is required!' }),
-    address: zod.string().min(1, { message: 'Address is required!' }),
-    zipCode: zod.string().min(1, { message: 'Zip code is required!' }),
     company: zod.string().min(1, { message: 'Company is required!' }),
     role: zod.string().min(1, { message: 'Role is required!' }),
     // Not required
@@ -59,11 +50,6 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
       name: currentUser?.name || '',
       email: currentUser?.email || '',
       phoneNumber: currentUser?.phoneNumber || '',
-      address: currentUser?.address || '',
-      country: currentUser?.country || '',
-      state: currentUser?.state || '',
-      city: currentUser?.city || '',
-      zipCode: currentUser?.zipCode || '',
       status: currentUser?.status,
       company: currentUser?.company || '',
       role: currentUser?.role || '',
@@ -135,38 +121,7 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
             <RHFTextField name="email" label="Email Address" />
             <RHFTextField name="phoneNumber" label="Phone Number" />
 
-            <RHFAutocomplete
-              name="country"
-              label="Country"
-              options={countries.map((country) => country.label)}
-              getOptionLabel={(option) => option}
-              renderOption={(props, option) => {
-                const { code, label, phone } = countries.filter(
-                  (country) => country.label === option
-                )[0];
 
-                if (!label) {
-                  return null;
-                }
-
-                return (
-                  <li {...props} key={label}>
-                    <Iconify
-                      key={label}
-                      icon={`circle-flags:${code.toLowerCase()}`}
-                      width={28}
-                      sx={{ mr: 1 }}
-                    />
-                    {label} ({code}) +{phone}
-                  </li>
-                );
-              }}
-            />
-
-            <RHFTextField name="state" label="State/Region" />
-            <RHFTextField name="city" label="City" />
-            <RHFTextField name="address" label="Address" />
-            <RHFTextField name="zipCode" label="Zip/Code" />
             <RHFTextField name="company" label="Company" />
             <RHFTextField name="role" label="Role" />
           </Box>

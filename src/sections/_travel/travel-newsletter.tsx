@@ -26,11 +26,11 @@ export function TravelNewsletter() {
       sx={{
         ...bgGradient({
           color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}`,
-          imgUrl: '/assets/images/travel/travel_newsletter.jpg',
+          imgUrl: '/assets/images/travel/travel-newsletter.jpg',
           ...(upMd && {
             direction: 'to right',
             color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}`,
-            imgUrl: '/assets/images/travel/travel_newsletter.jpg',
+            imgUrl: '/assets/images/travel/travel-newsletter.jpg',
           }),
         }),
         py: 10,

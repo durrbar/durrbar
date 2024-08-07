@@ -13,6 +13,7 @@ import ListItemText from '@mui/material/ListItemText';
 import { fShortenNumber } from 'src/utils/format-number';
 
 import { _socials } from 'src/_mock';
+import { varAlpha } from 'src/theme/styles';
 import { AvatarShape } from 'src/assets/illustrations';
 
 import { Image } from 'src/components/image';
@@ -60,7 +61,11 @@ export default function UserCard({ user }: Props) {
           src={coverUrl}
           alt={coverUrl}
           ratio="16/9"
-          // overlay={alpha(theme.palette.grey[900], 0.48)}
+          slotProps={{
+            overlay: {
+              background: (theme) => varAlpha(theme.vars.palette.grey['900Channel'], 0.48),
+            },
+          }}
         />
       </Box>
 

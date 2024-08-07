@@ -1,4 +1,4 @@
-import type { IJobByCategoryProps } from 'src/types/zone/job';
+import type { IJobByCategoryProps } from 'src/types/job';
 
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';

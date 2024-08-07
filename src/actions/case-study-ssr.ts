@@ -1,6 +1,6 @@
-import type { ICaseStudyProps } from 'src/types/zone/case-study';
+import type { ICaseStudy } from 'src/types/case-study';
 
-import { _caseStudies } from 'src/_mock/zone';
+import { _caseStudies } from 'src/_mock';
 
 // ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ export async function getCaseStudyies() {
 // ----------------------------------------------------------------------
 
 export async function getCaseStudy(id: string) {
-    return _caseStudies.find((caseStudy) => caseStudy.id === id) as ICaseStudyProps;
+    return _caseStudies.find((caseStudy) => caseStudy.id === id) as ICaseStudy;
 }
 
 // ----------------------------------------------------------------------

@@ -29,3 +29,29 @@ export type ISocialLink = {
   linkedin: string;
   twitter: string;
 };
+
+export type IPagination = {
+  total: number;
+  perPage: number;
+  currentPage: number;
+  lastPage: number;
+  firstPageUrl: string;
+  lastPageUrl: string;
+  nextPageUrl: string | null;
+  prevPageUrl: string | null;
+}
+
+export type IAuthor = {
+  id: string;
+  name: string;
+  role: string;
+  about: string;
+  quotes: string;
+  avatarUrl: string;
+  verified?: boolean;
+  phoneNumber?: string;
+  ratingNumber?: number;
+  totalReviews?: number;
+  socialLinks?: ISocialLink;
+  createdAt?: IDateValue; // Added from IPostAuthor
+};

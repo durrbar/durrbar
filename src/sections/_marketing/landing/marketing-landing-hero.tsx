@@ -27,7 +27,7 @@ export function MarketingLandingHero() {
       sx={{
         ...bgGradient({
           color: `0deg, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
-          imgUrl: '/assets/background/overlay_1.jpg',
+          imgUrl: '/assets/background/background-1.jpg',
         }),
         overflow: 'hidden',
         mt: { md: `-${HEADER.H_DESKTOP}px` },
@@ -89,7 +89,7 @@ export function MarketingLandingHero() {
                 visibleByDefault
                 disabledEffect
                 alt="marketing market"
-                src="/assets/illustrations/illustration_marketing_market.svg"
+                src="/assets/illustrations/marketing/website-traffic.png"
               />
             </Grid>
           )}

@@ -128,7 +128,7 @@ function ServiceItem({ service, index }: ServiceItemProps) {
           width: 88,
           height: 88,
           mx: 'auto',
-          color: (theme) => theme.palette[COLORS[index]].main,
+          color: (theme) => theme.vars.palette[COLORS[index]].main,
         }}
       />
 

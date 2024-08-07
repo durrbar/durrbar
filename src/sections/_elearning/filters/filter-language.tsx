@@ -1,4 +1,4 @@
-import type { ICountriesProps } from 'src/types/zone/contact';
+import type { ICountries } from 'src/types/contact';
 
 import Chip from '@mui/material/Chip';
 import TextField from '@mui/material/TextField';
@@ -10,8 +10,8 @@ import { countries } from 'src/assets/zone/data';
 // ----------------------------------------------------------------------
 
 type Props = {
-  filterLanguage: ICountriesProps[];
-  onChangeLanguage: (newValue: ICountriesProps[]) => void;
+  filterLanguage: ICountries[];
+  onChangeLanguage: (newValue: ICountries[]) => void;
 };
 
 export function FilterLanguage({ filterLanguage, onChangeLanguage }: Props) {

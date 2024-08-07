@@ -1,4 +1,4 @@
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -13,11 +13,11 @@ import { Iconify } from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 type Props = {
-  tour: ITourProps;
+  tour: ITourItem;
 };
 
 export function TravelOrderCompletedInfo({ tour }: Props) {
-  const { slug, ratingNumber, totalReviews, tourGuide } = tour;
+  const { slug, ratingNumber, totalReviews, tourGuides } = tour;
 
   return (
     <Stack
@@ -43,12 +43,12 @@ export function TravelOrderCompletedInfo({ tour }: Props) {
       </Stack>
 
       <Stack direction="row" alignItems="center" spacing={1.5}>
-        <Avatar src={tourGuide?.avatarUrl} />
+        <Avatar src={tourGuides[0]?.avatarUrl} />
         <div>
           <Typography variant="body2" sx={{ color: 'text.disabled' }}>
             Tour guide by
           </Typography>
-          <Typography variant="subtitle2">{tourGuide?.name}</Typography>
+          <Typography variant="subtitle2">{tourGuides[0]?.name}</Typography>
         </div>
       </Stack>
     </Stack>

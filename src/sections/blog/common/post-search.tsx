@@ -105,7 +105,7 @@ export function PostSearch() {
             <Avatar
               key={post.id}
               alt={post.title}
-              src={post.cover.url}
+              src={post.coverUrl}
               variant="rounded"
               sx={{ width: 48, height: 48, flexShrink: 0, mr: 1.5, borderRadius: 1 }}
             />

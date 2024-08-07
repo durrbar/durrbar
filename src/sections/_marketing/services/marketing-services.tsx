@@ -32,7 +32,7 @@ export function MarketingServices() {
     >
       <Grid container spacing={3} justifyContent="space-between" alignItems="center">
         <Grid xs={12} md={6} lg={5}>
-          <Image alt="services" src="/assets/illustrations/illustration_services.svg" />
+          <Image alt="services" src="/assets/illustrations/marketing/off-page-seo.png" />
         </Grid>
 
         <Grid xs={12} md={6} lg={6}>

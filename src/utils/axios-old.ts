@@ -2,35 +2,14 @@ import type { AxiosRequestConfig } from 'axios';
 
 import axios from 'axios';
 
-import { HOST_API, BACKEND_URL } from 'src/config-global';
+import { CONFIG } from 'src/config-global';
 
 import { paramCase } from './change-case';
 
 // ----------------------------------------------------------------------
 
-const axiosInstanceB = axios.create({ baseURL: HOST_API });
-
-axiosInstanceB.interceptors.response.use(
-  (res) => res,
-  (error) => Promise.reject(new Error(error.response && { data: error.response.data, status: error.response.status } || 'Something went wrong'))
-);
-
-export { axiosInstanceB };
-
-// ----------------------------------------------------------------------
-
-export const fetcherB = async (args: string | [string, AxiosRequestConfig]) => {
-  const [url, config] = Array.isArray(args) ? args : [args];
-
-  const res = await axiosInstanceB.get(url, { ...config });
-
-  return res.data;
-};
-
-// ----------------------------------------------------------------------
-
 const axiosInstance = axios.create({
-  baseURL: BACKEND_URL,
+  baseURL: CONFIG.site.backendUrl,
   headers: {
     'X-Requested-With': 'XMLHttpRequest',
   },
@@ -71,18 +50,18 @@ export const endpoints = {
   kanban: '/api/kanban',
   calendar: '/api/calendar',
   auth: {
-    login: '/api/v1/auth/login',
-    loginCallback: '/api/v1/auth/login/callback',
-    loginProvider: (provider: string) => `/api/v1/auth/login/redirect/${provider}`,
-    register: '/api/v1/auth/register',
-    logout: '/api/v1/auth/logout',
+    login: '/api/v1/login',
+    loginCallback: '/api/v1/login/callback',
+    loginProvider: (provider: string) => `/api/v1/login/redirect/${provider}`,
+    register: '/api/v1/register',
+    logout: '/api/v1/logout',
 
-    forgotPassword: '/api/v1/auth/forgot-password',
-    newPassword: '/api/v1/auth/reset-password',
+    forgotPassword: '/api/v1/forgot-password',
+    newPassword: '/api/v1/reset-password',
 
-    resendCodeEmailVerification: '/api/v1/auth/email/verification-notification',
+    resendCodeEmailVerification: '/api/v1/email/verification-notification',
 
-    twoFactorChallenge: '/api/v1/auth/two-factor-challenge',
+    twoFactorChallenge: '/api/v1/two-factor-challenge',
   },
   user: {
     me: '/api/v1/user/me',
@@ -109,9 +88,9 @@ export const endpoints = {
   },
   post: {
     root: '/api/v1/posts',
-    latest: '/api/v1/post/latest',
-    search: '/api/v1/post/search',
-    featureds: '/api/v1/post/featureds',
+    latest: '/api/v1/posts/latest',
+    search: '/api/v1/posts/search',
+    featureds: '/api/v1/posts/featureds',
     details: (slug: string) => `/api/v1/posts/${paramCase(slug)}`,
     dashboard: {
       root: `/api/v1/dashboard/posts`,

@@ -1,4 +1,4 @@
-import type { IPricing02Props } from 'src/types/zone/pricing';
+import type { IPricing02 } from 'src/types/pricing';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -9,7 +9,7 @@ import { Iconify } from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 type Props = {
-  plan: IPricing02Props;
+  plan: IPricing02;
 };
 
 export function Pricing02ContentDesktop({ plan }: Props) {
@@ -29,7 +29,7 @@ export function Pricing02ContentDesktop({ plan }: Props) {
           sx={{
             height: 72,
             color: 'text.secondary',
-            borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
+            borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}`,
             ...(proLicense && {
               bgcolor: 'background.neutral',
             }),

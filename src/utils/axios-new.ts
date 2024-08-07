@@ -3,16 +3,15 @@
 import axios from 'axios';
 import { cookies } from 'next/headers';
 
-import { CONFIG, BACKEND_URL } from 'src/config-global';
-
-const authToken = CONFIG.auth.token
+import { CONFIG } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
 const axiosInstance = axios.create({
-    baseURL: BACKEND_URL,
+    baseURL: CONFIG.site.backendUrl,
     headers: {
         'X-Requested-With': 'XMLHttpRequest',
+        'Content-Type': 'application/json',
     },
     withCredentials: true,
     withXSRFToken: true
@@ -25,7 +24,7 @@ axiosInstance.interceptors.response.use(
 
 axiosInstance.interceptors.request.use(
     (config) => {
-        const token = cookies().get(authToken)?.value
+        const token = cookies().get(CONFIG.auth.token)?.value
 
         if (token) {
             config.headers.Authorization = `Bearer ${token}`

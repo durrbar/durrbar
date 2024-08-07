@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
-import { alpha, styled } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
 
-import { bgGradient } from 'src/theme/styles';
+import { varAlpha, bgGradient } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { Lightbox, useLightBox } from 'src/components/lightbox';
@@ -43,9 +43,7 @@ const StyledThumbnailsContainer = styled('div')<{ length: number }>(({ length, t
   ...(length > 3 && {
     '&:before, &:after': {
       ...bgGradient({
-        // direction: 'to left',
-        color: `${alpha(theme.palette.background.default, 0)} 0%`,
-        // endColor: `${theme.palette.background.default} 100%`,
+        color: `to left, ${varAlpha(theme.vars.palette.background.defaultChannel, 0)} 0%, ${theme.vars.palette.background.default} 100%`,
       }),
       top: 0,
       zIndex: 9,

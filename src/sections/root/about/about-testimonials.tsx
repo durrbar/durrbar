@@ -18,7 +18,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fDate } from 'src/utils/format-time';
 
-import { _testimonials } from 'src/_mock';
+import { _testimonials2 } from 'src/_mock';
 import { bgBlur, varAlpha, bgGradient, hideScrollY } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
@@ -88,7 +88,7 @@ export default function AboutTestimonials() {
       }}
     >
       <Masonry spacing={3} columns={{ xs: 1, md: 2 }} sx={{ ml: 0 }}>
-        {_testimonials.map((testimonial) => (
+        {_testimonials2.map((testimonial) => (
           <m.div key={testimonial.name} variants={varFade().inUp}>
             <TestimonialCard testimonial={testimonial} />
           </m.div>
@@ -102,7 +102,7 @@ export default function AboutTestimonials() {
       sx={{
         ...bgGradient({
           color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}`,
-          imgUrl: `/assets/images/about/testimonials.jpg`,
+          imgUrl: `/assets/images/about/testimonials.webp`,
         }),
         overflow: 'hidden',
         height: { md: 840 },
@@ -153,8 +153,8 @@ export default function AboutTestimonials() {
 type TestimonialCardProps = StackProps & {
   testimonial: {
     name: string;
-    content: string;
-    postedDate: string;
+    review: string;
+    createdAt: string;
     avatarUrl: string;
     ratingNumber: number;
   };
@@ -163,7 +163,7 @@ type TestimonialCardProps = StackProps & {
 function TestimonialCard({ testimonial, sx, ...other }: TestimonialCardProps) {
   const theme = useTheme();
 
-  const { name, ratingNumber, postedDate, content, avatarUrl } = testimonial;
+  const { name, ratingNumber, createdAt, review, avatarUrl } = testimonial;
 
   return (
     <Stack
@@ -179,7 +179,7 @@ function TestimonialCard({ testimonial, sx, ...other }: TestimonialCardProps) {
     >
       <Iconify icon="mingcute:quote-left-fill" width={40} sx={{ opacity: 0.48 }} />
 
-      <Typography variant="body2">{content}</Typography>
+      <Typography variant="body2">{review}</Typography>
 
       <Rating value={ratingNumber} readOnly size="small" />
 
@@ -188,7 +188,7 @@ function TestimonialCard({ testimonial, sx, ...other }: TestimonialCardProps) {
 
         <ListItemText
           primary={name}
-          secondary={fDate(postedDate)}
+          secondary={fDate(createdAt)}
           primaryTypographyProps={{
             typography: 'subtitle2',
             mb: 0.5,

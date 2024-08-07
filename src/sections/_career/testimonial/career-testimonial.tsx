@@ -1,4 +1,4 @@
-import type { ITestimonialProps } from 'src/types/zone/testimonial';
+import type { ITestimonial } from 'src/types/testimonial';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -15,7 +15,7 @@ import { TestimonialItem } from './career-testimonial-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  testimonials: ITestimonialProps[];
+  testimonials: ITestimonial[];
 };
 
 export function CareerTestimonial({ testimonials }: Props) {
@@ -49,7 +49,7 @@ export function CareerTestimonial({ testimonials }: Props) {
         </Grid>
 
         {mdUp && (
-          <Stack sx={{ justifyContent: 'center' }}>
+          <Stack sx={{ alignItems: 'center' }}>
             <CarouselArrowBasicButtons
               {...carousel.arrows}
               options={carousel.options}

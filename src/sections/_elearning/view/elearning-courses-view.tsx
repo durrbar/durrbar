@@ -1,6 +1,6 @@
 'use client';
 
-import type { ICourseProps } from 'src/types/zone/course';
+import type { ICourseProps } from 'src/types/course';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';

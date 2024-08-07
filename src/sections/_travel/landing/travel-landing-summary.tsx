@@ -14,22 +14,22 @@ const SUMMARY = [
   {
     total: 130,
     description: 'Air tickets sold',
-    icon: '/assets/icons/travel/ic_travel_tickets.svg',
+    icon: '/assets/illustrations/travel/ticket.png',
   },
   {
     total: 196,
     description: 'Tours booked',
-    icon: '/assets/icons/travel/ic_travel_booking.svg',
+    icon: '/assets/illustrations/travel/world-tour.png',
   },
   {
     total: 10670,
     description: 'Site visitors',
-    icon: '/assets/icons/travel/ic_travel_site_visitors.svg',
+    icon: '/assets/illustrations/marketing/sales-analytics.png',
   },
   {
     total: 877,
     description: 'Verified hotels',
-    icon: '/assets/icons/travel/ic_travel_verified_hotels.svg',
+    icon: '/assets/illustrations/travel/travel-destination.png',
   },
 ];
 

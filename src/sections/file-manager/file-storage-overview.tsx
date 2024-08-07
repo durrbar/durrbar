@@ -30,7 +30,7 @@ type Props = CardProps & {
 export function FileStorageOverview({ data, total, chart, ...other }: Props) {
   const theme = useTheme();
 
-  const chartColors = chart.colors ?? [theme.palette.secondary.main, theme.palette.secondary.light];
+  const chartColors = chart.colors ?? [theme.vars.palette.secondary.main, theme.vars.palette.secondary.light];
 
   const chartOptions = useChart({
     chart: { sparkline: { enabled: true } },

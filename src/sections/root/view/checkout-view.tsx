@@ -203,7 +203,7 @@ export default function EcommerceCheckoutView() {
               <EcommerceCheckoutOrderSummary
                 tax={7}
                 total={total}
-                subtotal={subTotal}
+                subTotal={subTotal}
                 discount={discount}
                 items={items}
                 loading={isSubmitting}

@@ -1,9 +1,12 @@
 'use client';
 
-import type { IPostItem } from 'src/types/blog';
+import type { ReadonlyURLSearchParams } from 'next/navigation';
 
 import { paths } from 'src/routes/paths-old';
 
+import { endpoints } from 'src/utils/axios-old';
+
+import { useGetPost } from 'src/actions/blog';
 import { DashboardContent } from 'src/layouts/dashboard';
 
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
@@ -12,7 +15,15 @@ import { PostNewEditForm } from '../post-new-edit-form';
 
 // ----------------------------------------------------------------------
 
-export function PostEditView({ currentPost }: { currentPost: IPostItem }) {
+type Props = {
+  params: { title: string };
+  searchParams: ReadonlyURLSearchParams;
+};
+
+export function PostEditView({ params: { title }, searchParams }: Props) {
+
+  const { post: currentPost, postLoading } = useGetPost(endpoints.post.dashboard.details(title))
+
   return (
     <DashboardContent>
       <CustomBreadcrumbs
@@ -35,7 +46,7 @@ export function PostEditView({ currentPost }: { currentPost: IPostItem }) {
         }}
       />
 
-      <PostNewEditForm currentPost={currentPost} />
+      {!postLoading && currentPost && <PostNewEditForm currentPost={currentPost} />}
     </DashboardContent>
   );
 }

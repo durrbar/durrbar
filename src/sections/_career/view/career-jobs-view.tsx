@@ -1,6 +1,6 @@
 'use client';
 
-import type { IJobProps } from 'src/types/zone/job';
+import type { IJobItem } from 'src/types/job';
 
 import Container from '@mui/material/Container';
 
@@ -11,7 +11,7 @@ import { CareerFilters } from '../filters/career-filters';
 // ----------------------------------------------------------------------
 
 type Props = {
-  jobs: IJobProps[];
+  jobs: IJobItem[];
 };
 
 export function CareerJobsView({ jobs }: Props) {

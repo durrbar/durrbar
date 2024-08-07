@@ -2,9 +2,10 @@ import type { IProductCategory } from 'src/types/product';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+
+import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { TextMaxLine } from 'src/components/text-max-line';
@@ -49,9 +50,9 @@ export function EcommerceLandingCategories({ categories }: Props) {
               py: 3,
               borderRadius: 2,
               cursor: 'pointer',
-              border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.24)}`,
+              border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
               '&:hover': {
-                boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+                boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
               },
             }}
           >

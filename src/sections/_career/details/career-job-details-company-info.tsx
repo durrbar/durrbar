@@ -1,4 +1,4 @@
-import type { IJobProps } from 'src/types/zone/job';
+import type { IJobItem } from 'src/types/job';
 
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
@@ -10,7 +10,7 @@ import { Image } from 'src/components/image';
 // ----------------------------------------------------------------------
 
 type Props = {
-  job: IJobProps;
+  job: IJobItem;
 };
 
 export function CareerJobDetailsCompanyInfo({ job }: Props) {

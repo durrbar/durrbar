@@ -13,7 +13,7 @@ type AddressItemProps = PaperProps &
   };
 
 export default function AddressItem({ addressData, action, sx, ...other }: AddressItemProps) {
-  const { name, email, city, state, address, zip_code, country, address_type, phone, primary } =
+  const { name, email, city, state, address, zipCode, country, addressType, phone, primary } =
     addressData;
 
   return (
@@ -32,9 +32,9 @@ export default function AddressItem({ addressData, action, sx, ...other }: Addre
         <Stack direction="row" alignItems="center">
           <Typography variant="subtitle2">
             {name}
-            {address_type && (
+            {addressType && (
               <Box component="span" sx={{ ml: 0.5, typography: 'body2', color: 'text.secondary' }}>
-                ({address_type})
+                ({addressType})
               </Box>
             )}
           </Typography>
@@ -51,7 +51,7 @@ export default function AddressItem({ addressData, action, sx, ...other }: Addre
         </Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {address}, {city}&nbsp;-&nbsp;{zip_code}
+          {address}, {city}&nbsp;-&nbsp;{zipCode}
           <br />
           {state && `${state},`}&nbsp;{country}
         </Typography>

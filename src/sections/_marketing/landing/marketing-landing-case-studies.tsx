@@ -1,4 +1,4 @@
-import type { ICaseStudyProps } from 'src/types/zone/case-study';
+import type { ICaseStudy } from 'src/types/case-study';
 
 import { m } from 'framer-motion';
 
@@ -16,6 +16,8 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { varAlpha } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 import { TextMaxLine } from 'src/components/text-max-line';
@@ -24,7 +26,7 @@ import { varHover, varTranHover } from 'src/components/animate';
 // ----------------------------------------------------------------------
 
 type Props = {
-  caseStudies: ICaseStudyProps[];
+  caseStudies: ICaseStudy[];
 };
 
 export function MarketingLandingCaseStudies({ caseStudies }: Props) {
@@ -122,7 +124,7 @@ export function MarketingLandingCaseStudies({ caseStudies }: Props) {
 // ----------------------------------------------------------------------
 
 type LargeItemProps = {
-  caseStudy: ICaseStudyProps;
+  caseStudy: ICaseStudy;
 };
 
 function LargeItem({ caseStudy }: LargeItemProps) {
@@ -174,7 +176,7 @@ function LargeItem({ caseStudy }: LargeItemProps) {
 // ----------------------------------------------------------------------
 
 type SmallItemProps = {
-  caseStudy: ICaseStudyProps;
+  caseStudy: ICaseStudy;
   square?: boolean;
 };
 
@@ -217,7 +219,9 @@ function SmallItem({ caseStudy, square }: SmallItemProps) {
             alt="cover"
             src={caseStudy.coverUrl}
             ratio={(square && '1/1') || (mdUp && '3/4') || '1/1'}
-            // overlay={alpha(theme.palette.grey[900], 0.48)}
+            slotProps={{
+              overlay: { background: (theme) => varAlpha(theme.vars.palette.grey['900Channel'], 0.48) },
+            }}
           />
         </m.div>
       </Paper>

@@ -1,4 +1,4 @@
-import type { IPricingHomeProps } from 'src/types/zone/pricing';
+import type { IPricingHome } from 'src/types/pricing';
 
 import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
@@ -16,7 +16,7 @@ import { Iconify } from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 type Props = {
-  plan: IPricingHomeProps;
+  plan: IPricingHome;
 };
 
 export function PricingHomeCard({ plan }: Props) {

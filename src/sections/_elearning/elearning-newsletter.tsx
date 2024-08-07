@@ -52,7 +52,7 @@ export function ElearningNewsletter() {
                 maxWidth: 560,
                 borderRadius: 1,
                 bgcolor: 'common.white',
-                color: 'text.primary',
+                color: 'text.secondary',
                 transition: (theme) => theme.transitions.create(['box-shadow']),
                 [`&.${inputBaseClasses.focused}`]: {
                   boxShadow: (theme) => theme.customShadows.z4,
@@ -64,7 +64,7 @@ export function ElearningNewsletter() {
           <Grid xs={12} md={5}>
             <Image
               alt="newsletter"
-              src="/assets/illustrations/illustration_newsletter.svg"
+              src="/assets/illustrations/marketing/message.png"
               sx={{ maxWidth: 366, mx: 'auto' }}
             />
           </Grid>

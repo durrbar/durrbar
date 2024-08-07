@@ -55,16 +55,16 @@ export default function AccountGeneral() {
 
   const defaultValues = {
     photo: user?.photo_url || null,
-    firstName: user?.attributes?.given_name || '',
-    lastName: user?.attributes?.family_name || '',
+    firstName: user?.firstName || '',
+    lastName: user?.lastLame || '',
     displayName: user?.displayName || '',
-    userName: user?.attributes?.preferred_username || '',
+    userName: user?.username || '',
     birthdate: (fDateTime(user?.attributes?.birthdate) as any) || '',
     gender: user?.attributes?.gender || '',
     website: user?.attributes?.website || '',
     locale: user?.attributes?.locale || '',
     email: user?.attributes?.email || '',
-    phoneNumber: user?.attributes?.phone_number || '',
+    phoneNumber: user?.phoneNumber || '',
     address: user?.attributes?.address || '',
   };
 

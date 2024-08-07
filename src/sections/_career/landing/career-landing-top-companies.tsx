@@ -1,4 +1,4 @@
-import type { IJobByCompanyProps } from 'src/types/zone/job';
+import type { IJobByCompanyProps } from 'src/types/job';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';

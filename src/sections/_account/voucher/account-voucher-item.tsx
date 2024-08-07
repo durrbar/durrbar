@@ -27,7 +27,7 @@ export default function AccountVoucherItem({ voucher }: Props) {
       sx={{
         borderRadius: 1,
         overflow: 'hidden',
-        border: (theme) => `dashed 1px ${theme.palette.divider}`,
+        border: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
       }}
     >
       <Stack
@@ -38,7 +38,7 @@ export default function AccountVoucherItem({ voucher }: Props) {
           width: 120,
           height: 120,
           flexShrink: 0,
-          borderRight: (theme) => `dashed 1px ${theme.palette.divider}`,
+          borderRight: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
         }}
       >
         {getIcon(voucher.type)}

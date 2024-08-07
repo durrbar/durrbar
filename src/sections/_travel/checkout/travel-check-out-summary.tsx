@@ -1,5 +1,5 @@
 import type { Dayjs } from 'dayjs';
-import type { ITourProps } from 'src/types/zone/tour';
+import type { ITourItem } from 'src/types/tour';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -25,7 +25,7 @@ import { FilterGuests } from '../filters/filter-guests';
 // ----------------------------------------------------------------------
 
 type Props = {
-  tour: ITourProps;
+  tour: ITourItem;
   guests: {
     adults: number;
     children: number;
@@ -48,7 +48,7 @@ export function TravelCheckOutSummary({
 }: Props) {
   const smUp = useResponsive('up', 'sm');
 
-  const { coverUrl, slug, ratingNumber, totalReviews, price, tourGuide } = tour;
+  const { coverUrl, slug, ratingNumber, totalReviews, price, tourGuides } = tour;
 
   return (
     <Card>
@@ -90,14 +90,14 @@ export function TravelCheckOutSummary({
           <Divider sx={{ borderStyle: 'dashed', my: 2.5 }} />
 
           <Stack direction="row" alignItems="center" spacing={1.5}>
-            <Avatar src={tourGuide.avatarUrl} />
+            <Avatar src={tourGuides[0].avatarUrl} />
 
             <div>
               <Typography variant="body2" sx={{ color: 'text.disabled' }}>
                 Tour guide by
               </Typography>
 
-              <Typography variant="subtitle2">{tourGuide.name}</Typography>
+              <Typography variant="subtitle2">{tourGuides[0].name}</Typography>
             </div>
           </Stack>
         </Stack>

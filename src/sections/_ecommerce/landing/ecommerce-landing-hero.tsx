@@ -37,7 +37,7 @@ export function EcommerceLandingHero({ products }: { products: IProductItem[] })
         sx={{
           ...bgGradient({
             color: `0deg, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
-            imgUrl: '/assets/background/overlay_1.jpg',
+            imgUrl: '/assets/background/background-1.jpg',
           }),
           borderRadius: 3,
           overflow: 'hidden',

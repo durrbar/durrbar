@@ -1,6 +1,6 @@
 import type { NavItemBaseProps } from 'src/components/mega-menu';
 
-import { _mock } from 'src/_mock/zone';
+import { _mock } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 

@@ -83,7 +83,7 @@ export default function AccountBillingPlan({ cardList, addressBook, plans }: Pro
             cursor: 'default',
           }),
           ...(plan.subscription === selectedPlan && {
-            boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+            boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
           }),
         }}
       >
@@ -161,7 +161,7 @@ export default function AccountBillingPlan({ cardList, addressBook, plans }: Pro
             <Grid xs={12} md={8} sx={{ color: 'text.secondary' }}>
               {selectedAddress?.address}, {selectedAddress?.city}
               {selectedAddress?.state && `, ${selectedAddress?.state}`}&nbsp;-&nbsp;
-              {selectedAddress?.zip_code}
+              {selectedAddress?.zipCode}
               <br />
               {selectedAddress?.country}
             </Grid>

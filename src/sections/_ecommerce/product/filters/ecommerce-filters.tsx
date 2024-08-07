@@ -1,5 +1,5 @@
 import type { StackProps } from '@mui/material/Stack';
-import type { IProductFiltersProps } from 'src/types/zone/product';
+import type { IProductFilters } from 'src/types/product';
 
 import { useState, useCallback } from 'react';
 
@@ -40,7 +40,7 @@ const TAG_OPTIONS = ['Books and Media', 'Pet', 'Electronics', 'Food', 'Automotiv
 
 // ----------------------------------------------------------------------
 
-const defaultValues = {
+const defaultValues: IProductFilters = {
   filterBrand: [BRAND_OPTIONS[1]],
   filterCategories: '',
   filterRating: null,
@@ -51,6 +51,11 @@ const defaultValues = {
     start: 0,
     end: 0,
   },
+  rating: '',
+  gender: [],
+  colors: [],
+  category: '',
+  priceRange: []
 };
 
 type Props = {
@@ -61,7 +66,7 @@ type Props = {
 export function EcommerceFilters({ open, onClose }: Props) {
   const mdUp = useResponsive('up', 'md');
 
-  const [filters, setFilters] = useState<IProductFiltersProps>(defaultValues);
+  const [filters, setFilters] = useState<IProductFilters>(defaultValues);
 
   const getSelected = (selectedItems: string[], item: string) =>
     selectedItems.includes(item)

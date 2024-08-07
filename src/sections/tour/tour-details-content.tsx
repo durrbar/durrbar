@@ -122,7 +122,7 @@ export function TourDetailsContent({ tour }: Props) {
           <Box component="span" sx={{ typography: 'body2', color: 'text.secondary' }}>
             Guide by
           </Box>
-          {tour?.tourGuides.map((tourGuide) => tourGuide.name).join(', ')}
+          {tour?.tourGuides[0].name}
         </Stack>
       </Stack>
     </>
@@ -142,17 +142,17 @@ export function TourDetailsContent({ tour }: Props) {
         },
         {
           label: 'Contact name',
-          value: tour?.tourGuides.map((tourGuide) => tourGuide.phoneNumber).join(', '),
+          value: tour?.tourGuides[0].phoneNumber,
           icon: <Iconify icon="solar:user-rounded-bold" />,
         },
         {
           label: 'Durations',
-          value: tour?.durations,
+          value: tour?.duration,
           icon: <Iconify icon="solar:clock-circle-bold" />,
         },
         {
           label: 'Contact phone',
-          value: tour?.tourGuides.map((tourGuide) => tourGuide.name).join(', '),
+          value: tour?.tourGuides[0].name,
           icon: <Iconify icon="solar:phone-bold" />,
         },
       ].map((item) => (

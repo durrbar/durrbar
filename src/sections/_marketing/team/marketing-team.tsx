@@ -1,4 +1,4 @@
-import type { ITeamMemberProps } from 'src/types/zone/team';
+import type { ITeamMember } from 'src/types/team';
 
 import { useRef } from 'react';
 
@@ -26,7 +26,7 @@ import { MarketingTeamItem } from './marketing-team-item';
 // ----------------------------------------------------------------------
 
 type Props = {
-  members: ITeamMemberProps[];
+  members: ITeamMember[];
 };
 
 export function MarketingTeam({ members }: Props) {
@@ -50,7 +50,7 @@ export function MarketingTeam({ members }: Props) {
       sx={{
         ...bgGradient({
           color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
-          imgUrl: '/assets/background/overlay_2.jpg',
+          imgUrl: '/assets/background/background-2.jpg',
         }),
         overflow: 'hidden',
         position: 'relative',

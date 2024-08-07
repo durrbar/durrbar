@@ -4,7 +4,7 @@ import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { _jobTitles } from 'src/_mock/zone';
+import { _jobTitles } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 

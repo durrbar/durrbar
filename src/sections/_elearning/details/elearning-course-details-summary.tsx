@@ -1,9 +1,8 @@
-import type { ICourseProps } from 'src/types/zone/course';
+import type { ICourseProps } from 'src/types/course';
 
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
-import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { Iconify } from 'src/components/iconify';
@@ -36,7 +35,7 @@ export function ElearningCourseDetailsSummary({ course }: Props) {
                   borderRadius: '50%',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  bgcolor: (theme) => alpha(theme?.palette?.primary?.main, 0.08),
+                  // bgcolor: (theme) => varAlpha(theme.vars.palette.primary.mainChannel, 0.08),
                 }}
               >
                 <Iconify
@@ -55,7 +54,7 @@ export function ElearningCourseDetailsSummary({ course }: Props) {
 
         <Stack direction="row" flexWrap="wrap" spacing={1}>
           {course.skills?.map((skill) => (
-            <Chip key={skill} label={skill} size="small" variant="soft" onClick={() => {}} />
+            <Chip key={skill} label={skill} size="small" variant="soft" onClick={() => { }} />
           ))}
         </Stack>
       </Stack>

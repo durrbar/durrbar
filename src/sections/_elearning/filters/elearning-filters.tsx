@@ -1,6 +1,6 @@
+import type { ICountries } from 'src/types/contact';
+import type { ICourseFiltersProps } from 'src/types/course';
 import type { SelectChangeEvent } from '@mui/material/Select';
-import type { ICountriesProps } from 'src/types/zone/contact';
-import type { ICourseFiltersProps } from 'src/types/zone/course';
 
 import { useState, useCallback } from 'react';
 
@@ -102,7 +102,7 @@ export function ElearningFilters({ open, onClose }: Props) {
   );
 
   const handleChangeLanguage = useCallback(
-    (newValue: ICountriesProps[]) => {
+    (newValue: ICountries[]) => {
       setFilters({
         ...filters,
         filterLanguage: newValue,
