@@ -4,7 +4,7 @@ import { useEffect, useCallback } from 'react';
 
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';

@@ -1,6 +1,6 @@
 'use client';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { useParams } from 'src/routes/hooks';
 
 import { _userList } from 'src/_mock';

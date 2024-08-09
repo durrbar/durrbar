@@ -4,7 +4,7 @@ import type { IProductItem } from 'src/types/product';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { varAlpha } from 'src/theme/styles';

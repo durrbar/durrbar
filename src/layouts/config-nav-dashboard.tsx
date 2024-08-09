@@ -1,4 +1,4 @@
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 
 import { CONFIG } from 'src/config-global';
 

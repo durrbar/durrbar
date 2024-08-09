@@ -1,4 +1,4 @@
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 
 import axios from 'src/utils/axios-old';
 

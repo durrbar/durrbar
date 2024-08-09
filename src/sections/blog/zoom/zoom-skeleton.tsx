@@ -1,6 +1,6 @@
 import { Box, Stack, Button, Skeleton, Container, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';

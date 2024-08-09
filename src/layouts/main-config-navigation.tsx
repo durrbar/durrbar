@@ -1,4 +1,4 @@
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 
 import { Iconify } from 'src/components/iconify';
 
