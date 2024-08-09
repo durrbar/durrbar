@@ -2,7 +2,7 @@
 
 import { Stack, Button, Container } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { paths } from 'src/routes/paths-old';
 import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';

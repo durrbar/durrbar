@@ -41,7 +41,7 @@ export const Logo = forwardRef<HTMLDivElement, LogoProps>(
         src="/logo/durrbar-icon.svg"
         width={width}
         height={height}
-        // sx={{ width: 40, height: 40, cursor: 'pointer', ...sx }}
+        sx={{ width, height, cursor: 'pointer', ...sx }}
       />
     );
 
@@ -53,7 +53,7 @@ export const Logo = forwardRef<HTMLDivElement, LogoProps>(
         src="/logo/durrbar-full-logo.svg"
         width={width}
         height={height}
-        // sx={{ width: 134, height: 25, cursor: 'pointer', ...sx }}
+        sx={{ width, height, cursor: 'pointer', ...sx }}
       />
     );
 
