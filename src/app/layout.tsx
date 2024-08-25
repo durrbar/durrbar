@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   icons: [
     {
       rel: 'icon',
-      url: '/favicon/favicon.ico',
+      url: '/favicon.ico',
     },
     {
       rel: 'icon',

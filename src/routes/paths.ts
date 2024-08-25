@@ -18,7 +18,7 @@ const ROOTS = {
 
 export const paths = {
 
-  post: {
+  posts: {
     root: `/posts`,
     details: (slug: string) => `/posts/${slug}`,
   },
@@ -76,7 +76,7 @@ export const paths = {
   // Career
   career: {
     root: ROOTS.CAREER,
-    job: {
+    jobs: {
       root: `${ROOTS.CAREER}/jobs`,
       details: (id: string) => `${ROOTS.CAREER}/jobs/${paramCase(id)}`,
     },
@@ -170,7 +170,7 @@ export const paths = {
   // E-learning
   eLearning: {
     root: ROOTS.ELEARNING,
-    course: {
+    courses: {
       root: `${ROOTS.ELEARNING}/courses`,
       details: (id: string) => `${ROOTS.ELEARNING}/courses/${paramCase(id)}`,
     }
@@ -196,7 +196,7 @@ export const paths = {
   // Travel
   travel: {
     root: ROOTS.TRAVEL,
-    tour: {
+    tours: {
       root: `${ROOTS.TRAVEL}/tours`,
       details: (id: string) => `${ROOTS.TRAVEL}/tours/${paramCase(id)}`,
     }

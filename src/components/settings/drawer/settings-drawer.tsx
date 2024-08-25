@@ -10,13 +10,11 @@ import Drawer, { drawerClasses } from '@mui/material/Drawer';
 import { useTheme, useColorScheme } from '@mui/material/styles';
 
 import { paper, varAlpha } from 'src/theme/styles';
-import { defaultFont } from 'src/theme/core/typography';
 
 import { Iconify } from '../../iconify';
 import { BaseOption } from './base-option';
 import { NavOptions } from './nav-options';
 import { Scrollbar } from '../../scrollbar';
-import { FontOptions } from './font-options';
 import { useSettingsContext } from '../context';
 import { defaultSettings } from '../config-settings';
 import { FullScreenButton } from './fullscreen-button';
@@ -27,9 +25,7 @@ import type { SettingsDrawerProps } from '../types';
 
 export function SettingsDrawer({
   sx,
-  hideFont,
   hideCompact,
-  hidePresets,
   hideNavColor,
   hideContrast,
   hideNavLayout,
@@ -134,14 +130,6 @@ export function SettingsDrawer({
     />
   );
 
-  const renderFont = (
-    <FontOptions
-      value={settings.fontFamily}
-      onClickOption={(newValue) => settings.onUpdateField('fontFamily', newValue)}
-      options={[defaultFont, 'Inter', 'DM Sans', 'Nunito Sans']}
-    />
-  );
-
   return (
     <Drawer
       anchor="right"
@@ -170,7 +158,6 @@ export function SettingsDrawer({
             {!hideCompact && renderCompact}
           </Box>
           {!(hideNavLayout && hideNavColor) && renderNav}
-          {!hideFont && renderFont}
         </Stack>
       </Scrollbar>
     </Drawer>

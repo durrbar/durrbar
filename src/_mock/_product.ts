@@ -118,8 +118,7 @@ const SALE_LABELS = [...Array(20)].map((_, index) => ({
 
 const RATINGS = [...Array(5)].map((_, index) => ({
   name: `${index + 1} Star`,
-  starCount: _mock.number.nativeL(index),
-  reviewCount: _mock.number.nativeL(index + 1),
+  count: _mock.number.nativeL(index),
 }));
 
 // ----------------------------------------------------------------------

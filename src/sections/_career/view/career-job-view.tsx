@@ -2,23 +2,16 @@
 
 import type { IJobItem } from 'src/types/job';
 
-import { useEffect } from 'react';
-
-import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
-import Typography from '@mui/material/Typography';
 
-import { useBoolean } from 'src/hooks/use-boolean';
-import { useResponsive } from 'src/hooks/use-responsive';
-
+import { CONFIG } from 'src/config-global';
 import { _mock, _socials } from 'src/_mock';
 
-import { Iconify } from 'src/components/iconify';
-import { SplashScreen } from 'src/components/loading-screen';
+import { SvgColor } from 'src/components/svg-color';
 
 import { Advertisement } from '../../advertisement';
 import { CareerNewsletter } from '../career-newsletter';
@@ -31,103 +24,107 @@ import { CareerJobDetailsCompanySimilar } from '../details/career-job-details-co
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  job: IJobItem;
-  similarJobs: IJobItem[];
+type ViewProps = {
+  job?: IJobItem;
+  relatedJobs?: IJobItem[];
+  jobsFromCompany?: IJobItem[];
 };
 
-export function CareerJobView({ job, similarJobs }: Props) {
-  const mdUp = useResponsive('up', 'md');
-
-  const loading = useBoolean(true);
-
-  useEffect(() => {
-    const fakeLoading = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      loading.onFalse();
-    };
-    fakeLoading();
-  }, [loading]);
-
-  if (loading.value) {
-    return <SplashScreen />;
-  }
+export function CareerJobView({ job, relatedJobs, jobsFromCompany }: ViewProps) {
+  const renderSocials = (
+    <Box gap={1.5} display="flex" sx={{ mt: 5 }}>
+      <Box component="span" sx={{ lineHeight: '30px', typography: 'subtitle2' }}>
+        Share:
+      </Box>
+      <Box gap={1} display="flex" alignItems="center" flexWrap="wrap">
+        {_socials.map((social) => (
+          <Button
+            key={social.value}
+            size="small"
+            variant="outlined"
+            startIcon={
+              (social.value === 'twitter' && (
+                <SvgColor
+                  width={20}
+                  src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+                />
+              )) || (
+                <Box
+                  component="img"
+                  loading="lazy"
+                  alt={social.name}
+                  src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+                  sx={{ width: 20, height: 20 }}
+                />
+              )
+            }
+          >
+            {social.name}
+          </Button>
+        ))}
+      </Box>
+    </Box>
+  );
 
   return (
     <>
-      <CareerJobDetailsHero job={job} />
+      <CareerJobDetailsHero
+        slug={job?.slug || ''}
+        category={job?.category || ''}
+        locations={job?.locations || []}
+        deadline={job?.deadline || ''}
+        favorited={job?.favorited || false}
+        totalViews={job?.totalViews || 0}
+      />
 
       <Container
         sx={{
-          overflow: 'hidden',
-          pt: { xs: 5, md: 10 },
           pb: 10,
+          mt: { xs: 5, md: 10 },
         }}
       >
-        <Grid container spacing={{ xs: 5, md: 8 }}>
-          {!mdUp && (
-            <Grid xs={12} md={5} lg={4}>
-              <CareerJobDetailsInfo job={job} />
-            </Grid>
-          )}
-
+        <Grid container disableEqualOverflow spacing={{ xs: 5, md: 8 }}>
           <Grid xs={12} md={7} lg={8}>
-            <CareerJobDetailsSummary job={job} />
+            <CareerJobDetailsSummary
+              content={job?.content || ''}
+              skills={job?.skills || []}
+              benefits={job?.benefits || []}
+              locationMap={job?.locationMap || []}
+            />
 
             <Divider sx={{ my: 5 }} />
 
-            <Stack direction="row" flexWrap="wrap" sx={{ mt: 5 }}>
-              <Typography variant="subtitle2" sx={{ mt: 0.75, mr: 1.5 }}>
-                Share:
-              </Typography>
-
-              <Stack direction="row" alignItems="center" flexWrap="wrap">
-                {_socials.map((social) => (
-                  <Button
-                    key={social.value}
-                    size="small"
-                    variant="outlined"
-                    startIcon={<Iconify icon={social.icon} />}
-                    sx={{
-                      m: 0.5,
-                      flexShrink: 0,
-                      color: social.color,
-                      borderColor: social.color,
-                      '&:hover': {
-                        borderColor: social.color,
-                        bgcolor: alpha(social.color, 0.08),
-                      },
-                    }}
-                  >
-                    {social.name}
-                  </Button>
-                ))}
-              </Stack>
-            </Stack>
+            {renderSocials}
           </Grid>
 
-          <Grid xs={12} md={5} lg={4}>
-            <Stack spacing={5}>
-              {mdUp && <CareerJobDetailsInfo job={job} />}
+          <Grid xs={12} md={5} lg={4} sx={{ gap: 5, display: 'flex', flexDirection: 'column' }}>
+            <CareerJobDetailsInfo
+              level={job?.level || ''}
+              deadline={job?.deadline || ''}
+              createdAt={job?.createdAt || ''}
+              languages={job?.languages || []}
+              experience={job?.experience || ''}
+            />
 
-              <CareerJobDetailsCompanyInfo job={job} />
+            <CareerJobDetailsCompanyInfo company={job?.company} />
 
-              <CareerJobDetailsCompanySimilar jobs={similarJobs} />
+            {!!jobsFromCompany?.length && <CareerJobDetailsCompanySimilar jobs={jobsFromCompany} />}
 
-              <Advertisement
-                advertisement={{
-                  title: 'Advertisement',
-                  description: 'Duis leo. Donec orci lectus, aliquam ut, faucibus non',
-                  imageUrl: _mock.image.career(2),
-                  path: '',
-                }}
-              />
-            </Stack>
+            <Advertisement
+              title="Advertisement"
+              description="Duis leo. Donec orci lectus, aliquam ut, faucibus non"
+              imageUrl={_mock.image.career(2)}
+              action={
+                <Button variant="contained" color="primary">
+                  Go now
+                </Button>
+              }
+            />
           </Grid>
         </Grid>
       </Container>
 
-      <CareerJobListSimilar jobs={similarJobs} />
+      {!!relatedJobs?.length && <CareerJobListSimilar jobs={relatedJobs} />}
 
       <CareerNewsletter />
     </>

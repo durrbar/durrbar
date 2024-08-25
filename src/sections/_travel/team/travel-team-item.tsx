@@ -42,7 +42,7 @@ type Props = {
 };
 
 export function TravelTeamItem({ member }: Props) {
-  const { name, role, photo } = member;
+  const { name, role, photoUrl } = member;
 
   return (
     <Box
@@ -81,7 +81,7 @@ export function TravelTeamItem({ member }: Props) {
       </StyledOverlay>
 
       <m.div variants={varHover()} transition={varTranHover()}>
-        <Image src={photo} alt={name} ratio="3/4" />
+        <Image src={photoUrl} alt={name} ratio="3/4" />
       </m.div>
     </Box>
   );

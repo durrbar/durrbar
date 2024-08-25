@@ -59,7 +59,7 @@ export const _courses = [...Array(12)].map((_, index) => {
     createdAt: _mock.time(index),
     category: _tags[index],
     slug: _mock.courseTitle(index),
-    bestSeller: index === 2 || false,
+    isBestSeller: index === 2 || false,
     coverUrl: _mock.image.course(index),
     ratingNumber: _mock.number.rating(index),
     description: _mock.description(index),

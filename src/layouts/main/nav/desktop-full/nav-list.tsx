@@ -1,40 +1,40 @@
-import { useEffect, useCallback } from 'react';
+import { useRef, useMemo, useState, useEffect, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Fade from '@mui/material/Fade';
-import Stack from '@mui/material/Stack';
 import Portal from '@mui/material/Portal';
-import Grid from '@mui/material/Unstable_Grid2';
+import Typography from '@mui/material/Typography';
 
 import { usePathname } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 import { useActiveLink } from 'src/routes/hooks/use-active-link';
+import { isExternalLink, removeLastSlash } from 'src/routes/utils';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { Label } from 'src/components/label';
-import { Image } from 'src/components/image';
+import { NavLi, NavUl } from 'src/components/nav-section';
 
 import { NavItem } from './nav-item';
-import { StyledMenu, StyledSubheader } from './styles';
 
 import type { NavItemBaseProps, NavChildrenProps } from '../types';
 
 // ----------------------------------------------------------------------
 
-export default function NavList({ item }: { item: NavItemBaseProps }) {
+export default function NavList({ data }: { data: NavItemBaseProps }) {
   const pathname = usePathname();
+
+  const navItemRef = useRef<HTMLButtonElement | null>(null);
+
+  const clientRect = useClientRect(navItemRef);
 
   const menuOpen = useBoolean();
 
-  const active = useActiveLink(item.path, false);
+  const active = useActiveLink(data.path, !!data.children);
 
-  const externalLink = item.path.includes('http');
+  const mainList = data.children ? data.children.filter((list) => list.subheader !== 'More') : [];
 
-  const mainList = item.children ? item.children.filter((list) => list.subheader !== 'More') : [];
-
-  const moreList = item.children ? item.children.find((list) => list.subheader === 'More') : null;
+  const moreList = data.children ? data.children.find((list) => list.subheader === 'More') : null;
 
   useEffect(() => {
     if (menuOpen.value) {
@@ -44,115 +44,169 @@ export default function NavList({ item }: { item: NavItemBaseProps }) {
   }, [pathname]);
 
   const handleOpenMenu = useCallback(() => {
-    if (item.children) {
+    if (data.children) {
       menuOpen.onTrue();
     }
-  }, [item.children, menuOpen]);
+  }, [data.children, menuOpen]);
 
-  return (
-    <>
+  const handleCloseMenu = useCallback(() => {
+    menuOpen.onFalse();
+  }, [menuOpen]);
+
+  const renderNavItem = useMemo(
+    () => (
       <NavItem
-        item={item}
+        ref={navItemRef}
+        // slots
+        path={data.path}
+        title={data.title}
+        // state
         active={active}
-        open={menuOpen.value}
-        externalLink={externalLink}
+        hasChild={!!data.children}
+        open={data.children && !!menuOpen.value}
+        externalLink={isExternalLink(data.path)}
+        // action
         onMouseEnter={handleOpenMenu}
-        onMouseLeave={menuOpen.onFalse}
+        onMouseLeave={handleCloseMenu}
       />
+    ),
+    [data.path, data.title, data.children, active, menuOpen.value, handleOpenMenu, handleCloseMenu]
+  );
 
-      {!!item.children && menuOpen.value && (
-        <Portal>
-          <Fade in={menuOpen.value}>
-            <StyledMenu onMouseEnter={handleOpenMenu} onMouseLeave={menuOpen.onFalse}>
-              <Grid container columns={15}>
-                <Grid xs={12}>
-                  <Box
-                    gap={5}
-                    display="grid"
-                    gridTemplateColumns="repeat(5, 1fr)"
-                    sx={{
-                      p: 5,
-                      height: 1,
-                      position: 'relative',
-                      bgcolor: 'background.neutral',
-                    }}
-                  >
-                    {mainList.map((list) => (
+  if (data.children) {
+    return (
+      <NavLi sx={{ height: 1 }}>
+        {renderNavItem}
+
+        {!!menuOpen.value && (
+          <Portal>
+            <Fade in>
+              <Box
+                onMouseEnter={handleOpenMenu}
+                onMouseLeave={handleCloseMenu}
+                sx={{
+                  pl: 5,
+                  left: 0,
+                  width: 1,
+                  position: 'fixed',
+                  bgcolor: 'background.neutral',
+                  zIndex: (theme) => theme.zIndex.modal,
+                  boxShadow: (theme) => theme.customShadows.dropdown,
+                  top: Math.round(clientRect.top + clientRect.height),
+                }}
+              >
+                <Box component="nav">
+                  <NavUl sx={{ width: 1, gap: 5, flexDirection: 'row' }}>
+                    {mainList?.map((list) => (
                       <NavSubList
                         key={list.subheader}
                         subheader={list.subheader}
-                        cover={list.cover}
+                        coverUrl={list.coverUrl}
                         items={list.items}
-                        isNew={list.isNew}
                       />
                     ))}
-                  </Box>
-                </Grid>
 
-                {moreList && (
-                  <Grid xs={3}>
-                    <Box sx={{ bgcolor: 'background.default', p: 5 }}>
+                    {moreList && (
                       <NavSubList subheader={moreList.subheader} items={moreList.items} />
-                    </Box>
-                  </Grid>
-                )}
-              </Grid>
-            </StyledMenu>
-          </Fade>
-        </Portal>
-      )}
-    </>
+                    )}
+                  </NavUl>
+                </Box>
+              </Box>
+            </Fade>
+          </Portal>
+        )}
+      </NavLi>
+    );
+  }
+
+
+  return <NavLi sx={{ height: 1 }}>{renderNavItem}</NavLi>;
+}
+
+// ----------------------------------------------------------------------
+
+function NavSubList({ subheader, coverUrl, items }: NavChildrenProps) {
+  const pathname = usePathname();
+
+  return (
+    <NavLi
+      sx={{
+        py: 5,
+        width: 1 / 6,
+        ...(subheader === 'More' && {
+          px: 5,
+          width: 'calc(100% / 6 + 80px)',
+          bgcolor: 'background.default',
+        }),
+      }}
+    >
+      <Typography variant="h6" sx={{ mb: 2 }}>
+        {subheader}
+      </Typography>
+
+      <NavUl sx={{ gap: 1.25 }}>
+        {coverUrl && (
+          <NavLi sx={{ mb: 1.5 }}>
+            <Link component={RouterLink} href={items[0].path ?? ''}>
+              <Box
+                component="img"
+                alt={coverUrl}
+                src={coverUrl}
+                sx={{
+                  borderRadius: 1,
+                  cursor: 'pointer',
+                  objectFit: 'cover',
+                  aspectRatio: '16/10',
+                  transition: (theme) => theme.transitions.create('all'),
+                  '&:hover': {
+                    opacity: 0.8,
+                    boxShadow: (theme) => theme.customShadows.z24,
+                  },
+                }}
+              />
+            </Link>
+          </NavLi>
+        )}
+
+        {items.map((item) => (
+          <NavLi key={item.title}>
+            <NavItem
+              path={item.path}
+              title={item.title}
+              active={item.path === removeLastSlash(pathname)}
+              subItem
+            />
+          </NavLi>
+        ))}
+      </NavUl>
+    </NavLi>
   );
 }
 
 // ----------------------------------------------------------------------
 
-function NavSubList({ subheader, isNew, cover, items }: NavChildrenProps) {
-  const pathname = usePathname();
+const useClientRect = (ref: React.RefObject<HTMLElement>): { top: number; height: number } => {
+  const [clientRect, setClientRect] = useState<{ top: number; height: number }>({
+    top: 0,
+    height: 0,
+  });
 
-  const coverPath = items.length ? items[0].path : '';
+  const handleGetClientRect = useCallback(() => {
+    const element = ref.current;
 
-  const moreList = subheader === 'More';
+    if (element) {
+      const rect = element.getBoundingClientRect();
+      setClientRect({ top: rect.top, height: rect.height });
+    }
+  }, [ref]);
 
-  return (
-    <Stack spacing={2}>
-      <StyledSubheader>
-        {subheader}
-        {isNew && (
-          <Label color="info" sx={{ ml: 1 }}>
-            NEW
-          </Label>
-        )}
-      </StyledSubheader>
+  useEffect(() => {
+    handleGetClientRect();
 
-      {!moreList && coverPath && (
-        <Link component={RouterLink} href={coverPath}>
-          <Image
-            disabledEffect
-            alt={cover}
-            src={cover || '/assets/placeholder.svg'}
-            ratio="16/9"
-            sx={{
-              borderRadius: 1,
-              cursor: 'pointer',
-              boxShadow: (theme) => theme.customShadows.z8,
-              transition: (theme) => theme.transitions.create('all'),
-              '&:hover': {
-                opacity: 0.8,
-                boxShadow: (theme) => theme.customShadows.z24,
-              },
-            }}
-          />
-        </Link>
-      )}
+    window.addEventListener('scroll', handleGetClientRect);
+    return () => window.removeEventListener('scroll', handleGetClientRect);
+  }, [handleGetClientRect]);
 
-      <Stack spacing={1.5} alignItems="flex-start">
-        {items.map((item) => {
-          const active = pathname === item.path || pathname === `${item.path}/`;
+  return clientRect;
+};
 
-          return <NavItem key={item.title} item={item} active={active} subItem />;
-        })}
-      </Stack>
-    </Stack>
-  );
-}

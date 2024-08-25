@@ -1,39 +1,41 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { ICaseStudy } from 'src/types/case-study';
 
+import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { Image } from 'src/components/image';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   project: ICaseStudy;
 };
 
-export function MarketingCaseStudyItem({ project }: Props) {
-  const { id, title, coverUrl, category } = project;
-
+export function MarketingCaseStudyItem({ project, sx, ...other }: Props) {
   return (
-    <div>
-      <Image src={coverUrl} alt={title} ratio="1/1" sx={{ borderRadius: 2 }} />
+    <Box sx={{ minWidth: 0, ...sx }} {...other}>
+      <Image src={project.coverUrl} alt={project.title} ratio="1/1" sx={{ borderRadius: 2 }} />
 
-      <Stack spacing={1} sx={{ pt: 2.5, px: 2.5 }}>
-        <Typography variant="overline" sx={{ color: 'text.disabled' }}>
-          {category}
+      <Box display="flex" flexDirection="column" sx={{ pt: 2.5, px: 2.5 }}>
+        <Typography variant="overline" sx={{ mb: 1, color: 'text.disabled' }}>
+          {project.category}
         </Typography>
 
-        <Link component={RouterLink} href={paths.marketing.caseStudy.details(id)} color="inherit">
-          <TextMaxLine variant="h5" line={1}>
-            {title}
-          </TextMaxLine>
+        <Link
+          component={RouterLink}
+          href={paths.marketing.caseStudy.details(project.id)}
+          color="inherit"
+          variant="h6"
+          noWrap
+        >
+          {project.title}
         </Link>
-      </Stack>
-    </div>
+      </Box>
+    </Box>
   );
 }

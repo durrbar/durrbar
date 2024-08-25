@@ -8,13 +8,15 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 
+import { CONFIG } from 'src/config-global';
+
 import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
 export function MarketingNewsletter({ sx, ...other }: BoxProps) {
   return (
-    <Box sx={{ py: 8, bgcolor: 'background.neutral', ...sx }} {...other}>
+    <Box component="section" sx={{ py: 10, bgcolor: 'background.neutral', ...sx }} {...other}>
       <Container>
         <Stack
           spacing={3}
@@ -29,17 +31,22 @@ export function MarketingNewsletter({ sx, ...other }: BoxProps) {
             sx={{ textAlign: { xs: 'center', md: 'left' } }}
           >
             <SvgColor
-              src="/assets/icons/ic_newsletter.svg"
-              sx={{ width: 80, height: 80, color: 'primary.main' }}
+              width={80}
+              src={`${CONFIG.site.assetURL}/assets/icons/duotone/ic-newsletter.svg`}
+              sx={{
+                background: (theme) =>
+                  `linear-gradient(to bottom, ${theme.vars.palette.primary.light}, ${theme.vars.palette.primary.main})`,
+              }}
             />
 
-            <Stack spacing={1}>
-              <Typography variant="h4">Sign Up For Newsletter</Typography>
-
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            <div>
+              <Typography variant="h4" component="h6">
+                Sign up for newsletter
+              </Typography>
+              <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
                 Receive 50% discount on first project
               </Typography>
-            </Stack>
+            </div>
           </Stack>
 
           <TextField
@@ -49,21 +56,12 @@ export function MarketingNewsletter({ sx, ...other }: BoxProps) {
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
-                  <Button
-                    size="large"
-                    color="inherit"
-                    variant="contained"
-                    sx={{
-                      height: 54,
-                      borderTopLeftRadius: 0,
-                      borderBottomLeftRadius: 0,
-                    }}
-                  >
-                    Sign Up
+                  <Button size="large" color="inherit" variant="contained">
+                    Sign up
                   </Button>
                 </InputAdornment>
               ),
-              sx: { pr: 0 },
+              sx: { pr: '4px' },
             }}
             sx={{ maxWidth: 466 }}
           />

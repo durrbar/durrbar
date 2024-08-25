@@ -1,10 +1,9 @@
-// ----------------------------------------------------------------------
-
-export type MapOfficeProps = {
-  email: string;
-  photo?: string;
+export type MapLocationProps = {
+  id: string;
+  email?: string;
+  photoUrl?: string;
   address: string;
   country?: string;
-  latlng: number[];
-  phoneNumber: string;
+  phoneNumber?: string;
+  position: { lat: number; lng: number };
 };

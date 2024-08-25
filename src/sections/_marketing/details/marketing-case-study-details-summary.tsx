@@ -1,5 +1,7 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { ICaseStudy } from 'src/types/case-study';
 
+import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
@@ -9,20 +11,54 @@ import IconButton from '@mui/material/IconButton';
 import { fDate } from 'src/utils/format-time';
 
 import { _socials } from 'src/_mock';
+import { CONFIG } from 'src/config-global';
 
-import { Iconify } from 'src/components/iconify';
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  caseStudy: ICaseStudy;
-};
+type Props = BoxProps & Partial<ICaseStudy>;
 
-export function MarketingCaseStudyDetailsSummary({ caseStudy }: Props) {
-  const { title, description, category, website, createdAt } = caseStudy;
+export function MarketingCaseStudyDetailsSummary({
+  sx,
+  title,
+  website,
+  category,
+  createdAt,
+  description,
+  ...other
+}: Props) {
+  const renderSocials = (
+    <Box display="flex">
+      {_socials.map((social) => (
+        <IconButton key={social.value} color="inherit">
+          {(social.value === 'twitter' && (
+            <SvgColor
+              width={20}
+              src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+            />
+          )) || (
+              <Box
+                component="img"
+                loading="lazy"
+                alt={social.name}
+                src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+                sx={{ width: 20, height: 20 }}
+              />
+            )}
+        </IconButton>
+      ))}
+    </Box>
+  );
 
   return (
-    <Stack spacing={3} sx={{ p: 5, borderRadius: 2, bgcolor: 'background.neutral' }}>
+    <Box
+      gap={3}
+      display="flex"
+      flexDirection="column"
+      sx={{ p: 5, borderRadius: 2, bgcolor: 'background.neutral', ...sx }}
+      {...other}
+    >
       <Stack spacing={2}>
         <Typography variant="overline" sx={{ color: 'text.disabled' }}>
           summary
@@ -61,17 +97,12 @@ export function MarketingCaseStudyDetailsSummary({ caseStudy }: Props) {
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <Stack direction="row" alignItems="center" spacing={0.5}>
-        <Typography variant="subtitle2">Share:</Typography>
-
-        <Stack direction="row">
-          {_socials.map((social) => (
-            <IconButton key={social.value}>
-              <Iconify icon={social.icon} sx={{ color: social.color }} />
-            </IconButton>
-          ))}
-        </Stack>
-      </Stack>
-    </Stack>
+      <Box display="flex" alignItems="center">
+        <Typography variant="subtitle2" sx={{ mr: 1 }}>
+          Share:
+        </Typography>
+        {renderSocials}
+      </Box>
+    </Box>
   );
 }

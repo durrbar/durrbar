@@ -6,7 +6,6 @@ import { RouterLink } from 'src/routes/components';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 import {
   Carousel,
   useCarousel,
@@ -26,7 +25,7 @@ export function ZoomLatestPostsSkeleton() {
   const viewAllBtn = (
     <Button
       component={RouterLink}
-      href={paths.post.root}
+      href={paths.posts.root}
       color="inherit"
       endIcon={<Iconify icon="carbon:chevron-right" />}
     >
@@ -107,9 +106,7 @@ export function ZoomPostSkeleton() {
         <Stack spacing={2}>
           <Skeleton variant="text" width="40%" height={20} />
 
-          <TextMaxLine variant="h4">
-            <Skeleton />
-          </TextMaxLine>
+          <Skeleton />
         </Stack>
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>

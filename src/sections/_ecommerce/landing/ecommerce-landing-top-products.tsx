@@ -34,7 +34,7 @@ export function EcommerceLandingTopProducts({ products }: { products: IProductIt
         }}
         sx={{ mb: { xs: 3, md: 8 } }}
       >
-        {products.slice(4, 8).map((product) => (
+        {products.slice(0, 4).map((product) => (
           <EcommerceProductItemHot key={product.id} product={product} />
         ))}
       </Box>
@@ -47,7 +47,7 @@ export function EcommerceLandingTopProducts({ products }: { products: IProductIt
           md: 'repeat(2, 1fr)',
         }}
       >
-        <EcommerceProductItemTop variant="large" product={products[6]} />
+        <EcommerceProductItemTop variant="large" product={products[4]} />
 
         <Box
           gap={3}
@@ -57,8 +57,8 @@ export function EcommerceLandingTopProducts({ products }: { products: IProductIt
             md: 'repeat(2, 1fr)',
           }}
         >
-          <EcommerceProductItemTop product={products[4]} />
-          <EcommerceProductItemTop product={products[10]} />
+          <EcommerceProductItemTop product={products[5]} />
+          <EcommerceProductItemTop product={products[6]} />
         </Box>
       </Box>
     </Container>

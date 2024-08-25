@@ -68,7 +68,7 @@ export function EcommerceLandingFeaturedProducts({ products }: { products: IProd
             display="grid"
             gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
           >
-            {products.slice(1, 3).map((product, index) => (
+            {products.slice(0, 2).map((product, index) => (
               <EcommerceProductItemCountDown
                 key={product.id}
                 product={product}
@@ -88,7 +88,7 @@ export function EcommerceLandingFeaturedProducts({ products }: { products: IProd
               lg: 'repeat(2, 1fr)',
             }}
           >
-            {products.slice(4, 8).map((product) => (
+            {products.slice(2, 6).map((product) => (
               <EcommerceProductItemHot key={product.id} product={product} />
             ))}
           </Box>

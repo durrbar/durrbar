@@ -1,6 +1,6 @@
 'use client';
 
-import CompactLayout from 'src/layouts/auth/modern-compact';
+import { AuthCenteredLayout } from 'src/layouts/auth/centered';
 
 import { AuthGuard } from 'src/auth/guard';
 
@@ -13,7 +13,7 @@ type Props = {
 export default function Layout({ children }: Props) {
   return (
     <AuthGuard>
-      <CompactLayout>{children}</CompactLayout>
+      <AuthCenteredLayout>{children}</AuthCenteredLayout>
     </AuthGuard>
   );
 }

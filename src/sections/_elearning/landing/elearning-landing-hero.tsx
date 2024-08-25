@@ -1,22 +1,22 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
 import { _mock } from 'src/_mock';
-import { HEADER } from 'src/layouts/config-layout';
+import { CONFIG } from 'src/config-global';
 import { varAlpha, bgGradient } from 'src/theme/styles';
-import ElearningHeroIllustration from 'src/assets/zone/illustrations/elearning-hero-illustration';
+import ElearningHeroIllustration from 'src/assets/illustrations/elearning-hero-illustration';
 
 import { Iconify } from 'src/components/iconify';
 import { PlayerDialog } from 'src/components/player';
@@ -31,110 +31,117 @@ const SUMMARY = [
 
 // ----------------------------------------------------------------------
 
-export function ElearningLandingHero() {
+export function ElearningLandingHero({ sx, ...other }: BoxProps) {
   const theme = useTheme();
 
-  const mdUp = useResponsive('up', 'md');
+  const openVideo = useBoolean();
 
-  const videoOpen = useBoolean();
+  const renderContent = (
+    <Stack
+      alignItems={{ xs: 'center', md: 'flex-start' }}
+      sx={{
+        textAlign: { xs: 'center', md: 'unset' },
+      }}
+    >
+      <Typography variant="h1">
+        Free
+        <Box component="span" sx={{ color: 'text.disabled' }}>
+          {` Online `}
+        </Box>
+        <Box component="span" sx={{ color: 'primary.main', textDecoration: 'underline' }}>
+          {` Courses`}
+        </Box>
+        {` from the experts`}
+      </Typography>
+
+      <Typography sx={{ mt: 3, maxWidth: 480, color: 'text.secondary' }}>
+        Etiam sollicitudin, ipsum eu pulvinar rutrum, tellus ipsum laoreet sapien, quis venenatis
+        ante odio sit amet eros.
+      </Typography>
+
+      <Box
+        gap={2.5}
+        display="flex"
+        flexWrap="wrap"
+        alignItems="center"
+        justifyContent={{ xs: 'center', md: 'unset' }}
+        sx={{ mt: 5, mb: 8 }}
+      >
+        <Button color="inherit" size="large" variant="contained">
+          Ready start
+        </Button>
+
+        <Box gap={1.5} display="flex" alignItems="center" sx={{ typography: 'h6' }}>
+          <Fab size="medium" color="info" onClick={openVideo.onTrue}>
+            <Iconify width={22} icon="solar:play-outline" />
+          </Fab>
+          Watch video
+        </Box>
+      </Box>
+
+      <Box display="flex" gap={{ xs: 5, sm: 10 }} justifyContent={{ xs: 'center', md: 'unset' }}>
+        {SUMMARY.map((item) => (
+          <Stack key={item.value} spacing={0.5} sx={{ position: 'relative' }}>
+            <Box
+              sx={{
+                top: 8,
+                left: -4,
+                width: 24,
+                height: 24,
+                opacity: 0.24,
+                borderRadius: '50%',
+                position: 'absolute',
+                bgcolor: `${item.color}.main`,
+              }}
+            />
+            <Typography variant="h3">{fShortenNumber(item.value)}+</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              {item.label}
+            </Typography>
+          </Stack>
+        ))}
+      </Box>
+    </Stack>
+  );
 
   return (
     <>
       <Box
+        component="section"
         sx={{
           ...bgGradient({
-            color: `0deg, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
-            imgUrl: '/assets/background/background-1.jpg',
+            color: `to bottom, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
+            imgUrl: `${CONFIG.site.assetURL}/assets/background/background-1.webp`,
           }),
+          py: 10,
           overflow: 'hidden',
-          mt: { md: `-${HEADER.H_DESKTOP}px` },
-        }}
-      >
-        <Container
-          sx={{
+          position: 'relative',
+          [theme.breakpoints.up('md')]: {
             py: 15,
-            display: { md: 'flex' },
-            alignItems: { md: 'center' },
-            height: { md: `100vh` },
-          }}
-        >
-          <Grid container spacing={3}>
+            minHeight: 760,
+            height: '100vh',
+            maxHeight: 1440,
+            display: 'flex',
+            alignItems: 'center',
+          },
+          ...sx,
+        }}
+        {...other}
+      >
+        <Container>
+          <Grid container alignItems="center" justifyContent="space-between">
             <Grid xs={12} md={6} lg={5}>
-              <Stack
-                sx={{
-                  textAlign: { xs: 'center', md: 'unset' },
-                }}
-              >
-                <Typography variant="h1">
-                  Free
-                  <Box component="span" sx={{ color: 'text.disabled' }}>
-                    {` Online `}
-                  </Box>
-                  <Box component="span" sx={{ color: 'primary.main', textDecoration: 'underline' }}>
-                    {` Courses `}
-                  </Box>
-                  From The Experts
-                </Typography>
-
-                <Typography sx={{ color: 'text.secondary', mt: 3, mb: 5 }}>
-                  Etiam sollicitudin, ipsum eu pulvinar rutrum, tellus ipsum laoreet sapien, quis
-                  venenatis ante odio sit amet eros.
-                </Typography>
-
-                <Stack spacing={3} alignItems="center" direction={{ xs: 'column', md: 'row' }}>
-                  <Button color="inherit" size="large" variant="contained">
-                    Ready Start
-                  </Button>
-
-                  <Stack direction="row" alignItems="center" sx={{ typography: 'h6' }}>
-                    <Fab size="medium" color="info" onClick={videoOpen.onTrue} sx={{ mr: 1 }}>
-                      <Iconify width={24} icon="carbon:play" />
-                    </Fab>
-                    Watch Video
-                  </Stack>
-                </Stack>
-
-                <Divider sx={{ borderStyle: 'dashed', mt: 8, mb: 6 }} />
-
-                <Stack
-                  direction="row"
-                  spacing={{ xs: 3, sm: 10 }}
-                  justifyContent={{ xs: 'center', md: 'unset' }}
-                >
-                  {SUMMARY.map((item) => (
-                    <Stack key={item.value} spacing={0.5} sx={{ position: 'relative' }}>
-                      <Box
-                        sx={{
-                          top: 8,
-                          left: -4,
-                          width: 24,
-                          height: 24,
-                          opacity: 0.24,
-                          borderRadius: '50%',
-                          position: 'absolute',
-                          bgcolor: `${item.color}.main`,
-                        }}
-                      />
-                      <Typography variant="h3">{fShortenNumber(item.value)}+</Typography>
-                      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                        {item.label}
-                      </Typography>
-                    </Stack>
-                  ))}
-                </Stack>
-              </Stack>
+              {renderContent}
             </Grid>
 
-            {mdUp && (
-              <Grid xs={12} md={6} lg={7}>
-                <ElearningHeroIllustration />
-              </Grid>
-            )}
+            <Grid xs={12} md={6} lg={7} sx={{ display: { xs: 'none', md: 'block' } }}>
+              <ElearningHeroIllustration />
+            </Grid>
           </Grid>
         </Container>
       </Box>
 
-      <PlayerDialog open={videoOpen.value} onClose={videoOpen.onFalse} videoPath={_mock.video(0)} />
+      <PlayerDialog open={openVideo.value} onClose={openVideo.onFalse} videoPath={_mock.video(0)} />
     </>
   );
 }

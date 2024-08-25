@@ -4,7 +4,7 @@ import type { IPostItem } from 'src/types/blog';
 
 import {
   _jobs,
-  _brandsColor,
+  _brands,
   _testimonials,
   _jobsByCompanies,
   _jobsByCountries,
@@ -51,10 +51,10 @@ export function CareerLandingView({ latestPosts }: Props) {
 
       <CareerTestimonial testimonials={_testimonials} />
 
-      <CareerOurClients brands={_brandsColor} />
+      <CareerOurClients brands={_brands} />
 
       {latestPosts && (
-        <CardLatestPosts posts={latestPosts} />
+        <CardLatestPosts largePost={latestPosts[0]} smallPosts={latestPosts.slice(1, 5)} />
       )}
 
       <CareerDownloadApp />

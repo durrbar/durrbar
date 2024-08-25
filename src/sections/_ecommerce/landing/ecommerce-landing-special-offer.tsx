@@ -1,21 +1,22 @@
-import type { StackProps } from '@mui/material/Stack';
+import type { BoxProps } from '@mui/material/Box';
 
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
+import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
 import { fAdd } from 'src/utils/format-time';
 
+import { _mock } from 'src/_mock';
 import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 
-import { ProductColorPicker, ProductOptionPicker, ProductCountdownBlock } from '../common';
+import { ProductOptionPicker, ProductCountdownBlock } from '../components';
 
 // ----------------------------------------------------------------------
 
@@ -35,177 +36,129 @@ const MEMORY_OPTIONS = [
 
 // ----------------------------------------------------------------------
 
-export function EcommerceLandingSpecialOffer() {
+export function EcommerceLandingSpecialOffer({ sx, ...other }: BoxProps) {
   const [color, setColor] = useState('red');
 
   const [memory, setMemory] = useState('128gb');
 
-  const handleChangeColor = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    setColor((event.target as HTMLInputElement).value);
-  }, []);
-
-  const handleChangeMemory = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    setMemory((event.target as HTMLInputElement).value);
-  }, []);
-
-  return (
-    <Container
-      sx={{
-        py: { xs: 5, md: 8 },
-      }}
-    >
-      <Typography
-        variant="h3"
-        sx={{
-          mb: 8,
-          textAlign: { xs: 'center', md: 'unset' },
-        }}
-      >
-        Special Offer
-      </Typography>
-
-      <Box
-        gap={{ xs: 5, md: 8 }}
-        display="grid"
-        gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(3, 1fr)' }}
-      >
-        <SpecialOfferCountdown
-          label="New 2022"
-          name="Apple iPhone 14"
-          price="From $999"
-          expired={new Date(fAdd({ days: 1, hours: 8 }))}
-        />
-
-        <Box sx={{ borderRadius: 1.5, bgcolor: 'background.neutral' }}>
-          <Image
-            src="/assets/images/z_product/product_5.png"
-            alt="/assets/images/z_product/product_5.png"
-          />
-        </Box>
-
-        <SpecialOfferBuyNow
-          color={color}
-          memory={memory}
-          onChangeColor={handleChangeColor}
-          onChangeMemory={handleChangeMemory}
-        />
-      </Box>
-    </Container>
-  );
-}
-
-// ----------------------------------------------------------------------
-
-interface SpecialOfferCountdownProps extends StackProps {
-  expired: Date;
-  label: string;
-  name: string;
-  price: string;
-}
-
-function SpecialOfferCountdown({
-  expired,
-  label,
-  name,
-  price,
-  sx,
-  ...other
-}: SpecialOfferCountdownProps) {
-  return (
-    <Stack
+  const renderCountdown = (
+    <Box
+      display="flex"
       alignItems="center"
-      justifyContent="center"
+      flexDirection="column"
       sx={{
         p: 5,
         borderRadius: 2,
         textAlign: 'center',
         boxShadow: (theme) => theme.customShadows.z24,
-        ...sx,
       }}
-      {...other}
     >
       <Typography variant="overline" sx={{ color: 'primary.main' }}>
-        {label}
+        New 2022
       </Typography>
 
-      <Typography variant="h5" sx={{ mt: 1, mb: 3 }}>
-        {name}
+      <Typography component="h6" variant="h5" sx={{ mt: 1, mb: 3 }}>
+        Apple iPhone 14
       </Typography>
 
-      <Typography
-        variant="subtitle2"
+      <Box
+        component="span"
         sx={{
           px: 2,
           py: 1,
           borderRadius: 1,
+          typography: 'subtitle2',
           border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
         }}
       >
-        {price}
-      </Typography>
+        From $999
+      </Box>
 
       <Divider sx={{ borderStyle: 'dashed', my: 3, width: 1 }} />
 
-      <Typography variant="body2" sx={{ mb: 2 }}>
+      <Typography variant="subtitle2" sx={{ mb: 2 }}>
         Deal ends in:
       </Typography>
 
       <ProductCountdownBlock
-        expired={expired}
-        sx={{
-          '& .value': {
+        expired={new Date(fAdd({ days: 1, hours: 8 }))}
+        slotProps={{
+          value: {
             color: 'text.primary',
             bgcolor: 'transparent',
-            border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.32)}`,
+            border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
           },
-          '& .label': { color: 'text.secondary' },
-          '& .separator': { color: 'inherit' },
         }}
       />
-    </Stack>
+    </Box>
   );
-}
 
-// ----------------------------------------------------------------------
-
-interface SpecialOfferBuyNowProps extends StackProps {
-  color: string;
-  memory: string;
-  onChangeColor: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  onChangeMemory: (event: React.ChangeEvent<HTMLInputElement>) => void;
-}
-
-function SpecialOfferBuyNow({
-  color,
-  memory,
-  onChangeColor,
-  onChangeMemory,
-  ...other
-}: SpecialOfferBuyNowProps) {
   return (
-    <Stack spacing={3} alignItems="flex-start" {...other}>
-      <Stack spacing={1}>
-        <Typography variant="h4">Apple iPhone 14</Typography>
-
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          While most people enjoy casino gambling, sports betting, lottery and bingo playing for the
-          fun.
+    <Box
+      component="section"
+      sx={{
+        py: { xs: 5, md: 8 },
+        ...sx,
+      }}
+      {...other}
+    >
+      <Container>
+        <Typography
+          variant="h3"
+          sx={{
+            mb: { xs: 5, md: 8 },
+            textAlign: { xs: 'center', md: 'unset' },
+          }}
+        >
+          Special offer
         </Typography>
-      </Stack>
 
-      <Stack spacing={2}>
-        <Typography variant="subtitle2">Color</Typography>
-        <ProductColorPicker value={color} onChange={onChangeColor} options={COLOR_OPTIONS} />
-      </Stack>
+        <Grid container spacing={{ xs: 5, md: 8 }} disableEqualOverflow>
+          <Grid xs={12} md={4}>
+            {renderCountdown}
+          </Grid>
 
-      <Stack spacing={2}>
-        <Typography variant="subtitle2">Memory</Typography>
-        <ProductOptionPicker value={memory} onChange={onChangeMemory} options={MEMORY_OPTIONS} />
-      </Stack>
+          <Grid xs={12} md={4}>
+            <Image
+              alt="Apple iPhone 14"
+              src={_mock.image.product(4)}
+              ratio="1/1"
+              sx={{
+                width: 1,
+                borderRadius: 1.5,
+                bgcolor: 'background.neutral',
+              }}
+            />
+          </Grid>
 
-      <Button size="large" color="inherit" variant="contained">
-        Buy Now
-      </Button>
-    </Stack>
+          <Grid xs={12} md={4}>
+            <Typography component="h6" variant="h4" sx={{ mb: 1 }}>
+              Apple iPhone 14
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              While most people enjoy casino gambling, sports betting, lottery and bingo playing for
+              the fun.
+            </Typography>
+
+            <ProductOptionPicker
+              color={color}
+              memory={memory}
+              onSelectColor={(newValue) => setColor(newValue)}
+              onSelectMemory={(newValue) => setMemory(newValue)}
+              options={{
+                colors: COLOR_OPTIONS,
+                memory: MEMORY_OPTIONS,
+              }}
+              sx={{ mt: 3, mb: 5 }}
+            />
+
+            <Button size="large" color="inherit" variant="contained">
+              Buy now
+            </Button>
+          </Grid>
+        </Grid>
+      </Container>
+    </Box>
   );
 }
+

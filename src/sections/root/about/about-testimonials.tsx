@@ -26,7 +26,7 @@ import { varFade, MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
-export default function AboutTestimonials() {
+export function AboutTestimonials() {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');

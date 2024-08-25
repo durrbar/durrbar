@@ -17,12 +17,11 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { fDate } from 'src/utils/format-time';
 import { fShortenNumber } from 'src/utils/format-number';
 
-import { varAlpha } from 'src/theme/styles';
+import { maxLine, varAlpha } from 'src/theme/styles';
 import { AvatarShape } from 'src/assets/illustrations';
 
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -142,7 +141,7 @@ export function PostContent({
 }: PostContentProps) {
   const mdUp = useResponsive('up', 'md');
 
-  const linkTo = paths.post.details(id);
+  const linkTo = paths.posts.details(id);
 
   const latestPostLarge = index === 0;
 
@@ -178,9 +177,20 @@ export function PostContent({
       </Typography>
 
       <Link color="inherit" component={RouterLink} href={linkTo}>
-        <TextMaxLine variant={mdUp && latestPostLarge ? 'h5' : 'subtitle2'} line={2} persistent>
+        <Link
+          component={RouterLink}
+          color="inherit"
+          href={linkTo}
+          variant={mdUp && latestPostLarge ? 'h5' : 'subtitle2'}
+          sx={(theme) => ({
+            ...maxLine({
+              line: 2,
+              persistent: theme.typography.subtitle1,
+            }),
+          })}
+        >
           {title}
-        </TextMaxLine>
+        </Link>
       </Link>
 
       <Stack

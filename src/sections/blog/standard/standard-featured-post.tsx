@@ -52,7 +52,7 @@ export function StandardFeaturedPost({ post }: Props) {
 
             <Link
               component={RouterLink}
-              href={paths.post.details(post.slug)}
+              href={paths.posts.details(post.slug)}
               color="inherit"
               variant="h3"
             >

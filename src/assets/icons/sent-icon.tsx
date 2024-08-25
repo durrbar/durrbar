@@ -8,7 +8,7 @@ import { useTheme } from '@mui/material/styles';
 
 // ----------------------------------------------------------------------
 
-function SentIcon({ ...other }: BoxProps) {
+function SentIcon({ sx, ...other }: BoxProps) {
   const theme = useTheme();
 
   const PRIMARY_MAIN = theme.vars.palette.primary.main;
@@ -23,6 +23,7 @@ function SentIcon({ ...other }: BoxProps) {
       fill="none"
       viewBox="0 0 96 97"
       xmlns="http://www.w3.org/2000/svg"
+      sx={{ width: 96, flexShrink: 0, height: 'auto', ...sx }}
       {...other}
     >
       <path

@@ -1,4 +1,5 @@
 import type { IPostItem } from 'src/types/blog';
+import type { BoxProps } from '@mui/material/Box';
 
 import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
@@ -17,23 +18,23 @@ import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   post: IPostItem;
 };
 
-export function CarouselLandingPostItem({ post }: Props) {
+export function CarouselLandingPostItem({ post, sx, ...other }: Props) {
   return (
-    <Stack sx={{ position: 'relative' }}>
+    <Box sx={{ position: 'relative', ...sx }} {...other}>
       <Stack
         sx={{
           width: 1,
           height: 1,
           zIndex: 9,
+          display: 'flex',
           textAlign: 'center',
           position: 'absolute',
-          color: 'common.white',
-          display: 'flex',
           alignItems: 'center',
+          color: 'common.white',
           justifyContent: 'center',
         }}
       >
@@ -48,19 +49,20 @@ export function CarouselLandingPostItem({ post }: Props) {
 
           <Typography sx={{ opacity: 0.72, mb: 10 }}>{post.description}</Typography>
 
-          <Fab component={RouterLink} href={paths.post.details(post.slug)}>
-            <Iconify icon="carbon:chevron-right" />
+          <Fab component={RouterLink} href={paths.posts.details(post.slug)}>
+            <Iconify icon="solar:alt-arrow-right-outline" />
           </Fab>
         </Box>
       </Stack>
 
       <Image
-        src={post.coverUrl}
         alt={post.title}
+        src={post.coverUrl}
         slotProps={{
           overlay: {
-            background: (theme) =>
-              `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)} 0%, ${theme.vars.palette.common.black} 75%)`,
+            backgroundImage: (theme) =>
+              `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)} 0%, ${theme.vars.palette.common.black
+              } 75%)`,
           },
         }}
         sx={{
@@ -68,6 +70,6 @@ export function CarouselLandingPostItem({ post }: Props) {
           height: { xs: 720, md: 960 },
         }}
       />
-    </Stack>
+    </Box>
   );
 }

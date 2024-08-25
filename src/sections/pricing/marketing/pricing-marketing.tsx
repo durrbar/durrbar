@@ -1,3 +1,4 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { IPricingMarketing } from 'src/types/pricing';
 
 import Box from '@mui/material/Box';
@@ -10,69 +11,72 @@ import { PricingMarketingCard } from './pricing-marketing-card';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   plans: IPricingMarketing[];
 };
 
-export function PricingMarketing({ plans }: Props) {
+export function PricingMarketing({ plans, sx, ...other }: Props) {
   return (
-    <Container
+    <Box
+      component="section"
       sx={{
         pt: 10,
         pb: { xs: 5, md: 10 },
+        ...sx,
       }}
+      {...other}
     >
-      <Stack
-        spacing={5}
-        alignItems={{ xs: 'center', md: 'flex-end' }}
-        direction={{ xs: 'column', md: 'row' }}
-        justifyContent={{ md: 'space-between' }}
-        sx={{ mb: { xs: 5, md: 10 } }}
-      >
+      <Container>
         <Stack
-          spacing={3}
-          sx={{
-            maxWidth: 480,
-            mx: { xs: 'auto', md: 'unset' },
-            textAlign: { xs: 'center', md: 'unset' },
-          }}
+          spacing={5}
+          direction={{ xs: 'column', md: 'row' }}
+          justifyContent={{ md: 'space-between' }}
+          alignItems={{ xs: 'center', md: 'flex-end' }}
+          sx={{ mb: { xs: 5, md: 10 } }}
         >
-          <Typography variant="overline" sx={{ color: 'text.disabled' }}>
-            Pricing
-          </Typography>
+          <Stack
+            spacing={3}
+            sx={{
+              maxWidth: 480,
+              mx: { xs: 'auto', md: 'unset' },
+              textAlign: { xs: 'center', md: 'unset' },
+            }}
+          >
+            <Typography variant="overline" sx={{ color: 'text.disabled' }}>
+              Pricing
+            </Typography>
 
-          <Typography variant="h2">Check Our Pricing</Typography>
+            <Typography variant="h2"> Our pricing</Typography>
 
-          <Typography sx={{ color: 'text.secondary' }}>
-            Choose the perfect plan for your needs.
-            <br /> Always flexible to grow
-          </Typography>
+            <Typography sx={{ color: 'text.secondary' }}>
+              Choose your plan and make modern online conversation magic.
+            </Typography>
+          </Stack>
+
+          <Box display="flex" alignItems="center" sx={{ typography: 'overline' }}>
+            MONTHLY
+            <Switch
+              defaultChecked
+              inputProps={{ id: 'plan-checkbox', 'aria-label': 'Plan checkbox' }}
+            />
+            YEARLY (save 10%)
+          </Box>
         </Stack>
 
-        <Stack direction="row" alignItems="center">
-          <Typography variant="overline">MONTHLY</Typography>
-
-          <Switch defaultChecked />
-
-          <Typography variant="overline">YEARLY (save 10%)</Typography>
-        </Stack>
-      </Stack>
-
-      <Box
-        sx={{
-          gap: 4,
-          display: 'grid',
-          alignItems: 'center',
-          gridTemplateColumns: {
+        <Box
+          gap={4}
+          display="grid"
+          gridTemplateColumns={{
             xs: 'repeat(1, 1fr)',
             md: 'repeat(3, 1fr)',
-          },
-        }}
-      >
-        {plans.map((plan) => (
-          <PricingMarketingCard key={plan.license} plan={plan} />
-        ))}
-      </Box>
-    </Container>
+          }}
+          sx={{ alignItems: 'center' }}
+        >
+          {plans.map((plan) => (
+            <PricingMarketingCard key={plan.license} plan={plan} />
+          ))}
+        </Box>
+      </Container>
+    </Box>
   );
 }

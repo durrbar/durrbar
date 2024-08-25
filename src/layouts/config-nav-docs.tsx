@@ -43,7 +43,18 @@ const ICONS = {
 
 // ----------------------------------------------------------------------
 
+
 export const navData = [
+  /**
+   * Getting Started
+   */
+  {
+    subheader: 'Getting Started',
+    items: [
+      { title: 'Home', path: paths.docs.root },
+      { title: 'Introduction', path: paths.docs.introduction },
+    ],
+  },
   /**
    * Overview
    */
@@ -235,6 +246,73 @@ export const navData = [
         info: <Iconify width={18} icon="prime:external-link" />,
       },
       { title: 'Blank', path: paths.dashboard.blank, icon: ICONS.blank },
+    ],
+  },
+];
+
+// /docs/home.md
+// /docs/introduction.md
+// /docs/misc/permission.md
+// /docs/misc/level/level-1b.md
+// /docs/misc/level/level-1a.md
+// /docs/mics/level/level-1a/level-2a.md
+// /docs/mics/level/level-1a/level-2b.md
+// /docs/mics/level/level-1a/level-2b/level-3a.md
+// /docs/mics/level/level-1a/level-2b/level-3b.md
+
+
+export const navData2 = [
+  /**
+   * Getting Started
+   */
+  {
+    subheader: 'Getting Started',
+    items: [
+      { title: 'Home', path: '/docs/home' },
+      { title: 'Introduction', path: '/docs/introduction' },
+    ],
+  },
+  /**
+   * Item State
+   */
+  {
+    subheader: 'Misc',
+    items: [
+      {
+        title: 'Permission',
+        path: '/docs/misc/permission',
+      },
+      {
+        title: 'Level',
+        path: '/docs/misc/level',
+        children: [
+          {
+            title: 'Level 1a',
+            path: '/docs/misc/level/level-1a',
+            children: [
+              {
+                title: 'Level 2a',
+                path: '/docs/mics/level/level-1a/level-2a',
+              },
+              {
+                title: 'Level 2b',
+                path: '/docs/mics/level/level-1a/level-2b',
+                children: [
+                  {
+                    title: 'Level 3a',
+                    path: '/docs/mics/level/level-1a/level-2b/level-3a',
+                  },
+                  {
+                    title: 'Level 3b',
+                    path: '/docs/mics/level/level-1a/level-2b/level-3b',
+                  },
+                ],
+              },
+            ],
+          },
+          { title: 'Level 1b', path: '/docs/misc/level/level-1b' },
+        ],
+      },
     ],
   },
 ];

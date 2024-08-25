@@ -42,7 +42,7 @@ export type ICourseProps = {
   resources: number;
   totalHours: number;
   description: string;
-  bestSeller: boolean;
+  isBestSeller: boolean;
   languages: string[];
   learnList: string[];
   ratingNumber: number;

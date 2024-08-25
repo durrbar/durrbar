@@ -8,7 +8,6 @@ import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { Image } from 'src/components/image';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 import { PostTimeBlock } from '../common';
 
@@ -45,16 +44,16 @@ export function CarouselFeaturedPostItem({ post }: Props) {
 
           <Link
             component={RouterLink}
-            href={paths.post.details(post.slug)}
+            href={paths.posts.details(post.slug)}
             color="inherit"
             variant="h3"
           >
             {post.title}
           </Link>
 
-          <TextMaxLine line={3} variant="body2" sx={{ color: 'text.secondary' }}>
-            {post.description}
-          </TextMaxLine>
+          {/* <TextMaxLine line={3} variant="body2" sx={{ color: 'text.secondary' }}> */}
+          {post.description}
+          {/* </TextMaxLine> */}
         </Stack>
 
         <Stack direction="row" alignItems="center" sx={{ pt: 2, typography: 'body2' }}>

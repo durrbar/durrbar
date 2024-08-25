@@ -68,7 +68,7 @@ export function ZoomLatestPostItem({ post }: Props) {
 
           <Link
             component={RouterLink}
-            href={paths.post.details(post.slug)}
+            href={paths.posts.details(post.slug)}
             variant="h4"
             color="inherit"
             underline="none"

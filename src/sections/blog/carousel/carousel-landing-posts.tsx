@@ -91,7 +91,7 @@ export function CarouselLandingPosts({ posts }: Props) {
             <Button
               color="primary"
               component={RouterLink}
-              href={paths.post.root}
+              href={paths.posts.root}
               endIcon={<Iconify icon="carbon:chevron-right" />}
             >
               View All

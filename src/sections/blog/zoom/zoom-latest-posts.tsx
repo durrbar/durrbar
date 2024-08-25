@@ -43,7 +43,7 @@ export function ZoomLatestPosts({ posts, loading }: Props) {
   const viewAllBtn = (
     <Button
       component={RouterLink}
-      href={paths.post.root}
+      href={paths.posts.root}
       color="inherit"
       endIcon={<Iconify icon="carbon:chevron-right" />}
     >

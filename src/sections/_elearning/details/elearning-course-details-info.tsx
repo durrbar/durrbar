@@ -1,8 +1,8 @@
+import type { CardProps } from '@mui/material/Card';
 import type { ICourseProps } from 'src/types/course';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
-import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
@@ -12,70 +12,84 @@ import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  course: ICourseProps;
-};
+type Props = CardProps &
+  Partial<ICourseProps> & {
+    totalLessons: number;
+  };
 
-export function ElearningCourseDetailsInfo({ course }: Props) {
+export function ElearningCourseDetailsInfo({
+  sx,
+  price,
+  priceSale,
+  totalLessons,
+  resources,
+  ...other
+}: Props) {
   return (
-    <Card sx={{ p: 3, borderRadius: 2 }}>
-      <Stack spacing={3}>
-        <Stack direction="row" sx={{ typography: 'h3' }}>
-          {!!course.priceSale && (
-            <Box
-              component="span"
-              sx={{
-                mr: 1,
-                typography: 'h4',
-                color: 'text.disabled',
-                textDecoration: 'line-through',
-              }}
-            >
-              {fCurrency(course.priceSale)}
-            </Box>
-          )}
-          {fCurrency(course.price)}
-        </Stack>
+    <Card
+      sx={{
+        p: 3,
+        gap: 2,
+        borderRadius: 2,
+        display: 'flex',
+        flexDirection: 'column',
+        ...sx,
+      }}
+      {...other}
+    >
+      <Box display="flex" sx={{ typography: 'h3' }}>
+        {!!priceSale && (
+          <Box
+            component="span"
+            sx={{
+              mr: 1,
+              typography: 'h4',
+              color: 'text.disabled',
+              textDecoration: 'line-through',
+            }}
+          >
+            {fCurrency(priceSale)}
+          </Box>
+        )}
+        {fCurrency(price)}
+      </Box>
 
-        <Stack spacing={2}>
-          <Typography>This course includes:</Typography>
+      <Typography>This course includes:</Typography>
 
-          <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-            <Iconify icon="carbon:document" sx={{ mr: 1 }} />
-            <Box component="strong" sx={{ mr: 0.5 }}>
-              {course.lessons?.length}
-            </Box>
-            Lessons
-          </Stack>
+      <Box gap={1} display="flex" alignItems="center" sx={{ typography: 'body2' }}>
+        <Iconify icon="solar:documents-minimalistic-outline" />
+        <span>
+          <strong>{totalLessons}</strong>
+          {` Lessons`}
+        </span>
+      </Box>
 
-          <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-            <Iconify icon="carbon:document-download" sx={{ mr: 1 }} />
-            <Box component="strong" sx={{ mr: 0.5 }}>
-              {course.resources}
-            </Box>
-            Downloadable resources
-          </Stack>
+      <Box gap={1} display="flex" alignItems="center" sx={{ typography: 'body2' }}>
+        <Iconify icon="solar:file-download-outline" />
+        <span>
+          <strong>{resources}</strong>
+          {` Resources`}
+        </span>
+      </Box>
 
-          <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-            <Iconify icon="carbon:data-accessor" sx={{ mr: 1 }} />
-            Full lifetime access
-          </Stack>
+      <Box gap={1} display="flex" alignItems="center" sx={{ typography: 'body2' }}>
+        <Iconify icon="carbon:data-accessor" />
+        Full lifetime access
+      </Box>
 
-          <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-            <Iconify icon="carbon:devices" sx={{ mr: 1 }} />
-            Access on desktops, tablets, mobile
-          </Stack>
+      <Box gap={1} display="flex" alignItems="center" sx={{ typography: 'body2' }}>
+        <Iconify icon="solar:monitor-smartphone-outline" />
+        Access on desktops, tablets, mobile
+      </Box>
 
-          <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-            <Iconify icon="carbon:certificate" sx={{ mr: 1 }} />
-            Certificate of completion
-          </Stack>
-        </Stack>
+      <Box gap={1} display="flex" alignItems="center" sx={{ typography: 'body2' }}>
+        <Iconify icon="carbon:certificate" />
+        Certificate of completion
+      </Box>
 
-        <Button variant="contained" size="large" color="inherit">
-          Enrol Now
-        </Button>
-      </Stack>
+      <Button variant="contained" size="large" color="inherit" sx={{ mt: 1 }}>
+        Enrol now
+      </Button>
     </Card>
   );
 }

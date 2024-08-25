@@ -1,50 +1,48 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
+import Grid from '@mui/material/Unstable_Grid2';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
+import { CONFIG } from 'src/config-global';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 
-import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export function CareerLandingForRecruiters() {
+export function CareerLandingForRecruiters({ sx, ...other }: BoxProps) {
   const theme = useTheme();
-
-  const mdUp = useResponsive('up', 'md');
 
   return (
     <Box
+      component="section"
       sx={{
         ...bgGradient({
-          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
-          imgUrl: '/assets/background/background-2.jpg',
+          color: `to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0.8)}, ${varAlpha(theme.vars.palette.common.blackChannel, 0.8)}`,
+          imgUrl: `${CONFIG.site.assetURL}/assets/background/background-2.webp`,
         }),
         py: 10,
+        ...sx,
       }}
+      {...other}
     >
-      <Container>
-        <Grid container spacing={3} justifyContent="space-between" alignItems="center">
-          <Grid
-            xs={12}
-            md={6}
-            lg={5}
-            sx={{
-              color: 'common.white',
-              textAlign: { xs: 'center', md: 'left' },
-            }}
-          >
+      <Container
+        sx={{
+          color: 'common.white',
+          textAlign: { xs: 'center', md: 'left' },
+        }}
+      >
+        <Grid container spacing={3} alignItems="center" justifyContent="space-between">
+          <Grid xs={12} md={6} lg={5}>
             <Typography variant="overline" sx={{ color: 'primary.main', mb: 2, display: 'block' }}>
               FOR RECRUITERS
             </Typography>
 
-            <Typography variant="h2">Do You Have A Position To Post Job? </Typography>
+            <Typography variant="h2">Do you have a position to post job? </Typography>
 
             <Typography sx={{ mt: 3, mb: 5, opacity: 0.72 }}>
               Donec mi odio, faucibus at, scelerisque quis, convallis in, nisi. Morbi mattis
@@ -55,17 +53,20 @@ export function CareerLandingForRecruiters() {
               variant="contained"
               size="large"
               color="primary"
-              startIcon={<Iconify icon="carbon:document" />}
+              startIcon={<Iconify icon="solar:file-send-outline" />}
             >
-              Post a Job
+              Post a job
             </Button>
           </Grid>
 
-          {mdUp && (
-            <Grid xs={12} md={6} lg={5}>
-              <Image alt="recruitment" src="/assets/illustrations/illustration_recruitment.svg" />
-            </Grid>
-          )}
+          <Grid xs={12} md={6} lg={5}>
+            <Box
+              component="img"
+              alt="Recruitment illustration"
+              src={`${CONFIG.site.assetURL}/assets/illustrations/illustration-recruitment.svg`}
+              sx={{ width: 480, height: 480 }}
+            />
+          </Grid>
         </Grid>
       </Container>
     </Box>

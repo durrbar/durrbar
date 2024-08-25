@@ -7,10 +7,9 @@ import Typography from '@mui/material/Typography';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import { varAlpha } from 'src/theme/styles';
+import { maxLine, varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 import { PostTimeBlock } from '../common';
 
@@ -64,7 +63,7 @@ export function CardLatestPostItem({ post, order, largePost }: Props) {
       >
         <PostTimeBlock
           createdAt={post.createdAt}
-          // duration={post.duration}
+          duration={post.duration}
           sx={{
             ...(largePost && {
               opacity: 0.72,
@@ -73,8 +72,14 @@ export function CardLatestPostItem({ post, order, largePost }: Props) {
           }}
         />
 
-        <Link component={RouterLink} href={paths.post.details(post.slug)} color="inherit">
-          <TextMaxLine variant={largePost ? 'h3' : 'h6'}>{post.title}</TextMaxLine>
+        <Link
+          component={RouterLink}
+          href={paths.posts.details(post.slug)}
+          color="inherit"
+          variant={largePost ? 'h4' : 'h6'}
+          sx={{ ...maxLine({ line: 2 }) }}
+        >
+          {post.title}
         </Link>
 
         {largePost && <Typography sx={{ opacity: 0.48 }}>{post.description}</Typography>}

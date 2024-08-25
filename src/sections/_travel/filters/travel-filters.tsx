@@ -1,9 +1,9 @@
 import type { Dayjs } from 'dayjs';
-import type { StackProps } from '@mui/material/Stack';
+import type { BoxProps } from '@mui/material/Box';
 
 import { useState, useCallback } from 'react';
 
-import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 
@@ -15,7 +15,7 @@ import { FilterLocation } from './filter-location';
 
 // ----------------------------------------------------------------------
 
-export function TravelFilters({ sx, ...other }: StackProps) {
+export function TravelFilters({ sx, ...other }: BoxProps) {
   const [departureDay, setDepartureDay] = useState<Dayjs | null>(null);
 
   const [guests, setGuests] = useState({
@@ -27,7 +27,7 @@ export function TravelFilters({ sx, ...other }: StackProps) {
     setDepartureDay(newValue);
   }, []);
 
-  const handleIncrementGuests = useCallback(
+  const handleIncrement = useCallback(
     (guest?: string) => {
       if (guest === 'children') {
         setGuests({ ...guests, children: guests.children + 1 });
@@ -38,7 +38,7 @@ export function TravelFilters({ sx, ...other }: StackProps) {
     [guests]
   );
 
-  const handleDecreaseGuests = useCallback(
+  const handleDecrease = useCallback(
     (guest?: string) => {
       if (guest === 'children') {
         setGuests({ ...guests, children: guests.children - 1 });
@@ -50,39 +50,42 @@ export function TravelFilters({ sx, ...other }: StackProps) {
   );
 
   return (
-    <Stack
-      spacing={2.5}
+    <Box
+      gap={2.5}
+      display="flex"
       alignItems={{ md: 'center' }}
-      direction={{ xs: 'column', md: 'row' }}
-      sx={{ p: 4, borderRadius: 2, bgcolor: 'background.neutral', ...sx }}
+      flexDirection={{ xs: 'column', md: 'row' }}
+      sx={{
+        p: 4,
+        borderRadius: 2,
+        bgcolor: 'background.neutral',
+        ...sx,
+      }}
       {...other}
     >
       <FilterLocation />
 
-      <Divider flexItem orientation="vertical" />
+      <Divider flexItem orientation="vertical" sx={{ display: { xs: 'none', md: 'block' } }} />
 
-      <FilterTime departureDay={departureDay} onChangeDepartureDay={handleChangeDepartureDay} />
+      <FilterTime value={departureDay} onChange={handleChangeDepartureDay} sx={{ py: 2 }} />
 
-      <Divider flexItem orientation="vertical" />
+      <Divider flexItem orientation="vertical" sx={{ display: { xs: 'none', md: 'block' } }} />
 
       <FilterGuests
-        guests={guests}
-        onDecreaseGuests={handleDecreaseGuests}
-        onIncrementGuests={handleIncrementGuests}
+        value={guests}
+        onDecrease={handleDecrease}
+        onIncrement={handleIncrement}
+        sx={{ py: 2 }}
       />
 
       <Button
         size="large"
-        color="primary"
+        color="secondary"
         variant="contained"
-        sx={{
-          px: 0,
-          flexShrink: 0,
-          minWidth: { xs: 1, md: 48 },
-        }}
+        sx={{ px: 0, flexShrink: 0, minWidth: { xs: 1, md: 48 } }}
       >
         <Iconify icon="carbon:search" />
       </Button>
-    </Stack>
+    </Box>
   );
 }

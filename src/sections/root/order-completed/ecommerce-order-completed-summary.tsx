@@ -1,8 +1,6 @@
-// @ts-nocheck
+import type { BoxProps } from '@mui/material/Box';
 
-import type { IconifyProps } from 'src/components/iconify';
-
-import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
@@ -15,59 +13,68 @@ import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceOrderCompletedSummary() {
+export default function EcommerceOrderCompletedSummary({ sx, ...other }: BoxProps) {
   const { discount, total } = useCheckoutContext();
 
   return (
-    <Stack
-      spacing={3}
+    <Box
+      gap={3}
+      display="flex"
+      flexDirection="column"
       sx={{
-        p: 5,
         borderRadius: 2,
+        p: { xs: 3, sm: 5 },
         border: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
+        ...sx,
       }}
+      {...other}
     >
-      <Typography variant="h5">Booking Details</Typography>
+      <Typography component="h6" variant="h5">
+        Booking details
+      </Typography>
 
-      <LineItem icon="carbon:calendar" label="Departure day" value={fDate(new Date())} />
+      <Row icon="solar:calendar-mark-outline" label="Departure day" value={fDate(new Date())} />
+
+      <Row icon="solar:users-group-rounded-outline" label="Guests" value="2 guest" />
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <LineItem icon="carbon:cube" label="Order code" value="OID_H8SDM" />
+      <Row icon="carbon:barcode" label="Order code" value="KU_H8SDM" />
 
-      <LineItem icon="carbon:calendar" label="Booking day" value={fDate(new Date())} />
+      <Row icon="solar:calendar-mark-outline" label="Booking day" value={fDate(new Date())} />
 
-      <LineItem icon="iconamoon:discount-light" label="Discount" value={fCurrency(discount)} />
+      <Row icon="iconamoon:discount-light" label="Discount" value={fCurrency(discount)} />
 
-      <LineItem icon="carbon:receipt" label="Total" value={fCurrency(total)} />
+      <Row icon="solar:bill-list-outline" label="Total" value={fCurrency(total)} />
 
-      <LineItem icon="carbon:purchase" label="Payment method" value="Paypal" />
-    </Stack>
+      <Row icon="solar:card-outline" label="Payment method" value="Paypal" />
+    </Box>
   );
 }
 
 // ----------------------------------------------------------------------
 
-type LineItemProps = {
-  icon: IconifyProps;
+type RowProps = {
+  icon: string;
   label: string;
-  value: any;
+  value: React.ReactNode;
 };
 
-function LineItem({ icon, label, value }: LineItemProps) {
+function Row({ icon, label, value }: RowProps) {
   return (
-    <Stack
-      direction="row"
+    <Box
+      gap={1}
+      display="flex"
       alignItems="center"
       sx={{ typography: 'body2', color: 'text.secondary' }}
     >
-      <Iconify icon={icon} width={24} sx={{ mr: 1 }} /> {label}
+      <Iconify icon={icon} width={24} /> {label}
       <Typography
         variant="subtitle2"
         sx={{ color: 'text.primary', flexGrow: 1, textAlign: 'right' }}
       >
         {value}
       </Typography>
-    </Stack>
+    </Box>
   );
 }

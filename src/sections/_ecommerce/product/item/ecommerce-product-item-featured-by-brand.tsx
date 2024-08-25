@@ -1,41 +1,41 @@
-import type { StackProps } from '@mui/material/Stack';
+import type { PaperProps } from '@mui/material/Paper';
 import type { IProductItem } from 'src/types/product';
 
-import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import { varAlpha } from 'src/theme/styles';
-
 import { Image } from 'src/components/image';
-import { TextMaxLine } from 'src/components/text-max-line';
 
-import { ProductPrice } from '../../common/product-price';
+import { ProductPrice } from '../../components/product-price';
 
 // ----------------------------------------------------------------------
 
-interface Props extends StackProps {
+type Props = PaperProps & {
   product: IProductItem;
 }
 
 export function EcommerceProductItemFeaturedByBrand({ product, sx, ...other }: Props) {
   return (
-    <Stack
-      spacing={2}
-      direction="row"
+    <Paper
+      variant="outlined"
       sx={{
         p: 2,
+        gap: 2,
+        minWidth: 0,
         borderRadius: 2,
-        border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
+        display: 'flex',
+        bgcolor: 'transparent',
         ...sx,
       }}
       {...other}
     >
       <Image
         src={product.coverUrl}
-        alt={product.coverUrl}
         sx={{
           width: 128,
           height: 128,
@@ -45,29 +45,29 @@ export function EcommerceProductItemFeaturedByBrand({ product, sx, ...other }: P
         }}
       />
 
-      <Stack spacing={0.5} flexGrow={1}>
-        <TextMaxLine variant="body2" line={1} sx={{ fontWeight: 'fontWeightMedium' }}>
+      <Box gap={0.5} display="flex" flexDirection="column" flex="1 1 auto" sx={{ minWidth: 0 }}>
+        <Typography variant="body2" noWrap sx={{ fontWeight: 'fontWeightMedium' }}>
           {product.name}
-        </TextMaxLine>
+        </Typography>
 
-        <TextMaxLine variant="caption" line={1} sx={{ color: 'text.disabled' }}>
+        <Typography variant="caption" noWrap sx={{ color: 'text.disabled' }}>
           {product.category}
-        </TextMaxLine>
+        </Typography>
 
         <ProductPrice price={product.price} priceSale={product.priceSale} />
 
-        <Stack flexGrow={1} alignItems="flex-end" justifyContent="flex-end">
+        <Box display="flex" flexGrow={1} alignItems="flex-end" justifyContent="flex-end">
           <Button
             component={RouterLink}
             href={paths.eCommerce.product.details(product?.id)}
             size="small"
             color="inherit"
-            variant="contained"
+            variant="outlined"
           >
-            Buy Now
+            Buy now
           </Button>
-        </Stack>
-      </Stack>
-    </Stack>
+        </Box>
+      </Box>
+    </Paper>
   );
 }

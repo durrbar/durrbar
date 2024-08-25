@@ -115,7 +115,6 @@ export function FileManagerFileItem({ file, selected, onSelect, onDelete, sx, ..
         variant="subtitle2"
         onClick={details.onTrue}
         sx={{
-          // @ts-ignore
           ...maxLine({ line: 2, persistent: theme.typography.subtitle2 }),
           mt: 2,
           mb: 0.5,

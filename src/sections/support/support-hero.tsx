@@ -1,30 +1,37 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 
+import { CONFIG } from 'src/config-global';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function SupportHero() {
+export function SupportHero({ sx, ...other }: BoxProps) {
   const theme = useTheme();
 
   return (
-    <Stack
+    <Box
+      component="section"
       sx={{
         ...bgGradient({
-          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
-          imgUrl: '/assets/background/background-2.jpg',
+          color: `to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0.8)}, ${varAlpha(theme.vars.palette.common.blackChannel, 0.8)}`,
+          imgUrl: `${CONFIG.site.assetURL}/assets/background/background-2.webp`,
         }),
-        py: 15,
         px: 2.5,
+        display: 'flex',
         alignItems: 'center',
+        py: { xs: 10, md: 15 },
+        flexDirection: 'column',
+        ...sx,
       }}
+      {...other}
     >
       <Typography variant="h2" sx={{ textAlign: 'center', color: 'common.white', mb: 5 }}>
         Welcome to <br />
@@ -46,8 +53,8 @@ export default function SupportHero() {
           ),
           sx: { color: 'common.white' },
         }}
-        sx={{ maxWidth: 366 }}
+        sx={{ maxWidth: 360 }}
       />
-    </Stack>
+    </Box>
   );
 }

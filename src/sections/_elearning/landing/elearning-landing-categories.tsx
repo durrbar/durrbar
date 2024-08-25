@@ -1,3 +1,4 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { ICourseByCategoryProps } from 'src/types/course';
 
 import Box from '@mui/material/Box';
@@ -6,27 +7,34 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
+import Link, { linkClasses } from '@mui/material/Link';
 
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   categories: ICourseByCategoryProps[];
 };
 
-export function ElearningLandingCategories({ categories }: Props) {
+export function ElearningLandingCategories({ categories, sx, ...other }: Props) {
   return (
     <Box
+      component="section"
       sx={{
-        overflow: 'hidden',
         bgcolor: 'background.neutral',
         py: { xs: 10, md: 15 },
+        ...sx,
       }}
+      {...other}
     >
       <Container>
-        <Grid container spacing={{ xs: 8, lg: 3 }} justifyContent={{ lg: 'space-between' }}>
+        <Grid
+          container
+          disableEqualOverflow
+          spacing={{ xs: 5, lg: 3 }}
+          justifyContent={{ lg: 'space-between' }}
+        >
           <Grid
             xs={12}
             lg={4}
@@ -34,7 +42,7 @@ export function ElearningLandingCategories({ categories }: Props) {
               textAlign: { xs: 'center', lg: 'unset' },
             }}
           >
-            <Typography variant="h2">Featured Category</Typography>
+            <Typography variant="h2">Featured category</Typography>
 
             <Typography sx={{ color: 'text.secondary', mt: 2, mb: 5 }}>
               Since wire-frame renderings are relatively simple and fast to calculate, they are
@@ -45,7 +53,7 @@ export function ElearningLandingCategories({ categories }: Props) {
               variant="contained"
               size="large"
               color="inherit"
-              endIcon={<Iconify icon="carbon:chevron-right" />}
+              endIcon={<Iconify icon="solar:alt-arrow-right-outline" />}
             >
               Explore more
             </Button>
@@ -53,13 +61,11 @@ export function ElearningLandingCategories({ categories }: Props) {
 
           <Grid xs={12} lg={7}>
             <Box
-              sx={{
-                gap: 3,
-                display: 'grid',
-                gridTemplateColumns: {
-                  xs: 'repeat(2, 1fr)',
-                  md: 'repeat(3, 1fr)',
-                },
+              gap={3}
+              display="grid"
+              gridTemplateColumns={{
+                xs: 'repeat(2, 1fr)',
+                md: 'repeat(3, 1fr)',
               }}
             >
               {categories.map((category) => (
@@ -85,9 +91,12 @@ function CategoryItem({ category }: CategoryItemProps) {
       variant="outlined"
       sx={{
         p: 3,
+        minWidth: 0,
+        display: 'flex',
         borderRadius: 1.5,
         cursor: 'pointer',
         bgcolor: 'transparent',
+        flexDirection: 'column',
         transition: (theme) =>
           theme.transitions.create('all', {
             duration: theme.transitions.duration.enteringScreen,
@@ -95,15 +104,13 @@ function CategoryItem({ category }: CategoryItemProps) {
         '&:hover': {
           bgcolor: 'background.paper',
           boxShadow: (theme) => theme.customShadows.z24,
-          h6: {
-            color: 'primary.main',
-          },
+          [`& .${linkClasses.root}`]: { color: 'primary.main' },
         },
       }}
     >
-      <TextMaxLine variant="h6" line={1}>
+      <Link color="inherit" variant="h6" noWrap>
         {category.name}
-      </TextMaxLine>
+      </Link>
 
       <Typography variant="body2" sx={{ mt: 1, color: 'text.disabled' }}>
         {category.totalStudents} students

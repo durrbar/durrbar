@@ -1,7 +1,9 @@
 import type { IBrand } from 'src/types/brand';
+import type { BoxProps } from '@mui/material/Box';
 
 import AutoScroll from 'embla-carousel-auto-scroll';
 
+import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 
 import { SvgColor } from 'src/components/svg-color';
@@ -9,39 +11,42 @@ import { Carousel, useCarousel } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   brands: IBrand[];
 };
 
-export function MarketingOurClients({ brands }: Props) {
+export function MarketingOurClients({ brands, sx, ...other }: Props) {
   const carousel = useCarousel(
     {
-      slidesToShow: 6,
-      slidesToScroll: 1,
       loop: true,
+      slidesToShow: 'auto',
+      slideSpacing: '80px',
     },
-    [AutoScroll({ playOnInit: true })]
+    [AutoScroll({ playOnInit: true, speed: 0.5 })]
   );
 
   return (
-    <Container
+    <Box
+      component="section"
       sx={{
-        pt: { xs: 5, md: 10 },
+        py: { xs: 5, md: 10 },
+        ...sx,
       }}
+      {...other}
     >
-      <Carousel carousel={carousel}>
-        {brands.map((brand) => (
-          <SvgColor
-            key={brand.id}
-            src={brand.image}
-            sx={{
-              width: 106,
-              height: 32,
-              color: 'text.disabled',
-            }}
-          />
-        ))}
-      </Carousel>
-    </Container>
+      <Container>
+        <Carousel carousel={carousel}>
+          {brands.map((brand) => (
+            <SvgColor
+              key={brand.id}
+              src={brand.image}
+              width={106}
+              height={32}
+              sx={{ color: 'text.disabled' }}
+            />
+          ))}
+        </Carousel>
+      </Container>
+    </Box>
   );
 }

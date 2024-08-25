@@ -16,7 +16,7 @@ import { StyledReactPlayer } from './styles';
 interface Props extends ReactPlayerProps {
   open: boolean;
   videoPath: string;
-  onClose: VoidFunction;
+  onClose: () => void;
 }
 
 export function PlayerDialog({ videoPath, open, onClose, ...other }: Props) {
@@ -45,7 +45,7 @@ export function PlayerDialog({ videoPath, open, onClose, ...other }: Props) {
           },
         }}
       >
-        <Iconify icon="carbon:close" width={24} />
+        <Iconify icon="eva:close-outline" />
       </IconButton>
 
       {loading.value && (

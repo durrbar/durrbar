@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';

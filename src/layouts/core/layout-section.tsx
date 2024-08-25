@@ -5,6 +5,8 @@ import type { Theme, SxProps, CSSObject } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import GlobalStyles from '@mui/material/GlobalStyles';
 
+import { useResponsive } from 'src/hooks/use-responsive';
+
 import { layoutClasses } from '../classes';
 
 // ----------------------------------------------------------------------
@@ -16,6 +18,7 @@ export type LayoutSectionProps = {
   footerSection?: React.ReactNode;
   headerSection?: React.ReactNode;
   sidebarSection?: React.ReactNode;
+  rightSidebarSection?: React.ReactNode;
 };
 
 export function LayoutSection({
@@ -25,8 +28,9 @@ export function LayoutSection({
   footerSection,
   headerSection,
   sidebarSection,
+  rightSidebarSection,
 }: LayoutSectionProps) {
-  const inputGlobalStyles = (
+  const globalStyles = (
     <GlobalStyles
       styles={{
         body: {
@@ -42,12 +46,29 @@ export function LayoutSection({
     />
   );
 
+  const lgUp = useResponsive('up', 'lg');
+
   return (
     <>
-      {inputGlobalStyles}
+      {globalStyles}
 
       <Box id="root__layout" className={layoutClasses.root} sx={sx}>
-        {sidebarSection ? (
+        {sidebarSection && rightSidebarSection && lgUp ? (
+          <>
+            {sidebarSection}
+            <Box
+              display="flex"
+              flex="1 1 auto"
+              flexDirection="column"
+              className={`${layoutClasses.hasSidebar} ${layoutClasses.hasRightSidebar}`}
+            >
+              {headerSection}
+              {children}
+              {footerSection}
+            </Box>
+            {rightSidebarSection}
+          </>
+        ) : sidebarSection ? (
           <>
             {sidebarSection}
             <Box

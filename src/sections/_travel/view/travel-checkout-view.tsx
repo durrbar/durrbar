@@ -1,22 +1,21 @@
 'use client';
 
-import type { Dayjs } from 'dayjs';
+import type { ITourItem } from 'src/types/tour';
 
 import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { useState, useCallback } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { useBoolean } from 'src/hooks/use-boolean';
+import { paths } from 'src/routes/paths';
+import { useRouter } from 'src/routes/hooks';
 
-import { _tours } from 'src/_mock';
+import { useBoolean } from 'src/hooks/use-boolean';
 
 import { Form } from 'src/components/hook-form';
 
@@ -26,135 +25,138 @@ import { TravelCheckOutShippingForm } from '../checkout/travel-check-out-shippin
 
 // ----------------------------------------------------------------------
 
-export function TravelCheckoutView() {
+const BillingAddressSchema = zod.object({
+  firstName: zod.string().min(1, { message: 'First name is required!' }),
+  lastName: zod.string().min(1, { message: 'Last name is required!' }),
+  fullAddress: zod.string().min(1, { message: 'Full address is required!' }),
+  fullAddress2: zod.string(),
+});
+
+const ShippingAddressSchema = zod.object({
+  firstName: zod.string(),
+  lastName: zod.string(),
+  fullAddress: zod.string(),
+  fullAddress2: zod.string(),
+});
+
+const PaymentMethodsSchema = zod.object({
+  methods: zod.string(),
+  card: zod.object({
+    number: zod.string(),
+    holder: zod.string(),
+    expired: zod.string(),
+    ccv: zod.string(),
+  }),
+});
+
+const TourDetailsSchema = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  departureDay: zod.union([zod.string(), zod.null()]),
+  guests: zod.object({
+    adults: zod.number(),
+    children: zod.number(),
+  }),
+});
+
+export const TravelCheckoutSchema = zod.object({
+  billingAddress: BillingAddressSchema,
+  shippingAddress: ShippingAddressSchema,
+  paymentMethods: PaymentMethodsSchema,
+  tourDetails: TourDetailsSchema,
+});
+
+export type TravelCheckoutSchemaType = zod.infer<typeof TravelCheckoutSchema>;
+
+// ----------------------------------------------------------------------
+
+type ViewProps = {
+  tour?: ITourItem;
+};
+
+export function TravelCheckoutView({ tour }: ViewProps) {
+  const router = useRouter();
+
   const sameBilling = useBoolean();
 
-  const [departureDay, setDepartureDay] = useState<Dayjs | null>(null);
-
-  const [guests, setGuests] = useState({
-    adults: 2,
-    children: 1,
-  });
-
-  const TravelCheckoutSchema = zod.object({
-    billingAddress: zod.object({
-      firstName: zod.string().min(1, { message: 'First name is required' }),
-      lastName: zod.string().min(1, { message: 'Last name is required' }),
-      fullAddress: zod.string().min(1, { message: 'Full address is required' }),
-    }),
-  });
-
   const defaultValues = {
-    billingAddress: {
-      firstName: '',
-      lastName: '',
-      fullAddress: '',
-      fullAddress2: '',
-    },
-    shippingAddress: {
-      firstName: '',
-      lastName: '',
-      fullAddress: '',
-      fullAddress2: '',
-    },
+    billingAddress: { firstName: '', lastName: '', fullAddress: '', fullAddress2: '' },
+    shippingAddress: { firstName: '', lastName: '', fullAddress: '', fullAddress2: '' },
     paymentMethods: {
       methods: 'paypal',
-      card: {
-        cardNumber: '',
-        cardHolder: '',
-        expirationDate: '',
-        ccv: '',
-      },
+      card: { number: '', holder: '', expired: '', ccv: '' },
+    },
+    tourDetails: {
+      id: tour?.id,
+      departureDay: null,
+      guests: { adults: 2, children: 1 },
     },
   };
 
-  const methods = useForm({
+  const methods = useForm<TravelCheckoutSchemaType>({
     resolver: zodResolver(TravelCheckoutSchema),
     defaultValues,
   });
 
-  const {
-    reset,
-    handleSubmit,
-    formState: { isSubmitting },
-  } = methods;
+  const { reset, handleSubmit } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
+      router.push(paths.cart);
       console.log('DATA', data);
     } catch (error) {
       console.error(error);
     }
   });
 
-  const handleChangeDepartureDay = useCallback((newValue: Dayjs | null) => {
-    setDepartureDay(newValue);
-  }, []);
-
-  const handleIncrementGuests = useCallback(
-    (guest?: string) => {
-      if (guest === 'children') {
-        setGuests({ ...guests, children: guests.children + 1 });
-      } else {
-        setGuests({ ...guests, adults: guests.adults + 1 });
-      }
-    },
-    [guests]
-  );
-
-  const handleDecreaseGuests = useCallback(
-    (guest?: string) => {
-      if (guest === 'children') {
-        setGuests({ ...guests, children: guests.children - 1 });
-      } else {
-        setGuests({ ...guests, adults: guests.adults - 1 });
-      }
-    },
-    [guests]
-  );
-
   return (
-    <Container
-      sx={{
-        overflow: 'hidden',
-        pt: 5,
-        pb: { xs: 8, md: 15 },
-      }}
-    >
-      <Typography variant="h2" sx={{ mb: 5 }}>
-        Confirm and Pay
+    <Container sx={{ pb: { xs: 10, md: 15 } }}>
+      <Typography component="h1" variant="h3" sx={{ my: { xs: 3, md: 5 } }}>
+        Confirm and pay
       </Typography>
 
       <Form methods={methods} onSubmit={onSubmit}>
-        <Grid container spacing={{ xs: 5, md: 8 }}>
+        <Grid container disableEqualOverflow spacing={{ xs: 5, md: 8 }}>
           <Grid xs={12} md={7}>
-            <Stack>
-              <StepLabel title="Shipping Information" step="1" />
+            <StepLabel title="Shipping information" step="1" />
 
-              <TravelCheckOutShippingForm
-                sameBilling={sameBilling.value}
-                onChangeSameBilling={sameBilling.onToggle}
-              />
+            <TravelCheckOutShippingForm
+              sameBilling={sameBilling.value}
+              onChangeSameBilling={sameBilling.onToggle}
+            />
 
-              <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
+            <Divider sx={{ my: 5, borderStyle: 'dashed' }} />
 
-              <StepLabel title="Payment Methods" step="2" />
+            <StepLabel title="Payment methods" step="2" />
 
-              <TravelCheckOutPaymentForm />
-            </Stack>
+            <TravelCheckOutPaymentForm
+              name="paymentMethods.methods"
+              options={[
+                {
+                  label: 'Paypal',
+                  value: 'paypal',
+                  description:
+                    'You will be redirected to PayPal website to complete your purchase securely.',
+                },
+                {
+                  label: 'Credit / debit',
+                  value: 'creditcard',
+                  description: 'We support Mastercard, Visa, Discover and Stripe.',
+                },
+              ]}
+            />
           </Grid>
 
           <Grid xs={12} md={5}>
             <TravelCheckOutSummary
-              guests={guests}
-              tour={_tours[0]}
-              departureDay={departureDay}
-              isSubmitting={isSubmitting}
-              onDecreaseGuests={handleDecreaseGuests}
-              onIncrementGuests={handleIncrementGuests}
-              onChangeDepartureDay={handleChangeDepartureDay}
+              slug={tour?.slug || ''}
+              price={tour?.price || 0}
+              tourGuide={tour?.tourGuides[0]}
+              coverUrl={tour?.coverUrl || ''}
+              ratingNumber={tour?.ratingNumber || 0}
+              totalReviews={tour?.totalReviews || 0}
             />
           </Grid>
         </Grid>
@@ -172,17 +174,16 @@ type StepLabelProps = {
 
 function StepLabel({ step, title }: StepLabelProps) {
   return (
-    <Stack direction="row" alignItems="center" sx={{ mb: 3, typography: 'h5' }}>
+    <Box gap={1.5} display="flex" alignItems="center" sx={{ mb: 3, typography: 'h6' }}>
       <Box
         sx={{
-          mr: 1.5,
           width: 28,
           height: 28,
           flexShrink: 0,
           display: 'flex',
-          typography: 'h6',
           borderRadius: '50%',
           alignItems: 'center',
+          typography: 'subtitle1',
           bgcolor: 'primary.main',
           justifyContent: 'center',
           color: 'primary.contrastText',
@@ -191,6 +192,6 @@ function StepLabel({ step, title }: StepLabelProps) {
         {step}
       </Box>
       {title}
-    </Stack>
+    </Box>
   );
 }

@@ -12,7 +12,6 @@ import { RouterLink } from 'src/routes/components';
 import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
-import { TextMaxLine } from 'src/components/text-max-line';
 import { varHover, varTranHover } from 'src/components/animate';
 
 import { PostTimeBlock } from '../common';
@@ -66,20 +65,20 @@ export function ZoomFeaturedPostItem({ post, largePost }: Props) {
           sx={{ color: 'inherit', opacity: 0.72 }}
         />
 
-        <Link component={RouterLink} href={paths.post.details(post.slug)} color="inherit">
-          <TextMaxLine
+        <Link component={RouterLink} href={paths.posts.details(post.slug)} color="inherit">
+          {/* <TextMaxLine
             sx={{
               typography: 'h6',
               ...(largePost && {
                 typography: { xs: 'h6', md: 'h4' },
               }),
             }}
-          >
-            {post.title}
-          </TextMaxLine>
+          > */}
+          {post.title}
+          {/* </TextMaxLine> */}
         </Link>
 
-        {largePost && <TextMaxLine sx={{ opacity: 0.48 }}>{post.description}</TextMaxLine>}
+        {largePost && post.description}
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2', pt: 1.5 }}>
           <Avatar

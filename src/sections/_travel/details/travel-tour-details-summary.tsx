@@ -1,4 +1,5 @@
-import type { ITourItem } from 'src/types/tour';
+import type { ITourProps } from 'src/types/tour';
+import type { BoxProps } from '@mui/material/Box';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -13,75 +14,80 @@ import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  tour: ITourItem;
-};
+type Props = BoxProps & Partial<ITourProps>;
 
-export function TravelTourDetailsSummary({ tour }: Props) {
-  const {
-    program,
-    services,
-    location,
-    duration,
-    tourGuides,
-    languages,
-    highlights,
-    description,
-    available,
-  } = tour;
-
+export function TravelTourDetailsSummary({
+  sx,
+  program,
+  location,
+  duration,
+  services,
+  available,
+  tourGuide,
+  languages,
+  highlights,
+  description,
+  ...other
+}: Props) {
   return (
-    <Stack spacing={5}>
-      <Stack spacing={3}>
-        <Typography variant="h5">Tour Overview</Typography>
+    <Box gap={5} display="flex" flexDirection="column" sx={sx} {...other}>
+      <div>
+        <Typography component="h6" variant="h5" sx={{ mb: 3 }}>
+          Overview
+        </Typography>
+
         <Box
-          sx={{
-            rowGap: 2.5,
-            columnGap: 3,
-            display: 'grid',
-            gridTemplateColumns: {
-              xs: 'repeat(1, 1fr)',
-              sm: 'repeat(2, 1fr)',
-            },
+          rowGap={2.5}
+          columnGap={3}
+          display="grid"
+          gridTemplateColumns={{
+            xs: 'repeat(1, 1fr)',
+            sm: 'repeat(2, 1fr)',
           }}
         >
           <OverviewItem
-            icon="carbon:calendar"
+            icon="solar:calendar-mark-outline"
             label="Available"
-            text={`${fDate(available.startDate, formatStr.split.date)} - ${fDate(available.endDate, formatStr.split.date)}`}
+            text={`${fDate(available?.startDate, formatStr.split.date)} - ${fDate(available?.endDate, formatStr.split.date)}`}
           />
-          <OverviewItem icon="carbon:user" label="Contact name" text={tourGuides[0]?.name} />
+          <OverviewItem
+            icon="solar:user-rounded-outline"
+            label="Contact name"
+            text={tourGuide?.name}
+          />
           <OverviewItem icon="carbon:location" label="Location" text={location} />
           <OverviewItem
-            icon="carbon:mobile"
+            icon="solar:smartphone-outline"
             label="Contact phone"
-            text={tourGuides[0]?.phoneNumber || ''}
+            text={tourGuide?.phoneNumber}
           />
-          <OverviewItem icon="carbon:time" label="Durations" text={duration} />
-          <OverviewItem icon="carbon:translate" label="Languages" text={languages.join(', ')} />
+          <OverviewItem icon="solar:clock-circle-outline" label="Durations" text={duration} />
+          <OverviewItem icon="carbon:translate" label="Languages" text={languages?.join(', ')} />
         </Box>
-      </Stack>
+      </div>
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <Stack spacing={2}>
-        <Typography variant="h5">Tour Description</Typography>
+      <div>
+        <Typography component="h6" variant="h5" sx={{ mb: 2 }}>
+          Description
+        </Typography>
         <Typography>{description}</Typography>
-      </Stack>
+      </div>
 
-      <Stack spacing={2}>
-        <Typography variant="h5">Tour Highlights</Typography>
+      <div>
+        <Typography component="h6" variant="h5" sx={{ mb: 2 }}>
+          Highlights
+        </Typography>
+        <Box component="ul" sx={{ pl: 3, listStyleType: 'disc', lineHeight: 2 }}>
+          {highlights?.map((highlight) => <li key={highlight}>{highlight}</li>)}
+        </Box>
+      </div>
 
-        <ul>
-          {highlights.map((highlight) => (
-            <li key={highlight}>{highlight}</li>
-          ))}
-        </ul>
-      </Stack>
-
-      <Stack spacing={2}>
-        <Typography variant="h6"> Services</Typography>
-
+      <div>
+        <Typography component="h6" variant="h5" sx={{ mb: 2 }}>
+          Services
+        </Typography>
         <Box
           rowGap={2}
           display="grid"
@@ -91,91 +97,76 @@ export function TravelTourDetailsSummary({ tour }: Props) {
           }}
         >
           {TOUR_SERVICE_OPTIONS.map((service) => (
-            <Stack
+            <Box
               key={service.label}
-              spacing={1}
-              direction="row"
+              gap={1}
+              display="flex"
               alignItems="center"
               sx={{
-                ...(services.includes(service.label) && {
+                ...(services?.includes(service.label) && {
                   color: 'text.disabled',
                 }),
               }}
             >
               <Iconify
-                icon="carbon:checkmark"
+                icon="eva:checkmark-fill"
                 sx={{
                   color: 'primary.main',
-                  ...(services.includes(service.label) && {
+                  ...(services?.includes(service.label) && {
                     color: 'text.disabled',
                   }),
                 }}
               />
               {service.label}
-            </Stack>
+            </Box>
           ))}
         </Box>
-      </Stack>
+      </div>
 
-      <Stack spacing={2}>
-        <Typography variant="h5">Tour Program</Typography>
-        {program.map((content) => (
-          <HighlightItem key={content.label} label={content.label} text={content.text} />
-        ))}
-      </Stack>
-    </Stack>
+      <div>
+        <Typography component="h6" variant="h5" sx={{ mb: 2 }}>
+          Program
+        </Typography>
+        <Stack spacing={3}>
+          {program?.map((item) => (
+            <div key={item.label}>
+              <Typography
+                variant="subtitle1"
+                sx={{ mb: 1, display: 'flex', alignItems: 'center', color: 'primary.main' }}
+              >
+                <Box
+                  component="span"
+                  sx={{ mr: 1.5, width: 12, height: 2, borderRadius: 1, bgcolor: 'currentColor' }}
+                />
+                {item.label}
+              </Typography>
+              <Typography>{item.text}</Typography>
+            </div>
+          ))}
+        </Stack>
+      </div>
+    </Box>
   );
 }
 
 // ----------------------------------------------------------------------
 
 type OverviewItemProp = {
-  text: string;
-  label: string;
+  text?: string;
   icon: string;
+  label: string;
 };
 
 function OverviewItem({ icon, label, text = '-' }: OverviewItemProp) {
   return (
-    <Stack spacing={1.5} direction="row" alignItems="flex-start">
-      <Iconify icon={icon} width={24} />
-      <Stack spacing={0.5}>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+    <Box gap={1.5} display="flex">
+      <Iconify width={24} icon={icon} />
+      <div>
+        <Typography variant="body2" sx={{ mb: 0.5, color: 'text.secondary' }}>
           {label}
         </Typography>
         <Typography>{text}</Typography>
-      </Stack>
-    </Stack>
-  );
-}
-
-// ----------------------------------------------------------------------
-
-type HighlightItemProps = {
-  label: string;
-  text: string;
-};
-
-function HighlightItem({ label, text }: HighlightItemProps) {
-  return (
-    <Stack spacing={1}>
-      <Typography
-        variant="subtitle1"
-        sx={{ color: 'primary.main', display: 'flex', alignItems: 'center' }}
-      >
-        <Box
-          component="span"
-          sx={{
-            width: 12,
-            height: 2,
-            borderRadius: 1,
-            bgcolor: 'currentColor',
-            mr: 1.5,
-          }}
-        />
-        {label}
-      </Typography>
-      <Typography>{text}</Typography>
-    </Stack>
+      </div>
+    </Box>
   );
 }

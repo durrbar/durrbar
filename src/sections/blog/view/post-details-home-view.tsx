@@ -4,6 +4,7 @@ import type { IPostItem } from 'src/types/blog';
 import type { ICommentPagination } from 'src/types/comment';
 
 import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
@@ -11,11 +12,12 @@ import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
 
-import { _tags, _categories } from 'src/_mock';
+import { _tags, _mock, _categories } from 'src/_mock';
 
 import { Markdown } from 'src/components/markdown';
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
+import { Advertisement } from 'src/sections/advertisement';
 import { CommentForm, CommentList } from 'src/sections/comment';
 
 import { ZoomLatestPosts } from '../zoom';
@@ -34,14 +36,19 @@ type Props = {
 export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
   return (
     <>
-      <MinimalPostHero post={post} />
+      <MinimalPostHero
+        title={post?.title || ''}
+        coverUrl={post?.coverUrl || ''}
+        duration={post?.duration || ''}
+        createdAt={post?.createdAt || ''}
+      />
 
       <Container>
         <CustomBreadcrumbs
           sx={{ my: 3 }}
           links={[
             { name: 'Home', href: '/' },
-            { name: 'Blog', href: paths.post.root },
+            { name: 'Blog', href: paths.posts.root },
             { name: post?.title },
           ]}
         />
@@ -57,18 +64,9 @@ export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
 
               <Markdown children={post?.content} />
 
-              {/* <Stack
-                spacing={3}
-                sx={{
-                  py: 3,
-                  borderTop: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
-                  borderBottom: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
-                }}
-              > */}
-              <PostTags tags={post?.tags} />
+              {!!post?.tags?.length && <PostTags tags={post.tags} />}
 
               <PostSocialsShare />
-              {/* </Stack> */}
 
               <Divider />
 
@@ -97,15 +95,23 @@ export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
 
           <Grid xs={12} md={4}>
             <PostSidebar
-              popularTags={_tags}
+              tags={_tags}
               author={post?.author}
               categories={_categories}
               recentPosts={latestPosts?.slice(0, 4)}
-              advertisement={{
-                title: 'Advertisement',
-                description: 'Duis leo. Donec orci lectus, aliquam ut, faucibus non',
-                imageUrl: '/assets/images/travel/travel-3.webp',
-                path: '',
+              slots={{
+                bottomNode: (
+                  <Advertisement
+                    title="Advertisement"
+                    description="Duis leo. Donec orci lectus, aliquam ut, faucibus non"
+                    imageUrl={_mock.image.travel(9)}
+                    action={
+                      <Button variant="contained" color="primary">
+                        Go now
+                      </Button>
+                    }
+                  />
+                ),
               }}
             />
           </Grid>

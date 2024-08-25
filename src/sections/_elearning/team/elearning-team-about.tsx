@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { ElearningTeamItem } from './elearning-team-item';
+import { MemberItem } from './elearning-team-item';
 
 // ----------------------------------------------------------------------
 
@@ -38,7 +38,7 @@ export function ElearningTeamAbout({ members }: Props) {
         }}
       >
         {members.map((member) => (
-          <ElearningTeamItem key={member.id} member={member} />
+          <MemberItem key={member.id} item={member} />
         ))}
       </Box>
     </Container>

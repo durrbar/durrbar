@@ -69,7 +69,7 @@ export function PostNewEditForm({ currentPost }: Props) {
       description: currentPost?.description || '',
       content: currentPost?.content || '',
       coverUrl: null,
-      tags: (currentPost && currentPost?.tags?.map((option) => option.name.en)) || [],
+      tags: (currentPost && currentPost?.tags?.map((option) => option)) || [],
       metaKeywords:
         (currentPost && (JSON.parse(currentPost?.metaKeywords as string) as string[])) || [],
       metaTitle: currentPost?.metaTitle || '',

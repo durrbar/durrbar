@@ -16,7 +16,7 @@ import { RouterLink } from 'src/routes/components';
 import { PasswordIcon } from 'src/assets/icons';
 
 import { Iconify } from 'src/components/iconify';
-import { Form, RHFTextField } from 'src/components/hook-form';
+import { Form, Field } from 'src/components/hook-form';
 
 import { useAuthContext } from 'src/auth/hooks';
 import { forgotPassword } from 'src/auth/context';
@@ -65,7 +65,7 @@ export default function ForgotPasswordView() {
 
   const renderForm = (
     <Stack spacing={3} alignItems="center">
-      <RHFTextField name="email" label="Email address" />
+      <Field.Text name="email" label="Email address" />
 
       <LoadingButton
         fullWidth
@@ -76,6 +76,22 @@ export default function ForgotPasswordView() {
       >
         Send Request
       </LoadingButton>
+    </Stack>
+  );
+
+  return (
+    <Stack sx={{ textAlign: 'center' }}>
+      <PasswordIcon sx={{ height: 96 }} />
+
+      <Typography variant="h4">Forgot your password?</Typography>
+
+      <Typography variant="body2" sx={{ color: 'text.secondary', mt: 2, mb: 5 }}>
+        {`Please enter the email address associated with your account and we'll email you a link to reset your password.`}
+      </Typography>
+
+      <Form methods={methods} onSubmit={onSubmit}>
+        {renderForm}
+      </Form>
 
       <Link
         component={RouterLink}
@@ -83,36 +99,16 @@ export default function ForgotPasswordView() {
         color="inherit"
         variant="subtitle2"
         sx={{
+          mt: 3,
+          gap: 1,
+          mx: 'auto',
           alignItems: 'center',
           display: 'inline-flex',
         }}
       >
-        <Iconify icon="eva:arrow-ios-back-fill" width={16} />
+        <Iconify width={16} icon="solar:alt-arrow-left-outline" />
         Return to sign in
       </Link>
     </Stack>
-  );
-
-  const renderHead = (
-    <>
-      <PasswordIcon sx={{ height: 96 }} />
-
-      <Stack spacing={1} sx={{ my: 5 }}>
-        <Typography variant="h3">Forgot your password?</Typography>
-
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Please enter the email address associated with your account and We will email you a link
-          to reset your password.
-        </Typography>
-      </Stack>
-    </>
-  );
-
-  return (
-    <Form methods={methods} onSubmit={onSubmit}>
-      {renderHead}
-
-      {renderForm}
-    </Form>
   );
 }

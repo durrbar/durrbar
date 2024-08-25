@@ -1,15 +1,15 @@
 import type { IPostItem } from 'src/types/blog';
+import type { BoxProps } from '@mui/material/Box';
+
+import { Fragment } from 'react';
 
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -18,73 +18,53 @@ import { PostItemMobile } from '../common/post-item-mobile';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   posts: IPostItem[];
-  btnHref?: string;
-  btnText?: string;
 };
 
-export function StandardLatestPosts({
-  posts,
-  btnHref = `${paths.post.root}`,
-  btnText = 'View All',
-}: Props) {
-  const mdUp = useResponsive('up', 'md');
-
-  const viewAllBtn = (
-    <Button
-      component={RouterLink}
-      href={btnHref}
-      color="inherit"
-      endIcon={<Iconify icon="carbon:chevron-right" />}
-    >
-      {btnText}
-    </Button>
-  );
+export function StandardLatestPosts({ posts, sx, ...other }: Props) {
 
   return (
-    <Container
+    <Box
+      component="section"
       sx={{
         py: { xs: 10, md: 15 },
+        ...sx,
       }}
+      {...other}
     >
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent={{ xs: 'center', md: 'space-between' }}
-        sx={{
-          mb: { xs: 8, md: 10 },
-        }}
-      >
-        <Typography variant="h3">{btnText}</Typography>
+      <Container>
+        <Box display="flex" alignItems="center" sx={{ mb: { xs: 5, md: 10 } }}>
+          <Typography component="h6" variant="h3" sx={{ flexGrow: 1 }}>
+            Latest posts
+          </Typography>
 
-        {mdUp && viewAllBtn}
-      </Stack>
+          <Button
+            component={RouterLink}
+            href={paths.posts.root}
+            color="inherit"
+            endIcon={<Iconify icon="solar:alt-arrow-right-outline" />}
+          >
+            View all
+          </Button>
+        </Box>
 
-      <Box
-        sx={{
-          display: 'grid',
-          gap: { xs: 3, md: 4 },
-          gridTemplateColumns: {
+        <Box
+          display="grid"
+          gap={{ xs: 3, md: 4 }}
+          gridTemplateColumns={{
             xs: 'repeat(1, 1fr)',
             md: 'repeat(3, 1fr)',
-          },
-        }}
-      >
-        {posts?.map((post) =>
-          mdUp ? (
-            <StandardPostItem key={post.id} post={post} />
-          ) : (
-            <PostItemMobile key={post.id} post={post} />
-          )
-        )}
-      </Box>
-
-      {!mdUp && (
-        <Stack alignItems="center" sx={{ mt: 8 }}>
-          {viewAllBtn}
-        </Stack>
-      )}
-    </Container>
+          }}
+        >
+          {posts.map((post) => (
+            <Fragment key={post.id}>
+              <StandardPostItem post={post} sx={{ display: { xs: 'none', md: 'block' } }} />
+              <PostItemMobile post={post} sx={{ display: { xs: 'flex', md: 'none' } }} />
+            </Fragment>
+          ))}
+        </Box>
+      </Container>
+    </Box>
   );
 }

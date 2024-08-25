@@ -12,29 +12,29 @@ import { Iconify } from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 type Props = {
+  open: boolean;
+  playing: boolean;
+  onPlay: () => void;
+  onClose: () => void;
+  onReady: () => void;
+  onEnded: () => void;
+  onPause: () => void;
   lessons: ICourseLessonProp[];
   selectedLesson: ICourseLessonProp | null;
   onSelectedLesson: (lesson: ICourseLessonProp) => void;
-  open: boolean;
-  onClose: VoidFunction;
-  playing: boolean;
-  onReady: VoidFunction;
-  onEnded: VoidFunction;
-  onPlay: VoidFunction;
-  onPause: VoidFunction;
 };
 
 export function ElearningCourseDetailsLessonsDialog({
-  lessons,
-  selectedLesson,
-  onSelectedLesson,
   open,
+  onPlay,
+  lessons,
   onClose,
   playing,
   onReady,
   onEnded,
-  onPlay,
   onPause,
+  selectedLesson,
+  onSelectedLesson,
 }: Props) {
   const renderVideo = (
     <Stack
@@ -86,7 +86,7 @@ export function ElearningCourseDetailsLessonsDialog({
       {lessons?.map((lesson) => {
         const selected = selectedLesson?.id === lesson.id;
 
-        const playIcon = selected ? 'carbon:pause-outline' : 'carbon:play';
+        const playIcon = selected ? 'solar:pause-circle-outline' : 'solar:play-outline';
 
         return (
           <ListItemButton
@@ -98,7 +98,7 @@ export function ElearningCourseDetailsLessonsDialog({
           >
             <Iconify
               width={24}
-              icon={!lesson.unLocked ? 'carbon:locked' : playIcon}
+              icon={!lesson.unLocked ? 'solar:lock-password-outline' : playIcon}
               sx={{
                 mr: 2,
                 ...(selected && {
@@ -139,13 +139,11 @@ export function ElearningCourseDetailsLessonsDialog({
       open={open}
       onClose={onClose}
       PaperProps={{
-        sx: {
-          overflow: 'hidden',
-        },
+        sx: { overflow: 'hidden' },
       }}
     >
       <IconButton onClick={onClose} sx={{ top: 8, left: 8, zIndex: 9, position: 'absolute' }}>
-        <Iconify icon="carbon:close" />
+        <Iconify icon="eva:close-outline" />
       </IconButton>
 
       <Stack direction={{ xs: 'column', md: 'row' }} sx={{ height: 1 }}>

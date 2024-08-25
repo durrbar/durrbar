@@ -1,5 +1,9 @@
-import type { Dayjs } from 'dayjs';
-import type { ITourItem } from 'src/types/tour';
+import type { ITourProps } from 'src/types/tour';
+import type { CardProps } from '@mui/material/Card';
+
+import dayjs from 'dayjs';
+import { useCallback } from 'react';
+import { useFormContext } from 'react-hook-form';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -9,189 +13,207 @@ import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { inputAdornmentClasses } from '@mui/material/InputAdornment';
-
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fCurrency, fShortenNumber } from 'src/utils/format-number';
 
+import { maxLine } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 import { FilterTime } from '../filters/filter-time';
 import { FilterGuests } from '../filters/filter-guests';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  tour: ITourItem;
-  guests: {
-    adults: number;
-    children: number;
-  };
-  isSubmitting: boolean;
-  departureDay: Dayjs | null;
-  onDecreaseGuests: (guest?: string) => void;
-  onIncrementGuests: (guest?: string) => void;
-  onChangeDepartureDay: (newValue: Dayjs | null) => void;
-};
+type Props = CardProps & Partial<ITourProps>;
 
 export function TravelCheckOutSummary({
-  tour,
-  guests,
-  departureDay,
-  isSubmitting,
-  onDecreaseGuests,
-  onIncrementGuests,
-  onChangeDepartureDay,
+  sx,
+  slug,
+  price,
+  coverUrl,
+  tourGuide,
+  ratingNumber,
+  totalReviews,
+  ...other
 }: Props) {
-  const smUp = useResponsive('up', 'sm');
+  const {
+    watch,
+    setValue,
+    formState: { isSubmitting },
+  } = useFormContext();
 
-  const { coverUrl, slug, ratingNumber, totalReviews, price, tourGuides } = tour;
+  const values = watch();
 
-  return (
-    <Card>
-      <Box
-        sx={{
-          p: 4,
-          pb: 0,
-          gap: 3,
-          display: 'grid',
-          gridTemplateColumns: {
-            xs: 'repeat(1, 1fr)',
-            sm: 'repeat(2, 1fr)',
-            md: 'repeat(1, 1fr)',
-            lg: 'repeat(2, 1fr)',
-          },
-        }}
+  const {
+    tourDetails: { guests },
+  } = values;
+
+  const handleIncrementGuests = useCallback(
+    (guest?: string) => {
+      if (guest === 'children') {
+        setValue('tourDetails.guests', { ...guests, children: guests.children + 1 });
+      } else {
+        setValue('tourDetails.guests', { ...guests, adults: guests.adults + 1 });
+      }
+    },
+    [guests, setValue]
+  );
+
+  const handleDecreaseGuests = useCallback(
+    (guest?: string) => {
+      if (guest === 'children') {
+        setValue('tourDetails.guests', { ...guests, children: guests.children - 1 });
+      } else {
+        setValue('tourDetails.guests', { ...guests, adults: guests.adults - 1 });
+      }
+    },
+    [guests, setValue]
+  );
+
+  const renderTop = (
+    <Box
+      gap={3}
+      display="grid"
+      gridTemplateColumns={{
+        xs: 'repeat(1, 1fr)',
+        sm: 'repeat(2, 1fr)',
+        md: 'repeat(1, 1fr)',
+        lg: 'repeat(2, 1fr)',
+      }}
+      sx={{ p: 4, pb: 0 }}
+    >
+      <Image alt={slug} src={coverUrl} ratio="1/1" sx={{ borderRadius: 2 }} />
+
+      <div>
+        <Typography component="h6" variant="h5" sx={{ ...maxLine({ line: 2 }), mb: 2 }}>
+          {slug}
+        </Typography>
+
+        <Box gap={0.5} display="flex" alignItems="center">
+          <Iconify icon="eva:star-fill" sx={{ color: 'warning.main' }} />
+
+          <Box component="span" sx={{ typography: 'h6' }}>
+            {Number.isInteger(ratingNumber) ? `${ratingNumber}.0` : ratingNumber}
+          </Box>
+
+          {totalReviews && (
+            <Link variant="body2" sx={{ color: 'text.secondary' }}>
+              ({fShortenNumber(totalReviews)} reviews)
+            </Link>
+          )}
+        </Box>
+
+        <Divider sx={{ borderStyle: 'dashed', my: 2.5 }} />
+
+        <Box gap={1.5} display="flex" alignItems="center">
+          <Avatar src={tourGuide?.avatarUrl} />
+
+          <div>
+            <Typography variant="body2" sx={{ color: 'text.disabled' }}>
+              Guide by
+            </Typography>
+
+            <Typography variant="subtitle2">{tourGuide?.name}</Typography>
+          </div>
+        </Box>
+      </div>
+    </Box>
+  );
+
+  const renderMiddle = (
+    <Stack sx={{ p: (theme) => theme.spacing(4, 4, 3, 4) }}>
+      <Stack
+        spacing={2.5}
+        direction={{ xs: 'column', sm: 'row' }}
+        sx={{ p: 2.5, borderRadius: 2, color: 'text.disabled', bgcolor: 'background.neutral' }}
       >
-        <Image alt={slug} src={coverUrl} ratio="1/1" sx={{ borderRadius: 2 }} />
+        <Box gap={1.5} display="flex">
+          <Iconify width={24} icon="solar:calendar-mark-outline" />
+          <div>
+            <Typography variant="caption" sx={{ mb: 0.5, display: 'block' }}>
+              Departure day
+            </Typography>
+            <FilterTime
+              startAdornment={null}
+              value={dayjs(values.tourDetails.departureDay)}
+              onChange={(newValue) =>
+                setValue('tourDetails.departureDay', dayjs(newValue).format())
+              }
+            />
+          </div>
+        </Box>
 
-        <Stack>
-          <TextMaxLine variant="h5" sx={{ mb: 2 }}>
-            {slug}
-          </TextMaxLine>
+        <Divider
+          flexItem
+          orientation="vertical"
+          sx={{ borderStyle: 'dashed', display: { xs: 'none', sm: 'block' } }}
+        />
 
-          <Stack spacing={0.5} direction="row" alignItems="center">
-            <Iconify icon="carbon:star-filled" sx={{ color: 'warning.main' }} />
+        <Box gap={1.5} display="flex">
+          <Iconify width={24} icon="solar:users-group-rounded-outline" />
+          <div>
+            <Typography variant="caption" sx={{ mb: 0.5, display: 'block' }}>
+              Guests
+            </Typography>
+            <FilterGuests
+              startAdornment={null}
+              value={guests}
+              onDecrease={handleDecreaseGuests}
+              onIncrement={handleIncrementGuests}
+            />
+          </div>
+        </Box>
+      </Stack>
 
-            <Box sx={{ typography: 'h6' }}>
-              {Number.isInteger(ratingNumber) ? `${ratingNumber}.0` : ratingNumber}
-            </Box>
-
-            {totalReviews && (
-              <Link variant="body2" sx={{ color: 'text.secondary' }}>
-                ({fShortenNumber(totalReviews)} reviews)
-              </Link>
-            )}
-          </Stack>
-
-          <Divider sx={{ borderStyle: 'dashed', my: 2.5 }} />
-
-          <Stack direction="row" alignItems="center" spacing={1.5}>
-            <Avatar src={tourGuides[0].avatarUrl} />
-
-            <div>
-              <Typography variant="body2" sx={{ color: 'text.disabled' }}>
-                Tour guide by
-              </Typography>
-
-              <Typography variant="subtitle2">{tourGuides[0].name}</Typography>
-            </div>
-          </Stack>
-        </Stack>
+      <Box display="flex" sx={{ mt: 3, mb: 2, typography: 'body2' }}>
+        <Box component="span" sx={{ color: 'text.disabled', flexGrow: 1 }}>
+          Service charge
+        </Box>
+        {fCurrency(price)}
       </Box>
 
-      <Stack sx={{ p: 4, pb: 3 }}>
-        <Stack
-          spacing={2.5}
-          direction={{ xs: 'column', sm: 'row' }}
-          sx={{
-            p: 2.5,
-            borderRadius: 2,
-            color: 'text.disabled',
-            bgcolor: 'background.neutral',
-          }}
-        >
-          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
-            <Iconify icon="carbon:events" width={24} />
+      <Box display="flex" sx={{ typography: 'body2' }}>
+        <Box component="span" sx={{ color: 'text.disabled', flexGrow: 1 }}>
+          Discount
+        </Box>
+        -
+      </Box>
+    </Stack>
+  );
 
-            <Stack spacing={0.5}>
-              <Typography variant="caption">Departure day</Typography>
+  const renderBottom = (
+    <Box sx={{ p: 3 }}>
+      <Box display="flex" sx={{ mb: 3, typography: 'h5' }}>
+        <Box component="span" sx={{ flexGrow: 1 }}>
+          Total
+        </Box>
+        <Box component="span">{fCurrency(price)}</Box>
+      </Box>
 
-              <FilterGuests
-                startAdornment={null}
-                guests={guests}
-                onDecreaseGuests={onDecreaseGuests}
-                onIncrementGuests={onIncrementGuests}
-                sx={{ height: 'unset', color: 'text.primary' }}
-              />
-            </Stack>
-          </Stack>
+      <LoadingButton
+        fullWidth
+        type="submit"
+        size="large"
+        variant="contained"
+        color="inherit"
+        loading={isSubmitting}
+      >
+        Complete booking
+      </LoadingButton>
+    </Box>
+  );
 
-          {smUp && <Divider flexItem orientation="vertical" sx={{ borderStyle: 'dashed' }} />}
+  return (
+    <Card sx={sx} {...other}>
+      {renderTop}
 
-          <Stack direction="row" spacing={1.5} sx={{ width: 1 }}>
-            <Iconify icon="carbon:calendar" width={24} />
-
-            <Stack spacing={0.5}>
-              <Typography variant="caption">Guests</Typography>
-
-              <FilterTime
-                departureDay={departureDay}
-                onChangeDepartureDay={onChangeDepartureDay}
-                sx={{
-                  height: 'unset',
-                  color: 'text.primary',
-                  [`& .${inputAdornmentClasses.root}`]: {
-                    display: 'none',
-                  },
-                }}
-              />
-            </Stack>
-          </Stack>
-        </Stack>
-
-        <Stack
-          spacing={1}
-          direction="row"
-          alignItems="center"
-          justifyContent="space-between"
-          sx={{ mt: 3, mb: 2 }}
-        >
-          <Typography variant="body2" sx={{ color: 'text.disabled' }}>
-            Service charge
-          </Typography>
-          <Typography variant="body2">{fCurrency(price)}</Typography>
-        </Stack>
-
-        <Stack spacing={1} direction="row" alignItems="center" justifyContent="space-between">
-          <Typography variant="body2" sx={{ color: 'text.disabled' }}>
-            Discount
-          </Typography>
-          <Typography variant="body2">-</Typography>
-        </Stack>
-      </Stack>
+      {renderMiddle}
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <Stack spacing={3} sx={{ p: 3 }}>
-        <Stack spacing={1} direction="row" alignItems="center" justifyContent="space-between">
-          <Typography variant="h5">Total</Typography>
-          <Typography variant="h5">{fCurrency(price)}</Typography>
-        </Stack>
-
-        <LoadingButton
-          type="submit"
-          size="large"
-          variant="contained"
-          color="inherit"
-          loading={isSubmitting}
-        >
-          Complete Booking
-        </LoadingButton>
-      </Stack>
+      {renderBottom}
     </Card>
   );
 }

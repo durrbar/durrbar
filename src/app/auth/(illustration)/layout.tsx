@@ -1,9 +1,7 @@
 'use client';
 
-// components
-import AuthIllustrationLayout from 'src/layouts/auth/illustration';
+import { AuthIllustrationLayout } from 'src/layouts/auth/illustration';
 
-// auth
 import { GuestGuard } from 'src/auth/guard';
 
 // ----------------------------------------------------------------------

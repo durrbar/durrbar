@@ -98,10 +98,12 @@ export const endpoints = {
     },
   },
   product: {
+    root: '/api/v1/products',
     create: '/api/product',
     list: '/api/product/list',
-    details: '/api/product/details',
+    details: (id: string) => `/api/v1/products/${paramCase(id)}`,
     search: '/api/product/search',
+    featureds: '/api/v1/products/featureds',
   },
   tag: {
     list: '/api/v1/tag/list',

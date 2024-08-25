@@ -8,10 +8,9 @@ import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { Image } from 'src/components/image';
-import { TextMaxLine } from 'src/components/text-max-line';
 
-import { ProductPrice } from '../../common/product-price';
-import { ProductRating } from '../../common/product-rating';
+import { ProductPrice } from '../../components/product-price';
+import { ProductRating } from '../../components/product-rating';
 
 // ----------------------------------------------------------------------
 
@@ -53,9 +52,16 @@ export function EcommerceProductItemBestSellers({ product, ...other }: Props) {
         />
 
         <Stack spacing={0.5}>
-          <TextMaxLine variant="body2" line={1} sx={{ fontWeight: 'fontWeightMedium' }}>
+          <Link
+            component={RouterLink}
+            href={paths.eCommerce.product.details(product.id)}
+            color="inherit"
+            variant="body2"
+            noWrap
+            sx={{ fontWeight: 'fontWeightMedium' }}
+          >
             {product.name}
-          </TextMaxLine>
+          </Link>
 
           <ProductRating ratingNumber={product.totalRatings} label={`${product.totalSold} sold`} />
 

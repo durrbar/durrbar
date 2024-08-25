@@ -1,9 +1,10 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { ICaseStudy } from 'src/types/case-study';
 
 import { useState, useCallback } from 'react';
 
-import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
+import Box from '@mui/material/Box';
 import Tabs from '@mui/material/Tabs';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
@@ -11,27 +12,27 @@ import { MarketingCaseStudyItem } from './marketing-case-study-item';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   caseStudies: ICaseStudy[];
 };
 
-export function MarketingCaseStudyList({ caseStudies }: Props) {
-  const [tab, setTab] = useState('All');
+export function MarketingCaseStudyList({ caseStudies, sx, ...other }: Props) {
+  const [currentTab, setCurrentTab] = useState('All');
 
   const getCategories = caseStudies.map((project) => project.category);
 
   const categories = ['All', ...Array.from(new Set(getCategories))];
 
-  const filtered = applyFilter(caseStudies, tab);
+  const dataFiltered = applyFilter({ inputData: caseStudies, query: currentTab });
 
   const handleChangeTab = useCallback((event: React.SyntheticEvent, newValue: string) => {
-    setTab(newValue);
+    setCurrentTab(newValue);
   }, []);
 
   return (
     <>
       <Tabs
-        value={tab}
+        value={currentTab}
         scrollButtons="auto"
         variant="scrollable"
         allowScrollButtonsMobile
@@ -43,31 +44,26 @@ export function MarketingCaseStudyList({ caseStudies }: Props) {
       </Tabs>
 
       <Box
-        sx={{
-          pt: 5,
-          pb: 10,
-          gap: 4,
-          display: 'grid',
-          gridTemplateColumns: {
-            xs: 'repeat(1, 1fr)',
-            sm: 'repeat(2, 1fr)',
-            md: 'repeat(3, 1fr)',
-          },
+        gap={4}
+        display="grid"
+        gridTemplateColumns={{
+          xs: 'repeat(1, 1fr)',
+          sm: 'repeat(2, 1fr)',
+          md: 'repeat(3, 1fr)',
         }}
+        sx={{ pt: 5, pb: 10, ...sx }}
+        {...other}
       >
-        {filtered.map((project) => (
+        {dataFiltered.map((project) => (
           <MarketingCaseStudyItem key={project.id} project={project} />
         ))}
       </Box>
 
       <Pagination
         count={10}
-        color="primary"
         sx={{
           pb: 10,
-          [`& .${paginationClasses.ul}`]: {
-            justifyContent: 'center',
-          },
+          [`& .${paginationClasses.ul}`]: { justifyContent: 'center' },
         }}
       />
     </>
@@ -76,9 +72,15 @@ export function MarketingCaseStudyList({ caseStudies }: Props) {
 
 // ----------------------------------------------------------------------
 
-function applyFilter(arr: ICaseStudy[], category: string) {
-  if (category !== 'All') {
-    arr = arr.filter((project) => project.category === category);
+type ApplyFilterProps = {
+  query: string;
+  inputData: ICaseStudy[];
+};
+
+function applyFilter({ inputData, query }: ApplyFilterProps) {
+  if (query !== 'All') {
+    inputData = inputData.filter((project) => project.category === query);
   }
-  return arr;
+
+  return inputData;
 }

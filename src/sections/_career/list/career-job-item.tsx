@@ -2,12 +2,12 @@ import type { IJobItem } from 'src/types/job';
 
 import { useState, useCallback } from 'react';
 
+import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Checkbox from '@mui/material/Checkbox';
-import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
@@ -19,7 +19,6 @@ import { fCurrency } from 'src/utils/format-number';
 import { Label } from 'src/components/label';
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -28,10 +27,7 @@ type Props = {
 };
 
 export function CareerJobItem({ job }: Props) {
-  const { slug, type, level, salary, locations, urgent, createdAt, favorited, experience, company } =
-    job;
-
-  const [favorite, setFavorite] = useState(favorited);
+  const [favorite, setFavorite] = useState(job.favorited);
 
   const handleChangeFavorite = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     setFavorite(event.target.checked);
@@ -49,89 +45,80 @@ export function CareerJobItem({ job }: Props) {
         color="error"
         checked={favorite}
         onChange={handleChangeFavorite}
-        icon={<Iconify icon="carbon:favorite" />}
-        checkedIcon={<Iconify icon="carbon:favorite-filled" />}
+        icon={<Iconify icon="solar:heart-outline" />}
+        checkedIcon={<Iconify icon="solar:heart-bold" />}
+        inputProps={{
+          id: `favorite-checkbox-${job.id}`,
+          'aria-label': 'Favorite checkbox',
+        }}
         sx={{ position: 'absolute', right: 16, top: 16 }}
       />
 
-      <Stack sx={{ p: 3, pb: 0 }}>
-        <Stack direction="row" alignItems="center" spacing={2.5}>
+      <Stack sx={{ p: (theme) => theme.spacing(3, 3, 2, 3) }}>
+        <Box gap={2} display="flex" alignItems="center">
           <Image
-            alt={company.name}
-            src={company.logo}
+            alt={job.company.name}
+            src={job.company.logo}
             sx={{ width: 48, height: 48, borderRadius: 1 }}
           />
 
-          {urgent && <Label color="error">Urgent</Label>}
-        </Stack>
+          {job.urgent && <Label color="error">Urgent</Label>}
+        </Box>
 
-        <Stack spacing={0.5} sx={{ mt: 3, mb: 2 }}>
-          <Link component={RouterLink} href={paths.career.job.details(job.id)} color="inherit">
-            <TextMaxLine variant="h6" line={1}>
-              {slug}
-            </TextMaxLine>
+        <Box sx={{ mt: 3, mb: 2 }}>
+          <Link component={RouterLink} href={paths.career.jobs.details(job.id)} color="inherit" variant="h6" noWrap>
+            {job.slug}
           </Link>
 
-          <Typography variant="body2" sx={{ color: 'info.main' }}>
-            {company.name}
+          <Typography variant="body2" sx={{ mt: 0.5, mb: 0.75, color: 'info.main' }}>
+            {job.company.name}
           </Typography>
 
-          <Stack
-            direction="row"
+          <Box
+            gap={0.5}
+            display="flex"
             alignItems="center"
             sx={{ typography: 'body2', color: 'text.secondary' }}
           >
-            <Iconify icon="carbon:location" width={18} sx={{ mr: 0.5 }} />
-            {typeof locations === 'string' ? job.locations : job.locations.join(', ')}
-          </Stack>
-        </Stack>
+            <Iconify width={18} icon="carbon:location" />
+            {typeof job.locations === 'string' ? job.locations : job.locations.join(', ')}
+          </Box>
+        </Box>
 
         <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-          Posted day: {fDate(createdAt)}
+          Posted at: {fDate(job.createdAt)}
         </Typography>
       </Stack>
 
-      <Divider sx={{ borderStyle: 'dashed', my: 2 }} />
+      <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <Grid
-        container
-        spacing={1.5}
+      <Box
+        gap={1.5}
+        display="grid"
+        gridTemplateColumns="repeat(2, 1fr)"
         sx={{
-          p: 3,
-          pt: 0,
           typography: 'body2',
           color: 'text.secondary',
-          textTransform: 'capitalize',
+          p: (theme) => theme.spacing(2, 3, 3, 3),
         }}
       >
-        <Grid xs={6}>
-          <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-            <Iconify icon="carbon:increase-level" sx={{ mr: 1 }} />
-            {experience}
-          </Stack>
-        </Grid>
-
-        <Grid xs={6}>
-          <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-            <Iconify icon="carbon:time" sx={{ mr: 1 }} />
-            {type}
-          </Stack>
-        </Grid>
-
-        <Grid xs={6}>
-          <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-            <Iconify icon="carbon:money" sx={{ mr: 1 }} />
-            {typeof salary.price === 'number' ? fCurrency(salary.price) : salary.price}
-          </Stack>
-        </Grid>
-
-        <Grid xs={6}>
-          <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-            <Iconify icon="carbon:user" sx={{ mr: 1 }} />
-            {level}
-          </Stack>
-        </Grid>
-      </Grid>
+        <Box component="span" gap={1} display="flex" alignItems="center">
+          <Iconify icon="carbon:increase-level" />
+          {job.experience}
+        </Box>
+        <Box component="span" gap={1} display="flex" alignItems="center">
+          <Iconify icon="solar:clock-circle-outline" />
+          {job.type}
+        </Box>
+        <Box component="span" gap={1} display="flex" alignItems="center">
+          <Iconify icon="solar:banknote-2-outline" />
+          {typeof job.salary.price === 'number' ? fCurrency(job.salary.price) : job.salary.price}
+        </Box>
+        <Box component="span" gap={1} display="flex" alignItems="center">
+          <Iconify icon="solar:user-rounded-outline" />
+          {job.level}
+        </Box>
+      </Box>
     </Card>
   );
 }

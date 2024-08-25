@@ -1,9 +1,9 @@
-import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import { alpha } from '@mui/material/styles';
-import Typography from '@mui/material/Typography';
 
-import { Iconify } from 'src/components/iconify';
+import { CONFIG } from 'src/config-global';
+
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
@@ -60,34 +60,37 @@ export function PostSocialsShare() {
     },
   ];
   return (
-    <Stack direction="row">
-      <Typography variant="subtitle2" sx={{ mt: 0.75, mr: 1.5 }}>
+    <Box gap={1.5} display="flex" sx={{ mt: 5 }}>
+      <Box component="span" sx={{ lineHeight: '30px', typography: 'subtitle2' }}>
         Share:
-      </Typography>
-
-      <Stack direction="row" alignItems="center" flexWrap="wrap">
+      </Box>
+      <Box gap={1} display="flex" alignItems="center" flexWrap="wrap">
         {socialsShare.map((social) => (
           <Button
             key={social.value}
             size="small"
             variant="outlined"
-            onClick={social.onShare}
-            startIcon={<Iconify icon={social.icon} />}
-            sx={{
-              m: 0.5,
-              flexShrink: 0,
-              color: social.color,
-              borderColor: social.color,
-              '&:hover': {
-                borderColor: social.color,
-                bgcolor: alpha(social.color, 0.08),
-              },
-            }}
+            startIcon={
+              (social.value === 'twitter' && (
+                <SvgColor
+                  width={20}
+                  src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+                />
+              )) || (
+                <Box
+                  component="img"
+                  loading="lazy"
+                  alt={social.label}
+                  src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+                  sx={{ width: 20, height: 20 }}
+                />
+              )
+            }
           >
             {social.label}
           </Button>
         ))}
-      </Stack>
-    </Stack>
+      </Box>
+    </Box>
   );
 }

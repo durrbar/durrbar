@@ -3,9 +3,8 @@ import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { useResponsive } from 'src/hooks/use-responsive';
+import { CONFIG } from 'src/config-global';
 
-import { Image } from 'src/components/image';
 
 // ----------------------------------------------------------------------
 
@@ -45,7 +44,6 @@ const BENEFITS = [
 // ----------------------------------------------------------------------
 
 export function MarketingServicesBenefits() {
-  const mdUp = useResponsive('up', 'md');
 
   return (
     <Box
@@ -86,7 +84,18 @@ export function MarketingServicesBenefits() {
             ))}
           </Stack>
 
-          {mdUp && <Image alt="benefits" src="/assets/illustrations/marketing/store-traffic.png" />}
+          <Box
+            component="img"
+            loading="lazy"
+            alt="Benefits"
+            src={`${CONFIG.site.assetURL}/assets/illustrations/marketing/store-traffic.png`}
+            sx={{
+              width: 360,
+              height: 360,
+              objectFit: 'cover',
+              display: { xs: 'none', md: 'block' },
+            }}
+          />
 
           <Stack spacing={{ xs: 4, md: 10 }}>
             {BENEFITS.slice(-3).map((benefit, index) => (

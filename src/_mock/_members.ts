@@ -6,7 +6,7 @@ export const _members = [...Array(8)].map((_, index) => ({
   id: _mock.id(index),
   role: _mock.role(index),
   name: _mock.fullName(index),
-  photo: _mock.image.portrait(index),
+  photoUrl: _mock.image.portrait(index),
   socialLinks: {
     facebook: `facebook/${_mock.fullName(index)}`,
     instagram: `instagram/${_mock.fullName(index)}`,

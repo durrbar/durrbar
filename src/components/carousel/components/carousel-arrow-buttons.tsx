@@ -1,6 +1,7 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { StackProps } from '@mui/material/Stack';
-import type { CSSObject } from '@mui/material/styles';
 import type { ButtonBaseProps } from '@mui/material/ButtonBase';
+import type { Theme, SxProps, CSSObject } from '@mui/material/styles';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -27,6 +28,7 @@ export function CarouselArrowBasicButtons({
   disablePrev,
   disableNext,
   sx,
+  className,
   ...other
 }: StackProps & CarouselArrowButtonsProps) {
   return (
@@ -34,7 +36,7 @@ export function CarouselArrowBasicButtons({
       direction="row"
       alignItems="center"
       display="inline-flex"
-      className={carouselClasses.arrows}
+      className={carouselClasses.arrows.concat(className ? ` ${className}` : '')}
       sx={{
         gap: 0.5,
         zIndex: 9,
@@ -73,22 +75,21 @@ export function CarouselArrowNumberButtons({
   slotProps,
   totalSlides,
   selectedIndex,
-  //
   onClickPrev,
   onClickNext,
   disablePrev,
   disableNext,
   sx,
+  className,
   ...other
-}: StackProps & CarouselArrowButtonsProps) {
+}: BoxProps & CarouselArrowButtonsProps) {
   const theme = useTheme();
 
   return (
-    <Stack
-      direction="row"
+    <Box
       alignItems="center"
       display="inline-flex"
-      className={carouselClasses.arrows}
+      className={carouselClasses.arrows.concat(className ? ` ${className}` : '')}
       sx={{
         p: 0.5,
         gap: 0.25,
@@ -127,21 +128,22 @@ export function CarouselArrowNumberButtons({
         svgIcon={slotProps?.nextBtn?.svgIcon}
         svgSize={slotProps?.prevBtn?.svgSize ?? 16}
       />
-    </Stack>
+    </Box>
   );
 }
 
 // ----------------------------------------------------------------------
 
 export function CarouselArrowFloatButtons({
+  sx,
   options,
   slotProps,
   onClickPrev,
   onClickNext,
   disablePrev,
   disableNext,
-}: StackProps & CarouselArrowButtonsProps) {
-  const baseStyles: CSSObject = {
+}: CarouselArrowButtonsProps & { sx?: SxProps<Theme> }) {
+  const baseStyles = {
     zIndex: 9,
     top: '50%',
     borderRadius: 1.5,
@@ -151,7 +153,8 @@ export function CarouselArrowFloatButtons({
     transform: 'translateY(-50%)',
     '&:hover': { opacity: 0.8 },
     [stylesMode.dark]: { color: 'grey.800' },
-  };
+    ...sx,
+  } as CSSObject;
 
   return (
     <>
@@ -181,11 +184,12 @@ export function CarouselArrowFloatButtons({
 // ----------------------------------------------------------------------
 
 export function ArrowButton({
-  sx,
   svgIcon,
   svgSize,
   options,
   variant,
+  sx,
+  className,
   ...other
 }: ButtonBaseProps & CarouselArrowButtonProps) {
   const arrowPrev = variant === 'prev';
@@ -211,7 +215,11 @@ export function ArrowButton({
 
   return (
     <ButtonBase
-      className={arrowPrev ? carouselClasses.arrowPrev : carouselClasses.arrowPrev}
+      className={
+        arrowPrev
+          ? carouselClasses.arrowPrev.concat(className ? ` ${className}` : '')
+          : carouselClasses.arrowNext.concat(className ? ` ${className}` : '')
+      }
       aria-label={arrowPrev ? 'Prev button' : 'Next button'}
       sx={{
         p: 1,

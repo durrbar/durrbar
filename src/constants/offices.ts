@@ -1,14 +1,13 @@
 import { _mock } from "src/_mock";
 
-const LAT_LONG = [
-    [22.16040802001953, 90.12010955810547],
-];
-
 export const _offices = ['Bangladesh'].map((office, index) => ({
     country: office,
-    address: _mock.fullAddress(index),
-    phoneNumber: _mock.phoneNumber(index),
-    email: _mock.email(index),
-    photo: _mock.image.travel(index + 4),
-    latlng: LAT_LONG[index],
+    id: _mock.id(index),
+    email: 'contact@durrbar.com',
+    photoUrl: _mock.image.travel(index + 1),
+    address: 'Barguna Sadar, Barguna - 8700, Bangladesh',
+    phoneNumber: '+880 17794-96014',
+    position: [
+        { lat: 22.16040802001953, lng: 90.12010955810547 },
+    ][index],
 }));

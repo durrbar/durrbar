@@ -1,7 +1,7 @@
 'use client';
 
-import type { IProductItem } from 'src/types/product';
 import type { SelectChangeEvent } from '@mui/material/Select';
+import type { IProductItem, IProductFiltersProps, IProductItemsPagination } from 'src/types/product';
 
 import { useState, useCallback } from 'react';
 
@@ -16,14 +16,17 @@ import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
+import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useSetState } from 'src/hooks/use-set-state';
 
 import { Iconify } from 'src/components/iconify';
 
-import { EcommerceFilters } from '../product/filters/ecommerce-filters';
-import { EcommerceProductList } from '../product/list/ecommerce-product-list';
-import { EcommerceProductListBestSellers } from '../product/list/ecommerce-product-list-best-sellers';
+import { EcommerceFilters } from '../ecommerce-filters';
+import { EcommerceProductViewListItem } from '../product/item/ecommerce-product-view-list-item';
+import { EcommerceProductViewGridItem } from '../product/item/ecommerce-product-view-grid-item';
+import { EcommerceProductItemBestSellers } from '../product/item/ecommerce-product-item-best-sellers';
 
 // ----------------------------------------------------------------------
 
@@ -38,16 +41,30 @@ const SORT_OPTIONS = [
   { value: 'popular', label: 'Popular' },
 ];
 
-// ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceProductsView({ products }: { products: IProductItem[] }) {
-  const mobileOpen = useBoolean();
+type ViewProps = {
+  products?: IProductItemsPagination;
+  bestSellers?: IProductItem[];
+};
+
+export default function EcommerceProductsView({ products, bestSellers }: ViewProps) {
+  const openMobile = useBoolean();
 
   const [sort, setSort] = useState('latest');
 
   const [viewMode, setViewMode] = useState('grid');
+
+  const filters = useSetState<IProductFiltersProps>({
+    brands: ['Apple'],
+    category: '',
+    rating: null,
+    inStock: false,
+    shipping: [],
+    tags: [],
+    price: [0, 0],
+  });
 
   const handleChangeViewMode = useCallback(
     (event: React.MouseEvent<HTMLElement>, newAlignment: string | null) => {
@@ -62,51 +79,110 @@ export default function EcommerceProductsView({ products }: { products: IProduct
     setSort(event.target.value as string);
   }, []);
 
+
+  const renderList = (
+    <>
+      {viewMode === 'grid' ? (
+        <Box
+          rowGap={4}
+          columnGap={3}
+          display="grid"
+          gridTemplateColumns={{
+            xs: 'repeat(2, 1fr)',
+            sm: 'repeat(3, 1fr)',
+            md: 'repeat(4, 1fr)',
+          }}
+        >
+          {products?.data?.map((product) => (
+            <EcommerceProductViewGridItem key={product.id} product={product} />
+          ))}
+        </Box>
+      ) : (
+        <Stack spacing={4}>
+          {products?.data?.map((product) => (
+            <EcommerceProductViewListItem key={product.id} product={product} />
+          ))}
+        </Stack>
+      )}
+
+      <Pagination
+        count={10}
+        sx={{
+          mt: 10,
+          mb: 5,
+          [`& .${paginationClasses.ul}`]: {
+            justifyContent: 'center',
+          },
+        }}
+      />
+    </>
+  );
+
+  const renderListBestSellers = (
+    <Stack spacing={3}>
+      <Typography variant="h6">Best sellers</Typography>
+      {bestSellers?.map((product) => (
+        <EcommerceProductItemBestSellers key={product.id} product={product} />
+      ))}
+    </Stack>
+  );
+
   return (
     <Container>
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        sx={{
-          py: 5,
-        }}
-      >
-        <Typography variant="h3">Catalog</Typography>
-
+      <Box display="flex" alignItems="center" sx={{ py: 5 }}>
+        <Typography variant="h3" sx={{ flexGrow: 1 }}>
+          Catalog
+        </Typography>
         <Button
           color="inherit"
           variant="contained"
-          startIcon={<Iconify icon="carbon:filter" width={18} />}
-          onClick={mobileOpen.onTrue}
-          sx={{
-            display: { md: 'none' },
-          }}
+          startIcon={<Iconify width={18} icon="solar:filter-outline" />}
+          onClick={openMobile.onTrue}
+          sx={{ display: { md: 'none' } }}
         >
           Filters
         </Button>
-      </Stack>
+      </Box>
 
-      <Stack
-        direction={{
-          xs: 'column-reverse',
-          md: 'row',
-        }}
-        sx={{ mb: { xs: 8, md: 10 } }}
-      >
-        <Stack spacing={5} divider={<Divider sx={{ borderStyle: 'dashed' }} />}>
-          <EcommerceFilters open={mobileOpen.value} onClose={mobileOpen.onFalse} />
-          <EcommerceProductListBestSellers products={products.slice(0, 3)} />
+      <Stack direction={{ xs: 'column-reverse', md: 'row' }} sx={{ mb: 10 }}>
+        <Stack
+          spacing={5}
+          divider={<Divider sx={{ borderStyle: 'dashed' }} />}
+          sx={{
+            flexShrink: 0,
+            width: { md: 280 },
+          }}
+        >
+          <EcommerceFilters
+            filters={filters}
+            open={openMobile.value}
+            onClose={openMobile.onFalse}
+            options={{
+              shippings: ['Fast', 'Saving', 'Free'],
+              brands: ['Apple', 'Samsung', 'Xiaomi', 'Honor'],
+              tags: ['Books and media', 'Pet', 'Electronics', 'Food', 'Automotive and industrial'],
+              categories: [
+                'Apple iPhone',
+                'Samsung Galaxy',
+                'Nike Air Max',
+                'Adidas Ultraboost',
+                'Sony PlayStation',
+              ],
+              ratings: ['Up 4 stars', 'Up 3 stars', 'Up 2 stars'],
+            }}
+          />
+
+          {renderListBestSellers}
         </Stack>
 
         <Box
+          flex="1 1 auto"
           sx={{
-            flexGrow: 1,
+            minWidth: 0,
             pl: { md: 8 },
-            width: { md: `calc(100% - ${280}px)` },
           }}
         >
-          <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 5 }}>
+          <Box display="flex" alignItems="center" justifyContent="space-between" sx={{ mb: 5 }}>
             <ToggleButtonGroup
               exclusive
               size="small"
@@ -122,7 +198,7 @@ export default function EcommerceProductsView({ products }: { products: IProduct
             </ToggleButtonGroup>
 
             <FormControl size="small" hiddenLabel sx={{ width: 120 }}>
-              <Select value={sort} onChange={handleChangeSort}>
+              <Select value={sort} onChange={handleChangeSort} inputProps={{ id: `sort-select` }}>
                 {SORT_OPTIONS.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
                     {option.label}
@@ -130,9 +206,9 @@ export default function EcommerceProductsView({ products }: { products: IProduct
                 ))}
               </Select>
             </FormControl>
-          </Stack>
+          </Box>
 
-          <EcommerceProductList viewMode={viewMode} products={products} />
+          {renderList}
         </Box>
       </Stack>
     </Container>

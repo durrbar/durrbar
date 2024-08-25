@@ -215,12 +215,14 @@ export default function LoginView() {
   );
 
   return (
-    <Form methods={methods} onSubmit={onSubmit}>
+    <>
       {renderHead}
 
-      {renderForm}
+      <Form methods={methods} onSubmit={onSubmit}>
+        {renderForm}
+      </Form>
 
       {renderOption}
-    </Form>
+    </>
   );
 }

@@ -106,17 +106,6 @@ export function fToNow(date: DatePickerFormat) {
 
 // ----------------------------------------------------------------------
 
-/** output: 1
- */
-
-export function calculateDaysDifference(date1: DatePickerFormat, date2: DatePickerFormat): number {
-  const dayjsDate1 = dayjs(date1);
-  const dayjsDate2 = dayjs(date2);
-  return dayjsDate2.diff(dayjsDate1, 'day');
-}
-
-// ----------------------------------------------------------------------
-
 /** output: boolean
  */
 export function fIsBetween(

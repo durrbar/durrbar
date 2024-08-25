@@ -22,8 +22,11 @@ export type NavItemBaseProps = {
 export type NavChildrenProps = {
   subheader: string;
   isNew?: boolean;
-  cover?: string;
-  items: { title: string; path: string }[];
+  coverUrl?: string;
+  items: {
+    title: string;
+    path: string;
+  }[];
 };
 
 export type NavItemProps = ButtonBaseProps & NavItemBaseProps & NavItemStateProps;

@@ -1,21 +1,20 @@
+import type { BoxProps } from '@mui/material/Box';
+import type { IProductReview } from 'src/types/product';
+
 import Box from '@mui/material/Box';
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
-
-// import { IProductReview, IReviewItemProp } from 'src/types/zone/review';
-
-import type { IProductReview } from 'src/types/product';
 
 import { ReviewItem } from './review-item';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   reviews: IProductReview[];
 };
 
-export default function ReviewList({ reviews }: Props) {
+export default function ReviewList({ reviews, sx, ...other }: Props) {
   return (
-    <>
+    <Box sx={{ pt: 5, ...sx }} {...other}>
       {reviews?.map((review) => {
         const {
           id,
@@ -25,6 +24,7 @@ export default function ReviewList({ reviews }: Props) {
           postedAt,
           avatarUrl,
           // replyComments,
+          attachments,
           name,
           isPurchased,
         } = review;
@@ -32,9 +32,11 @@ export default function ReviewList({ reviews }: Props) {
         // const hasReply = !!replyComments && !!replyComments.items.length;
 
         return (
-          <Box key={id}>
+          <>
             <ReviewItem
+              key={id}
               name={name}
+              attachments={attachments}
               avatarUrl={avatarUrl}
               postedAt={postedAt}
               comment={comment}
@@ -43,6 +45,7 @@ export default function ReviewList({ reviews }: Props) {
               // userID={userID}
               isPurchased={isPurchased}
             />
+
             {/* {hasReply &&
               replyComments.items.map((reply) => {
                 console.log('reply', reply);
@@ -74,7 +77,7 @@ export default function ReviewList({ reviews }: Props) {
                   />
                 );
               })} */}
-          </Box>
+          </>
         );
       })}
 
@@ -89,6 +92,6 @@ export default function ReviewList({ reviews }: Props) {
           },
         }}
       />
-    </>
+    </Box>
   );
 }

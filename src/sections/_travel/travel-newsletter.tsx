@@ -1,5 +1,6 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import TextField from '@mui/material/TextField';
@@ -8,75 +9,108 @@ import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
-import { varAlpha, bgGradient } from 'src/theme/styles';
+import { CONFIG } from 'src/config-global';
+import { varAlpha, textGradient } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export function TravelNewsletter() {
+export function TravelNewsletter({ sx, ...other }: BoxProps) {
   const theme = useTheme();
-
-  const upMd = useResponsive('up', 'md');
 
   return (
     <Box
+      component="section"
       sx={{
-        ...bgGradient({
-          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}`,
-          imgUrl: '/assets/images/travel/travel-newsletter.jpg',
-          ...(upMd && {
-            direction: 'to right',
-            color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.9)}`,
-            imgUrl: '/assets/images/travel/travel-newsletter.jpg',
-          }),
-        }),
         py: 10,
-        backgroundSize: 'cover, auto 100%',
-        backgroundPosition: { xs: 'center', md: 'center, left' },
+        position: 'relative',
+        bgcolor: 'common.black',
+        '&::before, &::after': {
+          top: 0,
+          left: 0,
+          width: 1,
+          height: 1,
+          content: '""',
+          position: 'absolute',
+        },
+        '&::before': {
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          backgroundImage: `url(${CONFIG.site.assetURL}/assets/images/travel/newsletter.webp)`,
+          [theme.breakpoints.up('md')]: {
+            width: 0.5,
+          },
+        },
+        '&::after': {
+          backgroundColor: varAlpha(theme.vars.palette.common.blackChannel, 0.72),
+          [theme.breakpoints.up('md')]: {
+            left: 1,
+            width: 0.5,
+            display: 'block',
+            backgroundColor: 'transparent',
+            backgroundImage: `linear-gradient(to right, ${varAlpha(theme.vars.palette.common.blackChannel, 0)}, ${theme.vars.palette.common.black})`,
+          },
+        },
+        ...sx,
       }}
+      {...other}
     >
-      <Container>
+      <Container sx={{ zIndex: 1, position: 'relative' }}>
         <Grid container spacing={3} justifyContent="flex-end">
-          <Grid xs={12} md={5}>
-            <Stack
-              spacing={3}
+          <Grid
+            xs={12}
+            md={5}
+            sx={{
+              color: 'common.white',
+              textAlign: { xs: 'center', md: 'left' },
+            }}
+          >
+            <Typography
+              variant="h2"
+              component="h6"
               sx={{
-                color: 'common.white',
-                textAlign: { xs: 'center', md: 'left' },
+                ...textGradient(
+                  `90deg, ${theme.vars.palette.primary.main} 20%, ${theme.vars.palette.secondary.main} 100%`
+                ),
+                mb: 3,
+                display: 'inline-flex',
               }}
             >
-              <Typography variant="h2">Newsletter</Typography>
+              Newsletter
+            </Typography>
 
-              <Typography>
-                Sign up now to receive hot special offers
-                <br /> and information about the best tours!
-              </Typography>
+            <Typography sx={{ mb: 5 }}>
+              Sign up now to receive hot special offers
+              <br /> and information about the best tours!
+            </Typography>
 
-              <TextField
-                fullWidth
-                hiddenLabel
-                placeholder="Enter your email"
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <Button
-                        size="large"
-                        color="primary"
-                        variant="contained"
-                        sx={{ minWidth: 48, px: 0 }}
-                      >
-                        <Iconify icon="carbon:chevron-right" />
-                      </Button>
-                    </InputAdornment>
-                  ),
-                  sx: { pr: 0.5, color: 'common.white' },
-                }}
-                sx={{ my: 5 }}
-              />
-            </Stack>
+            <TextField
+              fullWidth
+              hiddenLabel
+              placeholder="Enter your email"
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <Button
+                      size="large"
+                      color="primary"
+                      variant="contained"
+                      sx={{ minWidth: 48, px: 0, mr: -1 }}
+                    >
+                      <Iconify icon="solar:alt-arrow-right-outline" />
+                    </Button>
+                  </InputAdornment>
+                ),
+                sx: {
+                  maxWidth: 480,
+                  color: 'common.white',
+                  mx: { xs: 'auto', md: 'unset' },
+                  bgcolor: varAlpha(theme.vars.palette.grey['500Channel'], 0.16),
+                },
+              }}
+            />
           </Grid>
         </Grid>
       </Container>

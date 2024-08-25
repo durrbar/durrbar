@@ -79,12 +79,12 @@ export const _mock = {
     company: (index: number) => `${assetURL}/assets/images/company/company-${index + 1}.webp`,
     product: (index: number) => `${assetURL}/assets/images/m-product/product-${index + 1}.webp`,
     portrait: (index: number) => `${assetURL}/assets/images/portrait/portrait-${index + 1}.webp`,
-    career: (index: number) => `${assetURL}/assets/images/career/career_${index + 1}.jpg`,
-    marketing: (index: number) => `${assetURL}/assets/images/marketing/marketing_${index + 1}.jpg`,
+    career: (index: number) => `${assetURL}/assets/images/career/career-${index + 1}.webp`,
+    marketing: (index: number) => `${assetURL}/assets/images/marketing/marketing-${index + 1}.webp`,
   },
   video: (index: number) =>
     [
-      `https://www.dropbox.com/s/odzycivuo9cy5rg/video_01.mp4?dl=0`,
-      `https://www.dropbox.com/s/7cx04n8rr4w5rbg/video_02.mp4?dl=0`,
+      `${assetURL}/assets/video/video-1.mp4`,
+      `${assetURL}/assets/video/video-2.mp4`,
     ][index],
 };

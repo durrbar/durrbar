@@ -5,11 +5,17 @@ import { memo } from 'react';
 import Box from '@mui/material/Box';
 import { useTheme } from '@mui/material/styles';
 
+import { CONFIG } from 'src/config-global';
+
 import { BackgroundShape } from './background-shape';
 
 // ----------------------------------------------------------------------
 
-function PageNotFoundIllustration({ ...other }: BoxProps) {
+type Props = BoxProps & {
+  hideBackground?: boolean;
+};
+
+function PageNotFoundIllustration({ hideBackground, sx, ...other }: Props) {
   const theme = useTheme();
 
   const PRIMARY_LIGHT = theme.vars.palette.primary.light;
@@ -27,11 +33,17 @@ function PageNotFoundIllustration({ ...other }: BoxProps) {
       height="100%"
       viewBox="0 0 480 360"
       xmlns="http://www.w3.org/2000/svg"
+      sx={{ width: 320, maxWidth: 1, flexShrink: 0, height: 'auto', ...sx }}
       {...other}
     >
-      <BackgroundShape />
+      {!hideBackground && <BackgroundShape />}
 
-      <image href="/assets/illustrations/characters/character_6.png" height="300" x="205" y="30" />
+      <image
+        href={`${CONFIG.site.basePath}/assets/illustrations/characters/character-6.webp`}
+        height="300"
+        x="205"
+        y="30"
+      />
 
       <path
         fill="#FFAB00"

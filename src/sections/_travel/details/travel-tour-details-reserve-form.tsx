@@ -1,5 +1,5 @@
 import type { Dayjs } from 'dayjs';
-import type { ITourItem } from 'src/types/tour';
+import type { ITourProps } from 'src/types/tour';
 
 import { useState, useCallback } from 'react';
 
@@ -23,10 +23,11 @@ import { FilterGuests } from '../filters/filter-guests';
 // ----------------------------------------------------------------------
 
 type Props = {
-  tour: ITourItem;
+  price: ITourProps['price'];
+  priceSale: ITourProps['priceSale'];
 };
 
-export function TravelTourDetailsReserveForm({ tour }: Props) {
+export function TravelTourDetailsReserveForm({ price, priceSale }: Props) {
   const router = useRouter();
 
   const [departureDay, setDepartureDay] = useState<Dayjs | null>(null);
@@ -35,8 +36,6 @@ export function TravelTourDetailsReserveForm({ tour }: Props) {
     adults: 0,
     children: 0,
   });
-
-  const { price, priceSale } = tour;
 
   const handleChangeDepartureDay = useCallback((newValue: Dayjs | null) => {
     setDepartureDay(newValue);
@@ -71,72 +70,66 @@ export function TravelTourDetailsReserveForm({ tour }: Props) {
   return (
     <Card>
       <Stack spacing={3} sx={{ p: 3 }}>
-        <Stack spacing={1} direction="row" alignItems="center" sx={{ typography: 'h4' }}>
+        <Box gap={1} display="flex" alignItems="center" sx={{ typography: 'h4' }}>
           {priceSale > 0 && (
-            <Box sx={{ color: 'grey.500', textDecoration: 'line-through', mr: 1 }}>
+            <Box sx={{ color: 'grey.500', textDecoration: 'line-through' }}>
               {fCurrency(priceSale)}
             </Box>
           )}
-
           {fCurrency(price)}
-          <Typography variant="body2" component="span" sx={{ color: 'text.disabled', ml: 1 }}>
-            /Tour
+          <Typography variant="subtitle2" component="span" sx={{ color: 'text.disabled' }}>
+            / Tour
           </Typography>
-        </Stack>
+        </Box>
 
-        <Stack spacing={1.5}>
-          <Box
+        <div>
+          <FilterTime
+            value={departureDay}
+            onChange={handleChangeDepartureDay}
             sx={{
-              py: 0.5,
-              px: 1.5,
+              p: 2,
+              mb: 2.5,
               borderRadius: 1,
               bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
             }}
-          >
-            <FilterTime
-              departureDay={departureDay}
-              onChangeDepartureDay={handleChangeDepartureDay}
-            />
-          </Box>
+          />
 
-          <Box
+          <FilterGuests
+            value={guests}
+            onDecrease={handleDecreaseGuests}
+            onIncrement={handleIncrementGuests}
             sx={{
-              py: 0.5,
-              px: 1.5,
+              p: 2,
               borderRadius: 1,
               bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
             }}
-          >
-            <FilterGuests
-              guests={guests}
-              onDecreaseGuests={handleDecreaseGuests}
-              onIncrementGuests={handleIncrementGuests}
-            />
-          </Box>
-        </Stack>
+          />
+        </div>
 
-        <Stack spacing={1} direction="row" alignItems="center" justifyContent="space-between">
-          <Typography variant="body2" sx={{ color: 'text.disabled' }}>
+        <Box gap={1} display="flex" sx={{ typography: 'body2' }}>
+          <Box component="span" sx={{ color: 'text.disabled', flexGrow: 1 }}>
             Service charge
-          </Typography>
-          <Typography variant="body2">{fCurrency(priceSale) || '-'}</Typography>
-        </Stack>
+          </Box>
+          {fCurrency(priceSale) || '-'}
+        </Box>
 
-        <Stack spacing={1} direction="row" alignItems="center" justifyContent="space-between">
-          <Typography variant="body2" sx={{ color: 'text.disabled' }}>
+        <Box gap={1} display="flex" sx={{ typography: 'body2' }}>
+          <Box component="span" sx={{ color: 'text.disabled', flexGrow: 1 }}>
             Discount
-          </Typography>
-          <Typography variant="body2"> - </Typography>
-        </Stack>
+          </Box>
+          -
+        </Box>
       </Stack>
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
       <Stack spacing={3} sx={{ p: 3 }}>
-        <Stack spacing={1} direction="row" alignItems="center" justifyContent="space-between">
-          <Typography variant="h5">Total</Typography>
-          <Typography variant="h5">{fCurrency(priceSale)}</Typography>
-        </Stack>
+        <Box gap={1} display="flex" sx={{ typography: 'h5' }}>
+          <Box component="span" flexGrow={1}>
+            Total
+          </Box>
+          {fCurrency(price)}
+        </Box>
 
         <Button size="large" variant="contained" color="inherit" onClick={handleClickReserve}>
           Reserve

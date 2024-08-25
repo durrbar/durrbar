@@ -1,3 +1,4 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { ICourseProps } from 'src/types/course';
 
 import Box from '@mui/material/Box';
@@ -11,63 +12,50 @@ import { ElearningCourseDetailsLessonList } from './elearning-course-details-les
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  course: ICourseProps;
-};
+type Props = BoxProps & Partial<ICourseProps>;
 
-export function ElearningCourseDetailsSummary({ course }: Props) {
+export function ElearningCourseDetailsSummary({ lessons, learnList, skills, sx, ...other }: Props) {
   return (
-    <Stack spacing={5}>
-      <ElearningCourseDetailsLessonList lessons={course.lessons} />
+    <Box gap={5} display="flex" flexDirection="column" sx={sx} {...other}>
+      <ElearningCourseDetailsLessonList lessons={lessons || []} />
 
-      <Stack spacing={3}>
-        <Typography variant="h4">What You Will Learn</Typography>
+      <div>
+        <Typography component="h6" variant="h4" sx={{ mb: 3 }}>
+          What you will learn
+        </Typography>
 
-        <Stack spacing={1}>
-          {course.learnList?.map((learn) => (
-            <Stack key={learn} direction="row" alignItems="center">
-              <Box
-                sx={{
-                  mr: 1.5,
-                  width: 20,
-                  height: 20,
-                  display: 'flex',
-                  borderRadius: '50%',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  // bgcolor: (theme) => varAlpha(theme.vars.palette.primary.mainChannel, 0.08),
-                }}
-              >
-                <Iconify
-                  icon="carbon:checkmark"
-                  sx={{ width: 16, height: 16, color: 'primary.main' }}
-                />
-              </Box>
+        <Stack component="ul" spacing={1}>
+          {learnList?.map((learn) => (
+            <Box component="li" key={learn} gap={1.5} display="flex" alignItems="center">
+              <Iconify width={20} icon="eva:checkmark-fill" sx={{ color: 'primary.main' }} />
               {learn}
-            </Stack>
+            </Box>
           ))}
         </Stack>
-      </Stack>
+      </div>
 
-      <Stack spacing={3}>
-        <Typography variant="h4">Skills You Will Gain</Typography>
+      <div>
+        <Typography component="h6" variant="h4" sx={{ mb: 3 }}>
+          Skills you will gain
+        </Typography>
 
-        <Stack direction="row" flexWrap="wrap" spacing={1}>
-          {course.skills?.map((skill) => (
+        <Box gap={1} display="flex" flexWrap="wrap">
+          {skills?.map((skill) => (
             <Chip key={skill} label={skill} size="small" variant="soft" onClick={() => { }} />
           ))}
-        </Stack>
-      </Stack>
+        </Box>
+      </div>
 
-      <Stack spacing={2}>
-        <Typography variant="h4">Overview</Typography>
-
+      <div>
+        <Typography component="h6" variant="h4" sx={{ mb: 2 }}>
+          Overview
+        </Typography>
         <Typography>
           Consentaneum aeternitate dignitati commoventur primisque cupit mea officia peccata parens
           egone dolorem minuis. Secundae neglegi sextilius conantur commodaita siti philosophi ioca
           tenere lorem apparet assentior pudoris sint leves neglegebat unde reliquisti simile.
         </Typography>
-      </Stack>
-    </Stack>
+      </div>
+    </Box>
   );
 }

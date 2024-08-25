@@ -1,49 +1,58 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+
+import { CONFIG } from 'src/config-global';
 
 import { Iconify } from 'src/components/iconify';
 import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
+const iconPath = (name: string) => `${CONFIG.site.assetURL}/assets/icons/duotone/${name}`;
+
 const STEPS = [
   {
     title: 'Create an account',
     description: 'Nunc nonummy metus. Donec elit libero.',
-    icon: '/assets/icons/ic_resume_job.svg',
+    icon: iconPath('ic-signup.svg'),
   },
   {
     title: 'Complete your profile',
     description: 'Nunc nonummy metus. Donec elit libero.',
-    icon: '/assets/icons/ic_resume_job.svg',
+    icon: iconPath('ic-job-resume.svg'),
   },
   {
     title: 'Search your job',
     description: 'Nunc nonummy metus. Donec elit libero.',
-    icon: '/assets/icons/ic_search_job.svg',
+    icon: iconPath('ic-job-search.svg'),
   },
 ];
 
 // ----------------------------------------------------------------------
 
-export function CareerLandingStep() {
+export function CareerLandingStep({ sx, ...other }: BoxProps) {
   return (
     <Box
+      component="section"
       sx={{
         textAlign: 'center',
-        pt: { xs: 10, md: 15 },
         pb: { xs: 5, md: 10 },
+        pt: { xs: 10, md: 15 },
+        ...sx,
       }}
+      {...other}
     >
       <Container>
         <Typography variant="overline" sx={{ color: 'text.disabled' }}>
-          For Candidates
+          For candidates
         </Typography>
 
         <Typography variant="h2" sx={{ my: 3 }}>
-          Explore Thousands of Jobs
+          Explore thousands of jobs
         </Typography>
 
         <Typography sx={{ color: 'text.secondary', maxWidth: 480, mx: 'auto' }}>
@@ -52,25 +61,19 @@ export function CareerLandingStep() {
         </Typography>
 
         <Box
-          sx={{
-            display: 'grid',
-            my: { xs: 8, md: 10 },
-            gap: { xs: 8, md: 5 },
-            gridTemplateColumns: {
-              xs: 'repeat(1, 1fr)',
-              md: 'repeat(3, 1fr)',
-            },
-          }}
+          gap={5}
+          display="grid"
+          gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(3, 1fr)' }}
+          sx={{ my: { xs: 5, md: 10 } }}
         >
           {STEPS.map((value, index) => (
             <div key={value.title}>
               <SvgColor
                 src={value.icon}
+                width={80}
                 sx={{
-                  width: 80,
-                  height: 80,
-                  mx: 'auto',
-                  color: 'primary.main',
+                  background: (theme) =>
+                    `linear-gradient(to bottom, ${theme.vars.palette.primary.light}, ${theme.vars.palette.primary.main})`,
                 }}
               />
               <Typography
@@ -80,7 +83,7 @@ export function CareerLandingStep() {
                 Step {index + 1}
               </Typography>
 
-              <Typography variant="h5" sx={{ mt: 2, mb: 1 }}>
+              <Typography component="h6" variant="h5" sx={{ mt: 2, mb: 1 }}>
                 {value.title}
               </Typography>
 
@@ -95,9 +98,9 @@ export function CareerLandingStep() {
           variant="contained"
           size="large"
           color="inherit"
-          startIcon={<Iconify icon="carbon:cloud-upload" />}
+          startIcon={<Iconify icon="solar:upload-square-outline" />}
         >
-          Upload Your CV
+          Upload your CV
         </Button>
       </Container>
     </Box>

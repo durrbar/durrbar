@@ -55,7 +55,7 @@ export function PostDetailsView({ params: { title } }: Props) {
         <PostDetailsToolbar
           backLink={paths.dashboard.post.root}
           editLink={paths.dashboard.post.edit(`${post?.id}`)}
-          liveLink={paths.post.details(`${post?.slug}`)}
+          liveLink={paths.posts.details(`${post?.slug}`)}
           publish={publish || ''}
           onChangePublish={handleChangePublish}
           publishOptions={POST_PUBLISH_OPTIONS}

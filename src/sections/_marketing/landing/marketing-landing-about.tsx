@@ -1,3 +1,5 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -8,7 +10,8 @@ import Typography from '@mui/material/Typography';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import { Image } from 'src/components/image';
+import { CONFIG } from 'src/config-global';
+
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
@@ -33,97 +36,96 @@ const ROWS = [
 
 // ----------------------------------------------------------------------
 
-export function MarketingLandingAbout() {
+export function MarketingLandingAbout({ sx, ...other }: BoxProps) {
   return (
-    <Container
+    <Box
+      component="section"
       sx={{
-        py: { xs: 5, md: 10 },
+        pb: { xs: 5, md: 10 },
+        ...sx,
       }}
+      {...other}
     >
-      <Image
-        alt="landing about"
-        src="/assets/images/marketing/marketing_post_hero.jpg"
-        ratio="16/9"
-        sx={{
-          borderRadius: 1.5,
-          mb: { xs: 5, md: 10 },
-        }}
-      />
-
-      <Grid
-        container
-        columnSpacing={{ xs: 0, md: 3 }}
-        rowSpacing={{ xs: 5, md: 0 }}
-        justifyContent="space-between"
-      >
-        <Grid
-          xs={12}
-          md={5}
+      <Container>
+        <Box
+          component="img"
+          alt="Landing about"
+          src={`${CONFIG.site.assetURL}/assets/images/marketing/marketing-large-1.webp`}
           sx={{
-            textAlign: { xs: 'center', md: 'right' },
+            borderRadius: 1.5,
+            mb: { xs: 5, md: 10 },
           }}
+        />
+
+        <Grid
+          container
+          disableEqualOverflow
+          spacing={{ xs: 5, md: 3 }}
+          justifyContent="space-between"
         >
-          <Typography component="div" variant="overline" sx={{ color: 'text.disabled' }}>
-            About Us
-          </Typography>
+          <Grid xs={12} md={5} sx={{ textAlign: { xs: 'center', md: 'right' } }}>
+            <Typography variant="overline" sx={{ color: 'text.disabled', display: 'block' }}>
+              About us
+            </Typography>
 
-          <Typography variant="h2" sx={{ my: 3 }}>
-            Who We Are
-          </Typography>
+            <Typography variant="h2" sx={{ my: 3 }}>
+              Who we are
+            </Typography>
 
-          <Typography sx={{ color: 'text.secondary' }}>
-            In hac habitasse platea dictumst. Aliquam lobortis. Lorem ipsum dolor sit amet,
-            consectetuer adipiscing elit. In dui magna, posuere eget, vestibulum et, tempor auctor,
-            justo. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac
-            turpis egestas.
-          </Typography>
+            <Typography sx={{ color: 'text.secondary' }}>
+              In hac habitasse platea dictumst. Aliquam lobortis. Lorem ipsum dolor sit amet,
+              consectetuer adipiscing elit. In dui magna, posuere eget, vestibulum et, tempor
+              auctor, justo. Pellentesque habitant morbi tristique senectus et netus et malesuada
+              fames ac turpis egestas.
+            </Typography>
 
-          <Button
-            size="large"
-            color="inherit"
-            endIcon={<Iconify icon="carbon:chevron-right" />}
-            sx={{ my: 5 }}
-          >
-            Lean more
-          </Button>
-        </Grid>
+            <Button
+              size="large"
+              color="inherit"
+              endIcon={<Iconify icon="solar:alt-arrow-right-outline" />}
+              sx={{ my: 5 }}
+            >
+              Lean more
+            </Button>
+          </Grid>
 
-        <Grid xs={12} md={6}>
-          <Stack spacing={5}>
-            {ROWS.map((row) => (
-              <Stack
-                key={row.label}
-                direction="row"
-                alignItems="center"
-                divider={
-                  <Divider
-                    flexItem
-                    orientation="vertical"
-                    sx={{ ml: 3, mr: 5, borderStyle: 'dashed' }}
-                  />
-                }
-              >
-                <Stack spacing={1} sx={{ width: 1, maxWidth: 100 }}>
-                  <Stack direction="row">
-                    <Typography variant="h2">{fShortenNumber(row.total)}</Typography>
-                    <Box component="span" sx={{ color: 'primary.main', typography: 'h4' }}>
-                      +
+          <Grid xs={12} md={6}>
+            <Stack spacing={5}>
+              {ROWS.map((row) => (
+                <Stack
+                  key={row.label}
+                  direction="row"
+                  alignItems="center"
+                  divider={
+                    <Divider
+                      flexItem
+                      orientation="vertical"
+                      sx={{ ml: 3, mr: 5, borderStyle: 'dashed' }}
+                    />
+                  }
+                >
+                  <Stack spacing={1} sx={{ width: 1, maxWidth: 100 }}>
+                    <Box gap={0.5} display="flex" sx={{ typography: 'h2' }}>
+                      {fShortenNumber(row.total)}
+                      <Box component="span" sx={{ typography: 'h4', color: 'primary.main' }}>
+                        +
+                      </Box>
                     </Box>
+
+                    <Typography variant="overline" sx={{ color: 'text.disabled' }}>
+                      {row.label}
+                    </Typography>
                   </Stack>
 
-                  <Typography variant="overline" sx={{ color: 'text.disabled' }}>
-                    {row.label}
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                    {row.content}
                   </Typography>
                 </Stack>
-
-                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                  {row.content}
-                </Typography>
-              </Stack>
-            ))}
-          </Stack>
+              ))}
+            </Stack>
+          </Grid>
         </Grid>
-      </Grid>
-    </Container>
+      </Container>
+    </Box>
   );
 }

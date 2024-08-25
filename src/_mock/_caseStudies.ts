@@ -1,3 +1,5 @@
+import { CONFIG } from 'src/config-global';
+
 import { _mock } from './_mock';
 import { _tags } from './assets';
 
@@ -48,30 +50,28 @@ const CONTENT = `
 </ul>
 `;
 
-export const _caseStudies = TITLE.map((_, index) => {
-  const galleryImgs = [
-    _mock.image.marketing(0),
-    _mock.image.marketing(1),
-    _mock.image.marketing(2),
-    _mock.image.marketing(3),
-    _mock.image.marketing(4),
-    _mock.image.marketing(5),
-  ];
+const getCategory = (index: number) => {
+  if ([1, 2].includes(index)) return _tags[1];
+  if ([3, 4].includes(index)) return _tags[2];
+  if ([5, 6].includes(index)) return _tags[3];
+  return _tags[0];
+};
 
-  return {
-    id: _mock.id(index),
-    content: CONTENT,
-    title: TITLE[index],
-    category: _tags[index],
-    createdAt: _mock.time(index),
-    website: 'https://example.com/',
-    description: _mock.description(index),
-    heroUrl: '/assets/images/marketing/marketing_post_hero.jpg',
-    coverUrl: `/assets/images/marketing/marketing_${index + 1}.jpg`,
-    how_we_work:
-      'Nullam tincidunt adipiscing enim. Mauris sollicitudin fermentum libero. Pellentesque auctor neque nec urna. Sed fringi',
-    results:
-      'Nullam tincidunt adipiscing enim. Mauris sollicitudin fermentum libero. Pellentesque auctor neque nec urna. Sed fringi',
-    galleryImgs,
-  };
-});
+const getGalleryImgs = () => [...Array(6)].map((_, index) => _mock.image.marketing(index));
+
+export const _caseStudies = TITLE.map((_, index) => ({
+  id: _mock.id(index),
+  content: CONTENT,
+  title: TITLE[index],
+  category: getCategory(index),
+  createdAt: _mock.time(index),
+  website: 'https://example.com/',
+  description: _mock.description(index),
+  heroUrl: `${CONFIG.site.assetURL}/assets/images/marketing/marketing-large-1.webp`,
+  coverUrl: _mock.image.marketing(index),
+  how_we_work:
+    'Nullam tincidunt adipiscing enim. Mauris sollicitudin fermentum libero. Pellentesque auctor neque nec urna. Sed fringi',
+  results:
+    'Nullam tincidunt adipiscing enim. Mauris sollicitudin fermentum libero. Pellentesque auctor neque nec urna. Sed fringi',
+  galleryImgs: getGalleryImgs(),
+}));

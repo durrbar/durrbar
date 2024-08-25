@@ -1,3 +1,3 @@
-export * from './types';
+export * from './map';
 
-export { Map } from './map';
+export * from './types';

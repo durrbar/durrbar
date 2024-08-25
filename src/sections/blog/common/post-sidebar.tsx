@@ -1,5 +1,6 @@
 import type { IAuthor } from 'src/types/common';
-import type { StackProps } from '@mui/material/Stack';
+import type { BoxProps } from '@mui/material/Box';
+import type { Theme, SxProps } from '@mui/material/styles';
 import type { IPostItem, IBlogCategory } from 'src/types/blog';
 
 import Box from '@mui/material/Box';
@@ -10,61 +11,88 @@ import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 
-import { paths } from 'src/routes/paths';
-
-import { useResponsive } from 'src/hooks/use-responsive';
-
 import { _socials } from 'src/_mock';
+import { CONFIG } from 'src/config-global';
 
-import { Iconify } from 'src/components/iconify';
+import { SvgColor } from 'src/components/svg-color';
 
 import { PostSearch } from './post-search';
 import { PostItemMobile } from './post-item-mobile';
-import { Advertisement } from '../../advertisement';
 
-import type { AdvertisementProps } from '../../advertisement';
 
 // ----------------------------------------------------------------------
 
-interface Props extends StackProps {
+type PostSidebarProps = BoxProps & {
+  tags?: string[];
   author?: IAuthor;
-  popularTags?: string[];
-  categories?: IBlogCategory[];
-  advertisement?: AdvertisementProps;
   recentPosts?: IPostItem[];
-}
+  categories?: IBlogCategory[];
+  slots?: {
+    topNode?: React.ReactNode;
+    bottomNode?: React.ReactNode;
+  };
+  slotProps?: {
+    tags?: SxProps<Theme>;
+    author?: SxProps<Theme>;
+    categories?: SxProps<Theme>;
+    recentPosts?: SxProps<Theme>;
+  };
+};
 
 export function PostSidebar({
-  author,
-  categories,
-  popularTags,
-  recentPosts,
-  advertisement,
   sx,
+  tags,
+  slots,
+  author,
+  slotProps,
+  categories,
+  recentPosts,
   ...other
-}: Props) {
-  const mdUp = useResponsive('up', 'md');
+}: PostSidebarProps) {
 
   const renderAuthor = author && (
-    <Stack spacing={2} direction="row" sx={{ mb: { md: 5 } }}>
+    <Box
+      sx={{
+        gap: 2,
+        mb: { md: 5 },
+        display: { xs: 'none', md: 'flex' },
+        ...slotProps?.author,
+      }}
+    >
       <Avatar src={author.avatarUrl} sx={{ width: 64, height: 64 }} />
-
-      <Stack>
-        <Typography variant="h5">{author.name}</Typography>
-
-        <Typography variant="body2" sx={{ mt: 0.5, mb: 2, color: 'text.secondary' }}>
-          HR Manager
+      <div>
+        <Typography component="span" variant="h6">
+          {author.name}
+        </Typography>
+        <Typography
+          component="span"
+          variant="body2"
+          sx={{ mb: 1, mt: 0.5, display: 'block', color: 'text.secondary' }}
+        >
+          {author.role}
         </Typography>
 
-        <Stack direction="row">
+        <Box display="flex">
           {_socials.map((social) => (
-            <IconButton key={social.value}>
-              <Iconify icon={social.icon} sx={{ color: social.color }} />
+            <IconButton key={social.value} color="inherit">
+              {(social.value === 'twitter' && (
+                <SvgColor
+                  width={20}
+                  src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+                />
+              )) || (
+                  <Box
+                    component="img"
+                    alt={social.name}
+                    src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+                    sx={{ width: 20, height: 20 }}
+                  />
+                )}
             </IconButton>
           ))}
-        </Stack>
-      </Stack>
-    </Stack>
+        </Box>
+      </div>
+    </Box>
   );
 
   const renderCategories = categories && (
@@ -93,8 +121,8 @@ export function PostSidebar({
     </Stack>
   );
 
-  const renderRecentPosts = recentPosts && (
-    <Stack spacing={3}>
+  const renderRecentPosts = !!recentPosts?.length && (
+    <Stack spacing={2} sx={slotProps?.recentPosts}>
       <Typography variant="h5">Recent Posts</Typography>
 
       {recentPosts.map((post) => (
@@ -102,35 +130,38 @@ export function PostSidebar({
           key={post.id}
           post={post}
           onSiderbar
-          link={paths.post.details(post?.slug)}
         />
       ))}
     </Stack>
   );
 
-  const renderPopularTags = popularTags && (
-    <Stack spacing={3}>
-      <Typography variant="h5">Popular Tags</Typography>
+  const renderPopularTags = !!tags?.length && (
+    <Stack spacing={2} sx={slotProps?.tags}>
+      <Typography variant="h5">Popular tags</Typography>
 
-      <Stack direction="row" flexWrap="wrap" spacing={1}>
-        {popularTags.map((tag) => (
+      <Box gap={1} display="flex" flexWrap="wrap">
+        {tags.map((tag) => (
           <Chip key={tag} label={tag} variant="soft" size="small" onClick={() => { }} />
         ))}
-      </Stack>
+      </Box>
     </Stack>
   );
 
   return (
     <>
-      {mdUp && renderAuthor}
+      {slots?.topNode}
 
-      {mdUp && <PostSearch />}
+      {renderAuthor}
 
-      <Stack
-        spacing={5}
+      <PostSearch />
+
+      <Box
+        gap={5}
+        display="flex"
+        flexDirection="column"
         sx={{
           pt: { md: 5 },
-          pb: { xs: 8, md: 0 },
+          pb: { xs: 10, md: 0 },
           ...sx,
         }}
         {...other}
@@ -141,8 +172,8 @@ export function PostSidebar({
 
         {renderPopularTags}
 
-        {advertisement && <Advertisement advertisement={advertisement} />}
-      </Stack>
+        {slots?.bottomNode}
+      </Box>
     </>
   );
 }

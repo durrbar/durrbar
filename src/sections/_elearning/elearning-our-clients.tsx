@@ -1,8 +1,9 @@
 import type { IBrand } from 'src/types/brand';
+import type { BoxProps } from '@mui/material/Box';
 
-import Autoplay from 'embla-carousel-autoplay';
+import AutoScroll from 'embla-carousel-auto-scroll';
 
-import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
@@ -11,45 +12,53 @@ import { Carousel, useCarousel } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   brands: IBrand[];
 };
 
-export function ElearningOurClients({ brands }: Props) {
+export function ElearningOurClients({ brands, sx, ...other }: Props) {
   const carousel = useCarousel(
     {
-      slidesToShow: 6,
-      slidesToScroll: 1,
+      loop: true,
+      slidesToShow: 'auto',
+      slideSpacing: '80px',
     },
-    [Autoplay({ playOnInit: false, delay: 5000 })]
+    [AutoScroll({ playOnInit: true, speed: 0.5 })]
   );
 
   return (
-    <Container
+    <Box
+      component="section"
       sx={{
         pt: 10,
         pb: { xs: 5, md: 10 },
+        ...sx,
       }}
+      {...other}
     >
-      <Stack
-        spacing={3}
-        sx={{
-          textAlign: 'center',
-          mb: { xs: 8, md: 10 },
-        }}
-      >
-        <Typography variant="h2">We Work With</Typography>
+      <Container>
+        <Box sx={{ textAlign: 'center', mb: { xs: 5, md: 10 } }}>
+          <Typography variant="h2" sx={{ mb: 3 }}>
+            We work with
+          </Typography>
 
-        <Typography sx={{ color: 'text.secondary' }}>
-          Quisque aliquet, libero consequat elementum convallis.
-        </Typography>
-      </Stack>
+          <Typography sx={{ color: 'text.secondary' }}>
+            Quisque aliquet, libero consequat elementum convallis.
+          </Typography>
+        </Box>
 
-      <Carousel carousel={carousel}>
-        {brands.map((brand) => (
-          <SvgColor key={brand.id} src={brand.image} sx={{ width: 106, height: 32 }} />
-        ))}
-      </Carousel>
-    </Container>
+        <Carousel carousel={carousel}>
+          {brands.map((brand) => (
+            <SvgColor
+              key={brand.id}
+              src={brand.image}
+              width={106}
+              height={32}
+              sx={{ color: 'text.primary' }}
+            />
+          ))}
+        </Carousel>
+      </Container>
+    </Box>
   );
 }

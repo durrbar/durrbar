@@ -1,7 +1,5 @@
-import type { ICountries } from 'src/types/contact';
+import type { BoxProps } from '@mui/material/Box';
 import type { IJobFiltersProps } from 'src/types/job';
-
-import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -9,93 +7,93 @@ import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
+import TextField from '@mui/material/TextField';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { inputClasses } from '@mui/material/Input';
+import Autocomplete from '@mui/material/Autocomplete';
+import InputAdornment from '@mui/material/InputAdornment';
+import { inputBaseClasses } from '@mui/material/InputBase';
 
-import { useResponsive } from 'src/hooks/use-responsive';
+import { useSetState } from 'src/hooks/use-set-state';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
-import { _brands } from 'src/_mock';
-import { HEADER } from 'src/layouts/config-layout';
-import { varAlpha, bgGradient } from 'src/theme/styles';
-import CareerHeroIllustration from 'src/assets/zone/illustrations/career-hero-illustration';
+import { CONFIG } from 'src/config-global';
+import { _brands, _jobTitles } from 'src/_mock';
+import { varAlpha, bgGradient, textGradient } from 'src/theme/styles';
+import CareerHeroIllustration from 'src/assets/illustrations/career-hero-illustration';
 
 import { Iconify } from 'src/components/iconify';
 import { SvgColor } from 'src/components/svg-color';
-
-import { FilterKeyword } from '../filters/filter-keyword';
-import { FilterLocation } from '../filters/filter-location';
+import { CountrySelect } from 'src/components/country-select';
 
 // ----------------------------------------------------------------------
 
-type FiltersProps = Pick<IJobFiltersProps, 'filterKeyword' | 'filterLocation'>;
+type FiltersProps = Partial<IJobFiltersProps>;
 
-export function CareerLandingHero() {
+export function CareerLandingHero({ sx, ...other }: BoxProps) {
   const theme = useTheme();
 
-  const mdUp = useResponsive('up', 'md');
-
-  const [filters, setFilters] = useState<FiltersProps>({
-    filterKeyword: null,
-    filterLocation: null,
+  const filters = useSetState<FiltersProps>({
+    keyword: null,
+    location: null,
   });
 
-  const handleChangeKeyword = useCallback(
-    (newValue: string | null) => {
-      setFilters({
-        ...filters,
-        filterKeyword: newValue,
-      });
-    },
-    [filters]
-  );
-
-  const handleChangeLocation = useCallback(
-    (newValue: ICountries | null) => {
-      setFilters({
-        ...filters,
-        filterLocation: newValue,
-      });
-    },
-    [filters]
-  );
-
   const renderFilters = (
-    <Stack
-      spacing={{ xs: 1, md: 0 }}
-      direction={{ xs: 'column', md: 'row' }}
+    <Box
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      flexDirection={{ xs: 'column', md: 'row' }}
       sx={{
-        p: 1,
-        borderRadius: 1,
+        width: 1,
+        maxWidth: 560,
+        borderRadius: 1.25,
+        p: { xs: 1, md: 0 },
         bgcolor: 'common.white',
-        alignItems: { md: 'center' },
-        justifyContent: { md: 'center' },
+        [`& .${inputBaseClasses.root}`]: {
+          bgcolor: 'transparent',
+          '&:hover': { bgcolor: 'transparent' },
+          [`&.${inputBaseClasses.focused}`]: {
+            bgcolor: 'transparent',
+          },
+        },
       }}
     >
-      <FilterKeyword
-        filterKeyword={filters.filterKeyword}
-        onChangeKeyword={handleChangeKeyword}
-        sx={{
-          bgcolor: 'transparent',
-          [`&:hover, &.${inputClasses.focused}`]: {
-            bgcolor: 'transparent',
-          },
-        }}
+      <Autocomplete
+        sx={{ width: 1 }}
+        options={_jobTitles}
+        value={filters.state.keyword}
+        onChange={(event, newValue: string | null) => filters.setState({ keyword: newValue })}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            hiddenLabel
+            placeholder="Job title, keywords..."
+            InputProps={{
+              ...params.InputProps,
+              autoComplete: 'search',
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Iconify icon="carbon:search" sx={{ color: 'text.disabled', ml: 0.5 }} />
+                </InputAdornment>
+              ),
+            }}
+          />
+        )}
       />
 
-      {mdUp && <Divider orientation="vertical" sx={{ height: 24 }} />}
+      <Divider
+        orientation="vertical"
+        sx={{ my: 'auto', height: 24, display: { xs: 'none', md: 'block' } }}
+      />
 
-      <FilterLocation
-        filterLocation={filters.filterLocation}
-        onChangeLocation={handleChangeLocation}
-        sx={{
-          bgcolor: 'transparent',
-          [`&:hover, &.${inputClasses.focused}`]: {
-            bgcolor: 'transparent',
-          },
-        }}
+      <CountrySelect
+        fullWidth
+        hiddenLabel
+        placeholder="Location"
+        value={filters.state.location}
+        onChange={(event, newValue: string) => filters.setState({ location: newValue })}
       />
 
       <Button
@@ -103,153 +101,129 @@ export function CareerLandingHero() {
         variant="contained"
         color="primary"
         sx={{
-          px: 0,
-          minWidth: { xs: 1, md: 48 },
+          width: 1,
+          [theme.breakpoints.up('md')]: {
+            mr: 0.5,
+            width: 48,
+            minWidth: 'auto',
+          },
         }}
       >
-        <Iconify icon="carbon:search" width={24} />
+        <Iconify icon="carbon:search" />
       </Button>
-    </Stack>
+    </Box>
+  );
+
+  const renderBrands = (
+    <Box
+      display="flex"
+      flexWrap="wrap"
+      alignItems="center"
+      justifyContent="center"
+      gap={{ xs: 4, md: 2, lg: 4 }}
+    >
+      {_brands.slice(0, 4).map((brand) => (
+        <SvgColor
+          key={brand.id}
+          src={brand.image}
+          width={94}
+          height={28}
+          sx={{ color: 'text.disabled' }}
+        />
+      ))}
+    </Box>
   );
 
   const renderSummary = (
     <Stack
-      spacing={3}
-      direction={{ xs: 'column', md: 'row' }}
-      divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
-      sx={{ pt: { md: 5 } }}
-    >
-      <Stack
-        spacing={{ md: 3 }}
-        direction="row"
-        divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
-      >
-        <Stack spacing={0.5} sx={{ color: 'common.white', width: { xs: 0.5, md: 'auto' } }}>
-          <Typography variant="h4">{fShortenNumber(2000000)}+</Typography>
-          <Typography variant="body2" sx={{ opacity: 0.48 }}>
-            Jobs
-          </Typography>
-        </Stack>
-
-        <Stack spacing={0.5} sx={{ color: 'common.white', width: { xs: 0.5, md: 'auto' } }}>
-          <Typography variant="h4">{fShortenNumber(500000)}+</Typography>
-          <Typography variant="body2" sx={{ opacity: 0.48 }}>
-            Successful Hiring
-          </Typography>
-        </Stack>
-      </Stack>
-
-      <Stack
-        spacing={{ md: 3 }}
-        direction="row"
-        divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
-      >
-        <Stack spacing={0.5} sx={{ color: 'common.white', width: { xs: 0.5, md: 'auto' } }}>
-          <Typography variant="h4">{fShortenNumber(250000)}+</Typography>
-          <Typography variant="body2" sx={{ opacity: 0.48 }}>
-            Partners
-          </Typography>
-        </Stack>
-
-        <Stack spacing={0.5} sx={{ color: 'common.white', width: { xs: 0.5, md: 'auto' } }}>
-          <Typography variant="h4">{fShortenNumber(156000)}+</Typography>
-          <Typography variant="body2" sx={{ opacity: 0.48 }}>
-            Employee
-          </Typography>
-        </Stack>
-      </Stack>
-    </Stack>
-  );
-
-  const renderBrands = (
-    <Stack
-      flexWrap="wrap"
       direction="row"
-      alignItems="center"
-      sx={{
-        mt: { md: 1 },
-      }}
+      spacing={{ xs: 1.5, sm: 3 }}
+      divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
+      sx={{ color: 'common.white' }}
     >
-      {_brands.slice(0, 4).map((brand) => (
-        <Box
-          key={brand.id}
-          sx={{
-            lineHeight: 0,
-            my: { xs: 1.5, md: 0.5 },
-            mr: { md: 3 },
-            width: { xs: 0.5, md: 'auto' },
-            '&:last-of-type': {
-              mr: 0,
-            },
-          }}
-        >
-          <SvgColor
-            src={brand.image}
-            sx={{
-              width: 94,
-              height: 28,
-              color: 'text.disabled',
-            }}
-          />
-        </Box>
+      {[
+        { label: 'Jobs', value: 2000000 },
+        { label: 'Successful hiring', value: 500000 },
+        { label: 'Partners', value: 250000 },
+        { label: 'Employee', value: 156000 },
+      ].map((item) => (
+        <div key={item.label}>
+          <Typography component="span" variant="h4" sx={{ mb: 0.75, display: 'block' }}>
+            {fShortenNumber(item.value)}+
+          </Typography>
+          <Typography component="span" variant="body2" sx={{ opacity: 0.48 }}>
+            {item.label}
+          </Typography>
+        </div>
       ))}
     </Stack>
   );
 
   return (
     <Box
+      component="section"
       sx={{
         ...bgGradient({
-          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
-          imgUrl: '/assets/background/background-1.jpg',
+          color: `to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0.8)}, ${varAlpha(theme.vars.palette.common.blackChannel, 0.8)}`,
+          imgUrl: `${CONFIG.site.assetURL}/assets/background/background-2.webp`,
         }),
-        pt: 15,
+        py: 10,
         overflow: 'hidden',
-        alignItems: 'center',
-        justifyContent: 'center',
-        pb: { xs: 10, md: 15 },
-        display: { md: 'flex' },
-        minHeight: { md: '100vh' },
-        mt: { md: `-${HEADER.H_DESKTOP}px` },
+        position: 'relative',
+        [theme.breakpoints.up('md')]: {
+          py: 15,
+          minHeight: 760,
+          height: '100vh',
+          maxHeight: 1440,
+          display: 'flex',
+          alignItems: 'center',
+        },
+        ...sx,
       }}
+      {...other}
     >
       <Container>
-        <Grid container spacing={3} justifyContent="space-between">
-          <Grid xs={12} md={6} lg={5}>
-            <Stack
-              spacing={5}
-              sx={{
-                textAlign: { xs: 'center', md: 'unset' },
-              }}
-            >
-              <Stack spacing={3}>
-                <Typography variant="h1" sx={{ color: 'common.white' }}>
-                  Get The
-                  <Box component="span" sx={{ color: 'primary.main' }}>
-                    {` Career `}
-                  </Box>
-                  You Deserve
-                </Typography>
+        <Grid container alignItems="center" justifyContent="space-between">
+          <Grid
+            xs={12}
+            md={6}
+            lg={5}
+            sx={{
+              gap: 5,
+              display: 'flex',
+              textAlign: 'center',
+              alignItems: 'center',
+              flexDirection: 'column',
+            }}
+          >
+            <Typography variant="h1" sx={{ color: 'common.white' }}>
+              {`Get the `}
+              <Box
+                component="span"
+                sx={{
+                  ...textGradient(
+                    `90deg, ${theme.vars.palette.primary.main} 20%, ${theme.vars.palette.secondary.main} 100%`
+                  ),
+                }}
+              >
+                Career
+              </Box>
+              {` you deserve`}
+            </Typography>
 
-                <Typography sx={{ color: 'grey.500' }}>
-                  Etiam sollicitudin, ipsum eu pulvinar rutrum, tellus ipsum laoreet sapien, quis
-                  venenatis ante odio sit amet eros.
-                </Typography>
-              </Stack>
+            <Typography sx={{ color: 'grey.500', maxWidth: 480 }}>
+              Etiam sollicitudin, ipsum eu pulvinar rutrum, tellus ipsum laoreet sapien, quis
+              venenatis ante odio sit amet eros.
+            </Typography>
 
-              {renderFilters}
-
-              {renderBrands}
-
-              {renderSummary}
-            </Stack>
+            {renderFilters}
+            {renderBrands}
+            {renderSummary}
           </Grid>
 
-          {mdUp && (
-            <Grid xs={12} md={6} lg={6}>
-              <CareerHeroIllustration />
-            </Grid>
-          )}
+          <Grid xs={12} md={6} lg={6} sx={{ display: { xs: 'none', md: 'block' } }}>
+            <CareerHeroIllustration />
+          </Grid>
         </Grid>
       </Container>
     </Box>

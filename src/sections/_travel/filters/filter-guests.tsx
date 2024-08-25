@@ -1,61 +1,64 @@
 import type { InputBaseProps } from '@mui/material/InputBase';
 
-import { useState, useCallback } from 'react';
-
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Popover from '@mui/material/Popover';
-import InputBase from '@mui/material/InputBase';
 import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
-import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
+import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
 
 import { Iconify } from 'src/components/iconify';
+import { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
-interface Props extends InputBaseProps {
-  guests: {
+type Props = InputBaseProps & {
+  value: {
     adults: number;
     children: number;
   };
-  onIncrementGuests: (guest?: string) => void;
-  onDecreaseGuests: (guest?: string) => void;
-}
+  onIncrement: (guest?: string) => void;
+  onDecrease: (guest?: string) => void;
+};
 
-export function FilterGuests({ guests, onIncrementGuests, onDecreaseGuests, sx, ...other }: Props) {
-  const totalGuests = guests.children + guests.adults;
+export function FilterGuests({ value, onIncrement, onDecrease, sx, ...other }: Props) {
+  const openFilter = usePopover();
 
-  const [open, setOpen] = useState<HTMLElement | null>(null);
-
-  const handleOpen = useCallback((event: React.MouseEvent<HTMLElement>) => {
-    setOpen(event.currentTarget);
-  }, []);
-
-  const handleClose = useCallback(() => {
-    setOpen(null);
-  }, []);
+  const guestCount = value.children + value.adults;
 
   return (
     <>
       <InputBase
         fullWidth
-        value={totalGuests > 0 ? `${totalGuests} Guests` : ''}
+        value={guestCount > 0 ? `${guestCount} Guests` : ''}
         placeholder="Guests"
         startAdornment={
           <InputAdornment position="start">
-            <Iconify width={24} icon="carbon:events" sx={{ mr: 1, color: 'text.disabled' }} />
+            <Iconify
+              width={24}
+              icon="solar:users-group-rounded-outline"
+              sx={{ mr: 1, color: 'text.disabled' }}
+            />
           </InputAdornment>
         }
-        onClick={handleOpen}
-        sx={{ height: 44, typography: 'subtitle1', color: 'inherit', ...sx }}
+        inputProps={{ id: 'guests-input' }}
+        onClick={openFilter.onOpen}
+        sx={{
+          [`& .${inputBaseClasses.input}`]: {
+            py: 0,
+            typography: 'subtitle1',
+          },
+          ...sx,
+        }}
         {...other}
       />
 
       <Popover
-        open={!!open}
-        onClose={handleClose}
-        anchorEl={open}
+        open={openFilter.open}
+        onClose={openFilter.onClose}
+        anchorEl={openFilter.anchorEl}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
         transformOrigin={{ vertical: 'top', horizontal: 'left' }}
         slotProps={{
@@ -65,20 +68,20 @@ export function FilterGuests({ guests, onIncrementGuests, onDecreaseGuests, sx, 
         }}
       >
         <Stack spacing={2.5} divider={<Divider sx={{ borderStyle: 'dashed' }} />}>
-          <Input
+          <Field
             title="Adults"
             caption="Ages 13 or above"
-            total={guests.adults}
-            onDecrease={onDecreaseGuests}
-            onIncrement={onIncrementGuests}
+            total={value.adults}
+            onDecrease={onDecrease}
+            onIncrement={onIncrement}
           />
 
-          <Input
+          <Field
             title="Children"
             caption="Ages 2 - 12"
-            total={guests.children}
-            onDecrease={() => onDecreaseGuests('children')}
-            onIncrement={() => onIncrementGuests('children')}
+            total={value.children}
+            onDecrease={() => onDecrease('children')}
+            onIncrement={() => onIncrement('children')}
           />
         </Stack>
       </Popover>
@@ -88,17 +91,17 @@ export function FilterGuests({ guests, onIncrementGuests, onDecreaseGuests, sx, 
 
 // ----------------------------------------------------------------------
 
-type RowProps = {
+type FieldProps = {
   title: string;
   caption: string;
   total: number;
-  onDecrease: VoidFunction;
-  onIncrement: VoidFunction;
+  onDecrease: () => void;
+  onIncrement: () => void;
 };
 
-function Input({ title, caption, total, onDecrease, onIncrement }: RowProps) {
+function Field({ title, caption, total, onDecrease, onIncrement }: FieldProps) {
   return (
-    <Stack direction="row">
+    <Box display="flex" alignItems="center">
       <Stack spacing={0.5} sx={{ flexGrow: 1 }}>
         <Typography variant="subtitle1">{title}</Typography>
         <Typography variant="caption" sx={{ color: 'text.disabled' }}>
@@ -106,31 +109,17 @@ function Input({ title, caption, total, onDecrease, onIncrement }: RowProps) {
         </Typography>
       </Stack>
 
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        sx={{ width: 100, typography: 'subtitle1' }}
-      >
-        <IconButton
-          disabled={total < 1}
-          onClick={onDecrease}
-          sx={{
-            p: 0,
-            [`&.${iconButtonClasses.disabled}`]: {
-              opacity: 0.72,
-            },
-          }}
-        >
-          <Iconify icon="carbon:subtract-alt" />
+      <Box display="flex" alignItems="center" sx={{ width: 100, typography: 'subtitle1' }}>
+        <IconButton disabled={total < 1} onClick={onDecrease} sx={{ p: 0.5 }}>
+          <Iconify width={16} icon="eva:minus-outline" />
         </IconButton>
-
-        {total}
-
-        <IconButton onClick={onIncrement} sx={{ p: 0 }}>
-          <Iconify icon="carbon:add-alt" />
+        <Box component="span" sx={{ flexGrow: 1, textAlign: 'center' }}>
+          {total}
+        </Box>
+        <IconButton onClick={onIncrement} sx={{ p: 0.5 }}>
+          <Iconify width={16} icon="eva:plus-outline" />
         </IconButton>
-      </Stack>
-    </Stack>
+      </Box>
+    </Box>
   );
 }

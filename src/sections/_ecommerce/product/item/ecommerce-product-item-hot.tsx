@@ -1,9 +1,9 @@
 import type { IProductItem } from 'src/types/product';
 import type { Theme, SxProps } from '@mui/material/styles';
 
+import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import LinearProgress from '@mui/material/LinearProgress';
 
@@ -11,32 +11,26 @@ import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { Image } from 'src/components/image';
-import { TextMaxLine } from 'src/components/text-max-line';
 
-import { ProductPrice } from '../../common/product-price';
+import { ProductPrice } from '../../components/product-price';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  product: IProductItem;
-  hotProduct?: boolean;
   sx?: SxProps<Theme>;
+  isHot?: boolean;
+  product: IProductItem;
 };
 
-export function EcommerceProductItemHot({ product, hotProduct = false, sx }: Props) {
+export function EcommerceProductItemHot({ product, isHot = false, sx }: Props) {
   return (
-    <Link
-      component={RouterLink}
-      href={paths.eCommerce.product.details(product?.id)}
-      color="inherit"
-      underline="none"
-    >
+    <Link component={RouterLink} href={paths.eCommerce.product.details(product?.id)} color="inherit" underline="none">
       <Paper
         variant="outlined"
         sx={{
           p: 2,
           borderRadius: 2,
-          bgcolor: 'background.default',
+          bgcolor: 'transparent',
           transition: (theme) =>
             theme.transitions.create('background-color', {
               easing: theme.transitions.easing.easeIn,
@@ -49,44 +43,34 @@ export function EcommerceProductItemHot({ product, hotProduct = false, sx }: Pro
         }}
       >
         <Image
+          alt={product.name}
           src={product.coverUrl}
-          alt={product.coverUrl}
-          sx={{
-            mb: 2,
-            borderRadius: 1.5,
-            bgcolor: 'background.neutral',
-          }}
+          ratio="1/1"
+          sx={{ mb: 2, borderRadius: 1.5, bgcolor: 'background.neutral' }}
         />
 
-        <Stack spacing={0.5}>
-          <TextMaxLine variant="body2" line={1} sx={{ fontWeight: 'fontWeightMedium' }}>
+        <div>
+          <Typography variant="body2" noWrap sx={{ mb: 0.5, fontWeight: 'fontWeightMedium' }}>
             {product.name}
-          </TextMaxLine>
+          </Typography>
 
-          <ProductPrice
-            price={product.price}
-            sx={{
-              ...(hotProduct && {
-                color: 'error.main',
-              }),
-            }}
-          />
-        </Stack>
+          <ProductPrice price={product.price} sx={{ ...(isHot && { color: 'error.main' }) }} />
+        </div>
 
-        {hotProduct && (
-          <Stack direction="row" alignItems="center" spacing={1} sx={{ mt: 1 }}>
+        {isHot && (
+          <Box gap={1} display="flex" alignItems="center" sx={{ mt: 1 }}>
             <LinearProgress
               color="inherit"
               variant="determinate"
               value={(product.totalSold / product.available) * 100}
-              sx={{ width: 1 }}
+              sx={{ flex: '1 1 auto' }}
             />
 
             <Typography
               variant="caption"
               sx={{ flexShrink: 0, color: 'text.disabled' }}
-            >{`🔥 ${product.totalSold} Sold`}</Typography>
-          </Stack>
+            >{`🔥 ${product.totalSold} sold`}</Typography>
+          </Box>
         )}
       </Paper>
     </Link>

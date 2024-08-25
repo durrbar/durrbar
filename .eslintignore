@@ -4,9 +4,11 @@ dist/*
 public/*
 **/out/*
 **/node_modules/*
+plugins/*
 
 **/.next/*
 next.config.js
+next.config.mjs
 
 vite.config.js
 vite.config.ts

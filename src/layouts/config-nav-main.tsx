@@ -30,7 +30,7 @@ export const navData = [
         items: [
           { title: 'Shop', path: paths.eCommerce.product.root },
           { title: 'Checkout', path: paths.checkout },
-          { title: 'Posts', path: paths.post.root },
+          { title: 'Posts', path: paths.posts.root },
         ],
       },
       {

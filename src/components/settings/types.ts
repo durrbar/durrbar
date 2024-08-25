@@ -7,9 +7,7 @@ export type SettingsCaches = 'localStorage' | 'cookie';
 
 export type SettingsDrawerProps = {
   sx?: SxProps<Theme>;
-  hideFont?: boolean;
   hideCompact?: boolean;
-  hidePresets?: boolean;
   hideNavColor?: boolean;
   hideContrast?: boolean;
   hideDirection?: boolean;
@@ -18,7 +16,6 @@ export type SettingsDrawerProps = {
 };
 
 export type SettingsState = {
-  fontFamily: string;
   compactLayout: boolean;
   direction: ThemeDirection;
   colorScheme: ThemeColorScheme;

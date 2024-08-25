@@ -72,7 +72,7 @@ export function CareerTeamItem({ member }: Props) {
         </Stack>
       </StyledOverlay>
 
-      <Image src={member.photo} alt={member.name} ratio="1/1" />
+      <Image src={member.photoUrl} alt={member.name} ratio="1/1" />
     </Box>
   );
 }

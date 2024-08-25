@@ -27,7 +27,7 @@ export function TravelTourListSimilar({ tours }: Props) {
   const viewAllBtn = (
     <Button
       component={RouterLink}
-      href={paths.travel.tour.root}
+      href={paths.travel.tours.root}
       color="inherit"
       endIcon={<Iconify icon="carbon:chevron-right" />}
     >

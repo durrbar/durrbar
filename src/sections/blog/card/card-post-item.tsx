@@ -56,7 +56,7 @@ export function CardPostItem({ post, index }: Props) {
 
         <Link
           component={RouterLink}
-          href={paths.post.details(post.slug)}
+          href={paths.posts.details(post.slug)}
           color="inherit"
           variant="h5"
           sx={{

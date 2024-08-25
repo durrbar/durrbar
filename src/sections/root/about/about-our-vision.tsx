@@ -4,8 +4,10 @@ import Fab from '@mui/material/Fab';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
+import { CONFIG } from 'src/config-global';
 import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
@@ -14,17 +16,21 @@ import { varFade, MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
-export default function AboutOurVision() {
+export function AboutOurVision() {
+  const theme = useTheme();
 
   const renderImg = (
     <Image
-      src="/assets/images/about/vision.webp"
+      src={`${CONFIG.site.basePath}/assets/images/about/vision.webp`}
       alt="about-vision"
-      slotProps={{ overlay: { background: (theme) => varAlpha(theme.vars.palette.grey['900Channel'], 0.48) } }}
+      ratio={{ xs: '4/3', sm: '16/9' }}
+      slotProps={{
+        overlay: { background: varAlpha(theme.vars.palette.grey['900Channel'], 0.48) },
+      }}
     />
   );
 
-  const renderLogo = (
+  const renderLogos = (
     <Stack
       direction="row"
       flexWrap="wrap"
@@ -45,11 +51,8 @@ export default function AboutOurVision() {
           key={logo}
           variants={varFade().in}
           alt={logo}
-          src={`/assets/icons/brands/ic-brand-${logo}.svg`}
-          sx={{
-            m: { xs: 1.5, md: 2.5 },
-            height: { xs: 20, md: 32 },
-          }}
+          src={`${CONFIG.site.basePath}/assets/icons/brands/ic-brand-${logo}.svg`}
+          sx={{ m: { xs: 1.5, md: 2.5 }, height: { xs: 20, md: 32 } }}
         />
       ))}
     </Stack>
@@ -61,7 +64,7 @@ export default function AboutOurVision() {
         pb: 10,
         position: 'relative',
         bgcolor: 'background.neutral',
-        '&:before': {
+        '&::before': {
           top: 0,
           left: 0,
           width: 1,
@@ -86,9 +89,9 @@ export default function AboutOurVision() {
         >
           {renderImg}
 
-          {renderLogo}
+          {renderLogos}
 
-          <Fab onClick={() => { }} sx={{ position: 'absolute', zIndex: 9 }}>
+          <Fab sx={{ position: 'absolute', zIndex: 9 }}>
             <Iconify icon="solar:play-broken" width={24} />
           </Fab>
         </Box>

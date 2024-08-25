@@ -30,8 +30,7 @@ type Props = {
   totalReviews: number;
   ratings: {
     name: string;
-    starCount: number;
-    reviewCount: number;
+    count: number;
   }[];
   reviews: IProductReview[];
   productID: string;
@@ -46,7 +45,7 @@ export function ProductDetailsReview({
 }: Props) {
   const review = useBoolean();
 
-  const total = sumBy(ratings, (star) => star.starCount);
+  const total = sumBy(ratings, (star) => star.count);
 
   // const { user } = useAuthContext();
 
@@ -103,7 +102,7 @@ export function ProductDetailsReview({
               <LinearProgress
                 color="inherit"
                 variant="determinate"
-                value={(rating.starCount / total) * 100}
+                value={(rating.count / total) * 100}
                 sx={{
                   mx: 2,
                   flexGrow: 1,
@@ -118,7 +117,7 @@ export function ProductDetailsReview({
                   color: 'text.secondary',
                 }}
               >
-                {fShortenNumber(rating.reviewCount)}
+                {fShortenNumber(rating.count)}
               </Typography>
             </Stack>
           ))}

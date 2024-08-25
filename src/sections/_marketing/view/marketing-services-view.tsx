@@ -7,8 +7,8 @@ import { _testimonials } from 'src/_mock';
 import { MinimalLatestPosts } from 'src/sections/blog/minimal';
 
 import { MarketingNewsletter } from '../marketing-newsletter';
+import { MarketingTestimonial } from '../marketing-testimonial';
 import { MarketingServices } from '../services/marketing-services';
-import { MarketingTestimonial } from '../testimonial/marketing-testimonial';
 import { MarketingServicesHero } from '../services/marketing-services-hero';
 import { MarketingLandingFreeSEO } from '../landing/marketing-landing-free-seo';
 import { MarketingServicesInclude } from '../services/marketing-services-include';

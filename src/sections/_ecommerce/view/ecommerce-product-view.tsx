@@ -1,19 +1,19 @@
 'use client';
 
-import type { IRatingItem, IProductItem, IProductReview } from 'src/types/product';
+import type { IProductItem } from 'src/types/product';
 
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import { Box, Typography } from '@mui/material';
 
 import { Iconify } from 'src/components/iconify';
+import { Markdown } from 'src/components/zone/markdown';
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import ReviewEcommerce from '../../review/ecommerce/review-ecommerce';
 import {
   EcommerceProductDetailsSummary,
   EcommerceProductDetailsCarousel,
-  EcommerceProductDetailsDescription,
 } from '../product/details';
 
 // ----------------------------------------------------------------------
@@ -43,23 +43,13 @@ export default function EcommerceProductView({ product }: { product: IProductIte
     <>
       <Container sx={{ overflow: 'hidden' }}>
         <CustomBreadcrumbs
-          links={[
-            {
-              name: 'Home',
-            },
-            {
-              name: 'Mobile Phones',
-            },
-            {
-              name: 'Apple iPhone 14',
-            },
-          ]}
+          links={[{ name: 'Home' }, { name: 'Mobile Phones' }, { name: 'Apple iPhone 14' }]}
           sx={{ my: 5 }}
         />
 
         <Grid container spacing={{ xs: 5, md: 8 }}>
           <Grid xs={12} md={6} lg={7}>
-            <EcommerceProductDetailsCarousel images={product?.images as string[]} />
+            <EcommerceProductDetailsCarousel images={product?.images || []} />
           </Grid>
 
           <Grid xs={12} md={6} lg={5}>
@@ -93,26 +83,27 @@ export default function EcommerceProductView({ product }: { product: IProductIte
 
         <Grid container columnSpacing={{ md: 8 }}>
           <Grid xs={12} md={6} lg={7}>
-            <EcommerceProductDetailsDescription
-              description={product?.description as string}
-              specifications={[
-                { label: 'Category', value: 'Mobile' },
-                { label: 'Manufacturer', value: 'Apple' },
-                { label: 'Warranty', value: '12 Months' },
-                { label: 'Serial number', value: '358607726380311' },
-                { label: 'Ships From', value: 'United States' },
-              ]}
+            <Markdown
+              content={product?.description || ''}
+              sx={{
+                my: 10,
+                '& table': {
+                  '& td': { px: 2, typography: 'body2' },
+                  '& td:first-of-type': { color: 'text.secondary' },
+                  'tbody tr:nth-of-type(odd)': { bgcolor: 'transparent' },
+                },
+              }}
             />
           </Grid>
         </Grid>
       </Container>
 
       <ReviewEcommerce
-        ratingNumber={product?.totalRatings as number}
-        reviewNumber={product?.totalReviews as number}
-        reviews={product?.reviews as IProductReview[]}
-        ratings={product?.ratings as IRatingItem[]}
-        productID={product?.id as string}
+        ratingNumber={product?.totalRatings}
+        reviewNumber={product?.totalReviews}
+        reviews={product?.reviews}
+        ratings={product?.ratings}
+        productID={product?.id}
       />
     </>
   );

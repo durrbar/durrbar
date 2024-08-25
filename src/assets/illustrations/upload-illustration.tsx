@@ -9,7 +9,11 @@ import { BackgroundShape } from './background-shape';
 
 // ----------------------------------------------------------------------
 
-function UploadIllustration({ ...other }: BoxProps) {
+type Props = BoxProps & {
+  hideBackground?: boolean;
+};
+
+function UploadIllustration({ hideBackground, sx, ...other }: Props) {
   const theme = useTheme();
 
   const PRIMARY_MAIN = theme.vars.palette.primary.main;
@@ -25,9 +29,10 @@ function UploadIllustration({ ...other }: BoxProps) {
       height="100%"
       viewBox="0 0 480 360"
       xmlns="http://www.w3.org/2000/svg"
+      sx={{ ...sx }}
       {...other}
     >
-      <BackgroundShape />
+      {!hideBackground && <BackgroundShape />}
 
       <defs>
         <linearGradient id="linearGradient-2" x1="30.113%" x2="30.113%" y1="0%" y2="100%">

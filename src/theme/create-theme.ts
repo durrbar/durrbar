@@ -3,7 +3,6 @@ import type { SettingsState } from 'src/components/settings';
 
 import { experimental_extendTheme as extendTheme } from '@mui/material/styles';
 
-import { setFont } from './styles/utils';
 import { overridesTheme } from './overrides-theme';
 import { shadows, typography, components, colorSchemes, customShadows } from './core';
 import { updateCoreWithSettings, updateComponentsWithSettings } from './with-settings/update-theme';
@@ -23,10 +22,7 @@ export function createTheme(
     direction: settings.direction,
     shape: { borderRadius: 8 },
     components,
-    typography: {
-      ...typography,
-      fontFamily: setFont(settings.fontFamily),
-    },
+    typography,
     cssVarPrefix: '',
     shouldSkipGeneratingVar,
   };

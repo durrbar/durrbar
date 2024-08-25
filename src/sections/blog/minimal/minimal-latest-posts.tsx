@@ -26,7 +26,7 @@ type Props = {
 
 export function MinimalLatestPosts({
   posts,
-  btnHref = `${paths.post.root}`,
+  btnHref = `${paths.posts.root}`,
   btnText = 'View All',
 }: Props) {
   const mdUp = useResponsive('up', 'md');

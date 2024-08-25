@@ -1,46 +1,54 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
-import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { Iconify } from 'src/components/iconify';
+import { CONFIG } from 'src/config-global';
+
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
+const iconPath = (name: string) => `${CONFIG.site.assetURL}/assets/icons/solid-64/${name}`;
+
 const CORE_VALUES = [
   {
-    title: 'Customer Satisfaction',
+    title: 'Customer satisfaction',
     description: 'Aenean urna dictum adipiscing nec, cras quisque.',
-    icon: 'carbon:3d-curve-auto-colon',
+    icon: iconPath('ic-satisfaction.svg'),
   },
   {
     title: 'Transparency',
     description: 'Aenean urna dictum adipiscing nec, cras quisque.',
-    icon: 'carbon:chat-bot',
+    icon: iconPath('ic-transparency.svg'),
   },
   {
     title: 'Reputation',
     description: 'Aenean urna dictum adipiscing nec, cras quisque.',
-    icon: 'carbon:airport-location',
+    icon: iconPath('ic-popularity.svg'),
   },
   {
     title: 'Cooperation',
     description: 'Aenean urna dictum adipiscing nec, cras quisque.',
-    icon: 'carbon:event',
+    icon: iconPath('ic-cooperate.svg'),
   },
 ];
 
 // ----------------------------------------------------------------------
 
-export default function AboutCoreValues() {
+export function AboutCoreValues({ sx, ...other }: BoxProps) {
   return (
     <Box
+      component="section"
       sx={{
         overflow: 'hidden',
         bgcolor: 'background.neutral',
-        py: { xs: 8, md: 15 },
+        py: { xs: 10, md: 15 },
+        ...sx,
       }}
+      {...other}
     >
       <Container>
         <Stack
@@ -61,27 +69,30 @@ export default function AboutCoreValues() {
           </Typography>
         </Stack>
 
-        <Grid container spacing={8}>
-          {CORE_VALUES.map((value) => (
-            <Grid
-              key={value.title}
-              xs={12}
-              sm={6}
-              md={3}
-              sx={{
-                textAlign: { xs: 'center', md: 'left' },
-              }}
-            >
-              <Iconify icon={value.icon} width={48} sx={{ color: 'primary.main' }} />
+        <Box
+          display="grid"
+          gap={{ xs: 5, md: 8 }}
+          gridTemplateColumns={{ xs: 'repeat(1, 1fr)', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' }}
+        >
+          {CORE_VALUES.map((item) => (
+            <Box key={item.title} sx={{ textAlign: { xs: 'center', md: 'unset' } }}>
+              <SvgColor
+                src={item.icon}
+                width={64}
+                sx={{
+                  background: (theme) =>
+                    `linear-gradient(to bottom, ${theme.vars.palette.primary.light}, ${theme.vars.palette.primary.main})`,
+                }}
+              />
 
-              <Typography variant="h5" sx={{ mt: 5, mb: 2 }}>
-                {value.title}
+              <Typography component="h6" variant="h5" sx={{ mt: 3, mb: 1 }}>
+                {item.title}
               </Typography>
 
-              <Typography sx={{ color: 'text.secondary' }}> {value.description} </Typography>
-            </Grid>
+              <Typography sx={{ color: 'text.secondary' }}> {item.description} </Typography>
+            </Box>
           ))}
-        </Grid>
+        </Box>
       </Container>
     </Box>
   );
