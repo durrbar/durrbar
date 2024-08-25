@@ -43,7 +43,18 @@ const ICONS = {
 
 // ----------------------------------------------------------------------
 
+
 export const navData = [
+  /**
+   * Getting Started
+   */
+  {
+    subheader: 'Getting Started',
+    items: [
+      { title: 'Home', path: paths.docs.root },
+      { title: 'Introduction', path: paths.docs.introduction },
+    ],
+  },
   /**
    * Overview
    */
@@ -74,7 +85,6 @@ export const navData = [
           { title: 'Cards', path: paths.dashboard.user.cards },
           { title: 'List', path: paths.dashboard.user.list },
           { title: 'Create', path: paths.dashboard.user.new },
-          { title: 'Edit', path: paths.dashboard.user.demo.edit },
           { title: 'Account', path: paths.dashboard.user.account },
         ],
       },
@@ -84,9 +94,7 @@ export const navData = [
         icon: ICONS.product,
         children: [
           { title: 'List', path: paths.dashboard.product.root },
-          { title: 'Details', path: paths.dashboard.product.demo.details },
           { title: 'Create', path: paths.dashboard.product.new },
-          { title: 'Edit', path: paths.dashboard.product.demo.edit },
         ],
       },
       {
@@ -95,7 +103,6 @@ export const navData = [
         icon: ICONS.order,
         children: [
           { title: 'List', path: paths.dashboard.order.root },
-          { title: 'Details', path: paths.dashboard.order.demo.details },
         ],
       },
       {
@@ -104,9 +111,7 @@ export const navData = [
         icon: ICONS.invoice,
         children: [
           { title: 'List', path: paths.dashboard.invoice.root },
-          { title: 'Details', path: paths.dashboard.invoice.demo.details },
           { title: 'Create', path: paths.dashboard.invoice.new },
-          { title: 'Edit', path: paths.dashboard.invoice.demo.edit },
         ],
       },
       {
@@ -115,9 +120,7 @@ export const navData = [
         icon: ICONS.blog,
         children: [
           { title: 'List', path: paths.dashboard.post.root },
-          { title: 'Details', path: paths.dashboard.post.demo.details },
           { title: 'Create', path: paths.dashboard.post.new },
-          { title: 'Edit', path: paths.dashboard.post.demo.edit },
         ],
       },
       {
@@ -126,9 +129,7 @@ export const navData = [
         icon: ICONS.job,
         children: [
           { title: 'List', path: paths.dashboard.job.root },
-          { title: 'Details', path: paths.dashboard.job.demo.details },
           { title: 'Create', path: paths.dashboard.job.new },
-          { title: 'Edit', path: paths.dashboard.job.demo.edit },
         ],
       },
       {
@@ -137,9 +138,7 @@ export const navData = [
         icon: ICONS.tour,
         children: [
           { title: 'List', path: paths.dashboard.tour.root },
-          { title: 'Details', path: paths.dashboard.tour.demo.details },
           { title: 'Create', path: paths.dashboard.tour.new },
-          { title: 'Edit', path: paths.dashboard.tour.demo.edit },
         ],
       },
       { title: 'File manager', path: paths.dashboard.fileManager, icon: ICONS.folder },
@@ -247,6 +246,73 @@ export const navData = [
         info: <Iconify width={18} icon="prime:external-link" />,
       },
       { title: 'Blank', path: paths.dashboard.blank, icon: ICONS.blank },
+    ],
+  },
+];
+
+// /docs/home.md
+// /docs/introduction.md
+// /docs/misc/permission.md
+// /docs/misc/level/level-1b.md
+// /docs/misc/level/level-1a.md
+// /docs/mics/level/level-1a/level-2a.md
+// /docs/mics/level/level-1a/level-2b.md
+// /docs/mics/level/level-1a/level-2b/level-3a.md
+// /docs/mics/level/level-1a/level-2b/level-3b.md
+
+
+export const navData2 = [
+  /**
+   * Getting Started
+   */
+  {
+    subheader: 'Getting Started',
+    items: [
+      { title: 'Home', path: '/docs/home' },
+      { title: 'Introduction', path: '/docs/introduction' },
+    ],
+  },
+  /**
+   * Item State
+   */
+  {
+    subheader: 'Misc',
+    items: [
+      {
+        title: 'Permission',
+        path: '/docs/misc/permission',
+      },
+      {
+        title: 'Level',
+        path: '/docs/misc/level',
+        children: [
+          {
+            title: 'Level 1a',
+            path: '/docs/misc/level/level-1a',
+            children: [
+              {
+                title: 'Level 2a',
+                path: '/docs/mics/level/level-1a/level-2a',
+              },
+              {
+                title: 'Level 2b',
+                path: '/docs/mics/level/level-1a/level-2b',
+                children: [
+                  {
+                    title: 'Level 3a',
+                    path: '/docs/mics/level/level-1a/level-2b/level-3a',
+                  },
+                  {
+                    title: 'Level 3b',
+                    path: '/docs/mics/level/level-1a/level-2b/level-3b',
+                  },
+                ],
+              },
+            ],
+          },
+          { title: 'Level 1b', path: '/docs/misc/level/level-1b' },
+        ],
+      },
     ],
   },
 ];

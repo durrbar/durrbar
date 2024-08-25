@@ -1,117 +1,174 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { ITestimonial } from 'src/types/testimonial';
 
-import { useEffect } from 'react';
-import Autoplay from 'embla-carousel-autoplay';
-
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
+import Avatar from '@mui/material/Avatar';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { Carousel, useCarousel, CarouselArrowFloatButtons } from 'src/components/carousel';
-
-import { TestimonialItemContent, TestimonialItemThumbnail } from './testimonial-item';
+import { Iconify } from 'src/components/iconify';
+import {
+  Carousel,
+  useCarousel,
+  CarouselThumbs,
+  CarouselArrowFloatButtons,
+} from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   testimonials: ITestimonial[];
 };
 
-export function ElearningTestimonial({ testimonials }: Props) {
-  const carouselLarge = useCarousel(
-    {
-      slidesToShow: 1,
-      // draggable: false,
-      slidesToScroll: 1,
-      // adaptiveHeight: true,
+export function ElearningTestimonial({ testimonials, sx, ...other }: Props) {
+  const carousel = useCarousel({
+    loop: true,
+    startIndex: 1,
+    thumbs: {
       loop: true,
+      slidesToShow: 'auto',
     },
-    [Autoplay({ playOnInit: true, delay: 3000 })]
-  );
-
-  const carouselThumb = useCarousel(
-    {
-      // autoplay: true,
-      slidesToShow: 5,
-      // centerMode: true,
-      // swipeToSlide: true,
-      // autoplaySpeed: 3000,
-      // focusOnSelect: true,
-      // centerPadding: '0px',
-      // rtl: Boolean(theme.direction === 'rtl'),
-
-      // responsive: [
-      //   {
-      //     breakpoint: theme.breakpoints.values.sm,
-      //     settings: {
-      //       slidesToShow: 3,
-      //     },
-      //   },
-      // ],
-    },
-    [Autoplay({ playOnInit: true, delay: 3000 })]
-  );
-
-  useEffect(() => {
-    // carouselLarge.onSetNav();
-    // carouselThumb.onSetNav();
-  }, [carouselLarge, carouselThumb]);
+  });
 
   return (
     <Box
+      component="section"
       sx={{
         bgcolor: 'background.neutral',
-        textAlign: 'center',
-        overflow: 'hidden',
         py: { xs: 10, md: 15 },
+        ...sx,
       }}
+      {...other}
     >
       <Container sx={{ position: 'relative' }}>
+        <CarouselArrowFloatButtons
+          {...carousel.arrows}
+          options={carousel.options}
+          slotProps={{
+            prevBtn: { sx: { left: 16 } },
+            nextBtn: { sx: { right: 16 } },
+          }}
+          sx={{
+            borderRadius: '50%',
+            color: 'text.primary',
+            bgcolor: 'transparent',
+            display: { xs: 'none', md: 'flex' },
+          }}
+        />
+
         <Grid container spacing={3} justifyContent="center">
           <Grid xs={12} md={6}>
-            <Typography variant="h2" sx={{ mb: 5 }}>
-              What Our Customer Say
+            <Typography variant="h2" sx={{ mb: 5, textAlign: 'center' }}>
+              What our customer say
             </Typography>
 
-            <CarouselArrowFloatButtons {...carouselLarge.arrows} options={carouselLarge.options} />
-
-            <Carousel
-              // asNavFor={carouselThumb.nav}
-              carousel={carouselLarge}
-            >
+            <Carousel carousel={carousel}>
               {testimonials.map((testimonial) => (
                 <TestimonialItemContent key={testimonial.id} testimonial={testimonial} />
               ))}
             </Carousel>
 
-            <Box sx={{ mb: 3, mx: 'auto', maxWidth: { xs: 360, sm: 420 } }}>
-              <Carousel carousel={carouselThumb}>
-                {testimonials.map((testimonial, index) => (
-                  <TestimonialItemThumbnail
-                    key={testimonial.id}
-                    testimonial={testimonial}
-                    selected={carouselLarge.dots.selectedIndex === index}
-                  />
-                ))}
-              </Carousel>
-            </Box>
+            <CarouselThumbs
+              ref={carousel.thumbs.thumbsRef}
+              options={carousel.options?.thumbs}
+              slotProps={{ disableMask: true }}
+              sx={{ width: { xs: 1, sm: 480 } }}
+            >
+              {testimonials.map((testimonial, index) => (
+                <TestimonialItemThumbnail
+                  key={testimonial.id}
+                  testimonial={testimonial}
+                  selected={index === carousel.thumbs.selectedIndex}
+                  onClick={() => carousel.thumbs.onClickThumb(index)}
+                />
+              ))}
+            </CarouselThumbs>
 
             {testimonials.map(
               (testimonial, index) =>
-                carouselLarge.dots.selectedIndex === index && (
-                  <Stack key={testimonial.id} spacing={0.5}>
-                    <Typography variant="h6">{testimonial.name}</Typography>
+                index === carousel.thumbs.selectedIndex && (
+                  <Box key={testimonial.id} sx={{ mt: 3, textAlign: 'center' }}>
+                    <Typography variant="h6" sx={{ mb: 0.5 }}>
+                      {testimonial.name}
+                    </Typography>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                       {testimonial.role}
                     </Typography>
-                  </Stack>
+                  </Box>
                 )
             )}
           </Grid>
         </Grid>
       </Container>
+    </Box>
+  );
+}
+
+// ----------------------------------------------------------------------
+
+type TestimonialItemContentProps = BoxProps & {
+  testimonial: ITestimonial;
+};
+
+export function TestimonialItemContent({ testimonial, sx, ...other }: TestimonialItemContentProps) {
+  return (
+    <Box sx={{ textAlign: 'center', ...sx }} {...other}>
+      <Iconify
+        width={48}
+        icon="carbon:quotes"
+        sx={{ mx: 'auto', opacity: 0.48, color: 'primary.main' }}
+      />
+
+      <Typography
+        sx={{
+          mt: 2,
+          mb: 5,
+          mx: 'auto',
+          maxWidth: 560,
+          lineHeight: 1.75,
+          fontSize: { xs: 20, md: 24 },
+          fontFamily: (theme) => theme.typography.h1.fontFamily,
+        }}
+      >
+        {testimonial.review}
+      </Typography>
+    </Box>
+  );
+}
+
+// ----------------------------------------------------------------------
+
+type TestimonialItemThumbnailProps = BoxProps & {
+  selected: boolean;
+  testimonial: ITestimonial;
+};
+
+export function TestimonialItemThumbnail({
+  sx,
+  selected,
+  testimonial,
+  ...other
+}: TestimonialItemThumbnailProps) {
+  return (
+    <Box
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      sx={{ width: 96, height: 96, ...sx }}
+      {...other}
+    >
+      <Avatar
+        src={testimonial.avatarUrl}
+        sx={{
+          width: 48,
+          height: 48,
+          opacity: 0.48,
+          cursor: 'pointer',
+          transition: (theme) => theme.transitions.create(['width', 'height']),
+          ...(selected && { width: 1, height: 1, opacity: 1 }),
+        }}
+      />
     </Box>
   );
 }

@@ -6,10 +6,10 @@ import { _brands, _members, _caseStudies, _testimonials, _pricingMarketing } fro
 
 import { MinimalLatestPosts } from 'src/sections/blog/minimal';
 
-import { MarketingTeam } from '../team/marketing-team';
+import { MarketingTeam } from '../marketing-team';
 import { MarketingNewsletter } from '../marketing-newsletter';
 import { MarketingOurClients } from '../marketing-our-clients';
-import { MarketingTestimonial } from '../testimonial/marketing-testimonial';
+import { MarketingTestimonial } from '../marketing-testimonial';
 import { PricingMarketing } from '../../pricing/marketing/pricing-marketing';
 import {
   MarketingLandingHero,

@@ -1,4 +1,3 @@
-import type { ITagItem } from "./tag";
 import type { ICommentPagination } from "./comment";
 import type { IAuthor, IDateValue, IPagination, ISocialLink } from "./common";
 
@@ -28,7 +27,7 @@ export type IPostItem = {
   id: string;
   title: string;
   slug: string;
-  tags: ITagItem[];
+  tags: string[];
   publish: string;
   content: string;
   duration: string;

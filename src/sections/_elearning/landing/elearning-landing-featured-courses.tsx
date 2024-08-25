@@ -1,100 +1,85 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { ICourseProps } from 'src/types/course';
 
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
-import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
+import {
+  Carousel,
+  useCarousel,
+  CarouselDotButtons,
+  CarouselArrowBasicButtons,
+} from 'src/components/carousel';
 
 import { ElearningCourseItem } from '../list/elearning-course-item';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   courses: ICourseProps[];
 };
 
-export function ElearningLandingFeaturedCourses({ courses }: Props) {
+export function ElearningLandingFeaturedCourses({ courses, sx, ...other }: Props) {
   const carousel = useCarousel({
-    slidesToShow: 3,
-    slidesToScroll: 1,
+    slideSpacing: '32px',
+    slidesToShow: { xs: 1, md: 2, lg: 3 },
   });
 
-  const mdUp = useResponsive('up', 'md');
-
   return (
-    <Container
+    <Box
+      component="section"
       sx={{
         pt: { xs: 5, md: 10 },
+        pb: { xs: 10, md: 5 },
+        ...sx,
       }}
+      {...other}
     >
-      <Stack
-        direction={{ xs: 'column', md: 'row' }}
-        alignItems={{ md: 'flex-end' }}
-        sx={{
-          textAlign: { xs: 'center', md: 'unset' },
-        }}
-      >
-        <Stack spacing={3} flexGrow={1}>
-          <Typography variant="h2">Featured Courses</Typography>
-          <Typography sx={{ color: 'text.secondary' }}>
-            Nullam accumsan lorem in dui. Praesent ac massa at ligula laoreet iaculis.
-          </Typography>
-        </Stack>
+      <Container>
+        <Box
+          display="flex"
+          alignItems={{ md: 'flex-end' }}
+          flexDirection={{ xs: 'column', md: 'row' }}
+          sx={{ textAlign: { xs: 'center', md: 'unset' } }}
+        >
+          <Box flexGrow={1}>
+            <Typography variant="h2">Featured courses</Typography>
+            <Typography sx={{ mt: 3, color: 'text.secondary' }}>
+              Nullam accumsan lorem in dui. Praesent ac massa at ligula laoreet iaculis.
+            </Typography>
+          </Box>
 
-        {mdUp && <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />}
-      </Stack>
+          <CarouselArrowBasicButtons
+            {...carousel.arrows}
+            options={carousel.options}
+            sx={{ gap: 1, display: { xs: 'none', md: 'inline-flex' } }}
+          />
+        </Box>
 
-      <Box
-        sx={{
-          position: 'relative',
-          ml: { md: -2 },
-          width: { md: 'calc(100% + 32px)' },
-        }}
-      >
-        {/* <CarouselArrows
-          onNext={carousel.onNext}
-          onPrev={carousel.onPrev}
-          leftButtonProps={{
-            sx: {
-              left: -16,
-              opacity: 1,
-              color: 'common.white',
-              bgcolor: 'primary.main',
-              '&:hover': { bgcolor: 'primary.dark' },
-              ...(mdUp && { display: 'none' }),
-            },
+        <Carousel
+          carousel={carousel}
+          sx={{
+            px: 0.5,
+            py: { xs: 5, md: 10 },
           }}
-          rightButtonProps={{
-            sx: {
-              right: -16,
-              opacity: 1,
-              color: 'common.white',
-              bgcolor: 'primary.main',
-              '&:hover': { bgcolor: 'primary.dark' },
-              ...(mdUp && { display: 'none' }),
-            },
-          }}
-        > */}
-        <Carousel carousel={carousel}>
+        >
           {courses.map((course) => (
-            <Box
-              key={course.id}
-              sx={{
-                px: 2,
-                pt: { xs: 8, md: 10 },
-                pb: { xs: 10, md: 15 },
-              }}
-            >
-              <ElearningCourseItem course={course} vertical />
-            </Box>
+            <ElearningCourseItem key={course.id} course={course} isVertical />
           ))}
         </Carousel>
-        {/* </CarouselArrows> */}
-      </Box>
-    </Container>
+
+        <CarouselDotButtons
+          scrollSnaps={carousel.dots.scrollSnaps}
+          selectedIndex={carousel.dots.selectedIndex}
+          onClickDot={carousel.dots.onClickDot}
+          sx={{
+            color: 'primary.main',
+            justifyContent: 'center',
+            display: { xs: 'flex', md: 'none' },
+          }}
+        />
+      </Container>
+    </Box>
   );
 }

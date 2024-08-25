@@ -1,1 +1,3 @@
-export { Markdown } from './markdown';
+export * from './styles';
+
+export * from './markdown';

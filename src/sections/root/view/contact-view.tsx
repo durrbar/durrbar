@@ -8,15 +8,16 @@ import { _offices } from 'src/constants/offices';
 
 import { Map } from 'src/components/zone/map';
 
-import ContactInfo from '../contact/contact-info';
-import ContactForm from '../contact/contact-form';
+import { ContactInfo } from '../contact/contact-info';
+import { ContactForm } from '../contact/contact-form';
 
 // ----------------------------------------------------------------------
 
 export default function ContactView() {
   return (
     <>
-      <Map offices={_offices} />
+      <Map locations={_offices} />
+
       <Container
         sx={{
           overflow: 'hidden',

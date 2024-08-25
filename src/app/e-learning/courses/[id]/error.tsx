@@ -4,7 +4,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';
@@ -28,7 +28,7 @@ export default function Error({
           <Stack sx={{ mt: 3 }} justifyContent="space-between" direction="row" gap={2}>
             <Button
               component={RouterLink}
-              href={paths.post.root}
+              href={paths.posts.root}
               startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
             >
               Back to List

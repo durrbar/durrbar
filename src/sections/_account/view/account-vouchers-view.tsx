@@ -15,7 +15,7 @@ import { fAdd } from 'src/utils/format-time';
 
 import { _mock } from 'src/_mock';
 
-import AccountVoucherItem from '../voucher/account-voucher-item';
+import { AccountVoucherItem } from '../voucher/account-voucher-item';
 
 // ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ const VOUCHERS = [
     label: 'Shipping',
     title: '6% off',
     description: 'Min. Spend $0',
-    dueOn: new Date(fAdd({ days: 1 })),
+    dueOn: fAdd({ days: 1 }),
   },
   {
     id: _mock.id(2),
@@ -36,15 +36,15 @@ const VOUCHERS = [
     label: 'Shipping',
     title: '6% off',
     description: 'Min. Spend $0',
-    dueOn: new Date(fAdd({ days: 2 })),
+    dueOn: fAdd({ days: 2 }),
   },
   {
     id: _mock.id(3),
     type: 'all',
-    label: 'All Categories',
+    label: 'All categories',
     title: '6% off',
     description: 'Min. Spend $0 Capped at $10',
-    dueOn: new Date(fAdd({ days: 1 })),
+    dueOn: fAdd({ days: 1 }),
   },
   {
     id: _mock.id(4),
@@ -52,7 +52,7 @@ const VOUCHERS = [
     label: 'Shipping',
     title: '6% off',
     description: 'Min. Spend $0 Capped at $10',
-    dueOn: new Date(fAdd({ days: 2 })),
+    dueOn: fAdd({ days: 2 }),
   },
   {
     id: _mock.id(5),
@@ -60,7 +60,7 @@ const VOUCHERS = [
     label: 'Men Clothes',
     title: 'Up to 50%',
     description: 'Min. Spend $0 Capped at $10',
-    dueOn: new Date(fAdd({ days: 3 })),
+    dueOn: fAdd({ days: 3 }),
   },
   {
     id: _mock.id(6),
@@ -68,7 +68,7 @@ const VOUCHERS = [
     label: 'Shipping',
     title: '6% off',
     description: 'Min. Spend $0',
-    dueOn: new Date(fAdd({ days: 4 })),
+    dueOn: fAdd({ days: 4 }),
   },
   {
     id: _mock.id(7),
@@ -76,7 +76,7 @@ const VOUCHERS = [
     label: 'Shipping',
     title: '6% off',
     description: 'Min. Spend $0',
-    dueOn: new Date(fAdd({ days: 5 })),
+    dueOn: fAdd({ days: 5 }),
   },
 ];
 

@@ -1,86 +1,93 @@
 import type { IJobItem } from 'src/types/job';
+import type { CardProps } from '@mui/material/Card';
+import type { Theme, SxProps } from '@mui/material/styles';
 
+import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
 
 import { fDate } from 'src/utils/format-time';
-import { fCurrency } from 'src/utils/format-number';
 
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  job: IJobItem;
+type Props = CardProps & {
+  level: IJobItem['level'];
+  deadline: IJobItem['deadline'];
+  createdAt: IJobItem['createdAt'];
+  languages: IJobItem['languages'];
+  experience: IJobItem['experience'];
 };
 
-export function CareerJobDetailsInfo({ job }: Props) {
-  const { createdAt, salary, experience, deadline, level, languages } = job;
-
+export function CareerJobDetailsInfo({
+  sx,
+  level,
+  deadline,
+  createdAt,
+  languages,
+  experience,
+  ...other
+}: Props) {
   return (
-    <Card sx={{ p: 3 }}>
-      <Stack spacing={2}>
-        <Stack spacing={2} direction="row" alignItems="flex-start">
-          <Iconify icon="carbon:calendar" width={24} />
-          <Stack>
-            <Typography variant="subtitle2"> Date Posted </Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {fDate(createdAt)}
-            </Typography>
-          </Stack>
-        </Stack>
+    <Card
+      sx={{
+        p: 3,
+        gap: 2,
+        display: 'flex',
+        flexDirection: 'column',
+        ...sx,
+      }}
+      {...other}
+    >
+      <Item icon="solar:calendar-mark-outline" label="Date posted" value={fDate(createdAt)} />
 
-        <Stack spacing={2} direction="row" alignItems="flex-start">
-          <Iconify icon="carbon:hourglass" width={24} />
-          <Stack>
-            <Typography variant="subtitle2"> Expiration date </Typography>
-            <Typography variant="body2" sx={{ color: 'error.main' }}>
-              {fDate(deadline)}
-            </Typography>
-          </Stack>
-        </Stack>
+      <Item
+        icon="solar:hourglass-line-outline"
+        label="Expiration date"
+        value={fDate(deadline)}
+        sx={{ color: 'error.main' }}
+      />
 
-        <Stack spacing={2} direction="row" alignItems="flex-start">
-          <Iconify icon="carbon:money" width={24} />
-          <Stack>
-            <Typography variant="subtitle2"> Offered Salary (month) </Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {typeof salary.price === 'number' ? fCurrency(salary.price) : salary.price}
-            </Typography>
-          </Stack>
-        </Stack>
+      <Item icon="carbon:increase-level" label="Experience" value={`${experience} year exp`} />
 
-        <Stack spacing={2} direction="row" alignItems="flex-start">
-          <Iconify icon="carbon:increase-level" width={24} />
-          <Stack>
-            <Typography variant="subtitle2"> Experience </Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {experience}
-            </Typography>
-          </Stack>
-        </Stack>
+      <Item icon="solar:user-rounded-outline" label="Level" value={level} />
 
-        <Stack spacing={2} direction="row" alignItems="flex-start">
-          <Iconify icon="carbon:user" width={24} />
-          <Stack>
-            <Typography variant="subtitle2"> Level </Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {level}
-            </Typography>
-          </Stack>
-        </Stack>
-
-        <Stack spacing={2} direction="row" alignItems="flex-start">
-          <Iconify icon="carbon:translate" width={24} />
-          <Stack>
-            <Typography variant="subtitle2"> Language </Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {typeof languages === 'string' ? languages : languages.join(', ')}
-            </Typography>
-          </Stack>
-        </Stack>
-      </Stack>
+      <Item
+        icon="carbon:translate"
+        label="Language"
+        value={typeof languages === 'string' ? languages : languages.join(', ')}
+      />
     </Card>
+  );
+}
+
+// ----------------------------------------------------------------------
+
+type ItemProps = {
+  icon: string;
+  label: string;
+  value?: string | null;
+  sx?: SxProps<Theme>;
+};
+
+function Item({ icon, label, value, sx }: ItemProps) {
+  return (
+    <Box gap={2} display="flex" sx={{ typography: 'subtitle2' }}>
+      <Iconify width={24} icon={icon} />
+      <div>
+        {label}
+        <Box
+          component="span"
+          sx={{
+            display: 'block',
+            typography: 'body2',
+            color: 'text.secondary',
+            ...sx,
+          }}
+        >
+          {value || '-'}
+        </Box>
+      </div>
+    </Box>
   );
 }

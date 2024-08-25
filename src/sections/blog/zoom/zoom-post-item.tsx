@@ -6,13 +6,12 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
-import { TextMaxLine } from 'src/components/text-max-line';
 import { varHover, varTranHover } from 'src/components/animate';
 
 import { PostTimeBlock } from '../common';
@@ -65,10 +64,10 @@ export function ZoomPostItem({ post }: Props) {
 
           <Link
             component={RouterLink}
-            href={paths.post.details(post.slug)}
+            href={paths.posts.details(post.slug)}
             sx={{ color: 'common.white' }}
           >
-            <TextMaxLine variant="h4">{post.title}</TextMaxLine>
+            {post.title}
           </Link>
         </Stack>
 

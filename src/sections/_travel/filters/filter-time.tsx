@@ -1,8 +1,6 @@
 import type { Dayjs } from 'dayjs';
-import type { Theme, SxProps } from '@mui/material/styles';
-import type { TextFieldProps } from '@mui/material/TextField';
+import type { MobileDatePickerProps } from '@mui/x-date-pickers/MobileDatePicker';
 
-import InputBase from '@mui/material/InputBase';
 import InputAdornment from '@mui/material/InputAdornment';
 import { MobileDatePicker } from '@mui/x-date-pickers/MobileDatePicker';
 
@@ -10,56 +8,41 @@ import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-type CustomInputProps = TextFieldProps & {
-  ownerState?: any;
+type Props = MobileDatePickerProps<Dayjs> & {
+  startAdornment?: React.ReactNode;
 };
 
-type Props = {
-  departureDay: Dayjs | null;
-  onChangeDepartureDay: (newValue: Dayjs | null) => void;
-  sx?: SxProps<Theme>;
-};
-
-// ----------------------------------------------------------------------
-
-export function FilterTime({ departureDay, onChangeDepartureDay, sx }: Props) {
+export function FilterTime({
+  slotProps,
+  startAdornment = (
+    <InputAdornment position="start">
+      <Iconify
+        width={24}
+        icon="solar:calendar-mark-outline"
+        sx={{ color: 'text.disabled', mr: 1 }}
+      />
+    </InputAdornment>
+  ),
+  ...other
+}: Props) {
   return (
     <MobileDatePicker
-      value={departureDay}
-      onChange={onChangeDepartureDay}
-      slots={{
-        textField: ({
-          inputProps,
-          InputProps,
-          inputRef,
-          error,
-          ...inputOther
-        }: CustomInputProps) => (
-          <InputBase
-            fullWidth
-            {...InputProps}
-            ref={InputProps?.ref}
-            inputRef={inputRef}
-            inputProps={{
-              ...inputProps,
-              ...(inputOther as any),
-              placeholder: 'Departure day',
-            }}
-            startAdornment={
-              <InputAdornment position="start">
-                <Iconify width={24} icon="carbon:calendar" sx={{ color: 'text.disabled', mr: 1 }} />
-              </InputAdornment>
-            }
-            sx={{
-              height: 44,
-              typography: 'subtitle1',
-              color: 'inherit',
-              ...sx,
-            }}
-          />
-        ),
+      slotProps={{
+        ...slotProps,
+        textField: {
+          ...slotProps?.textField,
+          fullWidth: true,
+          variant: 'standard',
+          InputProps: {
+            disableUnderline: true,
+            startAdornment,
+          },
+          inputProps: {
+            sx: { py: 0, typography: 'subtitle1' },
+          },
+        },
       }}
-      {...sx}
+      {...other}
     />
   );
 }

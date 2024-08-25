@@ -1,4 +1,5 @@
 import type { ITourItem } from 'src/types/tour';
+import type { BoxProps } from '@mui/material/Box';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -6,90 +7,91 @@ import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
 import { varAlpha } from 'src/theme/styles';
 
-import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
 const ROWS = [
-  'First Class Flights',
-  '5 Star Accommodations',
-  'Inclusive Packages',
-  'Latest Model Vehicles',
-  'Handpicked Hotels',
+  'First class flights',
+  '5 star accommodations',
+  'Inclusive packages',
+  'Latest model vehicles',
+  'Handpicked hotels',
   'Accesibility managment',
 ];
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   tours: ITourItem[];
 };
 
-export function TravelLandingFavoriteDestinations({ tours }: Props) {
+export function TravelLandingFavoriteDestinations({ tours, sx, ...other }: Props) {
   return (
-    <Container
+    <Box
+      component="section"
       sx={{
         py: { xs: 5, md: 10 },
+        ...sx,
       }}
+      {...other}
     >
-      <Grid
-        container
-        rowSpacing={{ xs: 8, md: 0 }}
-        columnSpacing={{ xs: 0, md: 3 }}
-        alignItems={{ md: 'center' }}
-        justifyContent={{ md: 'space-between' }}
-      >
-        <Grid xs={12} md={4}>
-          <Typography variant="h2">Our Favorite Destinations</Typography>
+      <Container>
+        <Grid
+          container
+          disableEqualOverflow
+          spacing={{ xs: 5, md: 3 }}
+          alignItems={{ md: 'center' }}
+          justifyContent={{ md: 'space-between' }}
+        >
+          <Grid xs={12} md={4}>
+            <Typography variant="h2">Our favorite destinations</Typography>
 
-          <Typography sx={{ my: 3, color: 'text.secondary' }}>
-            Since wire-frame renderings are relatively simple and fast to calculate, they are often
-            used in cases
-          </Typography>
+            <Typography sx={{ my: 3, color: 'text.secondary' }}>
+              Since wire-frame renderings are relatively simple and fast to calculate, they are
+              often used in cases
+            </Typography>
 
-          <Stack spacing={2}>
-            {ROWS.map((line) => (
-              <Stack key={line} direction="row" alignItems="center" sx={{ typography: 'body1' }}>
-                <Box
-                  sx={{
-                    mr: 2,
-                    width: 6,
-                    height: 6,
-                    borderRadius: '50%',
-                    bgcolor: 'primary.main',
-                  }}
-                />
-                {line}
-              </Stack>
+            <Stack spacing={2}>
+              {ROWS.map((line) => (
+                <Stack key={line} direction="row" alignItems="center" sx={{ typography: 'body1' }}>
+                  <Box
+                    sx={{
+                      mr: 2,
+                      width: 6,
+                      height: 6,
+                      borderRadius: '50%',
+                      bgcolor: 'primary.main',
+                    }}
+                  />
+                  {line}
+                </Stack>
+              ))}
+            </Stack>
+          </Grid>
+
+          <Grid container xs={12} md={6} spacing={{ xs: 4, md: 3 }}>
+            {tours.map((tour, index) => (
+              <Grid
+                key={tour.id}
+                xs={12}
+                sm={6}
+                sx={{
+                  ...(index === 1 && {
+                    display: { md: 'inline-flex' },
+                    alignItems: { md: 'flex-end' },
+                  }),
+                }}
+              >
+                <DestinationItem tour={tour} order={index % 3} />
+              </Grid>
             ))}
-          </Stack>
+          </Grid>
         </Grid>
-
-        <Grid container xs={12} md={6} spacing={{ xs: 4, md: 3 }}>
-          {tours.map((tour, index) => (
-            <Grid
-              key={tour.id}
-              xs={12}
-              sm={6}
-              sx={{
-                ...(index === 1 && {
-                  display: { md: 'inline-flex' },
-                  alignItems: { md: 'flex-end' },
-                }),
-              }}
-            >
-              <DestinationItem tour={tour} order={index % 3} />
-            </Grid>
-          ))}
-        </Grid>
-      </Grid>
-    </Container>
+      </Container>
+    </Box>
   );
 }
 
@@ -101,53 +103,59 @@ type DestinationItemProps = {
 };
 
 function DestinationItem({ tour, order }: DestinationItemProps) {
-  const mdUp = useResponsive('up', 'md');
-
-  const { location, continent, coverUrl } = tour;
-
   return (
     <Box
       sx={{
         width: 1,
         borderRadius: 2,
-        position: 'relative',
         overflow: 'hidden',
+        position: 'relative',
+        '&:before': {
+          width: 1,
+          height: 1,
+          content: "''",
+          display: 'block',
+          position: 'absolute',
+          background: (theme) =>
+            `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)} 0%, ${theme.vars.palette.common.black
+            } 75%)`,
+        },
       }}
     >
-      <Image
-        alt={location}
-        src={coverUrl}
-        ratio={(!mdUp && '1/1') || (order && '1/1') || '4/6'}
-        slotProps={{
-          overlay: {
-            background: (theme) =>
-              `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.common.black, 0)} 0%, ${theme.vars.palette.common.black} 75%)`,
-          },
+      <Box
+        component="img"
+        alt={tour.location}
+        src={tour.coverUrl}
+        sx={{
+          objectFit: 'cover',
+          aspectRatio: { xs: '1/1', md: '4/6' },
+          ...(order && {
+            aspectRatio: '1/1',
+          }),
         }}
       />
 
-      <Stack
-        spacing={1}
+      <Box
         sx={{
           p: 3,
           left: 0,
+          width: 1,
           bottom: 0,
           zIndex: 9,
-          color: 'common.white',
           position: 'absolute',
+          color: 'common.white',
         }}
       >
-        <TextMaxLine variant="h5" line={1}>
-          {location}
-        </TextMaxLine>
 
-        <Stack direction="row" alignItems="center">
-          <Iconify icon="carbon:location" sx={{ mr: 1, color: 'primary.main' }} />
-          <TextMaxLine variant="body2" line={1} sx={{ opacity: 0.72 }}>
-            {continent}
-          </TextMaxLine>
-        </Stack>
-      </Stack>
+        {tour.location}
+
+        <Box gap={1} display="flex" alignItems="center" sx={{ mt: 1 }}>
+          <Iconify icon="carbon:location" sx={{ color: 'primary.main' }} />
+          <Typography variant="body2" noWrap sx={{ opacity: 0.72 }}>
+            {tour.continent}
+          </Typography>
+        </Box>
+      </Box>
     </Box>
   );
 }

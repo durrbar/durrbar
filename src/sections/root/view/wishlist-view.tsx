@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { fCurrency } from 'src/utils/format-number';
@@ -30,7 +30,7 @@ export default function WishlistView() {
       }}
     >
       <Typography variant="h3" sx={{ mb: 5 }}>
-        Wishlist
+        Wishlist ({items?.length})
       </Typography>
 
       <CartList
@@ -74,7 +74,7 @@ export default function WishlistView() {
             size="large"
             color="inherit"
             variant="contained"
-            startIcon={<Iconify icon="carbon:shopping-cart-plus" />}
+            startIcon={<Iconify icon="solar:cart-3-outline" />}
           >
             Add to Cart
           </Button>

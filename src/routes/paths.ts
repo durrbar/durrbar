@@ -1,96 +1,87 @@
 import { paramCase } from 'src/utils/change-case';
 
-import { _id, _postTitles } from 'src/_mock/assets';
-
 // ----------------------------------------------------------------------
 
-const MOCK_ID = _id[1];
-
-const MOCK_TITLE = _postTitles[2];
-
 const ROOTS = {
+  ACCOUNT: '/account',
   AUTH: '/auth',
-  AUTH_DEMO: '/auth-demo',
+  CAREER: '/career',
   DASHBOARD: '/dashboard',
+  ECOMMERCE: '/e-commerce',
+  ELEARNING: '/e-learning',
+  MARKETING: '/marketing',
+  SUPPORT: '/support',
+  TRAVEL: `/travel`,
 };
 
 // ----------------------------------------------------------------------
 
 export const paths = {
+
+  posts: {
+    root: `/posts`,
+    details: (slug: string) => `/posts/${slug}`,
+  },
+
+  // ACCOUNT
+  account: {
+    root: `/account`,
+    address: `/account/addresses`,
+    orders: `/account/orders`,
+    payment: `/account/payment`,
+    personal: `/account/personal`,
+    security: `/account/security`,
+    vouchers: `/account/vouchers`,
+    wishlist: `/account/wishlist`,
+  },
+  // AUTH
+  auth: {
+    login: `${ROOTS.AUTH}/login`,
+    verify: `${ROOTS.AUTH}/verify`,
+    register: `${ROOTS.AUTH}/register`,
+    newPassword: `${ROOTS.AUTH}/new-password`,
+    forgotPassword: `${ROOTS.AUTH}/forgot-password`,
+    confirmPassword: `${ROOTS.AUTH}/confirm-password`,
+    twoFactorChallenge: `${ROOTS.AUTH}/two-factor-challenge`,
+  },
+
+  // ROOT
+  cart: '/cart',
+  checkout: '/checkout',
+  compare: '/compare',
+  faqs: '/faqs',
+  pages: 'pages',
+  page403: '/403',
+  page404: '/404',
+  page500: '/500',
+  about: '/about-us',
+  payment: '/payment',
+  pricing: '/pricing',
+  contact: '/contact-us',
+  pricing01: '/pricing-01',
+  pricing02: '/pricing-02',
   comingSoon: '/coming-soon',
   maintenance: '/maintenance',
-  pricing: '/pricing',
-  payment: '/payment',
-  about: '/about-us',
-  contact: '/contact-us',
-  faqs: '/faqs',
-  page403: '/error/403',
-  page404: '/error/404',
-  page500: '/error/500',
+  privacyPolicy: '/privacy-policy',
+  TermsNConditions: '/terms-conditions',
+  wishlist: '/wishlist',
+
   components: '/components',
-  docs: 'https://docs.minimals.cc',
   changelog: 'https://docs.minimals.cc/changelog',
   zoneStore: 'https://mui.com/store/items/zone-landing-page/',
   minimalStore: 'https://mui.com/store/items/minimal-dashboard/',
   freeUI: 'https://mui.com/store/items/minimal-dashboard-free/',
   figma: 'https://www.figma.com/design/cAPz4pYPtQEXivqe11EcDE/%5BPreview%5D-Minimal-Web.v6.0.0',
-  product: {
-    root: `/product`,
-    checkout: `/product/checkout`,
-    details: (id: string) => `/product/${id}`,
-    demo: { details: `/product/${MOCK_ID}` },
-  },
-  post: {
-    root: `/post`,
-    details: (title: string) => `/post/${paramCase(title)}`,
-    demo: { details: `/post/${paramCase(MOCK_TITLE)}` },
-  },
-  // AUTH
-  auth: {
-    amplify: {
-      signIn: `${ROOTS.AUTH}/amplify/sign-in`,
-      verify: `${ROOTS.AUTH}/amplify/verify`,
-      signUp: `${ROOTS.AUTH}/amplify/sign-up`,
-      updatePassword: `${ROOTS.AUTH}/amplify/update-password`,
-      resetPassword: `${ROOTS.AUTH}/amplify/reset-password`,
-    },
-    jwt: {
-      signIn: `${ROOTS.AUTH}/jwt/sign-in`,
-      signUp: `${ROOTS.AUTH}/jwt/sign-up`,
-    },
-    firebase: {
-      signIn: `${ROOTS.AUTH}/firebase/sign-in`,
-      verify: `${ROOTS.AUTH}/firebase/verify`,
-      signUp: `${ROOTS.AUTH}/firebase/sign-up`,
-      resetPassword: `${ROOTS.AUTH}/firebase/reset-password`,
-    },
-    auth0: {
-      signIn: `${ROOTS.AUTH}/auth0/sign-in`,
-    },
-    supabase: {
-      signIn: `${ROOTS.AUTH}/supabase/sign-in`,
-      verify: `${ROOTS.AUTH}/supabase/verify`,
-      signUp: `${ROOTS.AUTH}/supabase/sign-up`,
-      updatePassword: `${ROOTS.AUTH}/supabase/update-password`,
-      resetPassword: `${ROOTS.AUTH}/supabase/reset-password`,
+
+  // Career
+  career: {
+    root: ROOTS.CAREER,
+    jobs: {
+      root: `${ROOTS.CAREER}/jobs`,
+      details: (id: string) => `${ROOTS.CAREER}/jobs/${paramCase(id)}`,
     },
   },
-  authDemo: {
-    split: {
-      signIn: `${ROOTS.AUTH_DEMO}/split/sign-in`,
-      signUp: `${ROOTS.AUTH_DEMO}/split/sign-up`,
-      resetPassword: `${ROOTS.AUTH_DEMO}/split/reset-password`,
-      updatePassword: `${ROOTS.AUTH_DEMO}/split/update-password`,
-      verify: `${ROOTS.AUTH_DEMO}/split/verify`,
-    },
-    centered: {
-      signIn: `${ROOTS.AUTH_DEMO}/centered/sign-in`,
-      signUp: `${ROOTS.AUTH_DEMO}/centered/sign-up`,
-      resetPassword: `${ROOTS.AUTH_DEMO}/centered/reset-password`,
-      updatePassword: `${ROOTS.AUTH_DEMO}/centered/update-password`,
-      verify: `${ROOTS.AUTH_DEMO}/centered/verify`,
-    },
-  },
+
   // DASHBOARD
   dashboard: {
     root: ROOTS.DASHBOARD,
@@ -115,69 +106,99 @@ export const paths = {
       new: `${ROOTS.DASHBOARD}/user/new`,
       list: `${ROOTS.DASHBOARD}/user/list`,
       cards: `${ROOTS.DASHBOARD}/user/cards`,
-      profile: `${ROOTS.DASHBOARD}/user/profile`,
+      profile: `${ROOTS.DASHBOARD}/user`,
       account: `${ROOTS.DASHBOARD}/user/account`,
       edit: (id: string) => `${ROOTS.DASHBOARD}/user/${id}/edit`,
-      demo: {
-        edit: `${ROOTS.DASHBOARD}/user/${MOCK_ID}/edit`,
-      },
     },
     product: {
       root: `${ROOTS.DASHBOARD}/product`,
       new: `${ROOTS.DASHBOARD}/product/new`,
       details: (id: string) => `${ROOTS.DASHBOARD}/product/${id}`,
       edit: (id: string) => `${ROOTS.DASHBOARD}/product/${id}/edit`,
-      demo: {
-        details: `${ROOTS.DASHBOARD}/product/${MOCK_ID}`,
-        edit: `${ROOTS.DASHBOARD}/product/${MOCK_ID}/edit`,
-      },
     },
     invoice: {
       root: `${ROOTS.DASHBOARD}/invoice`,
       new: `${ROOTS.DASHBOARD}/invoice/new`,
       details: (id: string) => `${ROOTS.DASHBOARD}/invoice/${id}`,
       edit: (id: string) => `${ROOTS.DASHBOARD}/invoice/${id}/edit`,
-      demo: {
-        details: `${ROOTS.DASHBOARD}/invoice/${MOCK_ID}`,
-        edit: `${ROOTS.DASHBOARD}/invoice/${MOCK_ID}/edit`,
-      },
     },
     post: {
       root: `${ROOTS.DASHBOARD}/post`,
       new: `${ROOTS.DASHBOARD}/post/new`,
-      details: (title: string) => `${ROOTS.DASHBOARD}/post/${paramCase(title)}`,
-      edit: (title: string) => `${ROOTS.DASHBOARD}/post/${paramCase(title)}/edit`,
-      demo: {
-        details: `${ROOTS.DASHBOARD}/post/${paramCase(MOCK_TITLE)}`,
-        edit: `${ROOTS.DASHBOARD}/post/${paramCase(MOCK_TITLE)}/edit`,
-      },
+      details: (id: string) => `${ROOTS.DASHBOARD}/post/${paramCase(id)}`,
+      edit: (id: string) => `${ROOTS.DASHBOARD}/post/${paramCase(id)}/edit`,
     },
     order: {
       root: `${ROOTS.DASHBOARD}/order`,
       details: (id: string) => `${ROOTS.DASHBOARD}/order/${id}`,
-      demo: {
-        details: `${ROOTS.DASHBOARD}/order/${MOCK_ID}`,
-      },
     },
     job: {
       root: `${ROOTS.DASHBOARD}/job`,
       new: `${ROOTS.DASHBOARD}/job/new`,
       details: (id: string) => `${ROOTS.DASHBOARD}/job/${id}`,
       edit: (id: string) => `${ROOTS.DASHBOARD}/job/${id}/edit`,
-      demo: {
-        details: `${ROOTS.DASHBOARD}/job/${MOCK_ID}`,
-        edit: `${ROOTS.DASHBOARD}/job/${MOCK_ID}/edit`,
-      },
     },
     tour: {
       root: `${ROOTS.DASHBOARD}/tour`,
       new: `${ROOTS.DASHBOARD}/tour/new`,
       details: (id: string) => `${ROOTS.DASHBOARD}/tour/${id}`,
       edit: (id: string) => `${ROOTS.DASHBOARD}/tour/${id}/edit`,
-      demo: {
-        details: `${ROOTS.DASHBOARD}/tour/${MOCK_ID}`,
-        edit: `${ROOTS.DASHBOARD}/tour/${MOCK_ID}/edit`,
-      },
     },
+  },
+
+  // DOCS
+  docs: {
+    root: '/docs',
+    introduction: '/docs/introduction',
+    accounts: {
+      root: '/docs/accounts',
+      login: '/docs/accounts/login',
+      register: '/docs/accounts/register',
+      resetPassword: '/docs/accounts/reset-password'
+    }
+  },
+
+  // E-commerce
+  eCommerce: {
+    root: ROOTS.ECOMMERCE,
+    product: {
+      root: `${ROOTS.ECOMMERCE}/products`,
+      details: (id: string) => `${ROOTS.ECOMMERCE}/products/${paramCase(id)}`,
+    }
+  },
+
+  // E-learning
+  eLearning: {
+    root: ROOTS.ELEARNING,
+    courses: {
+      root: `${ROOTS.ELEARNING}/courses`,
+      details: (id: string) => `${ROOTS.ELEARNING}/courses/${paramCase(id)}`,
+    }
+  },
+
+  // Marketing
+  marketing: {
+    root: ROOTS.MARKETING,
+    services: `${ROOTS.MARKETING}/services`,
+    caseStudy: {
+      root: `${ROOTS.MARKETING}/case-studies`,
+      details: (id: string) => `${ROOTS.MARKETING}/case-studies/${paramCase(id)}`,
+    }
+  },
+
+  // Support
+  support: {
+    root: ROOTS.SUPPORT,
+    ticket: `${ROOTS.SUPPORT}/ticket`,
+  },
+
+
+  // Travel
+  travel: {
+    root: ROOTS.TRAVEL,
+    tours: {
+      root: `${ROOTS.TRAVEL}/tours`,
+      details: (id: string) => `${ROOTS.TRAVEL}/tours/${paramCase(id)}`,
+    }
   },
 };

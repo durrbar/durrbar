@@ -2,24 +2,18 @@
 
 import type { ITourItem } from 'src/types/tour';
 
-import { useEffect } from 'react';
-
-import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
-import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
-
-import { useBoolean } from 'src/hooks/use-boolean';
+import { paths } from 'src/routes/paths';
 
 import { _socials } from 'src/_mock';
+import { CONFIG } from 'src/config-global';
 
-import { Iconify } from 'src/components/iconify';
-import { SplashScreen } from 'src/components/loading-screen';
+import { SvgColor } from 'src/components/svg-color';
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import { TravelNewsletter } from '../travel-newsletter';
@@ -38,19 +32,41 @@ type Props = {
 };
 
 export function TravelTourView({ similarTours, tour }: Props) {
-  const loading = useBoolean(true);
 
-  useEffect(() => {
-    const fakeLoading = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      loading.onFalse();
-    };
-    fakeLoading();
-  }, [loading]);
-
-  if (loading.value) {
-    return <SplashScreen />;
-  }
+  const renderSocials = (
+    <Box gap={1.5} display="flex" sx={{ mt: 5 }}>
+      <Box component="span" sx={{ lineHeight: '30px', typography: 'subtitle2' }}>
+        Share:
+      </Box>
+      <Box gap={1} display="flex" alignItems="center" flexWrap="wrap">
+        {_socials.map((social) => (
+          <Button
+            key={social.value}
+            size="small"
+            variant="outlined"
+            startIcon={
+              (social.value === 'twitter' && (
+                <SvgColor
+                  width={20}
+                  src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+                />
+              )) || (
+                <Box
+                  component="img"
+                  loading="lazy"
+                  alt={social.name}
+                  src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+                  sx={{ width: 20, height: 20 }}
+                />
+              )
+            }
+          >
+            {social.name}
+          </Button>
+        ))}
+      </Box>
+    </Box>
+  );
 
   return (
     <>
@@ -58,7 +74,7 @@ export function TravelTourView({ similarTours, tour }: Props) {
         <CustomBreadcrumbs
           links={[
             { name: 'Home', href: '/' },
-            { name: 'Tours', href: paths.travel.tour.root },
+            { name: 'Tours', href: paths.travel.tours.root },
             { name: tour.slug },
           ]}
           sx={{ mt: 3, mb: 5 }}
@@ -68,44 +84,36 @@ export function TravelTourView({ similarTours, tour }: Props) {
 
         <Grid container columnSpacing={8} rowSpacing={5} direction="row-reverse">
           <Grid xs={12} md={5} lg={4}>
-            <TravelTourDetailsReserveForm tour={tour} />
+            <TravelTourDetailsReserveForm
+              price={tour?.price || 0}
+              priceSale={tour?.priceSale || 0}
+            />
           </Grid>
 
           <Grid xs={12} md={7} lg={8}>
-            <TravelTourDetailsHeader tour={tour} />
+            <TravelTourDetailsHeader
+              slug={tour?.slug || ''}
+              tourGuide={tour?.tourGuides[0]}
+              favorited={tour?.favorited || false}
+              ratingNumber={tour?.ratingNumber || 0}
+              totalReviews={tour?.totalReviews || 0}
+            />
 
             <Divider sx={{ borderStyle: 'dashed', my: 5 }} />
 
-            <TravelTourDetailsSummary tour={tour} />
+            <TravelTourDetailsSummary
+              tourGuide={tour?.tourGuides[0]}
+              program={tour?.program || []}
+              location={tour?.location || ''}
+              duration={tour?.duration || ''}
+              services={tour?.services || []}
+              languages={tour?.languages || []}
+              highlights={tour?.highlights || []}
+              description={tour?.description || ''}
+              available={tour?.available || { startDate: '', endDate: '' }}
+            />
 
-            <Stack direction="row" flexWrap="wrap" sx={{ mt: 5 }}>
-              <Typography variant="subtitle2" sx={{ mt: 0.75, mr: 1.5 }}>
-                Share:
-              </Typography>
-
-              <Stack direction="row" alignItems="center" flexWrap="wrap">
-                {_socials.map((social) => (
-                  <Button
-                    key={social.value}
-                    size="small"
-                    variant="outlined"
-                    startIcon={<Iconify icon={social.icon} />}
-                    sx={{
-                      m: 0.5,
-                      flexShrink: 0,
-                      color: social.color,
-                      borderColor: social.color,
-                      '&:hover': {
-                        borderColor: social.color,
-                        bgcolor: alpha(social.color, 0.08),
-                      },
-                    }}
-                  >
-                    {social.name}
-                  </Button>
-                ))}
-              </Stack>
-            </Stack>
+            {renderSocials}
           </Grid>
         </Grid>
       </Container>

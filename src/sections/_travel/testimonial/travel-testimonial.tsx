@@ -1,73 +1,130 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { ITestimonial } from 'src/types/testimonial';
 
+import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { useResponsive } from 'src/hooks/use-responsive';
+import { CONFIG } from 'src/config-global';
 
-import { Image } from 'src/components/image';
-import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
-
-import { TestimonialItem } from './travel-testimonial-item';
+import { Iconify } from 'src/components/iconify';
+import {
+  Carousel,
+  useCarousel,
+  CarouselDotButtons,
+  CarouselArrowBasicButtons,
+} from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   testimonials: ITestimonial[];
 };
 
-export function TravelTestimonial({ testimonials }: Props) {
-  const mdUp = useResponsive('up', 'md');
-
-  const carousel = useCarousel({
-    slidesToShow: 1,
-    slidesToScroll: 1,
-  });
+export function TravelTestimonial({ testimonials, sx, ...other }: Props) {
+  const carousel = useCarousel();
 
   return (
-    <Container
+    <Box
+      component="section"
       sx={{
         py: { xs: 10, md: 15 },
+        ...sx,
       }}
+      {...other}
     >
-      <Grid container spacing={3} alignItems="center">
-        <Grid xs={12} md={6}>
-          <Typography
-            variant="h2"
+      <Container>
+        <Grid container spacing={3} alignItems="center">
+          <Grid xs={12} md={6}>
+            <Typography variant="h2" sx={{ mb: 5, textAlign: { xs: 'center', md: 'left' } }}>
+              What our customer say
+            </Typography>
+
+            <Carousel carousel={carousel}>
+              {testimonials.map((testimonial) => (
+                <TestimonialItem key={testimonial.id} testimonial={testimonial} />
+              ))}
+            </Carousel>
+          </Grid>
+
+          <Grid
+            xs={12}
+            md={6}
             sx={{
-              mb: 5,
-              textAlign: { xs: 'center', md: 'left' },
+              textAlign: { md: 'right' },
+              display: { xs: 'none', md: 'block' },
             }}
           >
-            What Our Customer Say
-          </Typography>
-
-          <Carousel carousel={carousel}>
-            {testimonials.map((testimonial) => (
-              <TestimonialItem key={testimonial.id} testimonial={testimonial} />
-            ))}
-          </Carousel>
-        </Grid>
-
-        {mdUp && (
-          <Grid xs={12} md={6}>
-            <Image
-              alt="travel testimonial"
-              src="/assets/images/travel/travel-testimonial.png"
-              sx={{ maxWidth: 296, ml: 'auto' }}
+            <Box
+              component="img"
+              loading="lazy"
+              alt="Travel testimonial"
+              src={`${CONFIG.site.assetURL}/assets/illustrations/illustration-customer.svg`}
+              sx={{ width: 320 }}
             />
           </Grid>
-        )}
-      </Grid>
+        </Grid>
 
-      {mdUp && (
+        <CarouselDotButtons
+          scrollSnaps={carousel.dots.scrollSnaps}
+          selectedIndex={carousel.dots.selectedIndex}
+          onClickDot={carousel.dots.onClickDot}
+          sx={{
+            mt: 8,
+            width: 1,
+            color: 'primary.main',
+            justifyContent: 'center',
+            display: { xs: 'inline-flex', md: 'none' },
+          }}
+        />
+
         <CarouselArrowBasicButtons
           {...carousel.arrows}
           options={carousel.options}
-          sx={{ color: 'primary.main', mt: 10 }}
+          sx={{
+            gap: 1,
+            mt: 10,
+            justifyContent: 'center',
+            display: { xs: 'none', md: 'inline-flex' },
+          }}
         />
-      )}
-    </Container>
+      </Container>
+    </Box>
+  );
+}
+
+// ----------------------------------------------------------------------
+
+type TestimonialItemProps = BoxProps & {
+  testimonial: ITestimonial;
+};
+
+function TestimonialItem({ testimonial, sx, ...other }: TestimonialItemProps) {
+  return (
+    <Box
+      display="flex"
+      flexDirection="column"
+      alignItems={{ xs: 'center', md: 'flex-start' }}
+      sx={{
+        textAlign: { xs: 'center', md: 'left' },
+        ...sx,
+      }}
+      {...other}
+    >
+      <Iconify width={48} icon="carbon:quotes" sx={{ opacity: 0.48, color: 'primary.main' }} />
+
+      <Typography sx={{ mt: 2, mb: 5, lineHeight: 1.75, fontSize: { md: 20 } }}>
+        {testimonial.review}
+      </Typography>
+
+      <Box gap={1.5} alignItems="center" display="flex" sx={{ typography: 'h6' }}>
+        <Box
+          component="span"
+          sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: 'primary.main' }}
+        />
+        {testimonial.name}
+      </Box>
+    </Box>
   );
 }

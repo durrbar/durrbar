@@ -1,251 +1,253 @@
 import type { ITourItem } from 'src/types/tour';
+import type { BoxProps } from '@mui/material/Box';
 
-import { useEffect } from 'react';
+import Fade from 'embla-carousel-fade';
 
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
 import { fCurrency } from 'src/utils/format-number';
 
-import { HEADER } from 'src/layouts/config-layout';
-import { bgBlur, varAlpha, bgGradient } from 'src/theme/styles';
+import { bgBlur, varAlpha } from 'src/theme/styles';
 
-import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
-import { Carousel, useCarousel } from 'src/components/carousel';
+import { Carousel, useCarousel, CarouselThumbs, CarouselDotButtons } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   tours: ITourItem[];
 };
 
-export function TravelLandingHero({ tours }: Props) {
-  const mdUp = useResponsive('up', 'md');
-
-  const carouselLarge = useCarousel({
-    // speed: 500,
-    slidesToShow: 1,
-    // draggable: false,
-    slidesToScroll: 1,
-    // adaptiveHeight: true,
-  });
-
-  const carouselThumb = useCarousel({
-    // vertical: true,
-    slidesToShow: 3,
-    // centerMode: true,
-    slidesToScroll: 1,
-    // swipeToSlide: true,
-    // focusOnSelect: true,
-    // centerPadding: '0px',
-    // verticalSwiping: true,
-  });
-
-  useEffect(() => {
-    // carouselLarge.onSetNav();
-    // carouselThumb.onSetNav();
-  }, [carouselLarge, carouselThumb]);
+export function TravelLandingHero({ tours, sx, ...other }: Props) {
+  const carousel = useCarousel(
+    {
+      loop: true,
+      duration: 40,
+      thumbs: {
+        loop: true,
+        axis: 'y',
+        slideSpacing: '0px',
+        slidesToShow: 'auto',
+      },
+    },
+    [Fade()]
+  );
 
   return (
     <Box
       sx={{
-        minHeight: { md: '100vh' },
-        mt: { md: `-${HEADER.H_DESKTOP}px` },
         position: 'relative',
+        bgcolor: 'common.black',
+        ...sx,
       }}
+      {...other}
     >
-      {!!tours.length && (
-        <Carousel carousel={carouselLarge}>
-          {tours.map((tour) => (
-            <CarouselItem key={tour.id} tour={tour} />
-          ))}
-        </Carousel>
-      )}
+      <Carousel carousel={carousel}>
+        {tours.map((tour) => (
+          <CarouselItem key={tour.id} tour={tour} />
+        ))}
+      </Carousel>
 
-      {mdUp && (
-        <Stack
-          spacing={2}
-          justifyContent="center"
-          sx={{
-            top: 0,
-            height: 1,
-            maxWidth: 220,
-            position: 'absolute',
-            right: { xs: 20, lg: '6%', xl: '10%' },
-          }}
-        >
-          {!!tours.length && (
-            <Carousel carousel={carouselThumb}>
-              {tours.map((tour, index) => (
-                <ThumbnailItem
-                  key={tour.id}
-                  tour={tour}
-                  selected={carouselLarge.dots.selectedIndex === index}
-                />
-              ))}
-            </Carousel>
-          )}
-        </Stack>
-      )}
+      <CarouselDotButtons
+        variant="rounded"
+        scrollSnaps={carousel.dots.scrollSnaps}
+        selectedIndex={carousel.dots.selectedIndex}
+        onClickDot={carousel.dots.onClickDot}
+        sx={{
+          left: 0,
+          right: 0,
+          bottom: 64,
+          position: 'absolute',
+          color: 'primary.main',
+          justifyContent: 'center',
+          display: { xs: 'inline-flex', md: 'none' },
+        }}
+      />
+
+      <CarouselThumbs
+        ref={carousel.thumbs.thumbsRef}
+        options={carousel.options?.thumbs}
+        slotProps={{ disableMask: true }}
+        sx={{
+          p: 0,
+          zIndex: 9,
+          top: '50%',
+          height: 76 * 3,
+          position: 'absolute',
+          transform: 'translateY(-50%)',
+          display: { xs: 'none', md: 'flex' },
+          right: { xs: 20, lg: '6%', xl: '10%' },
+        }}
+      >
+        {tours.map((tour, index) => (
+          <ThumbnailItem
+            key={tour.id}
+            tour={tour}
+            selected={index === carousel.thumbs.selectedIndex}
+            onClick={() => carousel.thumbs.onClickThumb(index)}
+          />
+        ))}
+      </CarouselThumbs>
     </Box>
   );
 }
 
 // ----------------------------------------------------------------------
 
-type CarouselItemProps = {
-  tour: ITourItem
+type CarouselItemProps = BoxProps & {
+  tour: ITourItem;
 };
 
-function CarouselItem({ tour }: CarouselItemProps) {
+function CarouselItem({ tour, sx, ...other }: CarouselItemProps) {
   const theme = useTheme();
-
-  const renderOverlay = (
-    <Box
-      sx={{
-        ...bgGradient({
-          color: `to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)}, ${varAlpha(theme.vars.palette.common.blackChannel)} 75%`,
-        }),
-        backgroundColor: varAlpha(theme.vars.palette.common.blackChannel, 0.24),
-        top: 0,
-        left: 0,
-        zIndex: 8,
-        width: 1,
-        height: 1,
-        position: 'absolute',
-      }}
-    />
-  );
 
   return (
     <Box
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      flexDirection="column"
       sx={{
-        display: 'flex',
-        textAlign: 'center',
-        alignItems: 'center',
         position: 'relative',
-        color: 'common.white',
-        justifyContent: 'center',
+        '&::before': {
+          top: 0,
+          left: 0,
+          width: 1,
+          height: 1,
+          zIndex: 8,
+          content: "''",
+          position: 'absolute',
+          backgroundImage: `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0)} 0%, ${theme.vars.palette.common.black
+            } 75%)`,
+        },
+        [theme.breakpoints.up('md')]: {
+          minHeight: 760,
+          height: '100vh',
+          maxHeight: 1440,
+        },
+        ...sx,
       }}
+      {...other}
     >
-      <Stack
+      <Box
+        gap={5}
+        display="flex"
         alignItems="center"
+        flexDirection="column"
         sx={{
+          px: 2,
+          py: 16,
           zIndex: 9,
-          py: { xs: 20, md: 0 },
-          position: { md: 'absolute' },
+          textAlign: 'center',
+          position: 'relative',
+          color: 'common.white',
         }}
       >
-        <Typography variant="overline" sx={{ color: 'info.main', mb: 5 }}>
+        <Typography variant="overline" sx={{ color: 'info.main' }}>
           {tour.location}
         </Typography>
 
-        <Typography variant="h1" sx={{ maxWidth: 480 }}>
+        <Typography variant="h2" component="h1" sx={{ maxWidth: 480 }}>
           {tour.slug}
         </Typography>
 
-        <Stack
+        <Box
+          display="flex"
+          flexWrap="wrap"
           alignItems="center"
-          spacing={{ xs: 2.5, md: 5 }}
-          direction={{ xs: 'column', md: 'row' }}
-          sx={{ my: 5 }}
+          justifyContent="center"
+          gap={{ xs: 2.5, md: 5 }}
         >
-          <Stack direction="row" alignItems="center" sx={{ typography: 'subtitle2' }}>
-            <Iconify icon="carbon:time" width={24} sx={{ mr: 1, color: 'primary.main' }} />
+          <Box gap={1} display="flex" alignItems="center" sx={{ typography: 'subtitle2' }}>
+            <Iconify width={24} icon="solar:clock-circle-outline" sx={{ color: 'primary.main' }} />
             {tour.duration}
-          </Stack>
-
-          <Stack direction="row" alignItems="center" sx={{ typography: 'subtitle2' }}>
-            <Iconify icon="carbon:star" width={24} sx={{ mr: 1, color: 'primary.main' }} />
+          </Box>
+          <Box gap={1} display="flex" alignItems="center" sx={{ typography: 'subtitle2' }}>
+            <Iconify width={24} icon="eva:star-fill" sx={{ color: 'primary.main' }} />
             {`${tour.ratingNumber} reviews`}
-          </Stack>
-
-          <Stack direction="row" alignItems="center" sx={{ typography: 'subtitle2' }}>
-            <Iconify icon="carbon:currency" width={24} sx={{ mr: 1, color: 'primary.main' }} />
+          </Box>
+          <Box gap={1} display="flex" alignItems="center" sx={{ typography: 'subtitle2' }}>
+            <Iconify width={24} icon="carbon:currency" sx={{ color: 'primary.main' }} />
             {`Starting at ${fCurrency(tour.price)}`}
-          </Stack>
-        </Stack>
+          </Box>
+        </Box>
 
         <Button variant="contained" size="large" color="primary">
-          Book Now
+          Book now
         </Button>
-      </Stack>
+      </Box>
 
       <Box
+        component="img"
+        alt={tour.slug}
+        src={tour.heroUrl}
         sx={{
+          top: 0,
+          left: 0,
           width: 1,
           height: 1,
-          position: {
-            xs: 'absolute',
-            md: 'relative',
-          },
+          zIndex: 7,
+          objectFit: 'cover',
+          position: 'absolute',
         }}
-      >
-        {renderOverlay}
-
-        <Image
-          alt="hero"
-          src={tour.heroUrl}
-          sx={{
-            width: 1,
-            height: { xs: 1, md: '100vh' },
-          }}
-        />
-      </Box>
+      />
     </Box>
   );
 }
 
 // ----------------------------------------------------------------------
 
-type ThumbnailItemProps = {
+type ThumbnailItemProps = BoxProps & {
   tour: ITourItem;
   selected?: boolean;
 };
 
-function ThumbnailItem({ tour, selected }: ThumbnailItemProps) {
+function ThumbnailItem({ tour, selected, sx, ...other }: ThumbnailItemProps) {
   const theme = useTheme();
 
   return (
-    <Stack
-      direction="row"
+    <Box
+      gap={2.5}
+      display="flex"
       alignItems="center"
-      spacing={2.5}
       sx={{
         px: 2,
         py: 1.5,
+        width: 240,
+        borderRadius: 2,
         cursor: 'pointer',
         color: 'common.white',
         ...(selected && {
-          borderRadius: 2,
           ...bgBlur({
             color: varAlpha(theme.vars.palette.common.whiteChannel, 0.08),
           }),
         }),
+        ...sx,
       }}
+      {...other}
     >
-      <Avatar src={tour.heroUrl} sx={{ width: 48, height: 48 }} />
+      <Box
+        component="img"
+        alt={tour.slug}
+        src={tour.heroUrl}
+        sx={{ width: 48, height: 48, borderRadius: '50%' }}
+      />
 
-      <Stack spacing={0.5}>
-        <TextMaxLine variant="h6" line={1}>
+      <Box gap={0.5} display="flex" flex="1 1 auto" flexDirection="column" sx={{ minWidth: 0 }}>
+        <Typography variant="subtitle1" component="span" noWrap>
           {tour.location}
-        </TextMaxLine>
+        </Typography>
 
-        <Stack direction="row" alignItems="center">
-          <Iconify icon="carbon:location" sx={{ mr: 1, color: 'primary.main' }} />
-          <TextMaxLine variant="caption" line={1} sx={{ opacity: 0.48 }}>
+        <Box component="span" gap={0.75} display="flex" alignItems="center">
+          <Iconify width={18} icon="carbon:location" sx={{ color: 'primary.main' }} />
+          <Typography variant="caption" noWrap sx={{ opacity: 0.48 }}>
             {tour.continent}
-          </TextMaxLine>
-        </Stack>
-      </Stack>
-    </Stack>
+          </Typography>
+        </Box>
+      </Box>
+    </Box>
   );
 }

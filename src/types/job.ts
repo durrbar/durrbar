@@ -1,7 +1,6 @@
 
-import type { MapOfficeProps } from 'src/components/zone/map';
+import type { MapLocationProps } from 'src/components/zone/map';
 
-import type { ICountries } from './contact';
 import type { IDateValue, ISocialLink } from './common';
 
 // ----------------------------------------------------------------------
@@ -61,7 +60,7 @@ export type IJobItem = {
   favorited?: boolean; // Optional, included from IJobProps
   languages: string[]; // Optional, included from IJobProps
   shareLinks?: ISocialLink; // Optional, included from IJobProps
-  locationMap: MapOfficeProps[]; // Optional, included from IJobProps
+  locationMap: MapLocationProps[]; // Optional, included from IJobProps
   urgent?: boolean; // Optional, included from IJobProps
   slug?: string; // Optional, included from IJobProps
   type?: string; // Optional, included from IJobProps
@@ -93,11 +92,11 @@ export type IJobByCountryProps = {
 };
 
 export type IJobFiltersProps = {
-  filterType: string[];
-  filterLevel: string[];
-  filterSalary: number[];
-  filterBenefits: string[];
-  filterKeyword: string | null;
-  filterCategories: string | null;
-  filterLocation: ICountries | null;
+  type: string[];
+  level: string[];
+  salary: number[];
+  benefits: string[];
+  keyword: string | null;
+  location: string | null;
+  categories: string | null;
 };

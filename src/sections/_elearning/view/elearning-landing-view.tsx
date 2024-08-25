@@ -3,9 +3,9 @@
 import type { IPostItem } from 'src/types/blog';
 
 import {
+  _brands,
   _courses,
   _members,
-  _brandsColor,
   _testimonials,
   _coursesByCategories,
 } from 'src/_mock';
@@ -33,7 +33,7 @@ export default function ElearningLandingView({ latestPosts }: Props) {
     <>
       <ElearningLandingHero />
 
-      <ElearningOurClients brands={_brandsColor} />
+      <ElearningOurClients brands={_brands} />
 
       <ElearningLandingIntroduce />
 

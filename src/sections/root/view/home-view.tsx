@@ -11,7 +11,7 @@ import { BackToTop } from 'src/components/animate/back-to-top';
 import { ScrollProgress, useScrollProgress } from 'src/components/animate/scroll-progress';
 
 import { MinimalLatestPosts } from 'src/sections/blog';
-import AboutTestimonials from 'src/sections/root/about/about-testimonials';
+import { AboutTestimonials } from 'src/sections/root/about/about-testimonials';
 import { EcommerceLandingFeaturedProducts } from 'src/sections/_ecommerce/landing';
 
 import HomeHero from '../home/home-hero';
@@ -40,6 +40,7 @@ export default function HomeView({ latestPosts, products }: Props) {
       />
 
       <BackToTop />
+
       <HomeHero />
 
       <Box
@@ -55,7 +56,7 @@ export default function HomeView({ latestPosts, products }: Props) {
 
         <HomeBestExperience />
         {/* <Suspense fallback={<p>Loading</p>}> */}
-        {products && <EcommerceLandingFeaturedProducts products={products} />}
+        {!!products && <EcommerceLandingFeaturedProducts products={products} />}
         {/* </Suspense> */}
 
         <HomeVideo />

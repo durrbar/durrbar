@@ -1,32 +1,36 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import InputBase from '@mui/material/InputBase';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { varAlpha, bgGradient } from 'src/theme/styles';
+import { CONFIG } from 'src/config-global';
+import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
 
-export function CareerNewsletter() {
-  const theme = useTheme();
-
+export function CareerNewsletter({ sx, ...other }: BoxProps) {
   return (
     <Box
+      component="section"
       sx={{
-        ...bgGradient({
-          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.88)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.88)}`,
-          imgUrl: '/assets/images/career/career_newsletter.jpg',
-        }),
         py: 15,
+        background: (theme) =>
+          `radial-gradient(50% 160% at 50% 50%, ${varAlpha(theme.vars.palette.common.blackChannel, 0.4)} 0%, ${theme.vars.palette.common.black} 100%), url(${CONFIG.site.assetURL}/assets/images/career/newsletter.webp)`,
+        backgroundSize: 'cover',
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'center center',
+        ...sx,
       }}
+      {...other}
     >
       <Container>
         <Stack spacing={3} alignItems="center" sx={{ color: 'common.white', textAlign: 'center' }}>
-          <Typography variant="h2">Get The Right Job For You</Typography>
+          <Typography variant="h2">Get the right job for you</Typography>
 
           <Typography>
             Subscribe to get updated on latest and relevant career opportunities
@@ -50,6 +54,7 @@ export function CareerNewsletter() {
                 </Button>
               </InputAdornment>
             }
+            inputProps={{ id: 'email-input' }}
             sx={{
               pl: 1.5,
               width: 1,

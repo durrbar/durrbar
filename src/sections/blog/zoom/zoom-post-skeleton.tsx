@@ -1,8 +1,6 @@
 import Stack from '@mui/material/Stack';
 import Skeleton from '@mui/material/Skeleton';
 
-import { TextMaxLine } from 'src/components/text-max-line';
-
 // ----------------------------------------------------------------------
 
 export function ZoomPostSkeleton() {
@@ -23,9 +21,7 @@ export function ZoomPostSkeleton() {
         <Stack spacing={2}>
           <Skeleton variant="text" width="40%" height={20} />
 
-          <TextMaxLine variant="h4">
-            <Skeleton />
-          </TextMaxLine>
+          <Skeleton />
         </Stack>
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>

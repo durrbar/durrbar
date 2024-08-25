@@ -50,57 +50,61 @@ type TeacherItemProps = {
 
 function TeacherItem({ teacher }: TeacherItemProps) {
   return (
-    <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
-      <Stack direction="row" spacing={3} flexWrap="wrap">
-        <Avatar src={teacher.avatarUrl} sx={{ width: 72, height: 72 }} />
+    <Paper
+      variant="outlined"
+      sx={{
+        p: 3,
+        gap: 3,
+        borderRadius: 2,
+        display: 'flex',
+        flexWrap: 'wrap',
+        bgcolor: 'transparent',
+      }}
+    >
+      <Avatar src={teacher.avatarUrl} sx={{ width: 72, height: 72 }} />
 
-        <Stack spacing={1} flexGrow={1}>
-          <Stack spacing={0.5}>
-            <Typography variant="h6">{teacher.name}</Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {teacher.role}
-            </Typography>
-          </Stack>
+      <Stack spacing={1} flexGrow={1}>
+        <Typography variant="h6">{teacher.name}</Typography>
 
-          <Stack spacing={0.5} direction="row" alignItems="center">
-            <Iconify icon="carbon:star-filled" sx={{ color: 'warning.main' }} />
-            <Box sx={{ typography: 'h6' }}>
-              {Number.isInteger(teacher.ratingNumber)
-                ? `${teacher.ratingNumber}.0`
-                : teacher.ratingNumber}
-            </Box>
+        <Box gap={0.5} display="flex" alignItems="center" sx={{ typography: 'h6' }}>
+          <Iconify icon="eva:star-fill" sx={{ color: 'warning.main' }} />
 
-            {teacher.totalReviews && (
-              <Link variant="body2" sx={{ color: 'text.secondary' }}>
-                ({fShortenNumber(teacher.totalReviews)} reviews)
-              </Link>
-            )}
-          </Stack>
+          {Number.isInteger(teacher.ratingNumber)
+            ? `${teacher.ratingNumber}.0`
+            : teacher.ratingNumber}
 
-          <Stack
-            direction="row"
-            alignItems="center"
-            sx={{ typography: 'body2', color: 'text.disabled' }}
-          >
-            <Iconify icon="carbon:events" sx={{ mr: 1 }} />
-            <Box component="strong" sx={{ mr: 0.25 }}>
-              {fShortenNumber(teacher.totalStudents)}
-            </Box>
-            Students
-          </Stack>
+          {teacher.totalReviews && (
+            <Link variant="body2" sx={{ color: 'text.secondary' }}>
+              ({fShortenNumber(teacher.totalReviews)} reviews)
+            </Link>
+          )}
+        </Box>
 
-          <Stack
-            direction="row"
-            alignItems="center"
-            sx={{ typography: 'body2', color: 'text.disabled' }}
-          >
-            <Iconify icon="carbon:notebook" sx={{ mr: 1 }} />
-            <Box component="strong" sx={{ mr: 0.25 }}>
-              {teacher.totalCourses}
-            </Box>
-            Lessons
-          </Stack>
-        </Stack>
+        <Box
+          gap={1}
+          display="flex"
+          alignItems="center"
+          sx={{ typography: 'body2', color: 'text.disabled' }}
+        >
+          <Iconify icon="solar:users-group-rounded-outline" />
+          <span>
+            <strong>{fShortenNumber(teacher.totalStudents)}</strong>
+            {` students`}
+          </span>
+        </Box>
+
+        <Box
+          gap={1}
+          display="flex"
+          alignItems="center"
+          sx={{ typography: 'body2', color: 'text.disabled' }}
+        >
+          <Iconify icon="solar:documents-minimalistic-outline" />
+          <span>
+            <strong>{teacher.totalCourses}</strong>
+            {` lessons`}
+          </span>
+        </Box>
       </Stack>
     </Paper>
   );

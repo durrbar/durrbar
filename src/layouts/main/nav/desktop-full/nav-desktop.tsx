@@ -3,6 +3,8 @@ import type { NavMainProps } from 'src/layouts/main/nav/types';
 
 import Stack from '@mui/material/Stack';
 
+import { NavUl } from 'src/components/nav-section';
+
 import NavList from './nav-list';
 
 // ----------------------------------------------------------------------
@@ -14,18 +16,19 @@ export type MainLayoutProps = {
 
 export function NavDesktopFull({ data, sx }: MainLayoutProps) {
   return (
-    <Stack
-      component="nav"
-      direction="row"
-      spacing={5}
-      sx={{
-        height: 1,
-        ...sx,
-      }}
-    >
-      {data.map((link) => (
-        <NavList key={link.title} item={link} />
-      ))}
+    <Stack component="nav" sx={{ height: 1, ...sx }}>
+      <NavUl
+        sx={{
+          gap: 5,
+          height: 1,
+          flexDirection: 'row',
+          alignItems: 'center',
+        }}
+      >
+        {data.map((list) => (
+          <NavList key={list.title} data={list} />
+        ))}
+      </NavUl>
     </Stack>
   );
 }

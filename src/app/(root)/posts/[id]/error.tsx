@@ -24,7 +24,7 @@ export default function Error({
           <Stack sx={{ mt: 3 }} justifyContent="space-between" direction="row" gap={2}>
             <Button
               component={RouterLink}
-              href={paths.post.root}
+              href={paths.posts.root}
               startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
             >
               Back to List

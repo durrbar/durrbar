@@ -1,5 +1,6 @@
 import type { ITourItem, ITourGuide, ITourBooker } from 'src/types/tour';
 
+import { CONFIG } from 'src/config-global';
 import { countries } from 'src/assets/data';
 
 import { _mock } from './_mock';
@@ -111,6 +112,15 @@ export const _tourGuides: ITourGuide[] = [...Array(12)].map((_, index) => ({
   },
 }));
 
+const generateHeroUrl = (index: number) =>
+  [
+    `${CONFIG.site.assetURL}/assets/images/travel/travel-large-1.webp`,
+    `${CONFIG.site.assetURL}/assets/images/travel/travel-large-2.webp`,
+    `${CONFIG.site.assetURL}/assets/images/travel/travel-large-3.webp`,
+    `${CONFIG.site.assetURL}/assets/images/travel/travel-large-4.webp`,
+    `${CONFIG.site.assetURL}/assets/images/travel/travel-large-5.webp`,
+  ][index];
+
 export const TRAVEL_IMAGES = [...Array(16)].map((_, index) => _mock.image.travel(index));
 
 export const _tours: ITourItem[] = [...Array(12)].map((_, index) => {
@@ -135,13 +145,6 @@ export const _tours: ITourItem[] = [...Array(12)].map((_, index) => {
   const images = TRAVEL_IMAGES.slice(index, index + 5);
   const gallery = [...Array(6)].map((__, itemIndex) => _mock.image.travel(itemIndex + 2));
   const highlights = [...Array(6)].map((__, itemIndex) => _mock.sentence(itemIndex));
-  const heroUrl = [
-    '/assets/images/travel/travel-post-hero.jpg',
-    '/assets/images/travel/travel-post-01.jpg',
-    '/assets/images/travel/travel-post-02.jpg',
-    '/assets/images/travel/travel-post-03.jpg',
-    '/assets/images/travel/travel-post-04.jpg',
-  ][index];
   const program = [...Array(3)].map((__, itemIndex) => ({
     label: `Day ${itemIndex + 1}`,
     text: _mock.description(itemIndex),
@@ -151,7 +154,7 @@ export const _tours: ITourItem[] = [...Array(12)].map((_, index) => {
   return {
     id: _mock.id(index),
     images,
-    heroUrl,
+    heroUrl: generateHeroUrl(index),
     gallery,
     program,
     publish,

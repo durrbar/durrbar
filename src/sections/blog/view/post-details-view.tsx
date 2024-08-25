@@ -9,7 +9,7 @@ import Typography from '@mui/material/Typography';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 
 import { endpoints } from 'src/utils/axios-old';
 import { fShortenNumber } from 'src/utils/format-number';
@@ -55,7 +55,7 @@ export function PostDetailsView({ params: { title } }: Props) {
         <PostDetailsToolbar
           backLink={paths.dashboard.post.root}
           editLink={paths.dashboard.post.edit(`${post?.id}`)}
-          liveLink={paths.post.details(`${post?.slug}`)}
+          liveLink={paths.posts.details(`${post?.slug}`)}
           publish={publish || ''}
           onChangePublish={handleChangePublish}
           publishOptions={POST_PUBLISH_OPTIONS}

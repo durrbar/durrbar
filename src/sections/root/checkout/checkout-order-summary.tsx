@@ -19,9 +19,8 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 
-import { IncrementerButton } from '../../_ecommerce/common';
+import { IncrementerButton } from '../../_ecommerce/components';
 
 // ----------------------------------------------------------------------
 
@@ -162,9 +161,9 @@ function Item({ item, onDecrease, onDelete, onIncrease, ...other }: ItemProps) {
       />
 
       <Stack flexGrow={1}>
-        <TextMaxLine variant="body2" line={1} sx={{ fontWeight: 'fontWeightMedium' }}>
+        <Typography variant="body2" noWrap sx={{ fontWeight: 'fontWeightMedium' }}>
           {name}
-        </TextMaxLine>
+        </Typography>
 
         <Typography variant="subtitle2" sx={{ mt: 0.5, mb: 1.5 }}>
           {fCurrency(price)}
@@ -179,8 +178,8 @@ function Item({ item, onDecrease, onDelete, onIncrease, ...other }: ItemProps) {
         />
       </Stack>
 
-      <IconButton onClick={onDelete}>
-        <Iconify icon="carbon:trash-can" />
+      <IconButton onClick={onDelete} aria-label="Delete">
+        <Iconify icon="solar:trash-bin-minimalistic-outline" />
       </IconButton>
     </Stack>
   );

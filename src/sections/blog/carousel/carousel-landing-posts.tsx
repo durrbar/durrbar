@@ -5,7 +5,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -91,7 +91,7 @@ export function CarouselLandingPosts({ posts }: Props) {
             <Button
               color="primary"
               component={RouterLink}
-              href={paths.post.root}
+              href={paths.posts.root}
               endIcon={<Iconify icon="carbon:chevron-right" />}
             >
               View All

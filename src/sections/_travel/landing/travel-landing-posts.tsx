@@ -1,14 +1,17 @@
 import type { IPostItem } from 'src/types/blog';
+import type { BoxProps } from '@mui/material/Box';
+
+import { Fragment } from 'react';
+import Fade from 'embla-carousel-fade';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import { Iconify } from 'src/components/iconify';
 import {
@@ -27,86 +30,90 @@ type Props = {
   latestPosts: IPostItem[]
 }
 
-export function TravelLandingPosts({ latestPosts }: Props) {
-  const mdUp = useResponsive('up', 'md');
-
-  const carousel = useCarousel({
-    loop: true,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-  });
+export function TravelLandingPosts({ latestPosts, sx, ...other }: Props & BoxProps) {
+  const carousel = useCarousel(
+    {
+      loop: true,
+      duration: 40,
+    },
+    [Fade()]
+  );
 
   return (
-    <Box sx={{ bgcolor: 'grey.900' }}>
-      {!mdUp && (
-        <Typography variant="h2" sx={{ pt: 10, pb: 8, color: 'common.white', textAlign: 'center' }}>
-          Latest Posts
-        </Typography>
-      )}
-
-      <Box
-        gap={{ xs: 8, md: 0 }}
-        display="grid"
-        gridTemplateColumns={{
-          xs: 'repeat(1, 1fr)',
-          md: 'repeat(2, 1fr)',
+    <Box component="section" sx={{ bgcolor: 'common.black', ...sx }} {...other}>
+      <Typography
+        variant="h2"
+        sx={{
+          mb: 5,
+          mt: 10,
+          textAlign: 'center',
+          color: 'common.white',
+          display: { md: 'none' },
         }}
       >
-        <Box sx={{ overflow: 'hidden', position: 'relative' }}>
+        Latest posts
+      </Typography>
+
+      <Box
+        display="grid"
+        gap={{ xs: 5, md: 0 }}
+        gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
+      >
+        <Box sx={{ position: 'relative' }}>
           <CarouselArrowFloatButtons
             {...carousel.arrows}
             options={carousel.options}
             slotProps={{
-              prevBtn: {
-                sx: { borderRadius: 10, left: 20 },
-              },
-              nextBtn: {
-                sx: { borderRadius: 10, right: 20 },
-              },
+              prevBtn: { sx: { left: 12 } },
+              nextBtn: { sx: { right: 12 } },
             }}
+            sx={{ bgcolor: 'transparent', borderRadius: '50%' }}
           />
+
           <Carousel carousel={carousel}>
-            {latestPosts &&
-              latestPosts.map((post) => <CarouselLandingPostItem key={post.id} post={post} />)}
+            {latestPosts.map((post) => (
+              <CarouselLandingPostItem key={post.id} post={post} />
+            ))}
           </Carousel>
 
-          <Stack alignItems="center" sx={{ my: 5, mt: -5 }}>
-            <CarouselDotButtons
-              scrollSnaps={carousel.dots.scrollSnaps}
-              selectedIndex={carousel.dots.selectedIndex}
-              onClickDot={carousel.dots.onClickDot}
-              fallbackCount={5}
-              sx={{
-                color: 'primary.main',
-                bottom: 60,
-                position: 'absolute',
-                justifyContent: 'center',
-              }}
-            />
-          </Stack>
+          <CarouselDotButtons
+            scrollSnaps={carousel.dots.scrollSnaps}
+            selectedIndex={carousel.dots.selectedIndex}
+            onClickDot={carousel.dots.onClickDot}
+            sx={{
+              left: '50%',
+              position: 'absolute',
+              color: 'primary.main',
+              bottom: { xs: 64, md: 80 },
+              transform: 'translateX(-50%)',
+            }}
+          />
         </Box>
 
-        <Box
-          sx={{
-            px: { xs: 2.5, sm: 5, md: 8, lg: 15 },
-          }}
-        >
-          {mdUp && (
-            <Typography variant="h2" sx={{ color: 'common.white', py: 10 }}>
-              Latest Posts
-            </Typography>
-          )}
+        <Box sx={{ px: { xs: 2.5, sm: 5, md: 8, lg: 15 } }}>
+          <Typography
+            variant="h2"
+            sx={{
+              my: 10,
+              color: 'common.white',
+              display: { xs: 'none', md: 'block' },
+            }}
+          >
+            Latest posts
+          </Typography>
 
           <Stack spacing={3}>
-            {latestPosts &&
-              latestPosts
-                .slice(0, 3)
-                .map((post) => <SimpleLandingPostItem key={post.id} post={post} />)}
+            {latestPosts.map((post) => (
+              <Fragment key={post.id}>
+                <SimpleLandingPostItem post={post} />
+                <Divider sx={{ borderStyle: 'dashed' }} />
+              </Fragment>
+            ))}
           </Stack>
 
           <Box
             sx={{
-              mt: { xs: 8, md: 5 },
+              mt: 5,
               mb: 10,
               textAlign: { xs: 'center', md: 'right' },
             }}
@@ -114,10 +121,10 @@ export function TravelLandingPosts({ latestPosts }: Props) {
             <Button
               color="primary"
               component={RouterLink}
-              href={paths.post.root}
-              endIcon={<Iconify icon="carbon:chevron-right" />}
+              href={paths.posts.root}
+              endIcon={<Iconify icon="solar:alt-arrow-right-outline" />}
             >
-              View All
+              View all
             </Button>
           </Box>
         </Box>

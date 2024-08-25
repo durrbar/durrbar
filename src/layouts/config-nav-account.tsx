@@ -1,5 +1,7 @@
 import SvgIcon from '@mui/material/SvgIcon';
 
+import { paths } from 'src/routes/paths';
+
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
@@ -67,3 +69,44 @@ export const _account = [
     icon: <Iconify icon="solar:user-bold-duotone" />,
   },
 ];
+
+// ----------------------------------------------------------------------
+
+export const navData = [
+  {
+    title: 'Personal Info',
+    path: paths.account.personal,
+    icon: <Iconify icon="solar:user-rounded-outline" />,
+  },
+  {
+    title: 'Address',
+    path: paths.account.address,
+    icon: <Iconify icon="solar:point-on-map-outline" />,
+  },
+  {
+    title: 'Security',
+    path: paths.account.security,
+    icon: <Iconify icon="solar:shield-check-outline" />,
+  },
+  {
+    title: 'Wishlist',
+    path: paths.account.wishlist,
+    icon: <Iconify icon="solar:heart-outline" />,
+  },
+  {
+    title: 'Vouchers',
+    path: paths.account.vouchers,
+    icon: <Iconify icon="carbon:cut-out" />,
+  },
+  {
+    title: 'Orders',
+    path: paths.account.orders,
+    icon: <Iconify icon="solar:cart-3-outline" />,
+  },
+  {
+    title: 'Payment',
+    path: paths.account.payment,
+    icon: <Iconify icon="solar:card-outline" />,
+  },
+];
+

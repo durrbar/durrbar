@@ -1,7 +1,6 @@
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
-
-import { TextMaxLine } from 'src/components/text-max-line';
+import Typography from '@mui/material/Typography';
 
 import { useAuthContext } from 'src/auth/hooks';
 
@@ -22,12 +21,12 @@ export default function EcommerceCheckoutPersonalDetails() {
         }}
       >
         <Stack spacing={0.5}>
-          <TextMaxLine variant="subtitle1" line={1}>
+          <Typography variant="subtitle1">
             {user?.displayName}
-          </TextMaxLine>
-          <TextMaxLine variant="body2" line={1} sx={{ color: 'text.secondary' }}>
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {user?.email}
-          </TextMaxLine>
+          </Typography>
         </Stack>
       </Stack>
     </Stack>

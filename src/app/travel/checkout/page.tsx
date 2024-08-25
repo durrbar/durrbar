@@ -1,4 +1,5 @@
 import { CONFIG } from 'src/config-global';
+import { getTours } from 'src/actions/tour-ssr';
 
 import { TravelCheckoutView } from 'src/sections/_travel/view/travel-checkout-view';
 
@@ -6,6 +7,7 @@ import { TravelCheckoutView } from 'src/sections/_travel/view/travel-checkout-vi
 
 export const metadata = { title: `Checkout | Travel - ${CONFIG.site.name}` };
 
-export default function TravelCheckoutPage() {
-  return <TravelCheckoutView />;
+export default async function TravelCheckoutPage() {
+  const tours = await getTours();
+  return <TravelCheckoutView tour={tours[0]} />;
 }

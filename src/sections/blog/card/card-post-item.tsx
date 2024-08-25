@@ -5,7 +5,7 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { Image } from 'src/components/image';
@@ -56,7 +56,7 @@ export function CardPostItem({ post, index }: Props) {
 
         <Link
           component={RouterLink}
-          href={paths.post.details(post.slug)}
+          href={paths.posts.details(post.slug)}
           color="inherit"
           variant="h5"
           sx={{

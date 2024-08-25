@@ -1,3 +1,5 @@
+import { CONFIG } from 'src/config-global';
+
 import { _mock } from './_mock';
 
 // ----------------------------------------------------------------------
@@ -295,13 +297,7 @@ const BRANDS_NAME = [
 export const _brands = BRANDS_NAME.map((brand, index) => ({
   id: _mock.id(index),
   name: brand,
-  image: `/assets/logo/${brand}.svg`,
-}));
-
-export const _brandsColor = BRANDS_NAME.map((brand, index) => ({
-  id: _mock.id(index),
-  name: brand,
-  image: `/assets/logo/${brand}_original.svg`,
+  image: `${CONFIG.site.assetURL}/assets/icons/brands/${brand}.svg`,
 }));
 
 // ----------------------------------------------------------------------

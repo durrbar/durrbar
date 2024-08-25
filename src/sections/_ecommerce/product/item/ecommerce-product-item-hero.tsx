@@ -4,8 +4,9 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import { useTheme } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { varAlpha } from 'src/theme/styles';
@@ -13,7 +14,6 @@ import { varAlpha } from 'src/theme/styles';
 import { Image } from 'src/components/image';
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
@@ -49,13 +49,13 @@ export function EcommerceProductItemHero({ product }: Props) {
             {label}
           </Label>
 
-          <TextMaxLine variant="h3" sx={{ mb: 2 }}>
+          <Typography variant="h3" sx={{ mb: 2 }}>
             {title}
-          </TextMaxLine>
+          </Typography>
 
-          <TextMaxLine variant="body2" sx={{ mb: 5, color: 'text.secondary' }}>
+          <Typography variant="body2" sx={{ mb: 5, color: 'text.secondary' }}>
             {caption}
-          </TextMaxLine>
+          </Typography>
 
           <Button
             component={RouterLink}

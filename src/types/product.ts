@@ -1,8 +1,18 @@
-import type { IDateValue } from './common';
+import type { IDateValue, IPagination } from './common';
 
 // ----------------------------------------------------------------------
 
 export type IProductFilterValue = string | string[] | number | number[];
+
+export type IProductFiltersProps = {
+  tags: string[];
+  inStock: boolean;
+  brands: string[];
+  shipping: string[];
+  category: string;
+  rating: string | null;
+  price: [number, number];
+};
 
 export type IProductFilters = {
   rating: string;
@@ -45,8 +55,7 @@ export type IProductReview = {
 
 export type IRatingItem = {
   name: string;
-  starCount: number;
-  reviewCount: number;
+  count: number;
 };
 
 export type IProductItem = {
@@ -85,6 +94,11 @@ export type IProductItem = {
     content: string;
   };
 };
+
+export type IProductItemsPagination = {
+  data: IProductItem[];
+  meta: IPagination;
+}
 
 // New types from the third set
 export type IProductItemHero = {

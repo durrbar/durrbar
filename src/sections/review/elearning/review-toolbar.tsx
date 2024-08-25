@@ -1,6 +1,7 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { SelectChangeEvent } from '@mui/material/Select';
 
-import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
@@ -16,29 +17,27 @@ const SORT_OPTIONS = [
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   sort: string;
   onChangeSort: (event: SelectChangeEvent) => void;
 };
 
-export function ReviewToolbar({ sort, onChangeSort }: Props) {
+export function ReviewToolbar({ sort, onChangeSort, sx, ...other }: Props) {
   return (
-    <Stack spacing={5} alignItems="center" direction="row" sx={{ mb: 5 }}>
-      <Typography variant="h4" sx={{ width: 1 }}>
+    <Box gap={5} display="flex" alignItems="center" sx={{ mb: 5, ...sx }} {...other}>
+      <Typography variant="h4" sx={{ flexGrow: 1 }}>
         Reviews
       </Typography>
 
-      <Stack direction="row" spacing={2} alignItems="center" flexShrink={0}>
-        <FormControl hiddenLabel size="small">
-          <Select value={sort} onChange={onChangeSort}>
-            {SORT_OPTIONS.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-      </Stack>
-    </Stack>
+      <FormControl hiddenLabel size="small" sx={{ flexShrink: 0 }}>
+        <Select value={sort} onChange={onChangeSort} inputProps={{ id: `sort-select` }}>
+          {SORT_OPTIONS.map((option) => (
+            <MenuItem key={option.value} value={option.value}>
+              {option.label}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+    </Box>
   );
 }

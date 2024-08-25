@@ -1,101 +1,93 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { IProductItem } from 'src/types/product';
 
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fAdd } from 'src/utils/format-time';
 
-import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
+import { Carousel, useCarousel, CarouselDotButtons, CarouselArrowBasicButtons } from 'src/components/carousel';
 
-import { ProductCountdownBlock } from '../common';
+import { ProductCountdownBlock } from '../components';
 import { EcommerceProductItemHot } from '../product/item';
 
 // ----------------------------------------------------------------------
 
-export function EcommerceLandingHotDealToday({ products }: { products: IProductItem[] }) {
-  const theme = useTheme();
+type Props = BoxProps & {
+  products: IProductItem[];
+};
 
-  const mdUp = useResponsive('up', 'md');
-
+export function EcommerceLandingHotDealToday({ products, sx, ...other }: Props) {
   const carousel = useCarousel({
-    // dots: !mdUp,
-    slidesToShow: 6,
-    slidesToScroll: 6,
-    // responsive: [
-    //   {
-    //     // Down md
-    //     breakpoint: theme.breakpoints.values.md,
-    //     settings: { slidesToShow: 3, slidesToScroll: 3 },
-    //   },
-    //   {
-    //     // Down sm
-    //     breakpoint: theme.breakpoints.values.sm,
-    //     settings: { slidesToShow: 2, slidesToScroll: 2 },
-    //   },
-    // ],
+    slidesToShow: { xs: 2, sm: 3, md: 4, lg: 6 },
+    slidesToScroll: 2,
+    slideSpacing: '24px',
   });
 
   return (
-    <Container
+    <Box
+      component="section"
       sx={{
         py: { xs: 5, md: 8 },
+        ...sx,
       }}
+      {...other}
     >
-      <Stack
-        direction={{ xs: 'column', md: 'row' }}
-        alignItems="center"
-        spacing={3}
-        sx={{
-          mb: 8,
-        }}
-      >
-        <Typography
-          variant="h3"
-          sx={{
-            textAlign: { xs: 'center', md: 'unset' },
-          }}
+      <Container>
+        <Box
+          gap={3}
+          display="flex"
+          alignItems="center"
+          flexDirection={{ xs: 'column', md: 'row' }}
+          sx={{ mb: { xs: 5, md: 8 } }}
         >
-          🔥 Hot Deal Today
-        </Typography>
+          <Typography variant="h3" sx={{ textAlign: { xs: 'center', md: 'unset' } }}>
+            🔥 Hot deal today
+          </Typography>
 
-        <ProductCountdownBlock
-          hiddenLabel
-          expired={new Date(fAdd({ hours: 1, minutes: 30 }))}
+          <ProductCountdownBlock
+            hideDays
+            labelPlacement="inline"
+            expired={new Date(fAdd({ hours: 1, minutes: 30 }))}
+            width={44}
+            height={32}
+            slotProps={{
+              value: { bgcolor: 'text.primary', color: 'background.paper' },
+            }}
+          />
+
+          <Box flexGrow={1} />
+
+          <CarouselArrowBasicButtons
+            {...carousel.arrows}
+            options={carousel.options}
+            sx={{
+              gap: 1,
+              display: { xs: 'none', md: 'inline-flex' },
+            }}
+          />
+        </Box>
+
+        <Carousel carousel={carousel}>
+          {products.map((product) => (
+            <EcommerceProductItemHot key={product.id} product={product} isHot />
+          ))}
+        </Carousel>
+
+        <CarouselDotButtons
+          scrollSnaps={carousel.dots.scrollSnaps}
+          selectedIndex={carousel.dots.selectedIndex}
+          onClickDot={carousel.dots.onClickDot}
           sx={{
-            '& .value': {
-              width: 36,
-              height: 32,
-              color: 'grey.800',
-              bgcolor: 'text.primary',
-              ...(theme.palette.mode === 'light' && {
-                color: 'common.white',
-              }),
-            },
-            '& .separator': { color: 'text.primary' },
+            mt: 8,
+            width: 1,
+            color: 'primary.main',
+            justifyContent: 'center',
+            display: { xs: 'inline-flex', md: 'none' },
           }}
         />
-
-        {mdUp && <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />}
-      </Stack>
-
-      <Carousel carousel={carousel}>
-        {products.map((product) => (
-          <Box
-            key={product.id}
-            sx={{
-              py: 0.5,
-              px: { xs: 1, md: 1.5 },
-            }}
-          >
-            <EcommerceProductItemHot product={product} hotProduct />
-          </Box>
-        ))}
-      </Carousel>
-    </Container>
+      </Container>
+    </Box>
   );
 }

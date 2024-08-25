@@ -1,92 +1,92 @@
 import type { ITourItem } from 'src/types/tour';
+import type { BoxProps } from '@mui/material/Box';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
-import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import { useResponsive } from 'src/hooks/use-responsive';
+import { maxLine } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   tours: ITourItem[];
 };
 
-export function TravelLandingToursByCity({ tours }: Props) {
-  const mdUp = useResponsive('up', 'md');
-
-  const viewAllBtn = (
-    <Button
-      component={RouterLink}
-      href={paths.travel.tour.root}
-      color="inherit"
-      endIcon={<Iconify icon="carbon:chevron-right" />}
-    >
-      View All
-    </Button>
-  );
-
+export function TravelLandingToursByCity({ tours, sx, ...other }: Props) {
   return (
-    <Container
+    <Box
+      component="section"
       sx={{
         pt: { xs: 5, md: 10 },
-        pb: 10,
+        pb: { xs: 10, md: 15 },
+        ...sx,
       }}
+      {...other}
     >
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent={{ xs: 'center', md: 'space-between' }}
-        sx={{
-          mb: { xs: 8, md: 10 },
-          textAlign: { xs: 'center', md: 'unset' },
-        }}
-      >
-        <Stack spacing={3}>
-          <Typography variant="h2">Tours By City</Typography>
+      <Container>
+        <Box
+          display="flex"
+          alignItems="center"
+          justifyContent={{ xs: 'center', md: 'space-between' }}
+          sx={{ mb: { xs: 5, md: 10 } }}
+        >
+          <Box sx={{ textAlign: { xs: 'center', md: 'unset' } }}>
+            <Typography variant="h2" sx={{ mb: 3 }}>
+              Tours by city
+            </Typography>
+            <Typography sx={{ color: 'text.secondary' }}>
+              {`Our Featured Tours can help you find the trip that's perfect for you!`}
+            </Typography>
+          </Box>
 
-          <Typography sx={{ color: 'text.secondary' }}>
-            {`Our Featured Tours can help you find the trip that's perfect for you!`}
-          </Typography>
-        </Stack>
+          <Button
+            component={RouterLink}
+            href={paths.travel.tours.root}
+            color="inherit"
+            endIcon={<Iconify icon="solar:alt-arrow-right-outline" />}
+            sx={{ display: { xs: 'none', md: 'inline-flex' } }}
+          >
+            View all
+          </Button>
+        </Box>
 
-        {mdUp && viewAllBtn}
-      </Stack>
-
-      <Box
-        sx={{
-          gap: 3,
-          display: 'grid',
-          gridTemplateColumns: {
+        <Box
+          gap={3}
+          display="grid"
+          gridTemplateColumns={{
             xs: 'repeat(1, 1fr)',
             sm: 'repeat(2, 1fr)',
             md: 'repeat(3, 1fr)',
             lg: 'repeat(4, 1fr)',
-          },
-        }}
-      >
-        {tours.map((tour) => (
-          <TourItem key={tour.id} tour={tour} />
-        ))}
-      </Box>
+          }}
+        >
+          {tours.map((tour) => (
+            <TourItem key={tour.id} tour={tour} />
+          ))}
+        </Box>
 
-      {!mdUp && (
-        <Stack alignItems="center" sx={{ mt: 8 }}>
-          {viewAllBtn}
-        </Stack>
-      )}
-    </Container>
+        <Box sx={{ mt: 5, textAlign: 'center', display: { md: 'none' } }}>
+          <Button
+            component={RouterLink}
+            href={paths.travel.tours.root}
+            color="inherit"
+            endIcon={<Iconify icon="solar:alt-arrow-right-outline" />}
+          >
+            View all
+          </Button>
+        </Box>
+      </Container>
+    </Box>
   );
 }
 
@@ -97,41 +97,35 @@ type TourItemProps = {
 };
 
 function TourItem({ tour }: TourItemProps) {
-  const { id, coverUrl, location } = tour;
-
   return (
-    <Link
-      component={RouterLink}
-      href={paths.travel.tour.details(id)}
-      color="inherit"
-      underline="none"
-    >
+    <Link component={RouterLink} href={paths.travel.tours.details(tour.id)} color="inherit" underline="none">
       <Paper
         variant="outlined"
         sx={{
           p: 3,
+          gap: 2.5,
           borderRadius: 2,
+          display: 'flex',
           cursor: 'pointer',
-          bgcolor: 'background.default',
+          alignItems: 'center',
+          bgcolor: 'transparent',
           '&:hover': {
-            boxShadow: (theme) => theme.customShadows.z24,
             bgcolor: 'background.paper',
+            boxShadow: (theme) => theme.customShadows.z24,
           },
         }}
       >
-        <Stack direction="row" alignItems="center" spacing={2.5}>
-          <Avatar src={coverUrl} sx={{ width: 64, height: 64 }} />
+        <Avatar src={tour.coverUrl} sx={{ width: 64, height: 64 }} />
 
-          <Stack spacing={0.5}>
-            <TextMaxLine variant="h6" line={1}>
-              {location}
-            </TextMaxLine>
+        <div>
+          <Typography variant="h6" sx={{ ...maxLine({ line: 1 }), mb: 0.5 }}>
+            {tour.location}
+          </Typography>
 
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              196 Place
-            </Typography>
-          </Stack>
-        </Stack>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            196 place
+          </Typography>
+        </div>
       </Paper>
     </Link>
   );

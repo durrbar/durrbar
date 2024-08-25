@@ -91,22 +91,7 @@ const base = (index: number) => ({
   totalFavorites: 4657,
   metaKeywords: 'string',
   metaDescription: _mock.description(index),
-  tags: [
-    {
-      id: _mock.id(index),
-      name: { key: 'string' },
-      slug: 'string',
-      type: null,
-      orderColumn: 2,
-      // createdAt: 2024-03-28T19:57:51.000000Z,
-      // updatedAt: 2024-03-28T19:57:51.000000Z,
-      pivot: {
-        taggablType: 'string',
-        taggableId: 'string',
-        tagId: 'string',
-      },
-    },
-  ],
+  tags: ['string'],
   author: {
     id: _mock.id(index),
     name: _mock.fullName(index),

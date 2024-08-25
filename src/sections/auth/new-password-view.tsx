@@ -12,7 +12,7 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 import { useParams, useRouter, useSearchParams } from 'src/routes/hooks';
 
@@ -188,25 +188,26 @@ export default function NewPasswordView() {
 
   const renderHead = (
     <>
-      <SentIcon sx={{ height: 96 }} />
+      <SentIcon sx={{ mx: 'auto' }} />
 
-      <Stack spacing={1} sx={{ my: 5 }}>
-        <Typography variant="h3">Request sent successfully!</Typography>
+      <Stack spacing={1} sx={{ mt: 3, mb: 5, textAlign: 'center', whiteSpace: 'pre-line' }}>
+        <Typography variant="h5">Request sent successfully!</Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          We&apos;ve sent a 6-digit confirmation email to your email.
-          <br />
-          Please enter the code in below box to verify your email.
+          {`We've sent a 6-digit confirmation email to your email. \nPlease enter the code in below box to verify your email.`}
         </Typography>
       </Stack>
     </>
   );
 
   return (
-    <Form methods={methods} onSubmit={onSubmit}>
+    <>
       {renderHead}
 
-      {renderForm}
-    </Form>
+      <Form methods={methods} onSubmit={onSubmit}>
+
+        {renderForm}
+      </Form>
+    </>
   );
 }

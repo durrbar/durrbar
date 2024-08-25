@@ -131,7 +131,6 @@ function CarouselItem({ item, ...other }: CarouselItemProps) {
           variant="subtitle2"
           color="inherit"
           underline="none"
-          // @ts-ignore
           sx={{ ...maxLine({ line: 2, persistent: theme.typography.subtitle2 }) }}
         >
           {item.title}

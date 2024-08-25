@@ -1,3 +1,4 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { IJobByCompanyProps } from 'src/types/job';
 
 import Box from '@mui/material/Box';
@@ -5,55 +6,79 @@ import Link from '@mui/material/Link';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
+import { maxLine, stylesMode } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
-import { TextMaxLine } from 'src/components/text-max-line';
-import { Carousel, useCarousel, CarouselArrowFloatButtons } from 'src/components/carousel';
+import {
+  Carousel,
+  useCarousel,
+  CarouselDotButtons,
+  CarouselArrowFloatButtons,
+} from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   companies: IJobByCompanyProps[];
 };
 
-export function CareerLandingTopCompanies({ companies }: Props) {
+export function CareerLandingTopCompanies({ companies, sx, ...other }: Props) {
   const carousel = useCarousel({
-    slidesToShow: 5,
-    slidesToScroll: 1,
+    slidesToShow: 'auto',
+    slideSpacing: '16px',
   });
 
   return (
     <Box
+      component="section"
       sx={{
         pt: { xs: 10, md: 15 },
-        overflow: 'hidden',
         bgcolor: 'background.neutral',
+        ...sx,
       }}
+      {...other}
     >
       <Container>
         <Typography variant="h2" sx={{ textAlign: 'center' }}>
-          Top Companies
+          Top companies
         </Typography>
 
         <Box sx={{ position: 'relative' }}>
-          <CarouselArrowFloatButtons {...carousel.arrows} options={carousel.options} />
-          <Carousel carousel={carousel}>
+          <CarouselArrowFloatButtons
+            {...carousel.arrows}
+            options={carousel.options}
+            sx={{
+              borderRadius: '50%',
+              color: 'action.active',
+              bgcolor: 'transparent',
+              display: { xs: 'none', md: 'inline-flex' },
+              [stylesMode.dark]: { color: 'action.active' },
+            }}
+          />
+
+          <Carousel carousel={carousel} sx={{ py: { xs: 5, md: 10 } }}>
             {companies.map((company) => (
-              <Box
-                key={company.id}
-                sx={{
-                  px: 2,
-                  py: { xs: 8, md: 10 },
-                }}
-              >
-                <CompanyItem company={company} />
-              </Box>
+              <CompanyItem key={company.id} company={company} />
             ))}
           </Carousel>
         </Box>
       </Container>
+
+      <CarouselDotButtons
+        scrollSnaps={carousel.dots.scrollSnaps}
+        selectedIndex={carousel.dots.selectedIndex}
+        onClickDot={carousel.dots.onClickDot}
+        sx={{
+          mb: 10,
+          width: 1,
+          color: 'primary.main',
+          justifyContent: 'center',
+          display: { xs: 'inline-flex', md: 'none' },
+        }}
+      />
     </Box>
   );
 }
@@ -66,30 +91,28 @@ type CompanyItemProps = {
 
 function CompanyItem({ company }: CompanyItemProps) {
   return (
-    <Link component={RouterLink} href={paths.career.job.root} color="inherit" underline="none">
+    <Link component={RouterLink} href={paths.career.jobs.root} color="inherit" underline="none">
       <Box
-        sx={{
+        sx={(theme) => ({
           py: 5,
           px: 3,
+          width: 200,
           borderRadius: 2,
           cursor: 'pointer',
           textAlign: 'center',
-          position: 'relative',
-          transition: (theme) =>
-            theme.transitions.create('all', {
-              duration: theme.transitions.duration.enteringScreen,
-            }),
+          transition: theme.transitions.create('all', {
+            duration: theme.transitions.duration.enteringScreen,
+          }),
           '&:hover': {
             bgcolor: 'background.paper',
-            boxShadow: (theme) => theme.customShadows.z24,
+            boxShadow: theme.customShadows.z24,
           },
-        }}
+        })}
       >
         <Image
           alt={company.name}
           src={company.logo}
           sx={{
-            mx: 'auto',
             width: 56,
             height: 56,
             borderRadius: 1,
@@ -99,9 +122,14 @@ function CompanyItem({ company }: CompanyItemProps) {
           {company.totalJobs} jobs
         </Typography>
 
-        <TextMaxLine variant="subtitle2" persistent>
+        <Typography
+          variant="subtitle2"
+          sx={(theme) => ({
+            ...maxLine({ line: 2, persistent: theme.typography.subtitle2 }),
+          })}
+        >
           {company.name}
-        </TextMaxLine>
+        </Typography>
       </Box>
     </Link>
   );

@@ -1,3 +1,4 @@
+import type { IProductItem } from 'src/types/product';
 import type { Theme, SxProps } from '@mui/material/styles';
 
 import Link from '@mui/material/Link';
@@ -5,20 +6,17 @@ import Stack from '@mui/material/Stack';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { fAdd } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 
-import { Image } from 'src/components/image';
-// import TextMaxLine from 'src/components/text-max-line';
-
-import type { IProductItem } from 'src/types/product';
-
 import { varAlpha } from 'src/theme/styles';
 
-import { ProductCountdownBlock } from '../../common/product-countdown-block';
+import { Image } from 'src/components/image';
+
+import { ProductCountdownBlock } from '../../components/product-countdown-block';
 
 // ----------------------------------------------------------------------
 

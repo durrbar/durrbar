@@ -1,13 +1,14 @@
 import type { IReviewItemProp } from 'src/types/review';
+import type { Theme, SxProps } from '@mui/material/styles';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
-import Button from '@mui/material/Button';
 import Rating from '@mui/material/Rating';
 import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import ButtonBase from '@mui/material/ButtonBase';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
@@ -26,9 +27,11 @@ type IProps = Partial<IReviewItemProp>;
 interface Props extends IProps {
   tagUser?: string;
   hasReply?: boolean;
+  sx?: SxProps<Theme>;
 }
 
 export function ReviewItem({
+  sx,
   name,
   rating,
   message,
@@ -42,19 +45,43 @@ export function ReviewItem({
 }: Props) {
   const openReply = useBoolean();
 
-  const helpfulClicked = useBoolean();
+  const clickedHelpful = useBoolean();
+
+  const renderActions = (
+    <Box gap={2} display="flex" alignItems="center" sx={{ mt: 2 }}>
+      <ButtonBase
+        disableRipple
+        onClick={clickedHelpful.onToggle}
+        sx={{
+          gap: 1,
+          fontWeight: 'fontWeightSemiBold',
+          ...(clickedHelpful.value && { color: 'primary.main' }),
+        }}
+      >
+        <Iconify width={18} icon="solar:like-outline" /> Helpful ({helpful})
+      </ButtonBase>
+
+      <Box sx={{ width: 4, height: 4, borderRadius: '50%', bgcolor: 'text.disabled' }} />
+
+      <ButtonBase
+        disableRipple
+        onClick={openReply.onToggle}
+        sx={{ fontWeight: 'fontWeightSemiBold' }}
+      >
+        Reply
+      </ButtonBase>
+    </Box>
+  );
 
   return (
     <>
-      <Stack
-        direction="row"
+      <Box
+        display="flex"
         sx={{
           py: 3,
           alignItems: 'flex-start',
-          ...(hasReply && {
-            ml: 'auto',
-            width: WIDTH,
-          }),
+          ...(hasReply && { ml: 'auto', width: WIDTH }),
+          ...sx,
         }}
       >
         <Avatar
@@ -107,35 +134,7 @@ export function ReviewItem({
             {message}
           </Typography>
 
-          {!hasReply && (
-            <Stack direction="row" alignItems="center" spacing={2} sx={{ mt: 2 }}>
-              <Button
-                size="small"
-                color={helpfulClicked.value ? 'primary' : 'inherit'}
-                onClick={helpfulClicked.onToggle}
-                startIcon={<Iconify icon="carbon:thumbs-up" />}
-              >
-                Helpful ({helpful})
-              </Button>
-
-              <Box
-                sx={{
-                  width: 4,
-                  height: 4,
-                  bgcolor: 'text.disabled',
-                  borderRadius: '50%',
-                }}
-              />
-
-              <Button
-                size="small"
-                color={openReply.value ? 'primary' : 'inherit'}
-                onClick={openReply.onToggle}
-              >
-                Reply
-              </Button>
-            </Stack>
-          )}
+          {!hasReply && renderActions}
 
           {!hasReply && openReply.value && (
             <TextField
@@ -147,7 +146,7 @@ export function ReviewItem({
             />
           )}
         </Stack>
-      </Stack>
+      </Box>
 
       <Divider sx={{ ml: 'auto', width: WIDTH }} />
     </>

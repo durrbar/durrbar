@@ -25,7 +25,7 @@ import { varFade, MotionContainer } from 'src/components/animate';
 const StyledRoot = styled('div')(({ theme }) => ({
   ...bgGradient({
     color: `0deg, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
-    imgUrl: `/assets/background/background-3.webp`,
+    imgUrl: `/assets/background/background-1.webp`,
   }),
   width: '100%',
   height: '100vh',
@@ -61,30 +61,6 @@ const StyledTextGradient = styled(m.h1)(({ theme }) => ({
   [theme.breakpoints.up('md')]: {
     fontSize: `${96 / 16}rem`,
   },
-}));
-
-const StyledEllipseTop = styled('div')(({ theme }) => ({
-  top: -80,
-  width: 480,
-  right: -80,
-  height: 480,
-  borderRadius: '50%',
-  position: 'absolute',
-  filter: 'blur(100px)',
-  WebkitFilter: 'blur(100px)',
-  backgroundColor: varAlpha(theme.vars.palette.primary.darkerChannel, 0.12),
-}));
-
-const StyledEllipseBottom = styled('div')(({ theme }) => ({
-  height: 400,
-  bottom: -200,
-  left: '10%',
-  right: '10%',
-  borderRadius: '50%',
-  position: 'absolute',
-  filter: 'blur(100px)',
-  WebkitFilter: 'blur(100px)',
-  backgroundColor: varAlpha(theme.vars.palette.primary.darkerChannel, 0.12),
 }));
 
 type StyledPolygonProps = {
@@ -259,13 +235,6 @@ export default function HomeHero() {
     </>
   );
 
-  const renderEllipses = (
-    <>
-      {mdUp && <StyledEllipseTop />}
-      <StyledEllipseBottom />
-    </>
-  );
-
   return (
     <>
       <StyledRoot
@@ -286,14 +255,12 @@ export default function HomeHero() {
               {mdUp && <Grid md={6}>{renderImage}</Grid>}
             </Grid>
           </Container>
-
-          {renderEllipses}
         </StyledWrapper>
       </StyledRoot>
 
       {mdUp && renderPolygons}
 
-      <Box sx={{ height: { md: '100vh' }, mb: { md: `-${HEADER.H_DESKTOP}px` } }} />
+      <Box sx={{ height: { md: '100vh' } }} />
     </>
   );
 }

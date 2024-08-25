@@ -1,3 +1,5 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import Fab from '@mui/material/Fab';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -7,92 +9,104 @@ import Grid from '@mui/material/Unstable_Grid2';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
-import { useResponsive } from 'src/hooks/use-responsive';
+import { CONFIG } from 'src/config-global';
+import { varAlpha, bgGradient, textGradient } from 'src/theme/styles';
 
-import { HEADER } from 'src/layouts/config-layout';
-import { varAlpha, bgGradient } from 'src/theme/styles';
-
-import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
+import { MotionViewport } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
-export function MarketingLandingHero() {
+export function MarketingLandingHero({ sx, ...other }: BoxProps) {
   const theme = useTheme();
 
-  const mdUp = useResponsive('up', 'md');
+  const renderContent = (
+    <Stack
+      alignItems={{ xs: 'center', md: 'flex-start' }}
+      sx={{ textAlign: { xs: 'center', md: 'left' } }}
+    >
+      <Typography
+        variant="overline"
+        sx={{
+          ...textGradient(
+            `90deg, ${theme.vars.palette.primary.main} 20%, ${theme.vars.palette.secondary.main} 100%`
+          ),
+        }}
+      >
+        Digital marketing
+      </Typography>
+
+      <Typography variant="h1" sx={{ my: 3 }}>
+        Boosts your website traffic
+      </Typography>
+
+      <Typography sx={{ mb: 5, color: 'text.secondary', maxWidth: 420 }}>
+        Etiam sollicitudin, ipsum eu pulvinar rutrum, tellus ipsum laoreet sapien, quis venenatis
+        ante odio sit amet eros.
+      </Typography>
+
+      <Box
+        gap={2.5}
+        display="flex"
+        flexWrap="wrap"
+        alignItems="center"
+        justifyContent={{ xs: 'center', md: 'unset' }}
+      >
+        <Button variant="contained" color="inherit" size="large">
+          Try for free
+        </Button>
+
+        <Box gap={1.5} display="flex" alignItems="center" sx={{ typography: 'h6' }}>
+          <Fab size="medium">
+            <Iconify width={22} icon="solar:play-outline" />
+          </Fab>
+          See our work
+        </Box>
+      </Box>
+    </Stack>
+  );
+
+  const renderImage = (
+    <Box
+      component="img"
+      alt="Marketing market"
+      src={`${CONFIG.site.assetURL}/assets/illustrations/marketing/website-traffic.png`}
+      sx={{ width: 720 }}
+    />
+  );
 
   return (
     <Box
+      component="section"
       sx={{
         ...bgGradient({
-          color: `0deg, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
-          imgUrl: '/assets/background/background-1.jpg',
+          color: `to bottom, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}, ${varAlpha(theme.vars.palette.background.defaultChannel, 0.9)}`,
+          imgUrl: `${CONFIG.site.assetURL}/assets/background/background-1.webp`,
         }),
+        py: 10,
         overflow: 'hidden',
-        mt: { md: `-${HEADER.H_DESKTOP}px` },
-      }}
-    >
-      <Container
-        sx={{
+        position: 'relative',
+        [theme.breakpoints.up('md')]: {
           py: 15,
-          display: { md: 'flex' },
-          alignItems: { md: 'center' },
-          height: { md: `100vh` },
-        }}
-      >
-        <Grid container columnSpacing={{ xs: 0, md: 10 }}>
-          <Grid
-            xs={12}
-            md={6}
-            lg={5}
-            sx={{
-              textAlign: { xs: 'center', md: 'left' },
-            }}
-          >
-            <Typography variant="overline" sx={{ color: 'secondary.main' }}>
-              Digital Marketing
-            </Typography>
-
-            <Typography variant="h1" sx={{ my: 3 }}>
-              Boosts Your Website Traffic
-            </Typography>
-
-            <Typography sx={{ color: 'text.secondary' }}>
-              Etiam sollicitudin, ipsum eu pulvinar rutrum, tellus ipsum laoreet sapien, quis
-              venenatis ante odio sit amet eros.
-            </Typography>
-
-            <Stack
-              spacing={3}
-              direction={{ xs: 'column', sm: 'row' }}
-              alignItems={{ xs: 'center', md: 'unset' }}
-              justifyContent={{ xs: 'center', md: 'unset' }}
-              sx={{ mt: 5 }}
-            >
-              <Button variant="contained" color="inherit" size="large">
-                Try For Free
-              </Button>
-
-              <Stack direction="row" alignItems="center" sx={{ typography: 'h6' }}>
-                <Fab size="medium" sx={{ mr: 1 }}>
-                  <Iconify width={24} icon="carbon:play" />
-                </Fab>
-                See Our Work
-              </Stack>
-            </Stack>
+          minHeight: 760,
+          height: '100vh',
+          maxHeight: 1440,
+          display: 'flex',
+          alignItems: 'center',
+        },
+        ...sx,
+      }}
+      {...other}
+    >
+      <Container component={MotionViewport}>
+        <Grid container alignItems="center" justifyContent="space-between">
+          <Grid xs={12} md={6} lg={5}>
+            {renderContent}
           </Grid>
 
-          {mdUp && (
-            <Grid xs={12} md={6} lg={7}>
-              <Image
-                visibleByDefault
-                disabledEffect
-                alt="marketing market"
-                src="/assets/illustrations/marketing/website-traffic.png"
-              />
-            </Grid>
-          )}
+          <Grid xs={12} md={6} lg={6} sx={{ display: { xs: 'none', md: 'block' } }}>
+            {renderImage}
+          </Grid>
         </Grid>
       </Container>
     </Box>

@@ -1,3 +1,5 @@
+import type { ColorType } from 'src/theme/core/palette';
+
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import { styled } from '@mui/material/styles';
@@ -5,18 +7,16 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
-
-import { fShortenNumber } from 'src/utils/format-number';
 
 import { varAlpha } from 'src/theme/styles';
 
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
-import { CountUp } from 'src/components/count-up';
+import { AnimateCountUp } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
@@ -31,13 +31,9 @@ const SUMMARY = [
 
 // ----------------------------------------------------------------------
 
-type StyledIconProps = {
-  color: 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error';
-};
-
-const StyledIcon = styled('div', {
-  shouldForwardProp: (prop) => prop !== 'color',
-})<StyledIconProps>(({ color, theme }) => ({
+const IconWrap = styled('div', {
+  shouldForwardProp: (prop) => prop !== 'deg' && prop !== 'color',
+})<{ color: ColorType; deg?: number }>(({ color, deg, theme }) => ({
   width: 160,
   height: 160,
   margin: 'auto',
@@ -46,8 +42,8 @@ const StyledIcon = styled('div', {
   alignItems: 'center',
   position: 'relative',
   justifyContent: 'center',
-  color: theme.vars.palette[color].main,
-  border: `dashed 2px ${varAlpha(theme.vars.palette[color].main, 0.24)}`,
+  color: theme.vars.palette[color].darker,
+  border: `dashed 2px ${varAlpha(theme.vars.palette[color].mainChannel, 0.24)}`,
   '&:before': {
     zIndex: 8,
     content: '""',
@@ -55,7 +51,7 @@ const StyledIcon = styled('div', {
     position: 'absolute',
     width: 'calc(100% - 48px)',
     height: 'calc(100% - 48px)',
-    background: `conic-gradient(from 0deg at 50% 50%, ${theme.vars.palette[color].main} 0deg, ${theme.vars.palette[color].light} 360deg)`,
+    background: `conic-gradient(from ${deg}deg at 50% 50%, ${theme.vars.palette[color].main} 0deg, ${theme.vars.palette[color].light} 360deg)`,
   },
   '& svg': {
     zIndex: 9,
@@ -64,7 +60,7 @@ const StyledIcon = styled('div', {
 
 // ----------------------------------------------------------------------
 
-export default function AboutHero() {
+export function AboutHero() {
   const mdUp = useResponsive('up', 'md');
 
   return (
@@ -128,17 +124,16 @@ export default function AboutHero() {
       >
         {SUMMARY.map((value, index) => (
           <div key={value.title}>
-            <StyledIcon color={COLORS[index]}>
+            <IconWrap
+              color={COLORS[index]}
+              deg={
+                (index === 1 && 45 * 2) || (index === 2 && 45 * 4) || (index === 3 && 45 * 6) || 0
+              }
+            >
               <Iconify icon={value.icon} width={48} />
-            </StyledIcon>
+            </IconWrap>
 
-            <Typography variant="h2" sx={{ mt: 2, mb: 1 }}>
-              <CountUp
-                start={value.total / 5}
-                end={value.total}
-                formattingFn={(newValue: number) => fShortenNumber(newValue)}
-              />
-            </Typography>
+            <AnimateCountUp variant="h2" to={value.total} sx={{ mt: 2, mb: 1 }} />
 
             <Typography sx={{ color: 'text.secondary' }}>{value.title}</Typography>
           </div>

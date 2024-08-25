@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 
 // routes
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
 import { SplashScreen } from 'src/components/loading-screen';

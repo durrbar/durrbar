@@ -1,6 +1,6 @@
 import { redirect, RedirectType } from 'next/navigation';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 
 // ----------------------------------------------------------------------
 

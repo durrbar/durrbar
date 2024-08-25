@@ -1,4 +1,5 @@
 import type { IJobItem } from 'src/types/job';
+import type { BoxProps } from '@mui/material/Box';
 
 import { useState, useCallback } from 'react';
 
@@ -7,14 +8,15 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
-import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
+import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 
 import { fDate } from 'src/utils/format-time';
 
+import { CONFIG } from 'src/config-global';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
@@ -22,14 +24,28 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  job: IJobItem;
+type Props = BoxProps & {
+  slug: IJobItem['slug'];
+  category: IJobItem['category'];
+  locations: IJobItem['locations'];
+  deadline: IJobItem['deadline'];
+  favorited: IJobItem['favorited'];
+  totalViews: IJobItem['totalViews'];
 };
 
-export function CareerJobDetailsHero({ job }: Props) {
+export function CareerJobDetailsHero({
+  sx,
+  slug,
+  category,
+  locations,
+  deadline,
+  favorited,
+  totalViews,
+  ...other
+}: Props) {
   const theme = useTheme();
 
-  const [favorite, setFavorite] = useState(job.favorited);
+  const [favorite, setFavorite] = useState(favorited);
 
   const handleChangeFavorite = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     setFavorite(event.target.checked);
@@ -37,27 +53,28 @@ export function CareerJobDetailsHero({ job }: Props) {
 
   return (
     <Box
+      component="section"
       sx={{
         ...bgGradient({
-          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
-          imgUrl: '/assets/background/background-2.jpg',
+          color: `to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0.8)}, ${varAlpha(theme.vars.palette.common.blackChannel, 0.8)}`,
+          imgUrl: `${CONFIG.site.assetURL}/assets/background/background-2.webp`,
         }),
         pt: 5,
         pb: 10,
+        ...sx,
       }}
+      {...other}
     >
       <Container>
         <CustomBreadcrumbs
           links={[
             { name: 'Home', href: '/' },
-            { name: 'Jobs', href: paths.career.job.root },
-            { name: job.slug },
+            { name: 'Jobs', href: paths.career.jobs.root },
+            { name: slug },
           ]}
           sx={{
-            mb: { xs: 5, md: 8 },
-            '& a': {
-              color: 'common.white',
-            },
+            mb: { xs: 5, md: 10 },
+            '& a': { color: 'common.white' },
           }}
         />
 
@@ -68,57 +85,52 @@ export function CareerJobDetailsHero({ job }: Props) {
         >
           <Stack spacing={{ xs: 3, md: 2 }} sx={{ color: 'common.white' }}>
             <Typography variant="h3" component="h1">
-              {job.slug}
+              {slug}
             </Typography>
 
-            <Stack spacing={3} direction={{ xs: 'column', md: 'row' }} sx={{ opacity: 0.48 }}>
-              <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-                <Iconify icon="carbon:baggage-claim" sx={{ mr: 1 }} />
+            <Box gap={3} display="flex" flexWrap="wrap" sx={{ opacity: 0.48, typography: 'body2' }}>
+              <Box gap={1} display="flex" alignItems="center">
+                <Iconify icon="carbon:baggage-claim" />
                 <Link color="inherit" underline="always">
-                  {job.category}
+                  {category}
                 </Link>
-              </Stack>
-
-              <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-                <Iconify icon="carbon:view" sx={{ mr: 1 }} /> {`${job.totalViews} views`}
-              </Stack>
-
-              <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-                <Iconify icon="carbon:location" sx={{ mr: 1 }} />
-                {typeof job.locations === 'string' ? job.locations : job.locations.join(', ')}
-              </Stack>
-            </Stack>
+              </Box>
+              <Box gap={1} display="flex" alignItems="center">
+                <Iconify icon="solar:eye-outline" /> {`${totalViews} views`}
+              </Box>
+              <Box gap={1} display="flex" alignItems="center">
+                <Iconify icon="carbon:location" /> {typeof locations === 'string' ? locations : locations.join(', ')}
+              </Box>
+            </Box>
           </Stack>
 
-          <Stack
-            spacing={2}
-            direction="row"
-            alignItems="flex-start"
-            sx={{ width: 1, maxWidth: 340 }}
-          >
+          <Box gap={2} display="flex" alignItems="flex-start" sx={{ width: 1, maxWidth: 340 }}>
             <Stack spacing={2} alignItems="center" sx={{ width: 1 }}>
               <Button fullWidth variant="contained" size="large" color="primary">
-                Apply Now
+                Apply now
               </Button>
 
               <Typography variant="body2" sx={{ color: 'common.white' }}>
                 {`Expiration date: `}
                 <Box component="span" sx={{ color: 'primary.main' }}>
-                  {fDate(job.deadline)}
+                  {fDate(deadline)}
                 </Box>
               </Typography>
             </Stack>
 
-            <Box sx={{ pt: 0.75 }}>
-              <Checkbox
-                color="error"
-                checked={favorite}
-                onChange={handleChangeFavorite}
-                icon={<Iconify icon="carbon:favorite" width={24} />}
-                checkedIcon={<Iconify icon="carbon:favorite-filled" width={24} />}
-              />
-            </Box>
-          </Stack>
+            <Checkbox
+              color="error"
+              checked={favorite}
+              onChange={handleChangeFavorite}
+              icon={<Iconify width={24} icon="solar:heart-outline" />}
+              checkedIcon={<Iconify width={24} icon="solar:heart-bold" />}
+              inputProps={{
+                id: 'favorite-checkbox',
+                'aria-label': 'Favorite checkbox',
+              }}
+              sx={{ mt: 0.75 }}
+            />
+          </Box>
         </Stack>
       </Container>
     </Box>

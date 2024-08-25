@@ -32,9 +32,12 @@ export type MainLayoutProps = {
   data?: {
     nav?: NavMainProps['data'];
   };
+  header?: {
+    sx?: SxProps<Theme>;
+  };
 };
 
-export function MainLayout({ sx, data, navDesktopFull = true, children }: MainLayoutProps) {
+export function MainLayout({ sx, data, navDesktopFull = true, children, header }: MainLayoutProps) {
   const theme = useTheme();
 
   const { authenticated } = useAuthContext();
@@ -56,6 +59,7 @@ export function MainLayout({ sx, data, navDesktopFull = true, children }: MainLa
         headerSection={
           <HeaderBase
             layoutQuery={layoutQuery}
+            sx={header?.sx}
             onOpenNav={mobileNavOpen.onTrue}
             data={{
               langs: allLangs,
@@ -101,7 +105,7 @@ export function MainLayout({ sx, data, navDesktopFull = true, children }: MainLa
         /** **************************************
          * Footer
          *************************************** */
-        footerSection={<Footer />}
+        footerSection={<Footer layoutQuery={layoutQuery} />}
         /** **************************************
          * Style
          *************************************** */

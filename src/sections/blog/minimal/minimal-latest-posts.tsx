@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -26,7 +26,7 @@ type Props = {
 
 export function MinimalLatestPosts({
   posts,
-  btnHref = `${paths.post.root}`,
+  btnHref = `${paths.posts.root}`,
   btnText = 'View All',
 }: Props) {
   const mdUp = useResponsive('up', 'md');

@@ -2,7 +2,7 @@
 
 import type { ITourItem } from 'src/types/tour';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 
 import { DashboardContent } from 'src/layouts/dashboard';
 

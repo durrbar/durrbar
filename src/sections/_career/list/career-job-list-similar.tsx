@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -27,7 +27,7 @@ export function CareerJobListSimilar({ jobs }: Props) {
   const viewAllBtn = (
     <Button
       component={RouterLink}
-      href={paths.career.job.root}
+      href={paths.career.jobs.root}
       color="inherit"
       endIcon={<Iconify icon="carbon:chevron-right" />}
     >

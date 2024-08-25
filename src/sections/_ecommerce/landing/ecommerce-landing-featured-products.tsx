@@ -7,7 +7,7 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { usePathname } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
@@ -68,7 +68,7 @@ export function EcommerceLandingFeaturedProducts({ products }: { products: IProd
             display="grid"
             gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
           >
-            {products.slice(1, 3).map((product, index) => (
+            {products.slice(0, 2).map((product, index) => (
               <EcommerceProductItemCountDown
                 key={product.id}
                 product={product}
@@ -88,7 +88,7 @@ export function EcommerceLandingFeaturedProducts({ products }: { products: IProd
               lg: 'repeat(2, 1fr)',
             }}
           >
-            {products.slice(4, 8).map((product) => (
+            {products.slice(2, 6).map((product) => (
               <EcommerceProductItemHot key={product.id} product={product} />
             ))}
           </Box>

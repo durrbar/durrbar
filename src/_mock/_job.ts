@@ -2,7 +2,8 @@ import type { IJobItem } from 'src/types/job';
 
 import { fSub } from 'src/utils/format-time';
 
-import { countries } from 'src/assets/zone/data';
+import { CONFIG } from 'src/config-global';
+import { countries } from 'src/assets/data';
 
 import { _mock } from './_mock';
 import { _tags } from './assets';
@@ -61,9 +62,7 @@ export const JOB_BENEFIT_OPTIONS = [
   { value: 'Device support', label: 'Device support' },
   { value: 'Health care', label: 'Health care' },
   { value: 'Training', label: 'Training' },
-  { value: 'Health Insurance', label: 'Health Insurance' },
   { value: 'Retirement Plans', label: 'Retirement Plans' },
-  { value: 'Paid Time Off', label: 'Paid Time Off' },
   { value: 'Flexible Work Schedule', label: 'Flexible Work Schedule' },
 ];
 
@@ -115,50 +114,63 @@ const CONTENT = `
 </ul>
 `;
 
+// ----------------------------------------------------------------------
+
+const getLocationMap = (index: number) => [
+  {
+    id: _mock.id(index),
+    email: _mock.email(index),
+    address: _mock.fullAddress(index),
+    phoneNumber: _mock.phoneNumber(index),
+    position: { lat: 33, lng: 65 },
+  },
+];
+
+const getJobType = (index: number) => {
+  if (index % 2) return 'Part time';
+  if (index % 4) return 'Freelance';
+  return 'Full time';
+};
+
+const getJobLevel = (index: number) => {
+  if (index % 2) return 'Manager';
+  if (index % 4) return 'Intern/student';
+  return 'No experience';
+};
+
+const getSalary = (index: number) => ({
+  type: (index % 5 && 'Custom') || 'Hourly',
+  price: _mock.number.price(index),
+  negotiable: _mock.boolean(index),
+});
+
+const getLocations = (index: number) => countries.slice(1, index + 2).map((option) => option.label);
+
 export const _jobs: IJobItem[] = [...Array(12)].map((_, index) => {
-  const benefits = JOB_BENEFIT_OPTIONS.slice(0, 3).map((option) => option.label);
-  const type = (index % 2 && 'part time') || (index % 4 && 'freelance') || 'full time';
-  const level = (index % 2 && 'manager') || (index % 4 && 'intern/student') || 'No experience';
-  const locations = countries.slice(1, index + 2).map((option) => option.label);
-  const languages = ['Russian', 'Spanish', 'English'];
-  const skills = _tags.slice(0, 5);
+  const benefits = JOB_BENEFIT_OPTIONS.map((option) => option.label);
   const publish = index % 3 ? 'published' : 'draft';
   const employmentTypes = (index % 2 && ['Part-time']) ||
     (index % 3 && ['On Demand']) ||
     (index % 4 && ['Negotiable']) || ['Full-time'];
-  const salary = {
-    type: (index % 5 && 'Custom') || 'Hourly',
-    price: _mock.number.price(index),
-    negotiable: _mock.boolean(index),
-  };
-  const company = {
-    name: _mock.companyName(index),
-    logo: _mock.image.company(index),
-    phoneNumber: _mock.phoneNumber(index),
-    fullAddress: _mock.fullAddress(index),
-  };
   const experience =
     JOB_EXPERIENCE_OPTIONS.map((option) => option.label)[index] || JOB_EXPERIENCE_OPTIONS[1].label;
-  const locationMap = [
-    {
-      address: _mock.fullAddress(index),
-      phoneNumber: _mock.phoneNumber(index),
-      email: _mock.email(index),
-      latlng: [33, 65],
-    },
-  ];
 
   return {
     id: _mock.id(index),
     role: _mock.role(index),
-    type,
-    level,
-    skills,
-    company,
+    type: getJobType(index),
+    level: getJobLevel(index),
+    skills: _tags.slice(0, 5),
+    company: {
+      name: _mock.companyName(index),
+      logo: _mock.image.company(index),
+      phoneNumber: _mock.phoneNumber(index),
+      fullAddress: _mock.fullAddress(index),
+    },
     benefits,
-    locations,
-    languages,
-    locationMap,
+    locations: getLocations(index),
+    languages: ['Russian', 'Spanish', 'English'],
+    locationMap: getLocationMap(index),
     content: CONTENT,
     candidates: CANDIDATES,
     publish,
@@ -174,7 +186,7 @@ export const _jobs: IJobItem[] = [...Array(12)].map((_, index) => {
     favorited: [2, 4].includes(index),
     totalViews: _mock.number.nativeL(index),
     deadline: fSub({ months: index }),
-    salary,
+    salary: getSalary(index),
     shareLinks: {
       facebook: `facebook/user-name`,
       instagram: `instagram/user-name`,
@@ -192,20 +204,29 @@ export const _jobsByCompanies = [...Array(12)].map((_, index) => ({
 }));
 
 const ICONS = [
-  '/assets/icons/ic_money.svg',
-  '/assets/icons/ic_marketing_bullhorn.svg',
-  '/assets/icons/ic_creativity.svg',
-  '/assets/icons/ic_web_programming.svg',
-  '/assets/icons/ic_chip.svg',
-  '/assets/icons/ic_customer_service.svg',
-  '/assets/icons/ic_stethoscope.svg',
-  '/assets/icons/ic_banking.svg',
+  `${CONFIG.site.assetURL}/assets/icons/solid-64/ic-finance.svg`,
+  `${CONFIG.site.assetURL}/assets/icons/solid-64/ic-marketing-bullhorn.svg`,
+  `${CONFIG.site.assetURL}/assets/icons/solid-64/ic-creativity.svg`,
+  `${CONFIG.site.assetURL}/assets/icons/solid-64/ic-web-programming.svg`,
+  `${CONFIG.site.assetURL}/assets/icons/solid-64/ic-chip.svg`,
+  `${CONFIG.site.assetURL}/assets/icons/solid-64/ic-customer-service.svg`,
+  `${CONFIG.site.assetURL}/assets/icons/solid-64/ic-stethoscope.svg`,
+  `${CONFIG.site.assetURL}/assets/icons/solid-64/ic-banking.svg`,
 ];
 
 export const _jobsByCategories = [...Array(8)].map((_, index) => ({
   id: _mock.id(index),
   icon: ICONS[index],
-  name: _mock.jobTitle(index),
+  name: [
+    'Accounting / Finance',
+    'Marketing',
+    'Design',
+    'Development',
+    'IT - Hardware',
+    'Customer Service',
+    'Health and Care',
+    'Banking',
+  ][index],
   totalJobs: _mock.number.nativeM(index),
 }));
 

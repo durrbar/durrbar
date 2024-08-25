@@ -8,7 +8,7 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -40,7 +40,7 @@ export function ZoomLatestPostsSkeleton() {
   const viewAllBtn = (
     <Button
       component={RouterLink}
-      href={paths.post.root}
+      href={paths.posts.root}
       color="inherit"
       endIcon={<Iconify icon="carbon:chevron-right" />}
     >

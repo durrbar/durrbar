@@ -1,43 +1,47 @@
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
+import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
+
+import { CONFIG } from 'src/config-global';
+import { varAlpha, stylesMode } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 import { SvgColor } from 'src/components/svg-color';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
+
+const iconPath = (name: string) => `${CONFIG.site.assetURL}/assets/icons/duotone/${name}`;
 
 const COLORS = ['primary', 'secondary', 'success', 'warning'] as const;
 
 const SERVICES = [
   {
     name: 'SEO',
-    icon: '/assets/icons/service/ic_service_seo.svg',
+    icon: iconPath('ic-seo.svg'),
     content: 'Nunc nonummy metus. Donec elit libero',
     path: paths.marketing.services,
   },
   {
-    name: 'Email Marketing',
-    icon: '/assets/icons/service/ic_service_mail.svg',
+    name: 'Email marketing',
+    icon: iconPath('ic-marketing-mail.svg'),
     content: 'Nunc nonummy metus. Donec elit libero',
     path: paths.marketing.services,
   },
   {
-    name: 'Search Engine Oprimization',
-    icon: '/assets/icons/service/ic_service_analysis.svg',
+    name: 'Search engine oprimization',
+    icon: iconPath('ic-search-oprimization.svg'),
     content: 'Nunc nonummy metus. Donec elit libero',
     path: paths.marketing.services,
   },
   {
-    name: 'Social Marketing',
-    icon: '/assets/icons/service/ic_service_bullhorn.svg',
+    name: 'Social marketing',
+    icon: iconPath('ic-marketing-bullhorn.svg'),
     content: 'Nunc nonummy metus. Donec elit libero',
     path: paths.marketing.services,
   },
@@ -85,7 +89,7 @@ export function MarketingLandingServices() {
         }}
       >
         {SERVICES.map((service, index) => (
-          <ServiceItem key={service.name} service={service} index={index} />
+          <ServiceItem key={service.name} item={service} index={index} />
         ))}
       </Box>
     </Container>
@@ -95,53 +99,60 @@ export function MarketingLandingServices() {
 // ----------------------------------------------------------------------
 
 type ServiceItemProps = {
-  service: {
+  index: number;
+  item: {
     name: string;
-    content: string;
     path: string;
     icon: string;
+    content: string;
   };
-  index: number;
 };
 
-function ServiceItem({ service, index }: ServiceItemProps) {
-  const { name, icon, content, path } = service;
-
+function ServiceItem({ item, index }: ServiceItemProps) {
   return (
-    <Card
-      sx={{
+    <Paper
+      variant="outlined"
+      sx={(theme) => ({
         px: 4,
         py: 5,
+        borderRadius: 2,
         textAlign: 'center',
-        ...(index === 1 && {
-          py: { xs: 5, md: 8 },
-        }),
-        ...(index === 2 && {
-          py: { xs: 5, md: 10 },
-          boxShadow: (theme) => ({ md: theme.customShadows.z24 }),
-        }),
-      }}
+        bgcolor: 'transparent',
+        boxShadow: theme.customShadows.card,
+        [theme.breakpoints.up('md')]: {
+          boxShadow: 'none',
+          ...(index === 1 && { py: 8 }),
+          ...(index === 2 && { py: 10 }),
+          ...([2, 3].includes(index) && {
+            boxShadow: `-24px 24px 72px -8px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
+            [stylesMode.dark]: {
+              boxShadow: `-24px 24px 72px -8px ${varAlpha(theme.vars.palette.common.blackChannel, 0.24)}`,
+            },
+          }),
+        },
+      })}
     >
       <SvgColor
-        src={icon}
+        src={item.icon}
+        width={88}
         sx={{
-          width: 88,
-          height: 88,
-          mx: 'auto',
-          color: (theme) => theme.vars.palette[COLORS[index]].main,
+          background: (theme) =>
+            `linear-gradient(to bottom, ${theme.vars.palette[COLORS[index]].light}, ${theme.vars.palette[COLORS[index]].main})`,
         }}
       />
 
-      <Stack spacing={1} sx={{ my: 5 }}>
-        <TextMaxLine variant="h6">{name}</TextMaxLine>
-        <TextMaxLine variant="body2" sx={{ color: 'text.secondary' }}>
-          {content}
-        </TextMaxLine>
-      </Stack>
+      <Box sx={{ my: 5 }}>
+        <Typography variant="h6" sx={{ mb: 1 }}>
+          {item.name}
+        </Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {item.content}
+        </Typography>
+      </Box>
 
       <IconButton
         component={RouterLink}
-        href={path}
+        href={item.path}
         color={
           (index === 0 && 'primary') ||
           (index === 1 && 'secondary') ||
@@ -151,6 +162,6 @@ function ServiceItem({ service, index }: ServiceItemProps) {
       >
         <Iconify icon="carbon:direction-straight-right" />
       </IconButton>
-    </Card>
+    </Paper>
   );
 }

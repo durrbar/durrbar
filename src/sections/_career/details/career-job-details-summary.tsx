@@ -1,8 +1,8 @@
 import type { IJobItem } from 'src/types/job';
+import type { BoxProps } from '@mui/material/Box';
 
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import { Map } from 'src/components/zone/map';
@@ -11,68 +11,85 @@ import { Markdown } from 'src/components/zone/markdown';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  job: IJobItem;
+type Props = BoxProps & {
+  content: IJobItem['content'];
+  skills: IJobItem['skills'];
+  benefits: IJobItem['benefits'];
+  locationMap: IJobItem['locationMap'];
 };
 
-export function CareerJobDetailsSummary({ job }: Props) {
-  const { skills, benefits, locationMap, content } = job;
-
+export function CareerJobDetailsSummary({
+  sx,
+  content,
+  skills,
+  benefits,
+  locationMap,
+  ...other
+}: Props) {
   return (
-    <Stack spacing={5}>
+    <Box gap={5} display="flex" flexDirection="column" sx={sx} {...other}>
       <Markdown content={content} />
 
-      <Stack spacing={3}>
-        <Typography variant="h5">Job Skills</Typography>
-
-        <Stack direction="row" flexWrap="wrap" spacing={1}>
+      <div>
+        <Typography component="h6" variant="h5" sx={{ mb: 3 }}>
+          Job skills
+        </Typography>
+        <Box gap={1} display="flex" flexWrap="wrap">
           {skills.map((skill) => (
             <Chip key={skill} label={skill} size="small" variant="soft" onClick={() => { }} />
           ))}
-        </Stack>
-      </Stack>
+        </Box>
+      </div>
 
-      <Stack spacing={3}>
-        <Typography variant="h5">Other Benefits</Typography>
-
+      <div>
+        <Typography component="h6" variant="h5" sx={{ mb: 3 }}>
+          Other benefits
+        </Typography>
         <Box
-          sx={{
-            rowGap: 2,
-            columnGap: 3,
-            display: 'grid',
-            gridTemplateColumns: {
-              xs: 'repeat(1, 1fr)',
-              sm: 'repeat(2, 1fr)',
-              md: 'repeat(3, 1fr)',
-            },
+          rowGap={2}
+          columnGap={3}
+          display="grid"
+          gridTemplateColumns={{
+            xs: 'repeat(1, 1fr)',
+            sm: 'repeat(2, 1fr)',
+            md: 'repeat(3, 1fr)',
           }}
         >
           {benefits.map((benefit) => (
-            <Stack key={benefit} direction="row" alignItems="center" sx={{ typography: 'body2' }}>
+            <Box
+              key={benefit}
+              gap={1.5}
+              display="flex"
+              alignItems="center"
+              sx={{ typography: 'body2' }}
+            >
               <Iconify
+                width={24}
                 icon={
-                  (benefit === 'Free parking' && 'carbon:car-front') ||
-                  (benefit === 'Bonus commission' && 'carbon:money') ||
+                  (benefit === 'Free parking' && 'carbon:car') ||
+                  (benefit === 'Bonus commission' && 'solar:banknote-2-outline') ||
                   (benefit === 'Travel' && 'carbon:airport-01') ||
-                  (benefit === 'Training' && 'carbon:group-presentation') ||
-                  (benefit === 'Device support' && 'carbon:devices') ||
-                  (benefit === 'Health care' && 'carbon:person-favorite') ||
+                  (benefit === 'Training' && 'solar:presentation-graph-outline') ||
+                  (benefit === 'Device support' && 'solar:monitor-smartphone-outline') ||
+                  (benefit === 'Health care' && 'solar:heart-outline') ||
+                  (benefit === 'Retirement plans' && 'solar:shield-user-outline') ||
+                  (benefit === 'Flexible work schedule' && 'solar:calendar-add-outline') ||
                   'carbon:direct-link'
                 }
-                width={24}
-                sx={{ color: 'primary.main', mr: 1.5 }}
+                sx={{ color: 'primary.main' }}
               />
               {benefit}
-            </Stack>
+            </Box>
           ))}
         </Box>
-      </Stack>
+      </div>
 
-      <Stack spacing={3}>
-        <Typography variant="h5">Location</Typography>
-
-        <Map offices={locationMap} sx={{ borderRadius: 2 }} />
-      </Stack>
-    </Stack>
+      <div>
+        <Typography component="h6" variant="h5" sx={{ mb: 3 }}>
+          Location
+        </Typography>
+        <Map locations={locationMap} sx={{ borderRadius: 2 }} />
+      </div>
+    </Box>
   );
 }

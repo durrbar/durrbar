@@ -1,45 +1,52 @@
 import type { IPostItem } from 'src/types/blog';
+import type { BoxProps } from '@mui/material/Box';
 
+import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
-import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
+import { fDate } from 'src/utils/format-time';
+
+import { maxLine } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 import { PostTimeBlock } from '../common';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   post: IPostItem;
 };
 
-export function MinimalPostItem({ post }: Props) {
+export function MinimalPostItem({ post, sx, ...other }: Props) {
   return (
-    <Stack spacing={2.5}>
+    <Box sx={sx} {...other}>
       <Image src={post.coverUrl} alt={post.title} ratio="1/1" sx={{ borderRadius: 2 }} />
 
-      <Stack spacing={1}>
-        <PostTimeBlock
-          createdAt={post.createdAt}
-          duration={post.duration}
-        />
+      <Box sx={{ my: 2.5 }}>
+        <PostTimeBlock createdAt={fDate(post.createdAt)} duration={post.duration} sx={{ mb: 1 }} />
 
-        <Link component={RouterLink} href={paths.post.details(post.slug)} color="inherit">
-          <TextMaxLine variant="h5" persistent>
-            {post.title}
-          </TextMaxLine>
+        <Link
+          component={RouterLink}
+          href={paths.posts.details(post.slug)}
+          color="inherit"
+          variant="h5"
+          sx={(theme) => ({
+            ...maxLine({ line: 2, persistent: theme.typography.h5 }),
+          })}
+        >
+          {post.title}
         </Link>
-      </Stack>
+      </Box>
 
-      <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
-        <Avatar src={post.author.avatarUrl} sx={{ mr: 1 }} />
+      <Box gap={1.5} display="flex" alignItems="center" sx={{ typography: 'body2' }}>
+        <Avatar src={post.author.avatarUrl} />
         {post.author.name}
-      </Stack>
-    </Stack>
+      </Box>
+    </Box>
   );
 }

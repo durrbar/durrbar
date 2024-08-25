@@ -32,5 +32,5 @@ export default async function CareerJobPage({ params: { id } }: Props) {
   const job = await getJob(id);
   const similarJobs = await getSimilarJobs();
 
-  return <CareerJobView job={job} similarJobs={similarJobs} />;
+  return <CareerJobView job={job} relatedJobs={similarJobs} jobsFromCompany={similarJobs} />;
 }

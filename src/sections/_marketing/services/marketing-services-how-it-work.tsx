@@ -1,3 +1,5 @@
+import type { BoxProps } from '@mui/material/Box';
+
 import Box from '@mui/material/Box';
 import Timeline from '@mui/lab/Timeline';
 import TimelineDot from '@mui/lab/TimelineDot';
@@ -9,62 +11,58 @@ import TimelineContent from '@mui/lab/TimelineContent';
 import TimelineConnector from '@mui/lab/TimelineConnector';
 import TimelineSeparator from '@mui/lab/TimelineSeparator';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
+import { CONFIG } from 'src/config-global';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
 
+const COLORS = ['primary', 'secondary', 'warning', 'success'] as const;
+
 const TIMELINES = [
   {
-    step: 'STEP 1',
     title: 'Planning',
     description:
       'Curabitur ullamcorper ultricies nisi. Praesent nonummy mi in odio. Donec mollis hendrerit risus.',
   },
   {
-    step: 'STEP 2',
     title: 'Research',
     description:
       'Curabitur ullamcorper ultricies nisi. Praesent nonummy mi in odio. Donec mollis hendrerit risus.',
   },
   {
-    step: 'STEP 3',
     title: 'Optimizing',
     description:
       'Curabitur ullamcorper ultricies nisi. Praesent nonummy mi in odio. Donec mollis hendrerit risus.',
   },
   {
-    step: 'STEP 4',
     title: 'Results',
     description:
       'Curabitur ullamcorper ultricies nisi. Praesent nonummy mi in odio. Donec mollis hendrerit risus.',
   },
 ];
 
-const COLORS = ['primary', 'secondary', 'warning', 'success'] as const;
-
 // ----------------------------------------------------------------------
 
-export function MarketingServicesHowItWork() {
+export function MarketingServicesHowItWork({ sx, ...other }: BoxProps) {
   const theme = useTheme();
-
-  const mdUp = useResponsive('up', 'md');
 
   return (
     <Box
+      component="section"
       sx={{
         ...bgGradient({
-          color: `0deg, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}, ${varAlpha(theme.vars.palette.grey['900Channel'], 0.8)}`,
-          imgUrl: '/assets/background/background-2.jpg',
+          color: `to bottom, ${varAlpha(theme.vars.palette.common.blackChannel, 0.8)}, ${varAlpha(theme.vars.palette.common.blackChannel, 0.8)}`,
+          imgUrl: `${CONFIG.site.assetURL}/assets/background/background-2.webp`,
         }),
         color: 'common.white',
         py: { xs: 10, md: 15 },
+        ...sx,
       }}
+      {...other}
     >
       <Container>
         <Typography variant="h2" sx={{ textAlign: 'center' }}>
-          How It Works
+          How it works
         </Typography>
 
         <Typography
@@ -74,22 +72,15 @@ export function MarketingServicesHowItWork() {
             opacity: 0.72,
             maxWidth: 480,
             textAlign: 'center',
-            mb: { xs: 8, md: 10 },
+            mb: { xs: 5, md: 10 },
           }}
         >
           Nunc nonummy metus. Donec elit libero, sodales nec, volutpat a, suscipit non, turpis.
         </Typography>
 
-        <Timeline position={mdUp ? 'alternate' : 'right'}>
+        <Timeline position="alternate">
           {TIMELINES.map((value, index) => (
-            <TimelineItem
-              key={value.title}
-              sx={{
-                '&:before': {
-                  ...(!mdUp && { display: 'none' }),
-                },
-              }}
-            >
+            <TimelineItem key={value.title}>
               <TimelineSeparator>
                 <TimelineDot color={COLORS[index]} />
                 <TimelineConnector />
@@ -97,10 +88,10 @@ export function MarketingServicesHowItWork() {
 
               <TimelineContent sx={{ pb: { xs: 3, md: 5 } }}>
                 <Typography variant="overline" sx={{ color: `${COLORS[index]}.main` }}>
-                  {value.step}
+                  STEP {index + 1}
                 </Typography>
 
-                <Typography variant="h4" sx={{ mt: 0.5, mb: 1 }}>
+                <Typography variant="h5" component="h6" sx={{ mt: 0.5, mb: 1 }}>
                   {value.title}
                 </Typography>
 
@@ -109,9 +100,7 @@ export function MarketingServicesHowItWork() {
                   sx={{
                     opacity: 0.72,
                     maxWidth: { md: 360 },
-                    ...(index % 2 && {
-                      ml: 'auto',
-                    }),
+                    ...(index % 2 && { ml: 'auto' }),
                   }}
                 >
                   {value.description}

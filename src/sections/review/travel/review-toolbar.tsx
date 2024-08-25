@@ -1,6 +1,7 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { SelectChangeEvent } from '@mui/material/Select';
 
-import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
@@ -17,35 +18,42 @@ const SORT_OPTIONS = [
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   sort: string;
   totalReviews: number;
-  onOpenReview: VoidFunction;
+  onOpenReview: () => void;
   onChangeSort: (event: SelectChangeEvent) => void;
 };
 
-export function ReviewToolbar({ sort, totalReviews, onOpenReview, onChangeSort }: Props) {
+export function ReviewToolbar({
+  sort,
+  totalReviews,
+  onOpenReview,
+  onChangeSort,
+  sx,
+  ...other
+}: Props) {
   return (
-    <Stack
-      spacing={5}
+    <Box
+      gap={5}
+      display="flex"
       alignItems={{ md: 'center' }}
-      direction={{ xs: 'column', md: 'row' }}
-      sx={{ mb: 5 }}
+      flexDirection={{ xs: 'column', md: 'row' }}
+      sx={{ mb: 5, ...sx }}
+      {...other}
     >
-      <Typography variant="h4" sx={{ width: 1 }}>
-        {totalReviews} Reviews
+      <Typography component="h6" variant="h4" sx={{ width: 1 }}>
+        {totalReviews} reviews
       </Typography>
 
-      <Stack direction="row" spacing={2} flexShrink={0} alignItems="center">
+      <Box gap={2} display="flex" alignItems="center" flexShrink={0}>
         <FormControl
           hiddenLabel
           sx={{
-            [`& .${selectClasses.select}`]: {
-              py: 1.75,
-            },
+            [`& .${selectClasses.select}`]: { py: 1.75 },
           }}
         >
-          <Select value={sort} onChange={onChangeSort}>
+          <Select value={sort} onChange={onChangeSort} inputProps={{ id: 'sort-select' }}>
             {SORT_OPTIONS.map((option) => (
               <MenuItem key={option.value} value={option.value}>
                 {option.label}
@@ -55,9 +63,9 @@ export function ReviewToolbar({ sort, totalReviews, onOpenReview, onChangeSort }
         </FormControl>
 
         <Button size="large" variant="contained" color="inherit" onClick={onOpenReview}>
-          Write a Review
+          Write a review
         </Button>
-      </Stack>
-    </Stack>
+      </Box>
+    </Box>
   );
 }

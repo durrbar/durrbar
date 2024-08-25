@@ -5,10 +5,13 @@ import Link from '@mui/material/Link';
 import Button from '@mui/material/Button';
 import { styled, useTheme } from '@mui/material/styles';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
+import { varAlpha } from 'src/theme/styles';
+
 import { Logo } from 'src/components/logo';
+import { AnimateBorder } from 'src/components/animate';
 
 import { HeaderSection } from './header-section';
 import { Searchbar } from '../components/searchbar';
@@ -191,18 +194,34 @@ export function HeaderBase({
 
               {/* -- Docs button -- */}
               {docs && (
-                <Button
-                  data-slot="docs"
-                  variant="soft"
-                  color="primary"
-                  href={paths.docs.root}
+                <Box
                   sx={{
-                    display: 'none',
-                    [theme.breakpoints.up(layoutQuery)]: { display: 'inline-flex' },
+                    borderRadius: 1,
+                    position: 'relative',
+                    bgcolor: 'text.primary',
+                    color: 'background.paper',
+                    display: { xs: 'none', [layoutQuery]: 'inline-flex' },
                   }}
                 >
-                  Docs
-                </Button>
+                  <AnimateBorder
+                    animate={{
+                      duration: 12,
+                      distance: 40,
+                      color: [theme.vars.palette.primary.main, theme.vars.palette.warning.main],
+                      outline: `135deg, ${varAlpha(theme.vars.palette.primary.mainChannel, 0.04)}, ${varAlpha(theme.vars.palette.primary.mainChannel, 0.04)}`,
+                    }}
+                    sx={{ width: 1, height: 1, minHeight: 'auto', position: 'absolute' }}
+                  />
+
+                  <Button
+                    data-slot="docs"
+                    href={paths.docs.root}
+                    LinkComponent={RouterLink}
+                    sx={{ px: 2 }}
+                  >
+                    Docs
+                  </Button>
+                </Box>
               )}
 
               {/* -- Account drawer -- */}

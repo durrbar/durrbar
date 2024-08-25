@@ -1,8 +1,9 @@
+import type { Theme, SxProps } from '@mui/material/styles';
+
+import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
-import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
 import Button from '@mui/material/Button';
-import RadioGroup from '@mui/material/RadioGroup';
 import Typography from '@mui/material/Typography';
 
 import { fShortenNumber } from 'src/utils/format-number';
@@ -13,68 +14,80 @@ import { ReviewProgress } from '../common/review-progress';
 
 // ----------------------------------------------------------------------
 
+const RATINGS = [
+  {
+    name: '1 Star',
+    count: 80,
+  },
+  {
+    name: '2 Star',
+    count: 423,
+  },
+  {
+    name: '3 Star',
+    count: 523,
+  },
+  {
+    name: '4 Star',
+    count: 2442,
+  },
+  {
+    name: '5 Star',
+    count: 5212,
+  },
+];
+
+// ----------------------------------------------------------------------
+
 type Props = {
   reviewNumber: number;
   ratingNumber: number;
   onOpenForm: VoidFunction;
+  sx?: SxProps<Theme>;
 };
 
-const RATINGS = [
-  {
-    name: '1 Star',
-    starCount: 80,
-    reviewCount: 0,
-  },
-  {
-    name: '2 Star',
-    starCount: 423,
-    reviewCount: 0,
-  },
-  {
-    name: '3 Star',
-    starCount: 523,
-    reviewCount: 0,
-  },
-  {
-    name: '4 Star',
-    starCount: 2442,
-    reviewCount: 0,
-  },
-  {
-    name: '5 Star',
-    starCount: 5212,
-    reviewCount: 0,
-  },
-];
-
-export function ReviewSummary({ reviewNumber, ratingNumber, onOpenForm }: Props) {
+export function ReviewSummary({ reviewNumber, ratingNumber, onOpenForm, sx }: Props) {
   return (
-    <Paper variant="outlined" sx={{ p: 4, pr: 3, borderRadius: 2 }}>
-      <Stack spacing={3}>
-        <Stack spacing={3} direction="row" alignItems="center">
-          <Typography variant="h1"> {ratingNumber}</Typography>
+    <Paper
+      variant="outlined"
+      sx={{
+        p: 4,
+        pr: 3,
+        gap: 3,
+        borderRadius: 2,
+        display: 'flex',
+        bgcolor: 'transparent',
+        flexDirection: 'column',
+        ...sx,
+      }}
+    >
+      <Box gap={2} display="flex" alignItems="center">
+        <Typography component="span" variant="h2">
+          {ratingNumber}
+        </Typography>
 
-          <Stack spacing={0.5}>
-            <Rating value={ratingNumber} readOnly precision={0.1} />
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {fShortenNumber(reviewNumber)} reviews
-            </Typography>
-          </Stack>
-        </Stack>
+        <div>
+          <Rating value={ratingNumber} readOnly precision={0.1} sx={{ mb: 0.5 }} />
+          <Typography
+            component="span"
+            variant="body2"
+            sx={{ display: 'block', color: 'text.secondary' }}
+          >
+            {fShortenNumber(reviewNumber)} reviews
+          </Typography>
+        </div>
+      </Box>
 
-        <RadioGroup>
-          <ReviewProgress ratings={RATINGS} />
-        </RadioGroup>
+      <ReviewProgress ratings={RATINGS} />
 
-        <Button
-          size="large"
-          fullWidth
-          startIcon={<Iconify icon="carbon:edit" width={24} />}
-          onClick={onOpenForm}
-        >
-          Write a Review
-        </Button>
-      </Stack>
+      <Button
+        size="large"
+        fullWidth
+        startIcon={<Iconify icon="carbon:edit" width={24} />}
+        onClick={onOpenForm}
+      >
+        Write a Review
+      </Button>
     </Paper>
   );
 }

@@ -1,124 +1,130 @@
 import type { ITourItem } from 'src/types/tour';
+import type { CardProps } from '@mui/material/Card';
 
 import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
-import Stack from '@mui/material/Stack';
+import Card from '@mui/material/Card';
 import Divider from '@mui/material/Divider';
 import Checkbox from '@mui/material/Checkbox';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { fCurrency } from 'src/utils/format-number';
 
+import { maxLine } from 'src/theme/styles';
+
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = CardProps & {
   tour: ITourItem;
 };
 
-export function TravelTourItem({ tour }: Props) {
-  const { id, slug, location, price, priceSale, favorited, duration, ratingNumber, coverUrl } =
-    tour;
-
-  const [favorite, setFavorite] = useState(favorited);
+export function TravelTourItem({ tour, sx, ...other }: Props) {
+  const [favorite, setFavorite] = useState(tour.favorited);
 
   const handleChangeFavorite = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     setFavorite(event.target.checked);
   }, []);
 
   return (
-    <Card>
-      <Stack
-        direction="row"
+    <Card sx={sx} {...other}>
+      <Box
+        display="flex"
         alignItems="center"
         justifyContent="space-between"
         sx={{
-          pt: 1.5,
           pl: 2,
-          pr: 1.5,
           top: 0,
+          pt: 1.5,
+          pr: 1.5,
           width: 1,
           zIndex: 9,
           position: 'absolute',
         }}
       >
-        <Stack
-          spacing={0.5}
-          direction="row"
+        <Box
+          gap={0.5}
+          display="flex"
           sx={{
             px: 1,
             borderRadius: 0.75,
             typography: 'subtitle2',
             bgcolor: 'text.primary',
-            color: (theme) => (theme.palette.mode === 'light' ? 'common.white' : 'grey.800'),
+            color: 'background.paper',
           }}
         >
-          {priceSale > 0 && (
+          {tour.priceSale > 0 && (
             <Box
-              sx={{
-                color: 'grey.500',
-                textDecoration: 'line-through',
-                mr: 0.5,
-              }}
+              component="span"
+              sx={{ mr: 0.5, color: 'grey.500', textDecoration: 'line-through' }}
             >
-              {fCurrency(priceSale)}
+              {fCurrency(tour.priceSale)}
             </Box>
           )}
-          {fCurrency(price)}
-        </Stack>
+          {fCurrency(tour.price)}
+        </Box>
 
         <Checkbox
           color="error"
           checked={favorite}
           onChange={handleChangeFavorite}
-          icon={<Iconify icon="carbon:favorite" />}
-          checkedIcon={<Iconify icon="carbon:favorite-filled" />}
+          icon={<Iconify icon="solar:heart-outline" />}
+          checkedIcon={<Iconify icon="solar:heart-bold" />}
+          inputProps={{
+            id: `favorite-checkbox-${tour.id}`,
+            'aria-label': 'Favorite checkbox',
+          }}
           sx={{ color: 'common.white' }}
         />
-      </Stack>
+      </Box>
 
-      <Image alt={slug} src={coverUrl} ratio="1/1" />
+      <Image alt={tour.slug} src={tour.coverUrl} ratio="1/1" />
 
-      <Stack spacing={0.5} sx={{ p: 2.5 }}>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {location}
+      <Box sx={{ p: 2.5 }}>
+        <Typography variant="body2" sx={{ mb: 0.5, color: 'text.secondary' }}>
+          {tour.location}
         </Typography>
 
-        <Link component={RouterLink} href={paths.travel.tour.details(id)} color="inherit">
-          <TextMaxLine variant="h6" persistent>
-            {slug}
-          </TextMaxLine>
+        <Link
+          component={RouterLink}
+          href={paths.travel.tours.details(tour.id)}
+          color="inherit"
+          variant="h6"
+          sx={(theme) => ({
+            ...maxLine({ line: 2, persistent: theme.typography.h6 }),
+          })}
+        >
+          {tour.slug}
         </Link>
-      </Stack>
+      </Box>
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <Stack direction="row" alignItems="center" sx={{ p: 2.5 }}>
-        <Stack
+      <Box display="flex" alignItems="center" sx={{ p: 2.5 }}>
+        <Box
+          gap={0.5}
           flexGrow={1}
-          direction="row"
+          display="flex"
           alignItems="center"
           sx={{ typography: 'body2', color: 'text.disabled' }}
         >
-          <Iconify icon="carbon:time" width={16} sx={{ mr: 1 }} /> {duration}
-        </Stack>
+          <Iconify width={16} icon="solar:clock-circle-outline" /> {tour.duration}
+        </Box>
 
-        <Stack spacing={0.5} direction="row" alignItems="center">
-          <Iconify icon="carbon:star-filled" sx={{ color: 'warning.main' }} />
-          <Box sx={{ typography: 'h6' }}>
-            {Number.isInteger(ratingNumber) ? `${ratingNumber}.0` : ratingNumber}
+        <Box gap={0.5} display="flex" alignItems="center">
+          <Iconify icon="eva:star-fill" sx={{ color: 'warning.main' }} />
+          <Box component="span" sx={{ typography: 'h6' }}>
+            {Number.isInteger(tour.ratingNumber) ? `${tour.ratingNumber}.0` : tour.ratingNumber}
           </Box>
-        </Stack>
-      </Stack>
+        </Box>
+      </Box>
     </Card>
   );
 }

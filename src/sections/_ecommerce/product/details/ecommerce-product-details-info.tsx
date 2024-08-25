@@ -1,23 +1,24 @@
-import { useState, useCallback } from 'react';
+import type { BoxProps } from '@mui/material/Box';
 
+import { useState } from 'react';
+
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import { inputBaseClasses } from '@mui/material/InputBase';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 
-import { ProductPrice } from '../../common/product-price';
-import { ProductColorPicker } from '../../common/product-color-picker';
-import { ProductOptionPicker } from '../../common/product-option-picker';
+import { ProductPrice } from '../../components/product-price';
+import { ProductOptionPicker } from '../../components/product-option-picker';
 
 // ----------------------------------------------------------------------
 
@@ -37,39 +38,31 @@ const MEMORY_OPTIONS = [
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   name: string;
   price: number;
+  caption: string;
+  priceSale: number;
   ratingNumber: number;
   totalReviews: number;
-  priceSale: number;
-  caption: string;
 };
 
 export function EcommerceProductDetailsInfo({
+  sx,
   name,
   price,
+  caption,
+  priceSale,
   ratingNumber,
   totalReviews,
-  priceSale,
-  caption,
+  ...other
 }: Props) {
-  const mdUp = useResponsive('up', 'md');
-
   const [color, setColor] = useState('red');
-
   const [memory, setMemory] = useState('128gb');
-
-  const handleChangeColor = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    setColor((event.target as HTMLInputElement).value);
-  }, []);
-
-  const handleChangeMemory = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    setMemory((event.target as HTMLInputElement).value);
-  }, []);
+  const [quantity, setQuantity] = useState('1');
 
   return (
-    <>
+    <Box sx={sx} {...other}>
       <Label color="success" sx={{ mb: 3 }}>
         In Stock
       </Label>
@@ -88,37 +81,38 @@ export function EcommerceProductDetailsInfo({
 
       <Stack spacing={2}>
         <ProductPrice price={price} priceSale={priceSale} sx={{ typography: 'h5' }} />
-
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           {caption}
         </Typography>
       </Stack>
 
-      <Stack spacing={3} sx={{ my: 5 }}>
-        <Stack spacing={2}>
-          <Typography variant="subtitle2">Color</Typography>
-          <ProductColorPicker value={color} onChange={handleChangeColor} options={COLOR_OPTIONS} />
-        </Stack>
+      <ProductOptionPicker
+        color={color}
+        memory={memory}
+        onSelectColor={(newValue) => setColor(newValue)}
+        onSelectMemory={(newValue) => setMemory(newValue)}
+        options={{
+          colors: COLOR_OPTIONS,
+          memory: MEMORY_OPTIONS,
+        }}
+        sx={{ my: 5 }}
+      />
 
-        <Stack spacing={2}>
-          <Typography variant="subtitle2">Memory</Typography>
-          <ProductOptionPicker
-            value={memory}
-            onChange={handleChangeMemory}
-            options={MEMORY_OPTIONS}
-          />
-        </Stack>
-      </Stack>
-
-      <Stack spacing={2} direction={{ xs: 'column', md: 'row' }} alignItems={{ md: 'center' }}>
+      <Box
+        gap={2}
+        display="flex"
+        flexDirection={{ xs: 'column', sm: 'row' }}
+        alignItems={{ md: 'center' }}
+      >
         <TextField
           select
           hiddenLabel
-          SelectProps={{
-            native: true,
-          }}
+          SelectProps={{ native: true }}
+          value={quantity}
+          onChange={(event) => setQuantity(event.target.value)}
           sx={{
             minWidth: 100,
+            [`& .${inputBaseClasses.input}`]: { py: 0, height: 48 },
           }}
         >
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((option) => (
@@ -128,47 +122,47 @@ export function EcommerceProductDetailsInfo({
           ))}
         </TextField>
 
-        <Stack direction="row" spacing={2}>
+        <Box gap={2} display="flex">
           <Button
             component={RouterLink}
             href={paths.cart}
-            fullWidth={!mdUp}
             size="large"
             color="inherit"
             variant="contained"
-            startIcon={<Iconify icon="carbon:shopping-cart-plus" />}
+            startIcon={<Iconify icon="solar:cart-3-outline" />}
+            sx={{ width: { xs: 1, sm: 'auto' } }}
           >
-            Add to Cart
+            Add to cart
           </Button>
 
           <Button
             component={RouterLink}
             href={paths.cart}
-            fullWidth={!mdUp}
             size="large"
             color="primary"
             variant="contained"
+            sx={{ width: { xs: 1, sm: 'auto' } }}
           >
-            Buy Now
+            Buy now
           </Button>
-        </Stack>
-      </Stack>
+        </Box>
+      </Box>
 
       <Divider sx={{ borderStyle: 'dashed', my: 3 }} />
 
-      <Stack spacing={3} direction="row" justifyContent={{ xs: 'center', md: 'unset' }}>
-        <Stack direction="row" alignItems="center" sx={{ typography: 'subtitle2' }}>
-          <Iconify icon="carbon:add-alt" sx={{ mr: 1 }} /> Compare
-        </Stack>
+      <Box gap={3} display="flex" sx={{ typography: 'subtitle2' }}>
+        <Box gap={1} display="flex" alignItems="center">
+          <Iconify icon="eva:plus-outline" /> Compare
+        </Box>
 
-        <Stack direction="row" alignItems="center" sx={{ typography: 'subtitle2' }}>
-          <Iconify icon="carbon:favorite" sx={{ mr: 1 }} /> Compare
-        </Stack>
+        <Box gap={1} display="flex" alignItems="center">
+          <Iconify icon="solar:heart-outline" /> Wishlist
+        </Box>
 
-        <Stack direction="row" alignItems="center" sx={{ typography: 'subtitle2' }}>
-          <Iconify icon="carbon:share" sx={{ mr: 1 }} /> Compare
-        </Stack>
-      </Stack>
-    </>
+        <Box gap={1} display="flex" alignItems="center">
+          <Iconify icon="solar:share-outline" /> Share
+        </Box>
+      </Box>
+    </Box>
   );
 }

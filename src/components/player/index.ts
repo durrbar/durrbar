@@ -1,3 +1,3 @@
-export { Player } from './player';
+export * from './player';
 
-export { PlayerDialog } from './player-dialog';
+export * from './player-dialog';

@@ -2,10 +2,13 @@
 
 import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
 
+import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 
-import { _tags, _categories } from 'src/_mock';
+import { _tags, _mock, _categories } from 'src/_mock';
+
+import { Advertisement } from 'src/sections/advertisement';
 
 import { PostSidebar, PostSearchMobile } from '../common';
 import { TravelNewsletter } from '../../_travel/travel-newsletter';
@@ -37,14 +40,22 @@ export function PostListHomeView({ featuredPosts, latestPosts, posts }: Props) {
 
           <Grid xs={12} md={4}>
             <PostSidebar
-              popularTags={_tags}
+              tags={_tags}
               categories={_categories}
               recentPosts={latestPosts?.slice(0, 4)}
-              advertisement={{
-                title: 'Advertisement',
-                description: 'Duis leo. Donec orci lectus, aliquam ut, faucibus non',
-                imageUrl: '/assets/images/travel/travel-10.webp',
-                path: '',
+              slots={{
+                bottomNode: (
+                  <Advertisement
+                    title="Advertisement"
+                    description="Duis leo. Donec orci lectus, aliquam ut, faucibus non"
+                    imageUrl={_mock.image.travel(9)}
+                    action={
+                      <Button variant="contained" color="primary">
+                        Go now
+                      </Button>
+                    }
+                  />
+                ),
               }}
             />
           </Grid>

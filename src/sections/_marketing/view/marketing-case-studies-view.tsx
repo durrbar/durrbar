@@ -11,8 +11,8 @@ import Typography from '@mui/material/Typography';
 import { MinimalLatestPosts } from 'src/sections/blog/minimal';
 
 import { MarketingNewsletter } from '../marketing-newsletter';
+import { MarketingTestimonial } from '../marketing-testimonial';
 import { MarketingCaseStudyList } from '../list/marketing-case-study-list';
-import { MarketingTestimonial } from '../testimonial/marketing-testimonial';
 import { MarketingLandingFreeSEO } from '../landing/marketing-landing-free-seo';
 
 // ----------------------------------------------------------------------
@@ -51,7 +51,7 @@ export default function MarketingCaseStudiesView({
 
       <MarketingTestimonial testimonials={testimonials} />
 
-      {latestPosts && <MinimalLatestPosts posts={latestPosts} />}
+      {!!latestPosts && <MinimalLatestPosts posts={latestPosts} />}
 
       <MarketingLandingFreeSEO />
 

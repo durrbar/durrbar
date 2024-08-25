@@ -106,7 +106,7 @@ export default function AccountAddressNewForm({ onCreate }: Props) {
         >
           <Field.Text name="email" label="Email" />
 
-          <Field.Text name="phone" label="Phone Number" />
+          <Field.Phone name="phone" label="Phone Number" />
         </Box>
 
         <Field.Text name="address" label="Address" />

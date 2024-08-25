@@ -5,19 +5,19 @@ import Fab from '@mui/material/Fab';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { Image } from 'src/components/image';
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
-import { ProductPrice } from '../../common/product-price';
-import { ProductRating } from '../../common/product-rating';
+import { ProductPrice } from '../../components/product-price';
+import { ProductRating } from '../../components/product-rating';
 
 // ----------------------------------------------------------------------
 
@@ -129,22 +129,20 @@ export function EcommerceProductViewListItem({ product, ...other }: Props) {
 
       <Stack spacing={1}>
         <Stack spacing={0.5}>
-          <TextMaxLine variant="caption" line={1} sx={{ color: 'text.disabled' }}>
+          <Typography variant="caption" sx={{ color: 'text.disabled' }}>
             {category}
-          </TextMaxLine>
+          </Typography>
 
-          <Link component={RouterLink} href={linkTo} color="inherit">
-            <TextMaxLine variant="h6" line={1}>
-              {name}
-            </TextMaxLine>
+          <Link component={RouterLink} href={linkTo} color="inherit" variant="h6">
+            {name}
           </Link>
         </Stack>
 
         <ProductRating ratingNumber={totalRatings} label={`${totalSold} sold`} />
 
-        <TextMaxLine variant="body2" line={1} sx={{ color: 'text.secondary' }}>
+        <Typography variant="body2" noWrap sx={{ color: 'text.secondary' }}>
           {subDescription}
-        </TextMaxLine>
+        </Typography>
 
         <ProductPrice price={price} priceSale={priceSale} sx={{ typography: 'h6' }} />
       </Stack>

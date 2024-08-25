@@ -14,7 +14,7 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
@@ -215,12 +215,14 @@ export default function LoginView() {
   );
 
   return (
-    <Form methods={methods} onSubmit={onSubmit}>
+    <>
       {renderHead}
 
-      {renderForm}
+      <Form methods={methods} onSubmit={onSubmit}>
+        {renderForm}
+      </Form>
 
       {renderOption}
-    </Form>
+    </>
   );
 }

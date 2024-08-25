@@ -5,11 +5,10 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { Image } from 'src/components/image';
-import { TextMaxLine } from 'src/components/text-max-line';
 
 import { PostTimeBlock } from '../common/post-time-block';
 
@@ -30,10 +29,10 @@ export function MinimalLatestPostItem({ post }: Props) {
           duration={post.duration}
         />
 
-        <Link component={RouterLink} href={paths.post.details(post.slug)} color="inherit">
-          <TextMaxLine variant="h6" persistent>
-            {post.title}
-          </TextMaxLine>
+        <Link component={RouterLink} href={paths.posts.details(post.slug)} color="inherit">
+          {/* <TextMaxLine variant="h6" persistent> */}
+          {post.title}
+          {/* </TextMaxLine> */}
         </Link>
       </Stack>
 

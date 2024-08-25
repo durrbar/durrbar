@@ -2,7 +2,7 @@
 
 import type { ReadonlyURLSearchParams } from 'next/navigation';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 
 import { endpoints } from 'src/utils/axios-old';
 

@@ -5,70 +5,57 @@ import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
-import { TextMaxLine } from 'src/components/text-max-line';
 
-import { ProductPrice } from '../../common/product-price';
+import { ProductPrice } from '../../components';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  product: IProductItem;
   sx?: SxProps<Theme>;
+  product: IProductItem;
   variant?: 'small' | 'large';
 };
 
 export function EcommerceProductItemTop({ product, variant = 'small', sx }: Props) {
-  const mdUp = useResponsive('up', 'md');
+  const renderImage = <Image alt={product.name} sx={{ borderRadius: 1.5 }} src={product.coverUrl} ratio="1/1" />;
 
-  const isLarge = mdUp && variant === 'large';
-
-  const coverUrl = (
-    <Image src={product.coverUrl} alt={product.coverUrl} sx={{ borderRadius: 1.5 }} />
-  );
-
-  const nameText = (
-    <TextMaxLine variant="h5" line={1}>
-      {product.name}
-    </TextMaxLine>
-  );
+  const renderName = <Typography variant="h5">{product.name}</Typography>;
 
   const priceText = (
     <ProductPrice price={product.price} sx={{ typography: 'h5', color: 'text.disabled' }} />
   );
 
-  const moreBtn = (
+  const renderButton = (
     <Button
       component={RouterLink}
       href={paths.eCommerce.product.details(product?.id)}
       color="inherit"
-      endIcon={<Iconify icon="carbon:chevron-right" />}
+      endIcon={<Iconify icon="solar:alt-arrow-right-outline" />}
       sx={{ flexShrink: 0 }}
     >
-      More Details
+      More details
     </Button>
   );
 
   const renderLargeItem = (
-    <Stack spacing={5}>
-      {coverUrl}
+    <Box gap={5} display="flex" flexDirection="column">
+      {renderImage}
 
-      <Stack spacing={5} direction="row" alignItems="center">
-        <Stack spacing={1} flexGrow={1}>
-          {nameText}
+      <Box gap={5} display="flex" alignItems="flex-end">
+        <Box display="flex" flexDirection="column" gap={1} flexGrow={1}>
+          {renderName}
           {priceText}
-        </Stack>
-
-        {moreBtn}
-      </Stack>
-    </Stack>
+        </Box>
+        {renderButton}
+      </Box>
+    </Box>
   );
 
   const renderSmallItem = (
@@ -78,25 +65,20 @@ export function EcommerceProductItemTop({ product, variant = 'small', sx }: Prop
       gridTemplateColumns={{ xs: 'repeat(1, 1fr)', sm: 'repeat(2, 1fr)' }}
       sx={{ height: 1 }}
     >
-      <Box
-        sx={{
-          order: { sm: 2 },
-        }}
-      >
-        {coverUrl}
+      <Box display="inline-flex" sx={{ order: { sm: 2 } }}>
+        {renderImage}
       </Box>
 
       <Stack spacing={1}>
-        {nameText}
+        {renderName}
         {priceText}
 
         <Stack
           flexGrow={1}
-          alignItems={{ xs: 'flex-end', sm: 'flex-start' }}
           justifyContent="flex-end"
-          sx={{ pt: 5 }}
+          alignItems={{ xs: 'flex-end', sm: 'flex-start' }}
         >
-          {moreBtn}
+          {renderButton}
         </Stack>
       </Stack>
     </Box>
@@ -111,7 +93,7 @@ export function EcommerceProductItemTop({ product, variant = 'small', sx }: Prop
         ...sx,
       }}
     >
-      {isLarge ? renderLargeItem : renderSmallItem}
+      {variant === 'large' ? renderLargeItem : renderSmallItem}
     </Paper>
   );
 }

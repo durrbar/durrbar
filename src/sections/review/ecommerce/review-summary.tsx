@@ -33,6 +33,7 @@ export default function ReviewSummary({
 }: Props) {
   return (
     <Box
+      component="section"
       sx={{
         overflow: 'hidden',
         bgcolor: 'background.neutral',
@@ -52,11 +53,11 @@ export default function ReviewSummary({
                   value={ratingNumber}
                   readOnly
                   precision={0.1}
-                  // sx={{
-                  //   '& svg': {
-                  //     color: 'text.primary',
-                  //   },
-                  // }}
+                // sx={{
+                //   '& svg': {
+                //     color: 'text.primary',
+                //   },
+                // }}
                 />
                 <Typography variant="body2">{fShortenNumber(reviewNumber)} reviews</Typography>
               </Stack>

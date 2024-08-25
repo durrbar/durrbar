@@ -13,7 +13,7 @@ import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 import { ColorPreview } from 'src/components/color-utils';
 
-import { IncrementerButton } from '../../_ecommerce/common';
+import { IncrementerButton } from '../../_ecommerce/components';
 
 // ----------------------------------------------------------------------
 
@@ -76,13 +76,13 @@ export default function CartItem({ product, wishlist, onDecrease, onDelete, onIn
         {fCurrency(price * quantity)}
       </TableCell>
       <TableCell>
-        <IconButton onClick={onDelete}>
-          <Iconify icon="carbon:trash-can" />
+        <IconButton onClick={onDelete} aria-label="Delete">
+          <Iconify icon="solar:trash-bin-minimalistic-outline" />
         </IconButton>
 
         {wishlist && (
-          <IconButton>
-            <Iconify icon="carbon:shopping-cart-plus" />
+          <IconButton aria-label="Add">
+            <Iconify icon="solar:cart-plus-outline" />
           </IconButton>
         )}
       </TableCell>

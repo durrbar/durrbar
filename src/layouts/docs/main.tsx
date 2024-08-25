@@ -12,13 +12,13 @@ import { layoutClasses } from 'src/layouts/classes';
 
 import { useSettingsContext } from 'src/components/settings';
 
+
+
 // ----------------------------------------------------------------------
 
-type MainProps = BoxProps & {
-  isNavHorizontal: boolean;
-};
+type MainProps = BoxProps;
 
-export function Main({ children, isNavHorizontal, sx, ...other }: MainProps) {
+export function Main({ children, sx, ...other }: MainProps) {
   return (
     <Box
       component="main"
@@ -26,10 +26,8 @@ export function Main({ children, isNavHorizontal, sx, ...other }: MainProps) {
       sx={{
         display: 'flex',
         flex: '1 1 auto',
+        bgcolor: 'var(--layout-docs-main-bg)',
         flexDirection: 'column',
-        ...(isNavHorizontal && {
-          '--layout-dashboard-content-pt': '40px',
-        }),
         ...sx,
       }}
       {...other}
@@ -66,10 +64,10 @@ export function DocsContent({
         display: 'flex',
         flex: '1 1 auto',
         flexDirection: 'column',
-        pt: 'var(--layout-dashboard-content-pt)',
-        pb: 'var(--layout-dashboard-content-pb)',
+        pt: 'var(--layout-docs-content-pt)',
+        pb: 'var(--layout-docs-content-pb)',
         [theme.breakpoints.up(layoutQuery)]: {
-          px: 'var(--layout-dashboard-content-px)',
+          px: 'var(--layout-docs-content-px)',
         },
         ...(disablePadding && {
           p: {

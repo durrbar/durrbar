@@ -5,7 +5,7 @@ import Stack from '@mui/material/Stack';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { fDate } from 'src/utils/format-time';
@@ -44,7 +44,7 @@ export function CareerJobDetailsCompanySimilar({ jobs }: Props) {
         >
           <Link
             component={RouterLink}
-            href={paths.career.job.details(job.id)}
+            href={paths.career.jobs.details(job.id)}
             variant="subtitle1"
             color="inherit"
           >

@@ -1,91 +1,69 @@
+import type { BoxProps } from '@mui/material/Box';
+import type { Theme } from '@mui/material/styles';
 import type { IJobByCountryProps } from 'src/types/job';
 
-import { useRef } from 'react';
-import { m } from 'framer-motion';
-
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
-import Stack from '@mui/material/Stack';
+import Card from '@mui/material/Card';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-import { useBoundingClientRect } from 'src/hooks/use-bounding-client-rect';
+import { CONFIG } from 'src/config-global';
 
-import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 import { SvgColor } from 'src/components/svg-color';
-import { varHover, varTranHover } from 'src/components/animate';
 import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type Props = BoxProps & {
   countries: IJobByCountryProps[];
 };
 
-export function CareerLandingConnections({ countries }: Props) {
-  const mdUp = useResponsive('up', 'md');
-
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const container = useBoundingClientRect(containerRef);
-
-  const offsetLeft = container?.left;
-
+export function CareerLandingConnections({ countries, sx, ...other }: Props) {
   const carousel = useCarousel({
-    slidesToShow: 4,
-    slidesToScroll: 1,
+    slidesToShow: { xs: 1, sm: 2, md: 'auto' },
+    slideSpacing: '32px',
   });
 
   return (
     <Box
+      component="section"
       sx={{
         overflow: 'hidden',
         position: 'relative',
-        py: { xs: 8, md: 15 },
+        pt: { xs: 5, md: 15 },
+        pb: { xs: 10, md: 15 },
+        ...sx,
       }}
+      {...other}
     >
-      <Container
+      <SvgColor
+        width={780}
+        height={646}
+        src={`${CONFIG.site.assetURL}/assets/illustrations/illustration-map.svg`}
         sx={{
-          mb: { md: 0 },
-          left: { md: 0 },
-          right: { md: 0 },
-          position: { md: 'absolute' },
-          height: { md: 'calc(100% - 320px)' },
+          left: -64,
+          top: '50%',
+          zIndex: -1,
+          opacity: 0.64,
+          position: 'absolute',
+          color: 'text.disabled',
+          transform: 'translateY(-50%)',
+          display: { xs: 'none', md: 'block' },
         }}
-      >
-        {mdUp && (
-          <SvgColor
-            src="/assets/illustrations/illustration_map.svg"
-            sx={{
-              top: -40,
-              left: -64,
-              width: 780,
-              height: 646,
-              opacity: 0.64,
-              position: 'absolute',
-              color: 'text.disabled',
-            }}
-          />
-        )}
+      />
 
+      <Container>
         <Grid container spacing={3} justifyContent="space-between">
           <Grid xs={12} md={4}>
-            <Stack
-              alignItems={{ xs: 'center', md: 'flex-start' }}
-              sx={{
-                pt: { md: 8 },
-                textAlign: { xs: 'center', md: 'unset' },
-              }}
-            >
-              <Typography variant="h2">Global Connections</Typography>
+            <Box sx={{ textAlign: { xs: 'center', md: 'unset' } }}>
+              <Typography variant="h2">Global connections</Typography>
 
               <Typography sx={{ mt: 3, mb: 5, color: 'text.secondary' }}>
                 Vestibulum fringilla pede sit amet augue. Nam adipiscing. Nulla neque dolor,
@@ -94,88 +72,95 @@ export function CareerLandingConnections({ countries }: Props) {
 
               <Button
                 component={RouterLink}
-                href={paths.career.job.root}
+                href={paths.career.jobs.root}
                 color="inherit"
                 size="large"
                 variant="contained"
-                endIcon={<Iconify icon="carbon:chevron-right" />}
+                endIcon={<Iconify icon="solar:alt-arrow-right-outline" />}
               >
-                View All Jobs
+                View all
               </Button>
-            </Stack>
+            </Box>
           </Grid>
 
           <Grid xs={12} md={7}>
-            <Box ref={containerRef} />
+            <Box
+              display="flex"
+              alignItems="center"
+              flexDirection="column"
+              sx={{
+                width: { md: 'calc(50vw + 120px)' },
+              }}
+            >
+              <Carousel carousel={carousel} sx={{ pb: 5, pt: { xs: 5, md: 0 } }}>
+                {countries.map((country) => (
+                  <Link
+                    component={RouterLink}
+                    key={country.id}
+                    href={paths.career.jobs.details(country.id)}
+                    underline="none"
+                  >
+                    <JobItem country={country} />
+                  </Link>
+                ))}
+              </Carousel>
+
+              <CarouselArrowBasicButtons
+                {...carousel.arrows}
+                options={carousel.options}
+                sx={{ gap: 1 }}
+              />
+            </Box>
           </Grid>
         </Grid>
       </Container>
-
-      <Box
-        sx={{
-          pl: `${offsetLeft}px`,
-          width: { md: `calc(100% + 120px)` },
-        }}
-      >
-        <Carousel carousel={carousel}>
-          {countries.map((country) => (
-            <Box
-              key={country.id}
-              sx={{
-                ml: '-1px',
-                py: 8,
-                pr: { xs: 2, md: 4 },
-                pl: { xs: 2, md: 0 },
-                color: 'common.white',
-              }}
-            >
-              <JobByCountryItem key={country.id} country={country} />
-            </Box>
-          ))}
-        </Carousel>
-
-        <Stack sx={{ alignItems: 'center' }}>
-          <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />
-        </Stack>
-      </Box>
     </Box>
   );
 }
 
 // ----------------------------------------------------------------------
 
-type JobByCountryItemProp = {
+type JobItemProps = {
   country: IJobByCountryProps;
 };
 
-function JobByCountryItem({ country }: JobByCountryItemProp) {
-  const { location, coverUrl, totalJobs } = country;
+function JobItem({ country }: JobItemProps) {
+  const transition = (theme: Theme) =>
+    theme.transitions.create(['opacity', 'transform'], {
+      easing: theme.transitions.easing.sharp,
+      duration: theme.transitions.duration.short,
+    });
 
   return (
-    <Link component={RouterLink} href={paths.career.job.root} underline="none">
-      <Card
-        component={m.div}
-        whileHover="hover"
-        sx={{
-          cursor: 'pointer',
-          '&:hover': {
-            boxShadow: (theme) => theme.customShadows.z24,
-          },
-        }}
-      >
-        <Box sx={{ overflow: 'hidden' }}>
-          <m.div variants={varHover(1.1)} transition={varTranHover()}>
-            <Image src={coverUrl} alt="cover" ratio="3/4" />
-          </m.div>
-        </Box>
+    <Card
+      sx={{
+        width: { md: 280 },
+        '& img': { transition },
+        '&:hover': {
+          boxShadow: (theme) => theme.customShadows.z24,
+          '& img': { transform: 'scale(1.06)' },
+        },
+      }}
+    >
+      <Box sx={{ overflow: 'hidden' }}>
+        <Box
+          component="img"
+          loading="lazy"
+          alt={country.location}
+          src={country.coverUrl}
+          sx={{ aspectRatio: '3/4', objectFit: 'cover' }}
+        />
+      </Box>
 
-        <Stack spacing={1} sx={{ textAlign: 'center', p: 2.5 }}>
-          <Typography variant="h6">{location}</Typography>
-          <Typography variant="body2" sx={{ color: 'text.disabled' }}>
-            {totalJobs} Jobs
-          </Typography>
-        </Stack>
-      </Card>
-    </Link>
+      <Box sx={{ textAlign: 'center', p: 2.5 }}>
+        <Typography variant="h6" sx={{ mb: 1 }}>
+          {country.location}
+        </Typography>
+
+        <Typography variant="body2" sx={{ color: 'text.disabled' }}>
+          {country.totalJobs} jobs
+        </Typography>
+      </Box>
+    </Card>
   );
 }

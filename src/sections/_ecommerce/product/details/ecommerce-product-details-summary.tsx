@@ -13,7 +13,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import { formHelperTextClasses } from '@mui/material/FormHelperText';
 
-import { paths } from 'src/routes/paths-old';
+import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
 import { fShortenNumber } from 'src/utils/format-number';
@@ -25,8 +25,8 @@ import { ColorPicker } from 'src/components/color-utils';
 
 import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
-import { ProductPrice } from '../../common/product-price';
-import { IncrementerButton } from '../../common/incrementer-button';
+import { ProductPrice } from '../../components/product-price';
+import { IncrementerButton } from '../../components/incrementer-button';
 
 // ----------------------------------------------------------------------
 
@@ -173,6 +173,7 @@ export function EcommerceProductDetailsSummary({ product, ...other }: Props) {
       </Typography>
 
       <Field.Select
+        hiddenLabel
         name="size"
         size="small"
         helperText={

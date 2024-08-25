@@ -1,75 +1,111 @@
-// @ts-nocheck
+import type { MapProps } from '@vis.gl/react-google-maps';
+import type { Theme, SxProps } from '@mui/material/styles';
 
-import type { BoxProps } from '@mui/material/Box';
-
-import GoogleMapReact from 'google-map-react';
-import { useState, useCallback } from 'react';
+import { useMemo, useState, useCallback } from 'react';
+import { APIProvider, Map as ReactGoogleMap } from '@vis.gl/react-google-maps';
 
 import Box from '@mui/material/Box';
 
 import { CONFIG } from 'src/config-global';
 
-import { mapStyle } from './styles';
-import { MapPopup } from './map-popup';
-import { MapMarker } from './map-marker';
+import { MarkerWithInfo } from './marker-with-info';
 
-import type { MapOfficeProps } from './types';
+import type { MapLocationProps } from './types';
 
 // ----------------------------------------------------------------------
 
-interface Props extends BoxProps {
-  offices: MapOfficeProps[];
-}
+type Props = MapProps & {
+  sx?: SxProps<Theme>;
+  locations: MapLocationProps[];
+};
 
-export function Map({ offices, sx, ...other }: Props) {
-  const [tooltip, setTooltip] = useState<MapOfficeProps | any>(null);
+export function Map({ locations, sx, ...other }: Props) {
+  const defaultMarker = locations[0];
 
-  const [centerMap, setCenterMap] = useState({
-    lat: offices[0].latlng[0],
-    lng: offices[0].latlng[1],
-  });
+  const [activeMarkerId, setActiveMarkerId] = useState<string | null>(defaultMarker.id);
 
-  const handleOpen = useCallback(
-    (lat: number, lng: number, office: MapOfficeProps) => {
-      setCenterMap({
-        ...centerMap,
-        lat: lat - 32,
-        lng,
-      });
-      setTooltip(office);
+  const defaultCenter = useMemo(() => defaultMarker.position, [defaultMarker.position]);
+
+  const handleOpenInfo = useCallback(
+    (markerId: string | null) => {
+      if (markerId && activeMarkerId === markerId) {
+        setActiveMarkerId(null);
+      } else {
+        setActiveMarkerId(markerId);
+      }
     },
-    [centerMap]
+    [activeMarkerId]
   );
 
-  return (
-    <Box sx={{ height: 480, overflow: 'hidden', ...sx }} {...other}>
-      <GoogleMapReact
-        bootstrapURLKeys={{ key: CONFIG.googleMap.apiKey }}
-        center={centerMap}
-        zoom={15}
-        options={{
-          styles: mapStyle,
-          disableDefaultUI: true,
-        }}
-      >
-        {offices.map((office, index) => (
-          <MapMarker
-            key={index}
-            lat={office.latlng[0]}
-            lng={office.latlng[1]}
-            onOpen={() => handleOpen(office.latlng[0], office.latlng[1], office)}
-          />
-        ))}
+  const handleCloseInfo = useCallback(() => setActiveMarkerId(null), []);
 
-        {tooltip && (
-          <MapPopup
-            lat={tooltip.latlng[0]}
-            lng={tooltip.latlng[1]}
-            office={tooltip}
-            onClose={() => setTooltip(null)}
-          />
-        )}
-      </GoogleMapReact>
+  return (
+    <Box
+      component="section"
+      sx={{
+        height: 480,
+        overflow: 'hidden',
+        //  Remove outline when focused
+        '& .gm-style iframe + div': {
+          border: 'none !important',
+        },
+        // Info: wrapper
+        '& .gm-style .gm-style-iw-c': {
+          borderRadius: 1.5,
+          padding: '0px !important',
+          boxShadow: (theme) => theme.customShadows.z8,
+        },
+        // Info: content
+        '& .gm-style .gm-style-iw-d': {
+          overflow: 'unset !important',
+          maxHeight: 'unset !important',
+        },
+        // Info: close button
+        '& .gm-style-iw-chr': {
+          top: 4,
+          right: 4,
+          position: 'absolute',
+          '& button': {
+            width: '20px !important',
+            height: '20px !important',
+            borderRadius: '50%',
+            alignItems: 'center',
+            justifyContent: 'center',
+            display: 'flex !important',
+            padding: '4px !important',
+            bgcolor: 'black !important',
+          },
+          '& .gm-ui-hover-effect>span': {
+            bgcolor: 'white',
+            margin: '0 !important',
+            width: '100% !important',
+            height: '100% !important',
+          },
+        },
+        ...sx,
+      }}
+    >
+      <APIProvider apiKey={CONFIG.googleMapApiKey}>
+        <ReactGoogleMap
+          mapId="49ae42fed52588c3"
+          minZoom={1.5}
+          defaultZoom={3}
+          defaultCenter={defaultCenter}
+          gestureHandling="greedy"
+          disableDefaultUI
+          {...other}
+        >
+          {locations.map((location) => (
+            <MarkerWithInfo
+              key={location.id}
+              location={location}
+              onClose={handleCloseInfo}
+              open={location.id === activeMarkerId}
+              onClick={() => handleOpenInfo(location.id)}
+            />
+          ))}
+        </ReactGoogleMap>
+      </APIProvider>
     </Box>
   );
 }
