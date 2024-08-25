@@ -1,3 +1,4 @@
+import type { BoxProps } from '@mui/material/Box';
 import type { IPricingHome } from 'src/types/pricing';
 
 import { m } from 'framer-motion';
@@ -16,58 +17,67 @@ type Props = {
   plans: IPricingHome[];
 };
 
-export function PricingHome({ plans }: Props) {
+function AnimatedDiv({ children }: { children: React.ReactNode }) {
+  const variants = varFade({ distance: 24 }).inUp;
+  return <m.div variants={variants}>{children}</m.div>;
+}
+
+export function PricingHome({ plans, sx, ...other }: BoxProps & Props) {
   return (
-    <Container
-      component={MotionViewport}
+    <Box
+      component="section"
       sx={{
         pt: { xs: 10, md: 15 },
         pb: { xs: 5, md: 10 },
+        ...sx,
       }}
+      {...other}
     >
-      <Box
-        sx={{
-          mb: { xs: 8, md: 10 },
-          textAlign: 'center',
-        }}
-      >
-        <m.div variants={varFade().inDown}>
-          <Typography variant="overline" sx={{ color: 'text.disabled' }}>
-            pricing plans
-          </Typography>
-        </m.div>
+      <Container component={MotionViewport}>
+        <Box
+          sx={{
+            mx: 'auto',
+            maxWidth: 480,
+            textAlign: 'center',
+            mb: { xs: 5, md: 10 },
+          }}
+        >
+          <AnimatedDiv>
+            <Typography variant="overline" sx={{ color: 'text.disabled' }}>
+              pricing plans
+            </Typography>
+          </AnimatedDiv>
 
-        <m.div variants={varFade().inDown}>
-          <Typography variant="h2" sx={{ my: 3 }}>
-            The Right Plan <br />
-            For Your Business
-          </Typography>
-        </m.div>
+          <AnimatedDiv>
+            <Typography variant="h2" sx={{ my: 3 }}>
+              Transparent pricing
+            </Typography>
+          </AnimatedDiv>
 
-        <m.div variants={varFade().inDown}>
-          <Typography sx={{ color: 'text.secondary' }}>
-            Choose the perfect plan for your needs. Always flexible to grow
-          </Typography>
-        </m.div>
-      </Box>
+          <AnimatedDiv>
+            <Typography sx={{ color: 'text.secondary' }}>
+              Choose from flexible pricing options designed to fit your business needs and budget
+              with no hidden fees.
+            </Typography>
+          </AnimatedDiv>
+        </Box>
 
-      <Box
-        sx={{
-          gap: 4,
-          display: 'grid',
-          alignItems: 'center',
-          gridTemplateColumns: {
+        <Box
+          gap={4}
+          display="grid"
+          gridTemplateColumns={{
             xs: 'repeat(1, 1fr)',
             md: 'repeat(3, 1fr)',
-          },
-        }}
-      >
-        {plans.map((plan) => (
-          <m.div key={plan.license} variants={varFade().inUp}>
-            <PricingHomeCard plan={plan} />
-          </m.div>
-        ))}
-      </Box>
-    </Container>
+          }}
+          sx={{ alignItems: 'center' }}
+        >
+          {plans.map((plan) => (
+            <AnimatedDiv key={plan.license}>
+              <PricingHomeCard plan={plan} />
+            </AnimatedDiv>
+          ))}
+        </Box>
+      </Container>
+    </Box>
   );
 }

@@ -1,91 +1,130 @@
 import type { IPricingHome } from 'src/types/pricing';
+import type { Theme, SxProps } from '@mui/material/styles';
 
-import Card from '@mui/material/Card';
-import Link from '@mui/material/Link';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import Typography from '@mui/material/Typography';
+import { useTheme } from '@mui/material/styles';
 
 import { paths } from 'src/routes/paths';
 
+import { CONFIG } from 'src/config-global';
+import { varAlpha, stylesMode } from 'src/theme/styles';
+
 import { Label } from 'src/components/label';
-import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 type Props = {
+  sx?: SxProps<Theme>;
   plan: IPricingHome;
 };
 
-export function PricingHomeCard({ plan }: Props) {
-  const standardLicense = plan.license === 'Standard';
+const iconPath = (name: string) => `${CONFIG.site.assetURL}/assets/icons/platforms/${name}`;
 
-  const plusLicense = plan.license === 'Plus';
+export function PricingHomeCard({ plan, sx }: Props) {
+  const theme = useTheme();
 
-  const extendedLicense = plan.license === 'Extended';
+  const isStandardLicense = plan.license === 'Standard';
+  const isPlusLicense = plan.license === 'Plus';
+  const isExtendedLicense = plan.license === 'Extended';
 
   return (
-    <Card
+    <Paper
+      variant="outlined"
       sx={{
         p: 5,
-        boxShadow: (theme) => theme.customShadows.z8,
-        ...(plusLicense && {
-          py: 10,
-          boxShadow: (theme) => theme.customShadows.z24,
-        }),
+        borderRadius: 2,
+        position: 'relative',
+        bgcolor: 'transparent',
+        boxShadow: theme.customShadows.card,
+        ...(isPlusLicense && { py: 10 }),
+        [theme.breakpoints.up('md')]: {
+          boxShadow: 'none',
+          ...(isPlusLicense && {
+            boxShadow: `-24px 24px 72px -8px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
+            [stylesMode.dark]: {
+              boxShadow: `-24px 24px 72px -8px ${varAlpha(theme.vars.palette.common.blackChannel, 0.24)}`,
+            },
+          }),
+        },
+        ...sx,
       }}
     >
-      {plusLicense && (
+      {isPlusLicense && (
         <Label color="info" sx={{ position: 'absolute', top: 40, left: 40 }}>
           POPULAR
         </Label>
       )}
 
       <Stack spacing={5}>
-        <Stack direction="row" justifyContent="space-between">
-          <Typography variant="h5" component="div" sx={{ textTransform: 'uppercase' }}>
+        <Box display="flex">
+          <Box component="span" sx={{ flexGrow: 1, typography: 'h5' }}>
             {plan.license}
-          </Typography>
+          </Box>
 
-          <Stack direction="row" spacing={0.5}>
-            <Typography variant="h4" component="span">
+          <Box gap={0.5} display="flex">
+            <Box component="span" sx={{ typography: 'h4' }}>
               $
-            </Typography>
-            <Typography variant="h3" component="span">
+            </Box>
+            <Box component="span" sx={{ typography: 'h3' }}>
               {plan.price}
-            </Typography>
-          </Stack>
-        </Stack>
+            </Box>
+          </Box>
+        </Box>
 
-        {standardLicense ? (
-          <Image alt="standard" src={plan.icons[0]} sx={{ width: 24, height: 24 }} />
-        ) : (
-          <Stack direction="row" spacing={1.5}>
-            {plan.icons.map((icon) => (
-              <Image key={icon} alt={icon} src={icon} sx={{ width: 24, height: 24 }} />
-            ))}
-          </Stack>
-        )}
+        <Box gap={1.5} display="flex">
+          <Box
+            component="img"
+            loading="lazy"
+            alt="JavaScript"
+            src={iconPath('ic-js.svg')}
+            sx={{ width: 24, height: 24 }}
+          />
+          {!isStandardLicense && (
+            <>
+              <Box
+                component="img"
+                loading="lazy"
+                alt="TypeScript"
+                src={iconPath('ic-ts.svg')}
+                sx={{ width: 24, height: 24 }}
+              />
+              <Box
+                component="img"
+                loading="lazy"
+                alt="Figma"
+                src={iconPath('ic-figma.svg')}
+                sx={{ width: 24, height: 24 }}
+              />
+            </>
+          )}
+        </Box>
 
         <Stack spacing={2.5}>
           {plan.commons.map((option) => (
-            <Stack key={option} spacing={1.5} direction="row" alignItems="center">
-              <Iconify
-                icon="carbon:checkmark-outline"
-                sx={{ color: 'primary.main', width: 20, height: 20 }}
-              />
-              <Typography variant="body2">{option}</Typography>
-            </Stack>
+            <Box
+              key={option}
+              gap={1.5}
+              display="flex"
+              alignItems="center"
+              sx={{ typography: 'body2' }}
+            >
+              <Iconify width={20} icon="eva:checkmark-fill" sx={{ color: 'primary.main' }} />
+              {option}
+            </Box>
           ))}
 
           <Divider sx={{ borderStyle: 'dashed' }} />
 
           {plan.options.map((option) => (
-            <Stack
+            <Box
               key={option.title}
-              direction="row"
+              gap={1.5}
+              display="flex"
               alignItems="center"
               sx={{
                 typography: 'body2',
@@ -93,44 +132,30 @@ export function PricingHomeCard({ plan }: Props) {
               }}
             >
               <Iconify
-                icon={option.disabled ? 'carbon:close-outline' : 'carbon:checkmark-outline'}
+                width={20}
+                icon={option.disabled ? 'eva:close-outline' : 'eva:checkmark-fill'}
                 sx={{
-                  mr: 2,
                   color: 'primary.main',
                   ...(option.disabled && { color: 'currentColor' }),
                 }}
               />
               {option.title}
-            </Stack>
+            </Box>
           ))}
         </Stack>
 
-        <Stack alignItems="flex-end" spacing={3}>
-          <Button
-            size="large"
-            fullWidth
-            variant={standardLicense ? 'outlined' : 'contained'}
-            color={extendedLicense ? 'primary' : 'inherit'}
-            target="_blank"
-            rel="noopener"
-            href={paths.about}
-          >
-            Choose Package
-          </Button>
-
-          <Link
-            color="text.secondary"
-            target="_blank"
-            rel="noopener"
-            variant="body2"
-            href={paths.about}
-            sx={{ display: 'flex', alignItems: 'center' }}
-          >
-            Read license
-            <Iconify icon="carbon:chevron-right" width={16} sx={{ ml: 1 }} />
-          </Link>
-        </Stack>
+        <Button
+          size="large"
+          fullWidth
+          variant={isStandardLicense ? 'outlined' : 'contained'}
+          color={isExtendedLicense ? 'primary' : 'inherit'}
+          target="_blank"
+          rel="noopener"
+          href={paths.zoneStore}
+        >
+          Choose package
+        </Button>
       </Stack>
-    </Card>
+    </Paper>
   );
 }

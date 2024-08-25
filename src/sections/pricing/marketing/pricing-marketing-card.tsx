@@ -8,6 +8,7 @@ import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
+import { CONFIG } from 'src/config-global';
 import { varAlpha, stylesMode } from 'src/theme/styles';
 
 import { Label } from 'src/components/label';
@@ -19,6 +20,8 @@ type Props = {
   sx?: SxProps<Theme>;
   plan: IPricingMarketing;
 };
+
+const iconPath = (name: string) => `${CONFIG.site.assetURL}/assets/icons/plans/${name}`;
 
 export function PricingMarketingCard({ plan, sx }: Props) {
   const theme = useTheme();
@@ -72,7 +75,11 @@ export function PricingMarketingCard({ plan, sx }: Props) {
           component="img"
           loading="lazy"
           alt={plan.license}
-          src={plan.icon}
+          src={
+            (isBasicLicense && iconPath('ic-plan-rocket-basic.svg')) ||
+            (isStarterLicense && iconPath('ic-plan-rocket-starter.svg')) ||
+            iconPath('ic-plan-rocket-premium.svg')
+          }
           sx={{ width: 64, height: 64 }}
         />
       </Box>
