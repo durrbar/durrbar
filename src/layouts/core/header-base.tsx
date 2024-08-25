@@ -216,6 +216,7 @@ export function HeaderBase({
                   <Button
                     data-slot="docs"
                     href={paths.docs.root}
+                    LinkComponent={RouterLink}
                     sx={{ px: 2 }}
                   >
                     Docs
