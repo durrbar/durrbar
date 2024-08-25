@@ -1,8 +1,14 @@
-import type { IProductItem } from 'src/types/product';
+import type { IPagination } from 'src/types/common';
+import type { IProductItem, IProductItemsPagination } from 'src/types/product';
 
 import { _mock } from './_mock';
 import { _tags } from './assets';
 
+
+// ----------------------------------------------------------------------
+
+// Define the number of products per page
+const PRODUCTS_PER_PAGE = 10;
 
 // ----------------------------------------------------------------------
 
@@ -302,3 +308,30 @@ export const _products: IProductItem[] = [...Array(20)].map((_, index) => {
       COLORS.slice(2, 6),
   };
 });
+
+export const _productsPagination = (page: number = 1): IProductItemsPagination => {
+  const totalProducts = _products.length;
+  const totalPages = Math.ceil(totalProducts / PRODUCTS_PER_PAGE);
+
+  // Calculate the start and end index for the current page
+  const startIndex = (page - 1) * PRODUCTS_PER_PAGE;
+  const endIndex = startIndex + PRODUCTS_PER_PAGE;
+  const paginatedPosts = _products.slice(startIndex, endIndex);
+
+  // Build pagination meta
+  const paginationMeta: IPagination = {
+    total: totalProducts,
+    perPage: PRODUCTS_PER_PAGE,
+    currentPage: page,
+    lastPage: totalPages,
+    firstPageUrl: `/api/posts?page=1`,
+    lastPageUrl: `/api/posts?page=${totalPages}`,
+    nextPageUrl: page < totalPages ? `/api/posts?page=${page + 1}` : null,
+    prevPageUrl: page > 1 ? `/api/posts?page=${page - 1}` : null,
+  };
+
+  return {
+    data: paginatedPosts,
+    meta: paginationMeta,
+  };
+};
