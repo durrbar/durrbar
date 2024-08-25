@@ -70,7 +70,6 @@ export default function LoginMFACardDialog({ onClose, isUserMFA, ...other }: Pro
 
       router.push(redirectPath);
     } catch (error) {
-      console.error(error);
       reset();
       setErrorMsg(typeof error === 'string' ? error : error.message);
     }

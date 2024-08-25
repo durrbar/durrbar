@@ -17,6 +17,7 @@ import { useCountdownSeconds } from 'src/hooks/use-countdown';
 
 import { EmailInboxIcon } from 'src/assets/icons';
 
+import { toast } from 'src/components/snackbar';
 import { Form } from 'src/components/hook-form';
 import { Iconify } from 'src/components/iconify';
 
@@ -73,7 +74,7 @@ export default function VerifyEmailView() {
 
       router.push(paths.auth.login);
     } catch (error) {
-      console.error(error);
+      toast.error(typeof error === 'string' ? error : error.message);
     }
   });
 
@@ -83,7 +84,7 @@ export default function VerifyEmailView() {
       await resendCodeRegister?.();
       await checkUserSession?.();
     } catch (error) {
-      console.error(error);
+      toast.error(typeof error === 'string' ? error : error.message);
     }
   }, [checkUserSession, startCountdown]);
 

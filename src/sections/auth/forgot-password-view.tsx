@@ -15,6 +15,7 @@ import { RouterLink } from 'src/routes/components';
 
 import { PasswordIcon } from 'src/assets/icons';
 
+import { toast } from 'src/components/snackbar';
 import { Iconify } from 'src/components/iconify';
 import { Form, Field } from 'src/components/hook-form';
 
@@ -59,7 +60,7 @@ export default function ForgotPasswordView() {
       const href = `${paths.auth.newPassword}?${searchParams}`;
       router.push(href);
     } catch (error) {
-      console.error(error);
+      toast.error(typeof error === 'string' ? error : error.message);
     }
   });
 

@@ -64,7 +64,6 @@ export async function credentialLogin({ email, password, remember }: SignInParam
 
         return res.data
     } catch (error) {
-        console.error('Error during sign in:', error);
         throw new Error(error.message || error);
     }
 }
@@ -105,7 +104,6 @@ export async function registerUser({
     try {
         await axios.post(endpoints.auth.register, params);
     } catch (error) {
-        console.error('Error during sign up:', error);
         throw new Error(error.message || error);
     }
 }
@@ -114,7 +112,6 @@ export async function logoutUser() {
     try {
         await axios.post(endpoints.auth.logout);
     } catch (error) {
-        console.error('Error during sign out:', error);
         throw new Error(error.message || error);
     }
 }

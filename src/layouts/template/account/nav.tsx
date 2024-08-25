@@ -57,7 +57,6 @@ export function NavAccountDesktop({ data, sx }: NavItemsProps) {
 
       router.replace('/');
     } catch (error) {
-      console.error(error);
       toast.error('Unable to logout!');
     }
   }, [checkUserSession, router]);

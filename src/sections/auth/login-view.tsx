@@ -85,7 +85,7 @@ export default function LoginView() {
       router.refresh();
     } catch (error) {
       reset();
-      setErrorMsg(typeof error?.data === 'string' ? error?.data : error?.data?.message);
+      setErrorMsg(typeof error === 'string' ? error : error.message);
     }
   });
 

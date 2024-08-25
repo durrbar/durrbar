@@ -90,7 +90,6 @@ export default function RegisterView() {
 
       router.push(href);
     } catch (error) {
-      console.error(error);
       reset();
       setErrorMsg(typeof error === 'string' ? error : error.message);
     }

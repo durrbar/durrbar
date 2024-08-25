@@ -16,6 +16,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useTranslate } from 'src/locales';
 import { PasswordIcon } from 'src/assets/icons';
 
+import { toast } from 'src/components/snackbar';
 import { Iconify } from 'src/components/iconify';
 import { Form, RHFTextField } from 'src/components/hook-form';
 
@@ -66,7 +67,7 @@ export default function ConfirmPasswordView() {
 
       router.push(returnTo as string);
     } catch (error) {
-      console.error(error);
+      toast.error(typeof error === 'string' ? error : error.message);
     }
   });
 
