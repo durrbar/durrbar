@@ -80,8 +80,8 @@ export const Image = forwardRef<HTMLSpanElement, ImageProps>(
         wrapperClassName={wrapperClassName || imageClasses.wrapper}
         placeholderSrc={
           visibleByDefault || disabledEffect
-            ? `${CONFIG.site.basePath}/assets/transparent.png`
-            : `${CONFIG.site.basePath}/assets/placeholder.svg`
+            ? `${CONFIG.site.basePath}/assets/core/transparent.png`
+            : `${CONFIG.site.basePath}/assets/core/placeholder.svg`
         }
         sx={{
           width: 1,

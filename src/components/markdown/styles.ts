@@ -104,16 +104,23 @@ export const StyledRoot = styled(ReactMarkdown)(({ theme }) => ({
   /**
    * Code Block
    */
+  /**
+   * Code Block
+   */
   [`& .${markdownClasses.content.codeBlock}`]: {
     position: 'relative',
     '& pre': {
       overflowX: 'auto',
       padding: theme.spacing(3),
-      color: theme.vars.palette.common.white,
+      color: theme.vars.palette.common.black,
       borderRadius: theme.shape.borderRadius,
-      backgroundColor: theme.vars.palette.grey[900],
+      backgroundColor: theme.vars.palette.background.neutral,
       fontFamily: "'JetBrainsMono', monospace",
       '& code': { fontSize: theme.typography.body2.fontSize },
+      [stylesMode.dark]: {
+        color: theme.vars.palette.common.white,
+        backgroundColor: theme.vars.palette.grey[800],
+      },
     },
   },
   /**
