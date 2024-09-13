@@ -58,7 +58,7 @@ export const pageLinks = [
   {
     order: '2',
     subheader: 'Help',
-    coverUrl: imagePath('menu_help.jpg'),
+    coverUrl: imagePath('faq.png'),
     items: [
       { title: 'FAQs', path: paths.faqs },
       { title: 'Support Center', path: paths.support.root },

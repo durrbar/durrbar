@@ -61,6 +61,7 @@ const StyledNavItem = styled(ButtonBase, {
   paddingRight: theme.spacing(1.5),
   color: theme.vars.palette.text.secondary,
   fontWeight: theme.typography.fontWeightMedium,
+  fontFamily: theme.typography.fontSecondaryFamily,
   ...(active && {
     color: theme.vars.palette.primary.main,
     fontWeight: theme.typography.fontWeightSemiBold,

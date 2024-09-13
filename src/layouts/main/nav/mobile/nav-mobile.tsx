@@ -74,8 +74,6 @@ export function NavMobile({ data, open, onClose, slots, sx }: NavMobileProps) {
             fullWidth
             variant="contained"
             color="primary"
-            rel="noopener"
-            target="_blank"
             href={paths.docs.root}
           >
             Documentation
