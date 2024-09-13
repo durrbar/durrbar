@@ -73,7 +73,7 @@ export function AboutHero() {
       <Grid container spacing={3} justifyContent="space-between" alignItems="center">
         {mdUp && (
           <Grid xs={12} md={6} lg={5}>
-            <Image alt="teams" src="/logo/durrbar-icon.svg" />
+            <Image alt="teams" src="/logo/logo-icon.svg" />
           </Grid>
         )}
 

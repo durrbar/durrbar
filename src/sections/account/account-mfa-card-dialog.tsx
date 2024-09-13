@@ -92,7 +92,7 @@ export default function AccountMFACardDialog({ onClose, setMfa, ...other }: Prop
               size={200}
               value={code as string}
               imageSettings={{
-                src: `/logo/durrbar-icon.svg`,
+                src: `/logo/icon.svg`,
                 x: undefined,
                 y: undefined,
                 height: 24,

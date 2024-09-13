@@ -222,7 +222,7 @@ export default function HomeHero() {
         },
       }}
     >
-      <Image priority alt="Logo" width="500" height="500" src="/logo/durrbar-icon.svg" />
+      <Image priority alt="Logo" width="500" height="500" src="/logo/logo-icon.svg" />
     </Stack>
   );
 

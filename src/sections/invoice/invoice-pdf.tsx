@@ -96,7 +96,7 @@ export function InvoicePDF({ invoice, currentStatus }: Props) {
 
   const renderHeader = (
     <View style={[styles.container, styles.mb40]}>
-      <Image source="/logo/durrbar-full-logo.svg" style={{ width: 134, height: 25 }} />
+      <Image source="/logo/logo-full.svg" style={{ width: 134, height: 25 }} />
 
       <View style={{ alignItems: 'flex-end', flexDirection: 'column' }}>
         <Text style={[styles.h3, { textTransform: 'capitalize' }]}>{currentStatus}</Text>

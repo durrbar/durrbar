@@ -179,7 +179,7 @@ export function InvoiceDetails({ invoice }: Props) {
           <Box
             component="img"
             alt="logo"
-            src="/logo/durrbar-full-logo.svg"
+            src="/logo/logo-full.svg"
             sx={{ width: 134, height: 25 }}
           />
 
