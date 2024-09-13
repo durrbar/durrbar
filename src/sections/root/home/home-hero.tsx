@@ -15,7 +15,6 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { CONFIG } from 'src/config-global';
 import { secondaryFont } from 'src/theme/core';
-import { HEADER } from 'src/layouts/config-layout';
 import { bgBlur, varAlpha, bgGradient, textGradient } from 'src/theme/styles';
 
 import { varFade, MotionContainer } from 'src/components/animate';
@@ -41,9 +40,6 @@ const StyledWrapper = styled('div')(({ theme }) => ({
   height: '100%',
   overflow: 'hidden',
   position: 'relative',
-  [theme.breakpoints.up('md')]: {
-    marginTop: HEADER.H_DESKTOP_OFFSET,
-  },
 }));
 
 const StyledTextGradient = styled(m.h1)(({ theme }) => ({
@@ -132,7 +128,7 @@ export default function HomeHero() {
         maxWidth: 480,
         opacity: opacity > 0 ? opacity : 0,
         mt: {
-          md: `-${HEADER.H_DESKTOP + percent * 2.5}px`,
+          md: `-${percent * 2.5}px`,
         },
       }}
     >
@@ -218,7 +214,7 @@ export default function HomeHero() {
         height: 1,
         opacity: opacity > 0 ? opacity : 0,
         mt: {
-          md: `-${HEADER.H_DESKTOP + percent * 2.5}px`,
+          md: `-${percent * 2.5}px`,
         },
       }}
     >

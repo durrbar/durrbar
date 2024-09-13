@@ -13,7 +13,9 @@ import { MenuItem, InputAdornment } from '@mui/material';
 
 import { fDate, fDateTime } from 'src/utils/format-time';
 
+import { varAlpha } from 'src/theme/styles';
 import { allLangs, useTranslate } from 'src/locales';
+import { UserPhoto } from 'src/layouts/template/account';
 
 import { toast } from 'src/components/snackbar';
 import { Iconify } from 'src/components/iconify';
@@ -93,66 +95,79 @@ export default function AccountPersonalView() {
   });
 
   return (
-    <Form methods={methods} onSubmit={onSubmit}>
+    <div>
       <Typography variant="h5" sx={{ mb: 3 }}>
         Personal
       </Typography>
 
-      <Box
-        rowGap={2.5}
-        columnGap={2}
-        display="grid"
-        gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
-      >
-        <Field.Text name="firstName" label="First Name" />
+      <UserPhoto
+        sx={{
+          p: 3,
+          mt: 3,
+          borderRadius: 2,
+          display: { xs: 'flex', md: 'none' },
+          border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
+        }}
+      />
 
-        <Field.Text name="lastName" label="Last Name" />
+      <Form methods={methods} onSubmit={onSubmit}>
+        <Box
+          rowGap={2.5}
+          columnGap={2}
+          display="grid"
+          gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }}
+          sx={{ my: 3 }}
+        >
+          <Field.Text name="firstName" label="First Name" />
 
-        <Field.Text
-          name="userName"
-          label="Username"
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Iconify icon="fontisto:at" />
-              </InputAdornment>
-            ),
-          }}
-        />
+          <Field.Text name="lastName" label="Last Name" />
 
-        <Field.Text name="email" label="Email Address" />
+          <Field.Text
+            name="userName"
+            label="Username"
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Iconify icon="fontisto:at" />
+                </InputAdornment>
+              ),
+            }}
+          />
 
-        <Field.Phone name="phoneNumber" label="Phone Number" />
+          <Field.Text name="email" label="Email Address" />
 
-        <Field.DatePicker label="Birthday" name="birthday" />
+          <Field.Phone name="phoneNumber" label="Phone Number" />
 
-        <Field.Select native name="gender" label="Gender">
-          {GENDER_OPTIONS.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </Field.Select>
+          <Field.DatePicker label="Birthday" name="birthday" />
 
-        <Field.Select name="locale" label="Language">
-          {allLangs.map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-              {option.label}
-            </MenuItem>
-          ))}
-        </Field.Select>
-      </Box>
+          <Field.Select native name="gender" label="Gender">
+            {GENDER_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </Field.Select>
 
-      <LoadingButton
-        color="inherit"
-        size="large"
-        type="submit"
-        variant="contained"
-        loading={isSubmitting}
-        sx={{ my: 3 }}
-      >
-        Save Changes
-      </LoadingButton>
-    </Form>
+          <Field.Select name="locale" label="Language">
+            {allLangs.map((option) => (
+              <MenuItem key={option.value} value={option.value}>
+                {option.label}
+              </MenuItem>
+            ))}
+          </Field.Select>
+        </Box>
+
+        <Box sx={{ textAlign: 'right' }}>
+          <LoadingButton
+            color="inherit"
+            type="submit"
+            variant="contained"
+            loading={isSubmitting}
+          >
+            Save Changes
+          </LoadingButton>
+        </Box>
+      </Form>
+    </div>
   );
 }

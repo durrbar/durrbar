@@ -11,9 +11,6 @@ import Divider from '@mui/material/Divider';
 import Popover from '@mui/material/Popover';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import ListItemText from '@mui/material/ListItemText';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemButton from '@mui/material/ListItemButton';
 import ButtonBase, { buttonBaseClasses } from '@mui/material/ButtonBase';
 import { useTheme, type Theme, type SxProps } from '@mui/material/styles';
 
@@ -101,29 +98,6 @@ export function NavAccountDesktop({ data, sx }: NavItemsProps) {
       <Box sx={{ py: 1.5, px: 3 }}>
         <NavItem title="Logout" icon={<Iconify icon="carbon:logout" />} onClick={handleLogout} />
       </Box>
-
-      <Divider sx={{ borderStyle: 'dashed' }} />
-
-      <Stack sx={{ my: 1, px: 2, color: 'error.main' }}>
-        <ListItemButton
-          sx={{
-            px: 1,
-            height: 44,
-            borderRadius: 1,
-          }}
-          onClick={handleLogout}
-        >
-          <ListItemIcon>
-            <Iconify icon="carbon:logout" />
-          </ListItemIcon>
-          <ListItemText
-            primary="Logout"
-            primaryTypographyProps={{
-              typography: 'body2',
-            }}
-          />
-        </ListItemButton>
-      </Stack>
     </Stack>
   );
 }

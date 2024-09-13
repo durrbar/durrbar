@@ -29,7 +29,7 @@ import { Logo } from 'src/components/logo';
 import { Iconify, SocialIcon } from 'src/components/iconify';
 
 import { ThemeMode } from '../components/theme-mode';
-import { pageLinks as listItems } from '../main-config-navigation';
+import { pageLinks as listItems } from '../config-nav-main';
 
 import type { NavChildrenProps } from './nav/types';
 
