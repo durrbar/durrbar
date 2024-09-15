@@ -1,6 +1,6 @@
 import type { Theme } from '@mui/material/styles';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -15,51 +15,25 @@ import { Scrollbar } from 'src/components/scrollbar';
 
 import { NavItem } from './nav-item';
 import { Subheader } from './styles';
-import { useHeadingScroll } from './hooks';
+import { useToc, useTocHighlight } from './hooks';
 
-import type { NavItemBase } from './types';
 
 // ----------------------------------------------------------------------
 
 export function Sidebar() {
     const theme = useTheme();
     const [open, setOpen] = useState(true);
-    const [toc, setToc] = useState<NavItemBase[]>([]);
 
-    const activeId = useHeadingScroll();
+    const pathname = usePathname();
+
+    const toc = useToc(pathname); // Get the TOC for the current page
+    const { currentIndex } = useTocHighlight();
 
     const handleToggle = useCallback(() => {
         setOpen((prev) => !prev);
     }, []);
 
     const cssVars = createCssVars(theme);
-
-    const pathname = usePathname();
-
-    useEffect(() => {
-        if (typeof window === 'undefined') return; // Ensure this only runs on the client side
-
-        // Select all h1 and h2 elements from the DOM
-        const headings = Array.from(document.querySelectorAll('h1, h2'));
-
-        if (headings.length === 0) return; // Exit if no headings are found
-
-        const menuItems: NavItemBase[] = [];
-
-        headings.forEach((heading) => {
-            const text = heading.textContent?.trim() || ''; // Extract the text content of the heading
-            const id = heading.id || text.toLowerCase().replace(/\s+/g, '-'); // Use existing ID or generate one
-
-            const subItem: NavItemBase = {
-                title: text,
-                path: `#${id}`,
-            };
-
-            menuItems.push(subItem); // Add each heading as a NavItemBase
-        });
-
-        setToc(menuItems); // Set the TOC state with the generated items
-    }, [pathname]); // Only run this effect once on mount
 
     return (
         <Box
@@ -96,14 +70,14 @@ export function Sidebar() {
                                 gap: 'var(--nav-item-gap)',
                             }}
                         >
-                            {toc.map((list) => (
+                            {toc.map((list, i) => (
                                 <NavItem
                                     key={list.path}
                                     // slots
                                     path={list.path}
                                     title={list.title}
                                     // state
-                                    active={list.path === `#${activeId}`}
+                                    active={i === currentIndex}
                                     // styles
                                     sx={{ ...maxLine({ line: 1 }) }}
                                 // actions

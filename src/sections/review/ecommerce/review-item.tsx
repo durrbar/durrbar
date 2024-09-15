@@ -7,7 +7,6 @@ import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import Rating from '@mui/material/Rating';
 import Divider from '@mui/material/Divider';
-import Tooltip from '@mui/material/Tooltip';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { Box, InputAdornment } from '@mui/material';
@@ -106,10 +105,9 @@ export function ReviewItem({
                     color: 'primary.main',
                     typography: 'caption',
                   }}
+                  title="Verified purchase"
                 >
-                  <Tooltip title="Verified purchase" arrow placement='right'>
-                    <Iconify icon="ic:round-verified" aria-label='Verified purchase' width={16} />
-                  </Tooltip>
+                  <Iconify icon="ic:round-verified" aria-label="Verified purchase" width={16} />
                 </Stack>
               )}
             </Stack>

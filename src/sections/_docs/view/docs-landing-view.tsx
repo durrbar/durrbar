@@ -1,6 +1,5 @@
 'use client';
 
-
 import Link from '@mui/material/Link';
 
 import { isExternalLink } from 'src/routes/utils';
@@ -15,13 +14,26 @@ import { Markdown } from 'src/components/markdown';
 import { markdownClasses } from 'src/components/markdown/classes';
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
+import Intro from '../components/mdx/intro';
+import Diagram from '../components/mdx/diagram-one';
 import { Heading } from '../components/mdx/heading';
+import DiagramGroup from '../components/mdx/diagram-group';
+import YouWillLearn from '../components/mdx/you-will-learn';
 
 // ----------------------------------------------------------------------
 
 type ComponentTag = {
     [key: string]: any;
 };
+
+interface DiagramProps {
+    name: string;
+    alt: string;
+    height: string;
+    width: string;
+    children: string;
+    captionPosition: 'top' | 'bottom' | null;
+}
 
 const components = {
     img: ({ node, ...other }: ComponentTag) => (
@@ -67,6 +79,21 @@ const components = {
     h4: (props: any) => <Heading variant="h4" {...props} />,
     h5: (props: any) => <Heading variant="h5" {...props} />,
     h6: (props: any) => <Heading variant="h6" {...props} />,
+    diagram: ({ name, alt, height, width, children, captionPosition }: DiagramProps) => (
+        <Diagram
+            name={name}
+            height={parseInt(height.replace(/[{}]/g, ''), 10)}
+            width={parseInt(width.replace(/[{}]/g, ''), 10)}
+            alt={alt}
+            children={children}
+            captionPosition={captionPosition}
+        />
+    ),
+    diagramgroup: ({ children }: { children: React.ReactNode }) => (
+        <DiagramGroup>{children}</DiagramGroup>
+    ),
+    intro: (props: any) => <Intro {...props} />,
+    youwilllearn: (props: any) => <YouWillLearn {...props} />,
 };
 
 // ----------------------------------------------------------------------

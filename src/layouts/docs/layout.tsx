@@ -86,7 +86,7 @@ export function DocsLayout({ sx, children, data }: DocsLayoutProps) {
               toolbar: {
                 sx: {
                   [`& [data-slot="logo"]`]: {
-                    display: 'none',
+                    display: { xs: 'block', lg: 'none' },
                   },
                   [`& [data-area="right"]`]: {
                     gap: { xs: 0, sm: 0.75 },

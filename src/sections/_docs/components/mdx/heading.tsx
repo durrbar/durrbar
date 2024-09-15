@@ -1,8 +1,9 @@
 import React from 'react';
 
 import Link from '@mui/material/Link';
-import LinkIcon from '@mui/icons-material/Link';
 import { Box, Typography } from '@mui/material';
+
+import { Iconify } from 'src/components/iconify';
 
 interface HeadingProps {
     children: React.ReactNode;
@@ -12,10 +13,16 @@ interface HeadingProps {
 export const Heading = ({ children, variant }: HeadingProps) => {
     const id = children?.toString().toLowerCase().replace(/\s+/g, '-');
 
+    let label = 'Link for this heading';
+    if (typeof children === 'string') {
+        label = `Link for ${children}`;
+    }
+
     return (
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
             <Typography
                 id={id}
+                noWrap
                 variant={variant}
                 component={variant}
                 sx={{
@@ -31,14 +38,16 @@ export const Heading = ({ children, variant }: HeadingProps) => {
                 {(variant === 'h1' || variant === 'h2') && (
                     <Link
                         href={`#${id}`}
-                        aria-label={`Link for ${children}`}
+                        title={label}
+                        aria-label={label}
+                        className='mdx-header-anchor'
                         sx={{
-                            color: 'text.secondary',
+                            color: 'text.disabled',
                             visibility: 'hidden', // Start as hidden
-                            marginLeft: 1, // Optional: Add space between heading and icon
+                            marginLeft: 2, // Optional: Add space between heading and icon
                         }}
                     >
-                        <LinkIcon />
+                        <Iconify icon="mingcute:link-line" />
                     </Link>
                 )}
             </Typography>
