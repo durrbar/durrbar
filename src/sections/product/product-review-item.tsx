@@ -1,16 +1,22 @@
-// @mui
+import type { IProductReview } from 'src/types/product';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
 import Avatar from '@mui/material/Avatar';
+// import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
-// utils
-import { fDate } from 'src/utils/format-time';
-// types
-import { IProductReview } from 'src/types/product';
-// components
-import Iconify from 'src/components/iconify';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+
+import { fDateTime } from 'src/utils/format-time';
+
+import { Iconify } from 'src/components/iconify';
+
+// import { useAuthContext } from 'src/auth/hooks';
+
+import { ProductReviewNewEditForm } from './product-review-new-edit-form';
 
 // ----------------------------------------------------------------------
 
@@ -18,8 +24,49 @@ type Props = {
   review: IProductReview;
 };
 
-export default function ProductReviewItem({ review }: Props) {
-  const { name, rating, comment, postedAt, avatarUrl, attachments, isPurchased } = review;
+export function ProductReviewItem({ review }: Props) {
+  const editReview = useBoolean();
+
+  const { avatarUrl, name, rating, comment, postedAt, attachments, isPurchased } = review;
+
+  // const { user } = useAuthContext();
+
+  // const renderButton = (
+  //   <Stack
+  //     spacing={2}
+  //     alignItems="center"
+  //     justifyContent={{ xs: 'start', md: 'center' }}
+  //     direction={{
+  //       xs: 'row',
+  //       md: 'column',
+  //     }}
+  //     sx={{
+  //       mx: { md: 5 },
+  //       width: { md: 240 },
+  //       minWidth: { md: 200 },
+  //       maxWidth: { md: 240 },
+  //       textAlign: { md: 'center' },
+  //     }}
+  //   >
+  //     <Button
+  //       variant="soft"
+  //       color="warning"
+  //       onClick={editReview.onTrue}
+  //       startIcon={<Iconify icon="solar:pen-bold" />}
+  //     >
+  //       Edit your review
+  //     </Button>
+
+  //     <Button
+  //       variant="soft"
+  //       color="error"
+  //       onClick={editReview.onTrue}
+  //       startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}
+  //     >
+  //       Delete your review
+  //     </Button>
+  //   </Stack>
+  // );
 
   const renderInfo = (
     <Stack
@@ -30,7 +77,10 @@ export default function ProductReviewItem({ review }: Props) {
         md: 'column',
       }}
       sx={{
+        mx: { md: 5 },
         width: { md: 240 },
+        minWidth: { md: 200 },
+        maxWidth: { md: 240 },
         textAlign: { md: 'center' },
       }}
     >
@@ -44,7 +94,7 @@ export default function ProductReviewItem({ review }: Props) {
 
       <ListItemText
         primary={name}
-        secondary={fDate(postedAt)}
+        secondary={fDateTime(postedAt)}
         primaryTypographyProps={{ noWrap: true, typography: 'subtitle2', mb: 0.5 }}
         secondaryTypographyProps={{ noWrap: true, typography: 'caption', component: 'span' }}
       />
@@ -100,17 +150,27 @@ export default function ProductReviewItem({ review }: Props) {
   );
 
   return (
-    <Stack
-      spacing={2}
-      direction={{
-        xs: 'column',
-        md: 'row',
-      }}
-      sx={{ mt: 5, px: { xs: 2.5, md: 0 } }}
-    >
-      {renderInfo}
+    <>
+      <Stack
+        spacing={2}
+        direction={{
+          xs: 'column',
+          md: 'row',
+        }}
+        sx={{ mt: 5, px: { xs: 2.5, md: 0 } }}
+      >
+        {renderInfo}
 
-      {renderContent}
-    </Stack>
+        {renderContent}
+
+        {/* {!!user && userID === user.id && renderButton} */}
+      </Stack>
+
+      <ProductReviewNewEditForm
+        currentReview={review}
+        open={editReview.value}
+        onClose={editReview.onFalse}
+      />
+    </>
   );
 }

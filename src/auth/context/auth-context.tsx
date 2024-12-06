@@ -1,9 +1,11 @@
 'use client';
 
 import { createContext } from 'react';
-//
-import { AmplifyContextType } from '../types';
+
+import type { AuthContextValue } from '../types';
 
 // ----------------------------------------------------------------------
 
-export const AuthContext = createContext({} as AmplifyContextType);
+export const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+
+export const AuthConsumer = AuthContext.Consumer;

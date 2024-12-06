@@ -1,113 +1,107 @@
-import { useEffect, useState } from 'react';
-// @mui
+import { useState, useEffect } from 'react';
+
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import CardHeader from '@mui/material/CardHeader';
-import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import SecurityIcon from '@mui/icons-material/Security';
-// hooks
+
+// import { useRouter } from 'src/routes/hooks';
+
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { toast } from 'src/components/snackbar';
+
 import { useAuthContext } from 'src/auth/hooks';
-import { useSnackbar } from 'src/components/snackbar';
-//
+import { enableMFA, disableMFA } from 'src/auth/context';
+
 import AccountMFACardDialog from './account-mfa-card-dialog';
 //
-import { Auth } from 'aws-amplify';
 
 // ----------------------------------------------------------------------
 
 export default function AccountMFA() {
-    
   const newCard = useBoolean();
 
   const { user } = useAuthContext();
 
-  const { enqueueSnackbar } = useSnackbar();
+  const [mfa, setMfa] = useState<boolean>(false);
 
-  const [mfa, setMfa] = useState<boolean>();
+  console.log('AccountMFA [mfa, setMfa]', mfa);
+
+  // const router = useRouter();
+
+  // const searchParams = new URLSearchParams({ returnTo: window.location.pathname }).toString();
 
   useEffect(() => {
-    if (user?.preferredMFA === "NOMFA") {
-      setMfa(false);
-    } else if (
-      (user?.preferredMFA === 'SMS_MFA') || 
-      (user?.preferredMFA === 'SOFTWARE_TOKEN_MFA')) {
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (user?.has2FA) {
       setMfa(true);
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [user?.has2FA]);
 
-  async function enableSmsType() {
-    // Select NOMFA as preferred
-    try {
-      const user = await Auth.currentAuthenticatedUser();
-      await Auth.setPreferredMFA(user, 'SMS');
-      setMfa(true);
-      enqueueSnackbar('Update success!');
-    } catch (error) {
-      console.log('error setting up MFA type', error);
-      enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: "error" });
-    }
-  };
+  // async function enableSmsType() {
+  //   try {
+  //     setMfa(true);
+  //     enqueueSnackbar('Update success!');
+  //   } catch (error) {
+  //     console.log('error setting up MFA type', error);
+  //     enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: 'error' });
+  //   }
+  // }
+
+  async function handleEnableMFA() {
+    await enableMFA();
+    setMfa(true);
+    toast('Update success!');
+  }
 
   async function disableMFAType() {
     // Select NOMFA as preferred
     try {
-      const user = await Auth.currentAuthenticatedUser();
-      await Auth.setPreferredMFA(user, 'NOMFA');
+      // const user = await Auth.currentAuthenticatedUser();
+      await disableMFA();
       setMfa(false);
-      enqueueSnackbar('Update success!');
+      toast('Update success!');
     } catch (error) {
       console.log('error setting up MFA type', error);
-      enqueueSnackbar(typeof error === 'string' ? error : error.message, { variant: "error" });
+      toast.error(typeof error === 'string' ? error : error.message);
     }
-  };
+  }
 
   return (
     <>
-    <Card sx={{ my: 3 }}>
-        <CardHeader
-          title="Multi-factor authentication"
-        />
-        
+      <Card sx={{ my: 3 }}>
+        <CardHeader title="Multi-factor authentication" />
+
         <Stack spacing={2} sx={{ p: 2 }}>
-          <SecurityIcon color={mfa ? "success" : "error"} sx={{ mx: 'auto', height: 100, width: 100 }} />
+          <SecurityIcon
+            color={mfa ? 'success' : 'error'}
+            sx={{ mx: 'auto', height: 100, width: 100 }}
+          />
           <Typography align="justify" gutterBottom variant="caption" color="silver">
-            Two-factor authentication adds an extra layer of security to your account.
-            To log in, in addition you&apos;ll need to provide a 6 digit code.
+            Two-factor authentication adds an extra layer of security to your account. To log in, in
+            addition you&apos;ll need to provide a 6 digit code.
           </Typography>
-            {(mfa === false) ? ( <>
-              <Button type='button' onClick={newCard.onTrue} variant='outlined' color='primary' >
-                Enable Authenticator
-              </Button>
-              <Divider
-                sx={{
-                  // my: 0.5,
-                  typography: 'overline',
-                  color: 'text.disabled',
-                  '&::before, ::after': {
-                    borderTopStyle: 'dashed',
-                  },
-                }}
-                >
-                  OR
-              </Divider>
-              <Button type='button' onClick={enableSmsType} variant='outlined' color='primary' >
-                Enable SMS
-              </Button>
-              </>) :
-              <Button type='button' onClick={disableMFAType} variant='outlined' color='error' >
-                Disable
-              </Button>
-            }
+          {mfa === false ? (
+            <Button
+              type="button"
+              onClick={() => handleEnableMFA()}
+              variant="outlined"
+              color="primary"
+            >
+              Enable MFA
+            </Button>
+          ) : (
+            <Button type="button" onClick={() => disableMFAType()} variant="outlined" color="error">
+              Disable
+            </Button>
+          )}
         </Stack>
+      </Card>
 
-        
-    </Card>
-
-    <AccountMFACardDialog open={newCard.value} onClose={newCard.onFalse} setMfa={setMfa} />
+      <AccountMFACardDialog open={newCard.value} onClose={newCard.onFalse} setMfa={setMfa} />
     </>
   );
 }

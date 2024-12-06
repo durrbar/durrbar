@@ -1,9 +1,11 @@
-import * as Yup from 'yup';
-import { useCallback, useMemo, useEffect } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
+import type { IPostItem } from 'src/types/blog';
+import type { SingleFilePreviewProps } from 'src/components/upload';
+
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useMemo, useEffect, useCallback } from 'react';
+
 import Chip from '@mui/material/Chip';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -12,28 +14,24 @@ import Switch from '@mui/material/Switch';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
 import FormControlLabel from '@mui/material/FormControlLabel';
-// hooks
+
+import { useRouter } from 'src/routes/hooks';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
-// routes
-import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks';
-// _mock
-import { _tags } from 'src/_mock';
-// types
-import { IPostItem } from 'src/types/blog';
-// components
-import { CustomFile } from 'src/components/upload';
-import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, {
-  RHFEditor,
-  RHFUpload,
-  RHFTextField,
-  RHFAutocomplete,
-} from 'src/components/hook-form';
-//
-import PostDetailsPreview from './post-details-preview';
+
+import { endpoints } from 'src/utils/axios-old';
+
+import { useGetTags } from 'src/actions/tag';
+import { createPost, updatePost } from 'src/actions/blog';
+
+import { toast } from 'src/components/snackbar';
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
+import { Form, Field, RHFEditor, RHFTextField, RHFAutocomplete } from 'src/components/hook-form';
+
+import { PostDetailsPreview } from './post-details-preview';
 
 // ----------------------------------------------------------------------
 
@@ -41,25 +39,28 @@ type Props = {
   currentPost?: IPostItem;
 };
 
-export default function PostNewEditForm({ currentPost }: Props) {
+export function PostNewEditForm({ currentPost }: Props) {
   const router = useRouter();
+
+  const { tags: newTags } = useGetTags(`${endpoints.tag.dashboard}`);
+
+  const tags = newTags.map((option) => option.name.en);
 
   const mdUp = useResponsive('up', 'md');
 
-  const { enqueueSnackbar } = useSnackbar();
-
   const preview = useBoolean();
 
-  const NewBlogSchema = Yup.object().shape({
-    title: Yup.string().required('Title is required'),
-    description: Yup.string().required('Description is required'),
-    content: Yup.string().required('Content is required'),
-    coverUrl: Yup.mixed<any>().nullable().required('Cover is required'),
-    tags: Yup.array().min(2, 'Must have at least 2 tags'),
-    metaKeywords: Yup.array().min(1, 'Meta keywords is required'),
-    // not required
-    metaTitle: Yup.string(),
-    metaDescription: Yup.string(),
+  const NewBlogSchema = zod.object({
+    title: zod.string().min(1, { message: 'Title is required!' }),
+    description: zod.string().min(1, { message: 'Description is required!' }),
+    content: schemaHelper.editor().min(100, { message: 'Content must be at least 100 characters' }),
+    coverUrl: schemaHelper.file({ message: { required_error: 'Cover is required!' } }),
+    tags: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
+    metaKeywords: zod.string().array().nonempty({ message: 'Meta keywords is required!' }),
+    duration: zod.string().min(1, { message: 'Duration is required' }),
+    publish: zod.string().min(1),
+    metaTitle: zod.string().min(1),
+    metaDescription: zod.string(),
   });
 
   const defaultValues = useMemo(
@@ -67,17 +68,21 @@ export default function PostNewEditForm({ currentPost }: Props) {
       title: currentPost?.title || '',
       description: currentPost?.description || '',
       content: currentPost?.content || '',
-      coverUrl: currentPost?.coverUrl || null,
-      tags: currentPost?.tags || [],
-      metaKeywords: currentPost?.metaKeywords || [],
+      coverUrl: null,
+      tags: (currentPost && currentPost?.tags?.map((option) => option)) || [],
+      metaKeywords:
+        (currentPost && (JSON.parse(currentPost?.metaKeywords as string) as string[])) || [],
       metaTitle: currentPost?.metaTitle || '',
+      publish: currentPost?.publish || '',
       metaDescription: currentPost?.metaDescription || '',
+      duration: currentPost?.duration || '',
     }),
+
     [currentPost]
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewBlogSchema),
+    resolver: zodResolver(NewBlogSchema),
     defaultValues,
   });
 
@@ -99,31 +104,60 @@ export default function PostNewEditForm({ currentPost }: Props) {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      // data.metaKeywords = JSON.stringify(data.metaKeywords)
+      if (currentPost) {
+        await updatePost(data as unknown as Partial<IPostItem>, currentPost?.id);
+      } else {
+        await createPost(data as unknown as IPostItem);
+      }
       reset();
       preview.onFalse();
-      enqueueSnackbar(currentPost ? 'Update success!' : 'Create success!');
-      router.push(paths.dashboard.post.root);
-      console.info('DATA', data);
+      toast.success(currentPost ? 'Update success!' : 'Create success!');
+      // router.push(paths.dashboard.post.root);
+      router.back();
+      // console.info('DATA', data);
     } catch (error) {
-      console.error(error);
+      console.error(error?.data?.message);
     }
   });
 
-  const handleDrop = useCallback(
-    (acceptedFiles: File[]) => {
-      const file = acceptedFiles[0];
+  // const handleDrop = useCallback(
+  //   async (acceptedFiles: File[]) => {
+  //     const file = acceptedFiles[0];
 
-      const newFile = Object.assign(file, {
-        preview: URL.createObjectURL(file),
-      });
+  //     const options = {
+  //       maxSizeMB: 0.2,
+  //       maxWidthOrHeight: 1080,
+  //       useWebWorker: true,
+  //     };
 
-      if (file) {
-        setValue('coverUrl', newFile, { shouldValidate: true });
-      }
-    },
-    [setValue]
-  );
+  //     if (file) {
+  //       const compressedFile = await imageCompression(file, options);
+
+  //       const photo = new File([compressedFile], compressedFile.name, {
+  //         type: compressedFile.type,
+  //       });
+
+  //       // create a new FormData object and append the file to it
+  //       const formData = new FormData();
+  //       formData.append('photo', photo);
+
+  //       const res = await axios.post('api/v1/dashboard/posts/image', formData, {
+  //         headers: {
+  //           'Content-Type': 'multipart/form-data',
+  //         },
+  //       });
+
+  //       const newFile = Object.assign(compressedFile, {
+  //         file: URL.createObjectURL(compressedFile),
+  //         uploadKey: res?.data?.path,
+  //       });
+
+  //       setValue('coverUrl', newFile.uploadKey, { shouldValidate: true });
+  //     }
+  //   },
+  //   [setValue]
+  // );
 
   const handleRemoveFile = useCallback(() => {
     setValue('coverUrl', null);
@@ -153,15 +187,15 @@ export default function PostNewEditForm({ currentPost }: Props) {
 
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Content</Typography>
-              <RHFEditor simple name="content" />
+              <RHFEditor name="content" />
             </Stack>
 
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Cover</Typography>
-              <RHFUpload
+              <Field.Upload
                 name="coverUrl"
                 maxSize={3145728}
-                onDrop={handleDrop}
+                // onDrop={handleDrop}
                 onDelete={handleRemoveFile}
               />
             </Stack>
@@ -189,13 +223,15 @@ export default function PostNewEditForm({ currentPost }: Props) {
           {!mdUp && <CardHeader title="Properties" />}
 
           <Stack spacing={3} sx={{ p: 3 }}>
+            <RHFTextField name="duration" label="Duration" />
+
             <RHFAutocomplete
               name="tags"
               label="Tags"
               placeholder="+ Tags"
               multiple
               freeSolo
-              options={_tags.map((option) => option)}
+              options={tags?.map((option) => option)}
               getOptionLabel={(option) => option}
               renderOption={(props, option) => (
                 <li {...props} key={option}>
@@ -233,7 +269,7 @@ export default function PostNewEditForm({ currentPost }: Props) {
               multiple
               freeSolo
               disableCloseOnSelect
-              options={_tags.map((option) => option)}
+              options={tags?.map((option) => option)}
               getOptionLabel={(option) => option}
               renderOption={(props, option) => (
                 <li {...props} key={option}>
@@ -253,8 +289,6 @@ export default function PostNewEditForm({ currentPost }: Props) {
                 ))
               }
             />
-
-            <FormControlLabel control={<Switch defaultChecked />} label="Enable comments" />
           </Stack>
         </Card>
       </Grid>
@@ -266,7 +300,14 @@ export default function PostNewEditForm({ currentPost }: Props) {
       {mdUp && <Grid md={4} />}
       <Grid xs={12} md={8} sx={{ display: 'flex', alignItems: 'center' }}>
         <FormControlLabel
-          control={<Switch defaultChecked />}
+          control={
+            <Switch
+              checked={values.publish === 'published'}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => {
+                if (checked) { setValue('publish', 'published') } else { setValue('publish', 'draft') };
+              }}
+            />
+          }
           label="Publish"
           sx={{ flexGrow: 1, pl: 3 }}
         />
@@ -289,7 +330,7 @@ export default function PostNewEditForm({ currentPost }: Props) {
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
         {renderDetails}
 
@@ -305,7 +346,7 @@ export default function PostNewEditForm({ currentPost }: Props) {
         coverUrl={
           typeof values.coverUrl === 'string'
             ? values.coverUrl
-            : `${(values.coverUrl as CustomFile)?.preview}`
+            : `${(values.coverUrl as unknown as SingleFilePreviewProps)?.file}`
         }
         //
         open={preview.value}
@@ -314,6 +355,6 @@ export default function PostNewEditForm({ currentPost }: Props) {
         onClose={preview.onFalse}
         onSubmit={onSubmit}
       />
-    </FormProvider>
+    </Form>
   );
 }

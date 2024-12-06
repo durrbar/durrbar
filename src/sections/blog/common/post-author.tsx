@@ -1,0 +1,66 @@
+import type { IAuthor } from 'src/types/common';
+
+import Stack from '@mui/material/Stack';
+import Avatar from '@mui/material/Avatar';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+
+import { fDate } from 'src/utils/format-time';
+
+import { _socials } from 'src/_mock';
+
+import { Iconify } from 'src/components/iconify';
+
+// ----------------------------------------------------------------------
+
+type Props = {
+  author: IAuthor;
+};
+
+export function PostAuthor({ author }: Props) {
+  return (
+    <Stack
+      direction="row"
+      spacing={{ xs: 3, md: 4 }}
+      sx={{
+        py: { xs: 5, md: 4 },
+      }}
+    >
+      <Avatar src={author?.avatarUrl} sx={{ width: 96, height: 96 }} />
+
+      <Stack spacing={2}>
+        <Stack
+          spacing={2}
+          alignItems={{ md: 'center' }}
+          direction={{ xs: 'column', md: 'row' }}
+          justifyContent={{ md: 'space-between' }}
+        >
+          <Stack spacing={0.5}>
+            <Typography variant="h5">{author?.name}</Typography>
+
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              HR Manager
+            </Typography>
+          </Stack>
+
+          <Stack direction="row">
+            {_socials.map((social) => (
+              <IconButton key={social.value}>
+                <Iconify icon={social.icon} sx={{ color: social.color }} />
+              </IconButton>
+            ))}
+          </Stack>
+        </Stack>
+
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          Integer tincidunt. Nullam dictum felis eu pede mollis pretium. Maecenas ullamcorper, dui
+          et placerat feugiat, eros pede varius nisi, condimentum viverra felis nunc et lorem.
+        </Typography>
+
+        <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+          Member since {fDate(author?.createdAt)}
+        </Typography>
+      </Stack>
+    </Stack>
+  );
+}

@@ -1,10 +1,10 @@
-import SupportView from 'src/sections/zone/support/view/support-view';
+import { CONFIG } from 'src/config-global';
+
+import SupportView from 'src/sections/support/view/support-view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Support',
-};
+export const metadata = { title: `Support - ${CONFIG.site.name}` };
 
 export default function SupportPage() {
   return <SupportView />;

@@ -1,34 +1,32 @@
 'use client';
 
-import { useEffect, useCallback, useState } from 'react';
-// @mui
-import { alpha } from '@mui/material/styles';
+import { useState, useEffect, useCallback } from 'react';
+
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
 import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import Typography from '@mui/material/Typography';
-// _mock
-import { PRODUCT_PUBLISH_OPTIONS } from 'src/_mock';
-// routes
+
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-// api
-import { useGetProduct } from 'src/api/product';
-// components
-import Iconify from 'src/components/iconify';
-import EmptyContent from 'src/components/empty-content';
-import { useSettingsContext } from 'src/components/settings';
-//
+
+import { varAlpha } from 'src/theme/styles';
+import { useGetProduct } from 'src/actions/product';
+import { PRODUCT_PUBLISH_OPTIONS } from 'src/_mock';
+import { DashboardContent } from 'src/layouts/dashboard';
+
+import { Iconify } from 'src/components/iconify';
+import { EmptyContent } from 'src/components/empty-content';
+
 import { ProductDetailsSkeleton } from '../product-skeleton';
-import ProductDetailsReview from '../product-details-review';
-import ProductDetailsSummary from '../product-details-summary';
-import ProductDetailsToolbar from '../product-details-toolbar';
-import ProductDetailsCarousel from '../product-details-carousel';
-import ProductDetailsDescription from '../product-details-description';
+import { ProductDetailsReview } from '../product-details-review';
+import { ProductDetailsSummary } from '../product-details-summary';
+import { ProductDetailsToolbar } from '../product-details-toolbar';
+import { ProductDetailsCarousel } from '../product-details-carousel';
+import { ProductDetailsDescription } from '../product-details-description';
 
 // ----------------------------------------------------------------------
 
@@ -56,10 +54,8 @@ type Props = {
   id: string;
 };
 
-export default function ProductDetailsView({ id }: Props) {
+export function ProductDetailsView({ id }: Props) {
   const { product, productLoading, productError } = useGetProduct(id);
-
-  const settings = useSettingsContext();
 
   const [currentTab, setCurrentTab] = useState('description');
 
@@ -104,7 +100,7 @@ export default function ProductDetailsView({ id }: Props) {
       <ProductDetailsToolbar
         backLink={paths.dashboard.product.root}
         editLink={paths.dashboard.product.edit(`${product?.id}`)}
-        liveLink={paths.product.details(`${product?.id}`)}
+        liveLink={paths.eCommerce.product.details(`${product?.id}`)}
         publish={publish || ''}
         onChangePublish={handleChangePublish}
         publishOptions={PRODUCT_PUBLISH_OPTIONS}
@@ -116,7 +112,7 @@ export default function ProductDetailsView({ id }: Props) {
         </Grid>
 
         <Grid xs={12} md={6} lg={5}>
-          <ProductDetailsSummary disabledActions product={product} />
+          <ProductDetailsSummary product={product} />
         </Grid>
       </Grid>
 
@@ -150,7 +146,7 @@ export default function ProductDetailsView({ id }: Props) {
           onChange={handleChangeTab}
           sx={{
             px: 3,
-            boxShadow: (theme) => `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            boxShadow: (theme) => `inset 0 -2px 0 0 ${varAlpha(theme.vars.palette.grey['500Channel'], 0.08)}`,
           }}
         >
           {[
@@ -160,7 +156,7 @@ export default function ProductDetailsView({ id }: Props) {
             },
             {
               value: 'reviews',
-              label: `Reviews (${product?.ProductReviews?.items?.length ? product?.ProductReviews?.items?.length : 0 })`,
+              label: `Reviews (${product?.reviews?.length ? product?.reviews?.length : 0})`,
             },
           ].map((tab) => (
             <Tab key={tab.value} value={tab.value} label={tab.label} />
@@ -174,9 +170,10 @@ export default function ProductDetailsView({ id }: Props) {
         {currentTab === 'reviews' && (
           <ProductDetailsReview
             ratings={product.ratings}
-            reviews={product.ProductReviews.items}
+            reviews={product.reviews}
             totalRatings={product.totalRatings}
             totalReviews={product.totalReviews}
+            productID={product.id}
           />
         )}
       </Card>
@@ -184,12 +181,12 @@ export default function ProductDetailsView({ id }: Props) {
   );
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       {productLoading && renderSkeleton}
 
       {productError && renderError}
 
       {product && renderProduct}
-    </Container>
+    </DashboardContent>
   );
 }

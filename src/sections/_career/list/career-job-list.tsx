@@ -1,0 +1,46 @@
+import type { IJobItem } from 'src/types/job';
+
+import Box from '@mui/material/Box';
+import Pagination, { paginationClasses } from '@mui/material/Pagination';
+
+import { CareerJobItem } from './career-job-item';
+
+// ----------------------------------------------------------------------
+
+type Props = {
+  jobs: IJobItem[];
+};
+
+export function CareerJobList({ jobs }: Props) {
+  return (
+    <>
+      <Box
+        sx={{
+          columnGap: 4,
+          display: 'grid',
+          rowGap: { xs: 4, md: 5 },
+          gridTemplateColumns: {
+            xs: 'repeat(1, 1fr)',
+            sm: 'repeat(2, 1fr)',
+            md: 'repeat(3, 1fr)',
+          },
+        }}
+      >
+        {jobs.map((job, index) => (
+          <CareerJobItem key={job.id} job={job} />
+        ))}
+      </Box>
+
+      <Pagination
+        count={10}
+        color="primary"
+        sx={{
+          my: 10,
+          [`& .${paginationClasses.ul}`]: {
+            justifyContent: 'center',
+          },
+        }}
+      />
+    </>
+  );
+}

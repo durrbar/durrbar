@@ -1,24 +1,24 @@
-import * as Yup from 'yup';
-import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import Button from '@mui/material/Button';
-import Grid from '@mui/material/Unstable_Grid2';
-import LoadingButton from '@mui/lab/LoadingButton';
-// types
-import {
+import type {
   ICheckoutCardOption,
   ICheckoutPaymentOption,
   ICheckoutDeliveryOption,
 } from 'src/types/checkout';
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider from 'src/components/hook-form';
-//
-import { useCheckoutContext } from './context';
-import CheckoutSummary from './checkout-summary';
-import CheckoutDelivery from './checkout-delivery';
-import CheckoutBillingInfo from './checkout-billing-info';
+
+import { z as zod } from 'zod';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+
+import Button from '@mui/material/Button';
+import Grid from '@mui/material/Unstable_Grid2';
+import LoadingButton from '@mui/lab/LoadingButton';
+
+import { Form } from 'src/components/hook-form';
+import { Iconify } from 'src/components/iconify';
+
+import { CheckoutSummary } from './checkout-summary';
+import { CheckoutDelivery } from './checkout-delivery';
+import { CheckoutBillingInfo } from './checkout-billing-info';
+import { useCheckoutContext } from '../root/checkout/context';
 import CheckoutPaymentMethods from './checkout-payment-methods';
 
 // ----------------------------------------------------------------------
@@ -68,17 +68,19 @@ const CARDS_OPTIONS: ICheckoutCardOption[] = [
 export default function CheckoutPayment() {
   const checkout = useCheckoutContext();
 
-  const PaymentSchema = Yup.object().shape({
-    payment: Yup.string().required('Payment is required'),
+  const PaymentSchema = zod.object({
+    payment: zod.string().min(1, { message: 'Payment is required!' }),
+    // Not required
+    delivery: zod.number(),
   });
 
   const defaultValues = {
-    delivery: checkout.shipping,
+    delivery: checkout.shippingCharge,
     payment: '',
   };
 
   const methods = useForm({
-    resolver: yupResolver(PaymentSchema),
+    resolver: zodResolver(PaymentSchema),
     defaultValues,
   });
 
@@ -98,10 +100,13 @@ export default function CheckoutPayment() {
   });
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
         <Grid xs={12} md={8}>
-          <CheckoutDelivery onApplyShipping={checkout.onApplyShipping} options={DELIVERY_OPTIONS} />
+          <CheckoutDelivery
+            onApplyShipping={checkout.onApplyShippingCharge}
+            options={DELIVERY_OPTIONS}
+          />
 
           <CheckoutPaymentMethods
             cardOptions={CARDS_OPTIONS}
@@ -120,13 +125,13 @@ export default function CheckoutPayment() {
         </Grid>
 
         <Grid xs={12} md={4}>
-          <CheckoutBillingInfo billing={checkout.billing} onBackStep={checkout.onBackStep} />
+          <CheckoutBillingInfo billing={checkout.billingAddress} onBackStep={checkout.onBackStep} />
 
           <CheckoutSummary
             total={checkout.total}
             subTotal={checkout.subTotal}
             discount={checkout.discount}
-            shipping={checkout.shipping}
+            shipping={checkout.shippingCharge}
             onEdit={() => checkout.onGotoStep(0)}
           />
 
@@ -141,6 +146,6 @@ export default function CheckoutPayment() {
           </LoadingButton>
         </Grid>
       </Grid>
-    </FormProvider>
+    </Form>
   );
 }

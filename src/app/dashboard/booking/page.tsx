@@ -1,12 +1,11 @@
-// sections
-import { OverviewBankingView } from 'src/sections/overview/booking/view';
+import { CONFIG } from 'src/config-global';
+
+import { OverviewBookingView } from 'src/sections/overview/booking/view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Dashboard: Booking',
-};
+export const metadata = { title: `Booking | Dashboard - ${CONFIG.site.name}` };
 
 export default function OverviewBookingPage() {
-  return <OverviewBankingView />;
+  return <OverviewBookingView />;
 }

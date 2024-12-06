@@ -1,5 +1,11 @@
-export * from './types';
+export * from './mobile';
 
-export { default as MegaMenuMobile } from './mega-menu-mobile';
-export { default as MegaMenuDesktopHorizon } from './mega-menu-desktop-horizon';
-export { default as MegaMenuDesktopVertical } from './mega-menu-desktop-vertical';
+export * from './classes';
+
+export * from './css-vars';
+
+export * from './vertical';
+
+export type * from './types';
+
+export * from './horizontal';

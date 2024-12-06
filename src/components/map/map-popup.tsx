@@ -1,21 +1,16 @@
-import { PopupProps } from 'react-map-gl';
-// @mui
-import { Theme, SxProps } from '@mui/material/styles';
-//
-import { StyledPopup } from './styles';
+import type { PopupProps } from 'react-map-gl';
+import type { BoxProps } from '@mui/material/Box';
+
+import { Popup } from 'react-map-gl';
+
+import Box from '@mui/material/Box';
 
 // ----------------------------------------------------------------------
 
-interface MapControlPopupProps extends PopupProps {
-  sx?: SxProps<Theme>;
-}
-
-// ----------------------------------------------------------------------
-
-export default function MapPopup({ sx, children, ...other }: MapControlPopupProps) {
+export function MapPopup({ sx, children, ...other }: PopupProps & BoxProps) {
   return (
-    <StyledPopup anchor="bottom" sx={sx} {...other}>
+    <Box component={Popup} anchor="bottom" sx={sx} {...other}>
       {children}
-    </StyledPopup>
+    </Box>
   );
 }

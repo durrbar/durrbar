@@ -1,7 +1,7 @@
 'use client';
 
-import MainLayout from 'src/layouts/main';
-import EcommerceLayout from 'src/layouts/ecommerce';
+import { MainLayout } from 'src/layouts/main';
+import { EcommerceTemplate } from 'src/layouts/template/ecommerce';
 
 // ----------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ type Props = {
 export default function Layout({ children }: Props) {
   return (
     <MainLayout>
-      <EcommerceLayout>{children}</EcommerceLayout>
+      <EcommerceTemplate>{children}</EcommerceTemplate>
     </MainLayout>
   );
 }

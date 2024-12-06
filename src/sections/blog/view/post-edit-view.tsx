@@ -1,32 +1,31 @@
 'use client';
 
-// @mui
-import Container from '@mui/material/Container';
-// routes
+import type { ReadonlyURLSearchParams } from 'next/navigation';
+
 import { paths } from 'src/routes/paths';
-// utils
-import { useParams } from 'src/routes/hooks';
-// api
-import { useGetPost } from 'src/api/blog';
-// components
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-//
-import PostNewEditForm from '../post-new-edit-form';
+
+import { endpoints } from 'src/utils/axios-old';
+
+import { useGetPost } from 'src/actions/blog';
+import { DashboardContent } from 'src/layouts/dashboard';
+
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
+
+import { PostNewEditForm } from '../post-new-edit-form';
 
 // ----------------------------------------------------------------------
 
-export default function PostEditView() {
-  const settings = useSettingsContext();
+type Props = {
+  params: { title: string };
+  searchParams: ReadonlyURLSearchParams;
+};
 
-  const params = useParams();
+export function PostEditView({ params: { title }, searchParams }: Props) {
 
-  const { title } = params;
-
-  const { post: currentPost } = useGetPost(`${title}`);
+  const { post: currentPost, postLoading } = useGetPost(endpoints.post.dashboard.details(title))
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="Edit"
         links={[
@@ -47,7 +46,7 @@ export default function PostEditView() {
         }}
       />
 
-      <PostNewEditForm currentPost={currentPost} />
-    </Container>
+      {!postLoading && currentPost && <PostNewEditForm currentPost={currentPost} />}
+    </DashboardContent>
   );
 }

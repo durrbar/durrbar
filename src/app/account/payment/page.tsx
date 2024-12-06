@@ -1,11 +1,11 @@
-import EcommerceAccountPaymentView from 'src/sections/zone/_ecommerce/view/ecommerce-account-payment-view';
+import { CONFIG } from 'src/config-global';
+
+import AccountPaymentView from 'src/sections/_account/view/account-payment-view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Account: Payment',
-};
+export const metadata = { title: `Payment | Account - ${CONFIG.site.name}` };
 
-export default function EcommerceAccountPaymentPage() {
-  return <EcommerceAccountPaymentView />;
+export default function AccountPaymentPage() {
+  return <AccountPaymentView />;
 }

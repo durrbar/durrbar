@@ -1,45 +1,26 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
-// @mui
+import { useState, useCallback } from 'react';
+
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
-import Container from '@mui/material/Container';
-// routes
+
 import { paths } from 'src/routes/paths';
-// _mock
-import { _userAbout, _userPlans, _userPayment, _userInvoices, _userAddressBook } from 'src/_mock';
-// components
-import Iconify from 'src/components/iconify';
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-//
+
+import { DashboardContent } from 'src/layouts/dashboard';
+import { useGetAddresses } from 'src/actions/user/address';
+import { _userAbout, _userPlans, _userPayment, _userInvoices } from 'src/_mock';
+
+import { Iconify } from 'src/components/iconify';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
+
 import AccountGeneral from '../account-general';
 import AccountBilling from '../account-billing';
+import AccountSecurity from '../account-security';
 import AccountSocialLinks from '../account-social-links';
 import AccountNotifications from '../account-notifications';
-import AccountSecurity from '../account-security';
-// redux
-import { useDispatch } from 'src/redux/store';
-import { getUserAddressBooks } from 'src/redux/slices/user';
-//
-import { useUser } from '../hooks';
 
 // ----------------------------------------------------------------------
-
-function useInitial() {
-  const dispatch = useDispatch();
-
-  const getUserAddressBooksCallback = useCallback(() => {
-    dispatch(getUserAddressBooks());
-  }, [dispatch]);
-
-  useEffect(() => {
-    getUserAddressBooksCallback();
-  }, [getUserAddressBooksCallback]);
-
-  return null;
-}
 
 const TABS = [
   {
@@ -72,12 +53,7 @@ const TABS = [
 // ----------------------------------------------------------------------
 
 export default function AccountView() {
-
-  useInitial();
-
-  const { userAddressBooks } = useUser();
-
-  const settings = useSettingsContext();
+  const { addresses } = useGetAddresses();
 
   const [currentTab, setCurrentTab] = useState('general');
 
@@ -86,7 +62,7 @@ export default function AccountView() {
   }, []);
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="Account"
         links={[
@@ -118,7 +94,7 @@ export default function AccountView() {
           plans={_userPlans}
           cards={_userPayment}
           invoices={_userInvoices}
-          addressBook={userAddressBooks}
+          addressBook={addresses}
         />
       )}
 
@@ -127,6 +103,6 @@ export default function AccountView() {
       {currentTab === 'social' && <AccountSocialLinks socialLinks={_userAbout.socialLinks} />}
 
       {currentTab === 'security' && <AccountSecurity />}
-    </Container>
+    </DashboardContent>
   );
 }

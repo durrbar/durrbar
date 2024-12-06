@@ -1,6 +1,8 @@
+import type { IProductItem } from 'src/types/product';
+
 import { useEffect, useCallback } from 'react';
-import { Controller, useForm } from 'react-hook-form';
-// @mui
+import { useForm, Controller } from 'react-hook-form';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -10,41 +12,30 @@ import Divider from '@mui/material/Divider';
 import MenuItem from '@mui/material/MenuItem';
 import Typography from '@mui/material/Typography';
 import { formHelperTextClasses } from '@mui/material/FormHelperText';
-// routes
+
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
-// utils
-import { fShortenNumber, fCurrency } from 'src/utils/format-number';
-// components
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+
+import { fCurrency, fShortenNumber } from 'src/utils/format-number';
+
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
 import { ColorPicker } from 'src/components/color-utils';
-import FormProvider, { RHFSelect } from 'src/components/hook-form';
-// types
-import { IProductItem } from 'src/types/product';
-import { ICheckoutItem } from 'src/types/checkout';
-//
-import IncrementerButton from './common/incrementer-button';
+import { Form, RHFSelect } from 'src/components/hook-form';
+
+import { useCheckoutContext } from '../root/checkout/context';
+import { IncrementerButton } from './common/incrementer-button';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   product: IProductItem;
-  items?: ICheckoutItem[];
-  disabledActions?: boolean;
-  onGotoStep?: (step: number) => void;
-  onAddCart?: (cartItem: ICheckoutItem) => void;
 };
 
-export default function ProductDetailsSummary({
-  items,
-  product,
-  onAddCart,
-  onGotoStep,
-  disabledActions,
-  ...other
-}: Props) {
+export function ProductDetailsSummary({ product, ...other }: Props) {
   const router = useRouter();
+
+  const { items, onAddToCart, onGotoStep } = useCheckoutContext();
 
   const {
     id,
@@ -76,7 +67,7 @@ export default function ProductDetailsSummary({
     available,
     price,
     colors: colors[0],
-    size: sizes[4],
+    size: sizes[0],
     quantity: available < 1 ? 0 : 1,
   };
 
@@ -98,14 +89,14 @@ export default function ProductDetailsSummary({
   const onSubmit = handleSubmit(async (data) => {
     try {
       if (!existProduct) {
-        onAddCart?.({
+        onAddToCart?.({
           ...data,
           colors: [values.colors],
           subTotal: data.price * data.quantity,
         });
       }
       onGotoStep?.(0);
-      router.push(paths.product.checkout);
+      router.push(paths.checkout);
     } catch (error) {
       console.error(error);
     }
@@ -113,7 +104,7 @@ export default function ProductDetailsSummary({
 
   const handleAddCart = useCallback(() => {
     try {
-      onAddCart?.({
+      onAddToCart?.({
         ...values,
         colors: [values.colors],
         subTotal: values.price * values.quantity,
@@ -121,7 +112,7 @@ export default function ProductDetailsSummary({
     } catch (error) {
       console.error(error);
     }
-  }, [onAddCart, values]);
+  }, [onAddToCart, values]);
 
   const renderPrice = (
     <Box sx={{ typography: 'h5' }}>
@@ -246,7 +237,7 @@ export default function ProductDetailsSummary({
     <Stack direction="row" spacing={2}>
       <Button
         fullWidth
-        disabled={isMaxQuantity || disabledActions}
+        disabled={isMaxQuantity || !available}
         size="large"
         color="warning"
         variant="contained"
@@ -257,7 +248,7 @@ export default function ProductDetailsSummary({
         Add to Cart
       </Button>
 
-      <Button fullWidth size="large" type="submit" variant="contained" disabled={disabledActions}>
+      <Button fullWidth size="large" type="submit" variant="contained" disabled={!available}>
         Buy Now
       </Button>
     </Stack>
@@ -279,7 +270,7 @@ export default function ProductDetailsSummary({
       }}
     >
       <Rating size="small" value={totalRatings} precision={0.1} readOnly sx={{ mr: 1 }} />
-      {`(${fShortenNumber(totalReviews)} reviews)`}
+      {`(${totalReviews ? fShortenNumber(totalReviews) : 0} reviews)`}
     </Stack>
   );
 
@@ -306,7 +297,7 @@ export default function ProductDetailsSummary({
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack spacing={3} sx={{ pt: 3 }} {...other}>
         <Stack spacing={2} alignItems="flex-start">
           {renderLabels}
@@ -336,6 +327,6 @@ export default function ProductDetailsSummary({
 
         {renderShare}
       </Stack>
-    </FormProvider>
+    </Form>
   );
 }

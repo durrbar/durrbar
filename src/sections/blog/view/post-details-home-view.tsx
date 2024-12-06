@@ -1,189 +1,126 @@
 'use client';
 
-// @mui
-import Chip from '@mui/material/Chip';
+import type { IPostItem } from 'src/types/blog';
+import type { ICommentPagination } from 'src/types/comment';
+
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
-import Checkbox from '@mui/material/Checkbox';
+import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import AvatarGroup from '@mui/material/AvatarGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-// routes
+
 import { paths } from 'src/routes/paths';
-import { useParams } from 'src/routes/hooks';
-import { RouterLink } from 'src/routes/components';
-// utils
-import { fShortenNumber } from 'src/utils/format-number';
-// api
-import { useGetPost, useGetLatestPosts } from 'src/api/blog';
-// components
-import Iconify from 'src/components/iconify';
-import Markdown from 'src/components/markdown';
-import EmptyContent from 'src/components/empty-content';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-import PostList from '../post-list';
-import PostCommentList from '../post-comment-list';
-import PostCommentForm from '../post-comment-form';
-import PostDetailsHero from '../post-details-hero';
-import { PostDetailsSkeleton } from '../post-skeleton';
+
+import { _tags, _mock, _categories } from 'src/_mock';
+
+import { Markdown } from 'src/components/markdown';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
+
+import { Advertisement } from 'src/sections/advertisement';
+import { CommentForm, CommentList } from 'src/sections/comment';
+
+import { ZoomLatestPosts } from '../zoom';
+import { MinimalPostHero } from '../minimal';
+import { TravelNewsletter } from '../../_travel/travel-newsletter';
+import { PostTags, PostAuthor, PostSidebar, PostSocialsShare } from '../common';
 
 // ----------------------------------------------------------------------
 
-export default function PostDetailsHomeView() {
-  const params = useParams();
+type Props = {
+  post: IPostItem;
+  latestPosts: IPostItem[];
+  comments: ICommentPagination;
+};
 
-  const { title } = params;
-
-  const { post, postError, postLoading } = useGetPost(`${title}`);
-
-  const { latestPosts, latestPostsLoading } = useGetLatestPosts(`${title}`);
-
-  const renderSkeleton = <PostDetailsSkeleton />;
-
-  const renderError = (
-    <Container sx={{ my: 10 }}>
-      <EmptyContent
-        filled
-        title={`${postError?.message}`}
-        action={
-          <Button
-            component={RouterLink}
-            href={paths.post.root}
-            startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
-            sx={{ mt: 3 }}
-          >
-            Back to List
-          </Button>
-        }
-        sx={{ py: 10 }}
-      />
-    </Container>
-  );
-
-  const renderPost = post && (
+export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
+  return (
     <>
-      <PostDetailsHero
-        title={post.title}
-        author={post.author}
-        coverUrl={post.coverUrl}
-        createdAt={post.createdAt}
+      <MinimalPostHero
+        title={post?.title || ''}
+        coverUrl={post?.coverUrl || ''}
+        duration={post?.duration || ''}
+        createdAt={post?.createdAt || ''}
       />
 
-      <Container
-        maxWidth={false}
-        sx={{
-          py: 3,
-          mb: 5,
-          borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
-        }}
-      >
+      <Container>
         <CustomBreadcrumbs
+          sx={{ my: 3 }}
           links={[
-            {
-              name: 'Home',
-              href: '/',
-            },
-            {
-              name: 'Blog',
-              href: paths.post.root,
-            },
-            {
-              name: post?.title,
-            },
+            { name: 'Home', href: '/' },
+            { name: 'Blog', href: paths.posts.root },
+            { name: post?.title },
           ]}
-          sx={{ maxWidth: 720, mx: 'auto' }}
         />
       </Container>
 
-      <Container maxWidth={false}>
-        <Stack sx={{ maxWidth: 720, mx: 'auto' }}>
-          <Typography variant="subtitle1" sx={{ mb: 5 }}>
-            {post.description}
-          </Typography>
+      <Divider sx={{ mb: { xs: 6, md: 10 } }} />
 
-          <Markdown children={post.content} />
+      <Container>
+        <Grid container spacing={{ md: 8 }}>
+          <Grid xs={12} md={8}>
+            <Stack spacing={5}>
+              <Typography variant="h5">{post?.description}</Typography>
 
-          <Stack
-            spacing={3}
-            sx={{
-              py: 3,
-              borderTop: (theme) => `dashed 1px ${theme.palette.divider}`,
-              borderBottom: (theme) => `dashed 1px ${theme.palette.divider}`,
-            }}
-          >
-            <Stack direction="row" flexWrap="wrap" spacing={1}>
-              {post.tags.map((tag) => (
-                <Chip key={tag} label={tag} variant="soft" />
-              ))}
+              <Markdown children={post?.content} />
+
+              {!!post?.tags?.length && <PostTags tags={post.tags} />}
+
+              <PostSocialsShare />
+
+              <Divider />
+
+              <PostAuthor author={post?.author} />
+
+              {post?.totalComments && (
+                <Stack sx={{ mx: 'auto' }} width={1}>
+                  <Divider />
+                  <Stack direction="row" sx={{ mb: 3, mt: 5 }}>
+                    <Typography variant="h4">Comments</Typography>
+
+                    <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
+                      ({comments?.meta?.total})
+                    </Typography>
+                  </Stack>
+                  <Stack spacing={5}>
+                    <CommentForm />
+
+                    <Divider />
+                    {!!comments && <CommentList comments={comments} />}
+                  </Stack>
+                </Stack>
+              )}
             </Stack>
+          </Grid>
 
-            <Stack direction="row" alignItems="center">
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    defaultChecked
-                    size="small"
-                    color="error"
-                    icon={<Iconify icon="solar:heart-bold" />}
-                    checkedIcon={<Iconify icon="solar:heart-bold" />}
+          <Grid xs={12} md={4}>
+            <PostSidebar
+              tags={_tags}
+              author={post?.author}
+              categories={_categories}
+              recentPosts={latestPosts?.slice(0, 4)}
+              slots={{
+                bottomNode: (
+                  <Advertisement
+                    title="Advertisement"
+                    description="Duis leo. Donec orci lectus, aliquam ut, faucibus non"
+                    imageUrl={_mock.image.travel(9)}
+                    action={
+                      <Button variant="contained" color="primary">
+                        Go now
+                      </Button>
+                    }
                   />
-                }
-                label={fShortenNumber(post.totalFavorites)}
-                sx={{ mr: 1 }}
-              />
-
-              <AvatarGroup>
-                {post.favoritePerson.map((person) => (
-                  <Avatar key={person.name} alt={person.name} src={person.avatarUrl} />
-                ))}
-              </AvatarGroup>
-            </Stack>
-          </Stack>
-
-          <Stack direction="row" sx={{ mb: 3, mt: 5 }}>
-            <Typography variant="h4">Comments</Typography>
-
-            <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
-              ({post.comments.length})
-            </Typography>
-          </Stack>
-
-          <PostCommentForm />
-
-          <Divider sx={{ mt: 5, mb: 2 }} />
-
-          <PostCommentList comments={post.comments} />
-        </Stack>
+                ),
+              }}
+            />
+          </Grid>
+        </Grid>
       </Container>
-    </>
-  );
 
-  const renderLatestPosts = (
-    <>
-      <Typography variant="h4" sx={{ mb: 5 }}>
-        Recent Posts
-      </Typography>
+      {!!latestPosts && <ZoomLatestPosts posts={latestPosts?.slice(0, 4)} />}
 
-      <PostList
-        posts={latestPosts.slice(latestPosts.length - 4)}
-        loading={latestPostsLoading}
-        disabledIndex
-      />
-    </>
-  );
-
-  return (
-    <>
-      {postLoading && renderSkeleton}
-
-      {postError && renderError}
-
-      {post && renderPost}
-
-      <Container sx={{ pb: 15 }}>{!!latestPosts.length && renderLatestPosts}</Container>
+      <TravelNewsletter />
     </>
   );
 }

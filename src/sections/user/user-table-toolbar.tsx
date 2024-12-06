@@ -1,6 +1,10 @@
+import type { SelectChangeEvent } from '@mui/material/Select';
+import type { IUserTableFilters, IUserTableFilterValue } from 'src/types/user';
+
 import { useCallback } from 'react';
-// @mui
+
 import Stack from '@mui/material/Stack';
+import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Checkbox from '@mui/material/Checkbox';
 import TextField from '@mui/material/TextField';
@@ -9,12 +13,9 @@ import IconButton from '@mui/material/IconButton';
 import FormControl from '@mui/material/FormControl';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import InputAdornment from '@mui/material/InputAdornment';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
-// types
-import { IUserTableFilters, IUserTableFilterValue } from 'src/types/user';
-// components
-import Iconify from 'src/components/iconify';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+
+import { Iconify } from 'src/components/iconify';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -117,7 +118,7 @@ export default function UserTableToolbar({
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
-        arrow="right-top"
+        slotProps={{ arrow: { placement: 'right-top' } }}
         sx={{ width: 140 }}
       >
         <MenuItem

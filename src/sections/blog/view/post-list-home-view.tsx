@@ -1,104 +1,72 @@
 'use client';
 
-import orderBy from 'lodash/orderBy';
-import { useCallback, useState } from 'react';
-// @mui
-import Stack from '@mui/material/Stack';
+import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
+
+import Button from '@mui/material/Button';
+import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-// routes
-import { paths } from 'src/routes/paths';
-// hooks
-import { useDebounce } from 'src/hooks/use-debounce';
-// _mock
-import { POST_SORT_OPTIONS } from 'src/_mock';
-// api
-import { useGetPosts, useSearchPosts } from 'src/api/blog';
-// components
-import { useSettingsContext } from 'src/components/settings';
-// types
-import { IPostItem } from 'src/types/blog';
-//
-import PostList from '../post-list';
-import PostSort from '../post-sort';
-import PostSearch from '../post-search';
+
+import { _tags, _mock, _categories } from 'src/_mock';
+
+import { Advertisement } from 'src/sections/advertisement';
+
+import { PostSidebar, PostSearchMobile } from '../common';
+import { TravelNewsletter } from '../../_travel/travel-newsletter';
+import { ZoomPosts, ZoomFeaturedPosts, ZoomTrendingTopics } from '../zoom';
 
 // ----------------------------------------------------------------------
 
-export default function PostListHomeView() {
-  const settings = useSettingsContext();
+type Props = {
+  posts: IPostItemsPagination;
+  latestPosts: IPostItem[];
+  featuredPosts: IPostItem[];
+};
 
-  const [sortBy, setSortBy] = useState('latest');
-
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const debouncedQuery = useDebounce(searchQuery);
-
-  const { posts, postsLoading } = useGetPosts();
-
-  const { searchResults, searchLoading } = useSearchPosts(debouncedQuery);
-
-  const dataFiltered = applyFilter({
-    inputData: posts,
-    sortBy,
-  });
-
-  const handleSortBy = useCallback((newValue: string) => {
-    setSortBy(newValue);
-  }, []);
-
-  const handleSearch = useCallback((inputValue: string) => {
-    setSearchQuery(inputValue);
-  }, []);
-
+export function PostListHomeView({ featuredPosts, latestPosts, posts }: Props) {
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
-      <Typography
-        variant="h4"
+    <>
+      <PostSearchMobile />
+
+      <Container
         sx={{
-          my: { xs: 3, md: 5 },
+          mt: { xs: 4, md: 5 },
+          mb: { md: 5 }
         }}
       >
-        Blog
-      </Typography>
+        <Grid container spacing={{ md: 8 }}>
+          <Grid xs={12} md={8}>
+            <ZoomPosts posts={posts} />
+          </Grid>
 
-      <Stack
-        spacing={3}
-        justifyContent="space-between"
-        alignItems={{ xs: 'flex-end', sm: 'center' }}
-        direction={{ xs: 'column', sm: 'row' }}
-        sx={{ mb: { xs: 3, md: 5 } }}
-      >
-        <PostSearch
-          query={debouncedQuery}
-          results={searchResults}
-          onSearch={handleSearch}
-          loading={searchLoading}
-          hrefItem={(title: string) => paths.post.details(title)}
-        />
+          <Grid xs={12} md={4}>
+            <PostSidebar
+              tags={_tags}
+              categories={_categories}
+              recentPosts={latestPosts?.slice(0, 4)}
+              slots={{
+                bottomNode: (
+                  <Advertisement
+                    title="Advertisement"
+                    description="Duis leo. Donec orci lectus, aliquam ut, faucibus non"
+                    imageUrl={_mock.image.travel(9)}
+                    action={
+                      <Button variant="contained" color="primary">
+                        Go now
+                      </Button>
+                    }
+                  />
+                ),
+              }}
+            />
+          </Grid>
+        </Grid>
+      </Container>
 
-        <PostSort sort={sortBy} onSort={handleSortBy} sortOptions={POST_SORT_OPTIONS} />
-      </Stack>
+      <ZoomTrendingTopics />
 
-      <PostList posts={dataFiltered} loading={postsLoading} />
-    </Container>
+      <ZoomFeaturedPosts posts={featuredPosts} />
+
+      <TravelNewsletter />
+    </>
   );
 }
-
-// ----------------------------------------------------------------------
-
-const applyFilter = ({ inputData, sortBy }: { inputData: IPostItem[]; sortBy: string }) => {
-  if (sortBy === 'latest') {
-    return orderBy(inputData, ['createdAt'], ['desc']);
-  }
-
-  if (sortBy === 'oldest') {
-    return orderBy(inputData, ['createdAt'], ['asc']);
-  }
-
-  if (sortBy === 'popular') {
-    return orderBy(inputData, ['totalViews'], ['desc']);
-  }
-
-  return inputData;
-};

@@ -1,4 +1,4 @@
-import { IAddressItem } from './address';
+import type { IAddressItem } from './address';
 
 // ----------------------------------------------------------------------
 
@@ -31,34 +31,43 @@ export type ICheckoutCardOption = {
   label: string;
 };
 
-export type ICheckoutValue = {
+export type ICheckoutState = {
   total: number;
   subTotal: number;
   discount: number;
-  shipping: number;
   activeStep: number;
   totalItems: number;
   items: ICheckoutItem[];
-  billing: IAddressItem | null;
+  shippingCharge: number;
+  billingAddress: IAddressItem | null;
+  shippingAddress: IAddressItem | null;
 };
 
-export type CheckoutContextProps = ICheckoutValue & {
+export type CheckoutContextValue = ICheckoutState & {
+  canReset: boolean;
+  onReset: () => void;
+  onUpdate: (updateValue: Partial<ICheckoutState>) => void;
+  onUpdateField: (
+    name: keyof ICheckoutState,
+    updateValue: ICheckoutState[keyof ICheckoutState]
+  ) => void;
+  //
   completed: boolean;
   //
-  onAddToCart: (newItem: Omit<ICheckoutItem, 'subTotal'>) => void;
+  onAddToCart: (newItem: ICheckoutItem) => void;
   onDeleteCart: (itemId: string) => void;
   //
   onIncreaseQuantity: (itemId: string) => void;
   onDecreaseQuantity: (itemId: string) => void;
   //
-  onBackStep: VoidFunction;
-  onNextStep: VoidFunction;
+  activeStep: number;
+  initialStep: () => void;
+  onBackStep: () => void;
+  onNextStep: () => void;
   onGotoStep: (step: number) => void;
   //
-  onCreateBilling: (billing: IAddressItem) => void;
-  onApplyDiscount: (discount: number) => void;
-  onApplyShipping: (discount: number) => void;
-  //
-  canReset: boolean;
-  onReset: VoidFunction;
+  onCreateBillingAddress: (address: IAddressItem) => void;
+  onCreateShippingAddress: (address: IAddressItem) => void;
+  onApplyDiscount: (code: string) => void;
+  onApplyShippingCharge: (charge: number) => void;
 };

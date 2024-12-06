@@ -1,5 +1,6 @@
-// @mui
-import { alpha, useTheme } from '@mui/material/styles';
+import type { IPostItem } from 'src/types/blog';
+import type { IDateValue } from 'src/types/common';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
@@ -7,22 +8,20 @@ import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
-// routes
+
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-// hooks
+
 import { useResponsive } from 'src/hooks/use-responsive';
-// utils
+
 import { fDate } from 'src/utils/format-time';
 import { fShortenNumber } from 'src/utils/format-number';
-// assets
+
+import { maxLine, varAlpha } from 'src/theme/styles';
 import { AvatarShape } from 'src/assets/illustrations';
-// components
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
-// types
-import { IPostItem } from 'src/types/blog';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -31,12 +30,10 @@ type Props = {
   index?: number;
 };
 
-export default function PostItem({ post, index }: Props) {
-  const theme = useTheme();
-
+export function PostItem({ post, index }: Props) {
   const mdUp = useResponsive('up', 'md');
 
-  const { coverUrl, title, totalViews, totalComments, totalShares, author, createdAt } = post;
+  const { id, coverUrl, title, totalViews, totalComments, totalShares, author, createdAt } = post;
 
   const latestPost = index === 0 || index === 1 || index === 2;
 
@@ -55,6 +52,7 @@ export default function PostItem({ post, index }: Props) {
         />
 
         <PostContent
+          id={id}
           title={title}
           createdAt={createdAt}
           totalViews={totalViews}
@@ -66,7 +64,11 @@ export default function PostItem({ post, index }: Props) {
         <Image
           alt={title}
           src={coverUrl}
-          overlay={alpha(theme.palette.grey[900], 0.48)}
+          slotProps={{
+            overlay: {
+              background: (theme) => `${varAlpha(theme.vars.palette.grey['900Channel'], 0.48)}`,
+            },
+          }}
           sx={{
             width: 1,
             height: 360,
@@ -105,6 +107,7 @@ export default function PostItem({ post, index }: Props) {
       </Box>
 
       <PostContent
+        id={id}
         title={title}
         totalViews={totalViews}
         totalComments={totalComments}
@@ -118,15 +121,17 @@ export default function PostItem({ post, index }: Props) {
 // ----------------------------------------------------------------------
 
 type PostContentProps = {
+  id: string;
   title: string;
   index?: number;
   totalViews: number;
   totalShares: number;
   totalComments: number;
-  createdAt: Date | string | number;
+  createdAt: IDateValue;
 };
 
 export function PostContent({
+  id,
   title,
   createdAt,
   totalViews,
@@ -136,7 +141,7 @@ export function PostContent({
 }: PostContentProps) {
   const mdUp = useResponsive('up', 'md');
 
-  const linkTo = paths.post.details(title);
+  const linkTo = paths.posts.details(id);
 
   const latestPostLarge = index === 0;
 
@@ -172,9 +177,20 @@ export function PostContent({
       </Typography>
 
       <Link color="inherit" component={RouterLink} href={linkTo}>
-        <TextMaxLine variant={mdUp && latestPostLarge ? 'h5' : 'subtitle2'} line={2} persistent>
+        <Link
+          component={RouterLink}
+          color="inherit"
+          href={linkTo}
+          variant={mdUp && latestPostLarge ? 'h5' : 'subtitle2'}
+          sx={(theme) => ({
+            ...maxLine({
+              line: 2,
+              persistent: theme.typography.subtitle1,
+            }),
+          })}
+        >
           {title}
-        </TextMaxLine>
+        </Link>
       </Link>
 
       <Stack

@@ -1,0 +1,55 @@
+'use client';
+
+import type { IPostItem } from 'src/types/blog';
+
+import {
+  _brands,
+  _courses,
+  _members,
+  _testimonials,
+  _coursesByCategories,
+} from 'src/_mock';
+
+import { StandardLatestPosts } from 'src/sections/blog/standard/standard-latest-posts';
+
+import { ElearningTeam } from '../team/elearning-team';
+import { ElearningNewsletter } from '../elearning-newsletter';
+import { ElearningOurClients } from '../elearning-our-clients';
+import { ElearningDownloadApp } from '../elearning-download-app';
+import { ElearningLandingHero } from '../landing/elearning-landing-hero';
+import { ElearningTestimonial } from '../testimonial/elearning-testimonial';
+import { ElearningLandingIntroduce } from '../landing/elearning-landing-introduce';
+import { ElearningLandingCategories } from '../landing/elearning-landing-categories';
+import { ElearningLandingFeaturedCourses } from '../landing/elearning-landing-featured-courses';
+
+// ----------------------------------------------------------------------
+
+type Props = {
+  latestPosts: IPostItem[];
+};
+
+export default function ElearningLandingView({ latestPosts }: Props) {
+  return (
+    <>
+      <ElearningLandingHero />
+
+      <ElearningOurClients brands={_brands} />
+
+      <ElearningLandingIntroduce />
+
+      <ElearningLandingFeaturedCourses courses={_courses} />
+
+      <ElearningLandingCategories categories={_coursesByCategories} />
+
+      <ElearningTeam members={_members.slice(0, 4)} />
+
+      <ElearningTestimonial testimonials={_testimonials} />
+
+      {latestPosts && <StandardLatestPosts posts={latestPosts.slice(0, 3)} />}
+
+      <ElearningDownloadApp />
+
+      <ElearningNewsletter />
+    </>
+  );
+}

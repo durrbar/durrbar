@@ -1,0 +1,88 @@
+import type { IProductItemHero } from 'src/types/product';
+
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Grid from '@mui/material/Unstable_Grid2';
+import { useTheme } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
+
+import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
+import { varAlpha } from 'src/theme/styles';
+
+import { Image } from 'src/components/image';
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
+
+// ----------------------------------------------------------------------
+
+type Props = {
+  product: IProductItemHero;
+};
+
+export function EcommerceProductItemHero({ product }: Props) {
+  const theme = useTheme();
+
+  const { label, title, caption, coverUrl } = product;
+
+  return (
+    <Grid
+      container
+      rowSpacing={{
+        xs: 5,
+        md: 0,
+      }}
+      sx={{
+        py: 10,
+        px: { xs: 3, md: 10 },
+      }}
+    >
+      <Grid xs={12} md={6}>
+        <Box
+          sx={{
+            maxWidth: { md: 440 },
+            textAlign: { xs: 'center', md: 'unset' },
+          }}
+        >
+          <Label color="warning" sx={{ mb: 2 }}>
+            {label}
+          </Label>
+
+          <Typography variant="h3" sx={{ mb: 2 }}>
+            {title}
+          </Typography>
+
+          <Typography variant="body2" sx={{ mb: 5, color: 'text.secondary' }}>
+            {caption}
+          </Typography>
+
+          <Button
+            component={RouterLink}
+            href={paths.eCommerce.product.root}
+            size="large"
+            color="inherit"
+            variant="contained"
+            endIcon={<Iconify icon="carbon:chevron-right" />}
+          >
+            Shop Now
+          </Button>
+        </Box>
+      </Grid>
+
+      <Grid xs={12} md={6}>
+        <Image
+          src={coverUrl}
+          alt={coverUrl}
+          sx={{
+            filter: `drop-shadow(20px 20px 24px ${varAlpha(theme.vars.palette.common.blackChannel, 0.16)})`,
+            maxWidth: 400,
+            ml: 'auto',
+            borderRadius: 1.5,
+            mr: { xs: 'auto', md: 'unset' },
+          }}
+        />
+      </Grid>
+    </Grid>
+  );
+}

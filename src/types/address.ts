@@ -1,6 +1,7 @@
 export type IAddressItem = {
   id?: string;
   name: string;
+  email: string;
   company?: string;
   primary?: boolean;
   address: string;
@@ -8,6 +9,6 @@ export type IAddressItem = {
   state?: string;
   zipCode: string;
   country: string;
-  phoneNumber?: string;
+  phone?: string;
   addressType?: string;
 };

@@ -1,88 +1,70 @@
 'use client';
 
-import orderBy from 'lodash/orderBy';
+import type { ITourItem, ITourFilters } from 'src/types/tour';
+
 import { useState, useCallback } from 'react';
-// @mui
+
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
-// routes
+
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// utils
-import { fTimestamp } from 'src/utils/format-time';
-// _mock
-import { _tours, _tourGuides, TOUR_SERVICE_OPTIONS, TOUR_SORT_OPTIONS } from 'src/_mock';
-// assets
-import { countries } from 'src/assets/data';
-// components
-import Iconify from 'src/components/iconify';
-import EmptyContent from 'src/components/empty-content';
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-// types
-import { ITourItem, ITourFilters, ITourFilterValue } from 'src/types/tour';
-//
-import TourList from '../tour-list';
-import TourSort from '../tour-sort';
-import TourSearch from '../tour-search';
-import TourFilters from '../tour-filters';
-import TourFiltersResult from '../tour-filters-result';
+import { useSetState } from 'src/hooks/use-set-state';
+
+import { orderBy } from 'src/utils/helper';
+import { fIsAfter, fIsBetween } from 'src/utils/format-time';
+
+import { DashboardContent } from 'src/layouts/dashboard';
+import { _tours, _tourGuides, TOUR_SORT_OPTIONS, TOUR_SERVICE_OPTIONS } from 'src/_mock';
+
+import { Iconify } from 'src/components/iconify';
+import { EmptyContent } from 'src/components/empty-content';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
+
+import { TourList } from '../tour-list';
+import { TourSort } from '../tour-sort';
+import { TourSearch } from '../tour-search';
+import { TourFilters } from '../tour-filters';
+import { TourFiltersResult } from '../tour-filters-result';
 
 // ----------------------------------------------------------------------
 
-const defaultFilters: ITourFilters = {
-  destination: [],
-  tourGuides: [],
-  services: [],
-  startDate: null,
-  endDate: null,
-};
-
-// ----------------------------------------------------------------------
-
-export default function TourListView() {
-  const settings = useSettingsContext();
-
+export function TourListView() {
   const openFilters = useBoolean();
 
   const [sortBy, setSortBy] = useState('latest');
 
-  const [search, setSearch] = useState<{ query: string; results: ITourItem[] }>({
-    query: '',
-    results: [],
+  const search = useSetState<{
+    query: string;
+    results: ITourItem[];
+  }>({ query: '', results: [] });
+
+  const filters = useSetState<ITourFilters>({
+    destination: [],
+    tourGuides: [],
+    services: [],
+    startDate: null,
+    endDate: null,
   });
 
-  const [filters, setFilters] = useState(defaultFilters);
-
-  const dateError =
-    filters.startDate && filters.endDate
-      ? filters.startDate.getTime() > filters.endDate.getTime()
-      : false;
+  const dateError = fIsAfter(filters.state.startDate, filters.state.endDate);
 
   const dataFiltered = applyFilter({
     inputData: _tours,
-    filters,
+    filters: filters.state,
     sortBy,
     dateError,
   });
 
   const canReset =
-    !!filters.destination.length ||
-    !!filters.tourGuides.length ||
-    !!filters.services.length ||
-    (!!filters.startDate && !!filters.endDate);
+    filters.state.destination.length > 0 ||
+    filters.state.tourGuides.length > 0 ||
+    filters.state.services.length > 0 ||
+    (!!filters.state.startDate && !!filters.state.endDate);
 
   const notFound = !dataFiltered.length && canReset;
-
-  const handleFilters = useCallback((name: string, value: ITourFilterValue) => {
-    setFilters((prevState) => ({
-      ...prevState,
-      [name]: value,
-    }));
-  }, []);
 
   const handleSortBy = useCallback((newValue: string) => {
     setSortBy(newValue);
@@ -90,28 +72,18 @@ export default function TourListView() {
 
   const handleSearch = useCallback(
     (inputValue: string) => {
-      setSearch((prevState) => ({
-        ...prevState,
-        query: inputValue,
-      }));
+      search.setState({ query: inputValue });
 
       if (inputValue) {
         const results = _tours.filter(
-          (tour) => tour.name.toLowerCase().indexOf(search.query.toLowerCase()) !== -1
+          (tour) => tour.name.toLowerCase().indexOf(search.state.query.toLowerCase()) !== -1
         );
 
-        setSearch((prevState) => ({
-          ...prevState,
-          results,
-        }));
+        search.setState({ results });
       }
     },
-    [search.query]
+    [search]
   );
-
-  const handleResetFilters = useCallback(() => {
-    setFilters(defaultFilters);
-  }, []);
 
   const renderFilters = (
     <Stack
@@ -120,30 +92,20 @@ export default function TourListView() {
       alignItems={{ xs: 'flex-end', sm: 'center' }}
       direction={{ xs: 'column', sm: 'row' }}
     >
-      <TourSearch
-        query={search.query}
-        results={search.results}
-        onSearch={handleSearch}
-        hrefItem={(id: string) => paths.dashboard.tour.details(id)}
-      />
+      <TourSearch search={search} onSearch={handleSearch} />
 
       <Stack direction="row" spacing={1} flexShrink={0}>
         <TourFilters
+          filters={filters}
+          canReset={canReset}
+          dateError={dateError}
           open={openFilters.value}
           onOpen={openFilters.onTrue}
           onClose={openFilters.onFalse}
-          //
-          filters={filters}
-          onFilters={handleFilters}
-          //
-          canReset={canReset}
-          onResetFilters={handleResetFilters}
-          //
-          serviceOptions={TOUR_SERVICE_OPTIONS.map((option) => option.label)}
-          tourGuideOptions={_tourGuides}
-          destinationOptions={countries}
-          //
-          dateError={dateError}
+          options={{
+            tourGuides: _tourGuides,
+            services: TOUR_SERVICE_OPTIONS.map((option) => option.label),
+          }}
         />
 
         <TourSort sort={sortBy} onSort={handleSortBy} sortOptions={TOUR_SORT_OPTIONS} />
@@ -151,28 +113,15 @@ export default function TourListView() {
     </Stack>
   );
 
-  const renderResults = (
-    <TourFiltersResult
-      filters={filters}
-      onResetFilters={handleResetFilters}
-      //
-      canReset={canReset}
-      onFilters={handleFilters}
-      //
-      results={dataFiltered.length}
-    />
-  );
+  const renderResults = <TourFiltersResult filters={filters} totalResults={dataFiltered.length} />;
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="List"
         links={[
           { name: 'Dashboard', href: paths.dashboard.root },
-          {
-            name: 'Tour',
-            href: paths.dashboard.tour.root,
-          },
+          { name: 'Tour', href: paths.dashboard.tour.root },
           { name: 'List' },
         ]}
         action={
@@ -185,47 +134,37 @@ export default function TourListView() {
             New Tour
           </Button>
         }
-        sx={{
-          mb: { xs: 3, md: 5 },
-        }}
+        sx={{ mb: { xs: 3, md: 5 } }}
       />
 
-      <Stack
-        spacing={2.5}
-        sx={{
-          mb: { xs: 3, md: 5 },
-        }}
-      >
+      <Stack spacing={2.5} sx={{ mb: { xs: 3, md: 5 } }}>
         {renderFilters}
 
         {canReset && renderResults}
       </Stack>
 
-      {notFound && <EmptyContent title="No Data" filled sx={{ py: 10 }} />}
+      {notFound && <EmptyContent filled sx={{ py: 10 }} />}
 
       <TourList tours={dataFiltered} />
-    </Container>
+    </DashboardContent>
   );
 }
 
 // ----------------------------------------------------------------------
 
-const applyFilter = ({
-  inputData,
-  filters,
-  sortBy,
-  dateError,
-}: {
-  inputData: ITourItem[];
-  filters: ITourFilters;
+type ApplyFilterProps = {
   sortBy: string;
   dateError: boolean;
-}) => {
+  filters: ITourFilters;
+  inputData: ITourItem[];
+};
+
+const applyFilter = ({ inputData, filters, sortBy, dateError }: ApplyFilterProps) => {
   const { services, destination, startDate, endDate, tourGuides } = filters;
 
   const tourGuideIds = tourGuides.map((tourGuide) => tourGuide.id);
 
-  // SORT BY
+  // Sort by
   if (sortBy === 'latest') {
     inputData = orderBy(inputData, ['createdAt'], ['desc']);
   }
@@ -238,17 +177,7 @@ const applyFilter = ({
     inputData = orderBy(inputData, ['totalViews'], ['desc']);
   }
 
-  // FILTERS
-  if (!dateError) {
-    if (startDate && endDate) {
-      inputData = inputData.filter(
-        (tour) =>
-          fTimestamp(tour.available.startDate) >= fTimestamp(startDate) &&
-          fTimestamp(tour.available.endDate) <= fTimestamp(endDate)
-      );
-    }
-  }
-
+  // Filters
   if (destination.length) {
     inputData = inputData.filter((tour) => destination.includes(tour.destination));
   }
@@ -261,6 +190,14 @@ const applyFilter = ({
 
   if (services.length) {
     inputData = inputData.filter((tour) => tour.services.some((item) => services.includes(item)));
+  }
+
+  if (!dateError) {
+    if (startDate && endDate) {
+      inputData = inputData.filter((tour) =>
+        fIsBetween(startDate, tour.available.startDate, tour.available.endDate)
+      );
+    }
   }
 
   return inputData;

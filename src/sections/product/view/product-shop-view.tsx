@@ -1,40 +1,37 @@
 'use client';
 
-import orderBy from 'lodash/orderBy';
-import isEqual from 'lodash/isEqual';
-import { useCallback, useState } from 'react';
-// @mui
+import type { IProductItem, IProductFilters, IProductFilterValue } from 'src/types/product';
+
+import { useState, useCallback } from 'react';
+
 import Stack from '@mui/material/Stack';
-import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-// hooks
+
+import { paths } from 'src/routes/paths';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useDebounce } from 'src/hooks/use-debounce';
-// routes
-import { paths } from 'src/routes/paths';
-// _mock
+
+import { orderBy } from 'src/utils/helper';
+
+import { DashboardContent } from 'src/layouts/dashboard';
+import { useGetProducts, useSearchProducts } from 'src/actions/product';
 import {
+  COLORS,
   PRODUCT_SORT_OPTIONS,
-  PRODUCT_COLOR_OPTIONS,
   PRODUCT_GENDER_OPTIONS,
   PRODUCT_RATING_OPTIONS,
   PRODUCT_CATEGORY_OPTIONS,
 } from 'src/_mock';
-// api
-import { useGetProducts, useSearchProducts } from 'src/api/product';
-// components
-import EmptyContent from 'src/components/empty-content';
-import { useSettingsContext } from 'src/components/settings';
-// types
-import { IProductItem, IProductFilters, IProductFilterValue } from 'src/types/product';
-//
-import { useCheckoutContext } from '../../checkout/context';
-import CartIcon from '../common/cart-icon';
-import ProductList from '../product-list';
-import ProductSort from '../product-sort';
-import ProductSearch from '../product-search';
-import ProductFilters from '../product-filters';
-import ProductFiltersResult from '../product-filters-result';
+
+import { EmptyContent } from 'src/components/empty-content';
+
+import { ProductList } from '../product-list';
+import { ProductSort } from '../product-sort';
+import { CartIcon } from '../common/cart-icon';
+import { ProductSearch } from '../product-search';
+import { ProductFilters } from '../product-filters';
+import { ProductFiltersResult } from '../product-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -44,15 +41,21 @@ const defaultFilters: IProductFilters = {
   rating: '',
   category: 'all',
   priceRange: [0, 200],
+  filterTag: [],
+  filterStock: false,
+  filterBrand: [],
+  filterShipping: [],
+  filterCategories: '',
+  filterRating: null,
+  filterPrice: {
+    start: 0,
+    end: 0
+  }
 };
 
 // ----------------------------------------------------------------------
 
-export default function ProductShopView() {
-  const settings = useSettingsContext();
-
-  const checkout = useCheckoutContext();
-
+export function ProductShopView() {
   const openFilters = useBoolean();
 
   const [sortBy, setSortBy] = useState('featured');
@@ -70,7 +73,7 @@ export default function ProductShopView() {
   const handleFilters = useCallback((name: string, value: IProductFilterValue) => {
     setFilters((prevState) => ({
       ...prevState,
-      [name]: value,
+      [name]: { eq: value },
     }));
   }, []);
 
@@ -80,7 +83,13 @@ export default function ProductShopView() {
     sortBy,
   });
 
-  const canReset = !isEqual(defaultFilters, filters);
+  const canReset =
+    filters.gender.length > 0 ||
+    filters.colors.length > 0 ||
+    filters.rating !== '' ||
+    filters.category !== 'all' ||
+    filters.priceRange[0] !== 0 ||
+    filters.priceRange[1] !== 200;
 
   const notFound = !dataFiltered.length && canReset;
 
@@ -108,7 +117,7 @@ export default function ProductShopView() {
         results={searchResults}
         onSearch={handleSearch}
         loading={searchLoading}
-        hrefItem={(id: string) => paths.product.details(id)}
+        hrefItem={(id: string) => paths.eCommerce.product.details(id)}
       />
 
       <Stack direction="row" spacing={1} flexShrink={0}>
@@ -123,7 +132,7 @@ export default function ProductShopView() {
           canReset={canReset}
           onResetFilters={handleResetFilters}
           //
-          colorOptions={PRODUCT_COLOR_OPTIONS}
+          colorOptions={COLORS}
           ratingOptions={PRODUCT_RATING_OPTIONS}
           genderOptions={PRODUCT_GENDER_OPTIONS}
           categoryOptions={['all', ...PRODUCT_CATEGORY_OPTIONS]}
@@ -149,13 +158,12 @@ export default function ProductShopView() {
   const renderNotFound = <EmptyContent filled title="No Data" sx={{ py: 10 }} />;
 
   return (
-    <Container
-      maxWidth={settings.themeStretch ? false : 'lg'}
+    <DashboardContent
       sx={{
         mb: 15,
       }}
     >
-      <CartIcon totalItems={checkout.totalItems} />
+      <CartIcon />
 
       <Typography
         variant="h4"
@@ -180,7 +188,7 @@ export default function ProductShopView() {
       {(notFound || productsEmpty) && renderNotFound}
 
       <ProductList products={dataFiltered} loading={productsLoading} />
-    </Container>
+    </DashboardContent>
   );
 }
 
@@ -220,7 +228,7 @@ function applyFilter({
 
   // FILTERS
   if (gender.length) {
-    inputData = inputData.filter((product) => gender.includes(product.gender));
+    inputData = inputData.filter((product) => product.gender.some((i) => gender.includes(i)));
   }
 
   if (category !== 'all') {

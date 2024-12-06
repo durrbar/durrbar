@@ -1,1 +1,1 @@
-export { default as PaymentView } from './payment-view';
+export { PaymentView } from './payment-view';

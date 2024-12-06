@@ -1,17 +1,20 @@
+import type { PaperProps } from '@mui/material/Paper';
+import type { DialogProps } from '@mui/material/Dialog';
+
 import { m, AnimatePresence } from 'framer-motion';
-// @mui
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
+import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
-import Paper, { PaperProps } from '@mui/material/Paper';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
-// assets
+
 import { OrderCompleteIllustration } from 'src/assets/illustrations';
-// components
-import Iconify from 'src/components/iconify';
+
+import { Iconify } from 'src/components/iconify';
 import { varFade } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
@@ -21,7 +24,7 @@ interface Props extends DialogProps {
   onDownloadPDF: VoidFunction;
 }
 
-export default function CheckoutOrderComplete({ open, onReset, onDownloadPDF }: Props) {
+export function CheckoutOrderComplete({ open, onReset, onDownloadPDF }: Props) {
   const renderContent = (
     <Stack
       spacing={5}

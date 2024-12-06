@@ -1,18 +1,18 @@
+import type { IPaymentCard } from 'src/types/payment';
+
 import { useState, useCallback } from 'react';
-// @mui
+
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
-// types
-import { IPaymentCard } from 'src/types/payment';
-// components
-import Iconify from 'src/components/iconify';
-import SearchNotFound from 'src/components/search-not-found';
-//
-import PaymentCardItem from './payment-card-item';
+
+import { Iconify } from 'src/components/iconify';
+import { SearchNotFound } from 'src/components/search-not-found';
+
+import { PaymentCardItem } from './payment-card-item';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ type Props = {
   onSelect: (card: IPaymentCard | null) => void;
 };
 
-export default function PaymentCardListDialog({ open, list, onClose, selected, onSelect }: Props) {
+export function PaymentCardListDialog({ open, list, onClose, selected, onSelect }: Props) {
   const [searchCard, setSearchCard] = useState('');
 
   const dataFiltered = applyFilter({
@@ -57,7 +57,7 @@ export default function PaymentCardListDialog({ open, list, onClose, selected, o
           sx={{
             cursor: 'pointer',
             ...(selected(card.id) && {
-              boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+              boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
             }),
           }}
         />

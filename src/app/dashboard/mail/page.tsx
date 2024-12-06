@@ -1,11 +1,10 @@
-// sections
+import { CONFIG } from 'src/config-global';
+
 import { MailView } from 'src/sections/mail/view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Dashboard: Mail',
-};
+export const metadata = { title: `Mail | Dashboard - ${CONFIG.site.name}` };
 
 export default function MailPage() {
   return <MailView />;

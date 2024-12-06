@@ -1,17 +1,15 @@
-import FullCalendar from '@fullcalendar/react';
-import { DateSelectArg, EventClickArg, EventDropArg } from '@fullcalendar/core';
-import { EventResizeDoneArg } from '@fullcalendar/interaction';
-import { useState, useCallback, useRef } from 'react';
-// hooks
+import type FullCalendar from '@fullcalendar/react';
+import type { EventResizeDoneArg } from '@fullcalendar/interaction';
+import type { EventDropArg, DateSelectArg, EventClickArg } from '@fullcalendar/core';
+import type { ICalendarView, ICalendarRange, ICalendarEvent } from 'src/types/calendar';
+
+import { useRef, useState, useCallback } from 'react';
+
 import { useResponsive } from 'src/hooks/use-responsive';
-// utils
-import { fTimestamp } from 'src/utils/format-time';
-// types
-import { ICalendarView, ICalendarRange, ICalendarEvent } from 'src/types/calendar';
 
 // ----------------------------------------------------------------------
 
-export default function useCalendar() {
+export function useCalendar() {
   const calendarRef = useRef<FullCalendar>(null);
 
   const calendarEl = calendarRef.current;
@@ -94,11 +92,9 @@ export default function useCalendar() {
 
         calendarApi.unselect();
       }
+
       onOpenForm();
-      setSelectedRange({
-        start: fTimestamp(arg.start),
-        end: fTimestamp(arg.end),
-      });
+      setSelectedRange({ start: arg.startStr, end: arg.endStr });
     },
     [calendarEl, onOpenForm]
   );
@@ -120,8 +116,8 @@ export default function useCalendar() {
       updateEvent({
         id: event.id,
         allDay: event.allDay,
-        start: fTimestamp(event.start),
-        end: fTimestamp(event.end),
+        start: event.startStr,
+        end: event.endStr,
       });
     },
     []
@@ -134,8 +130,8 @@ export default function useCalendar() {
       updateEvent({
         id: event.id,
         allDay: event.allDay,
-        start: fTimestamp(event.start),
-        end: fTimestamp(event.end),
+        start: event.startStr,
+        end: event.endStr,
       });
     },
     []

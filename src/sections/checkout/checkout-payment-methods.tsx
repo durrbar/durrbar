@@ -1,22 +1,25 @@
+import type { CardProps } from '@mui/material/Card';
+import type { PaperProps } from '@mui/material/Paper';
+import type { ICheckoutCardOption, ICheckoutPaymentOption } from 'src/types/checkout';
+
 import { Controller, useFormContext } from 'react-hook-form';
-// @mui
+
 import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import CardHeader from '@mui/material/CardHeader';
-import Card, { CardProps } from '@mui/material/Card';
 import ListItemText from '@mui/material/ListItemText';
-import Paper, { PaperProps } from '@mui/material/Paper';
 import FormHelperText from '@mui/material/FormHelperText';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// components
-import Iconify from 'src/components/iconify';
-// types
-import { ICheckoutCardOption, ICheckoutPaymentOption } from 'src/types/checkout';
+
+import { Iconify } from 'src/components/iconify';
+
 //
-import PaymentNewCardDialog from '../payment/payment-new-card-dialog';
+import { PaymentNewCardDialog } from '../payment/payment-new-card-dialog';
 
 // ----------------------------------------------------------------------
 
@@ -98,7 +101,7 @@ function OptionItem({
         mt: 2.5,
         cursor: 'pointer',
         ...(selected && {
-          boxShadow: (theme) => `0 0 0 2px ${theme.palette.text.primary}`,
+          boxShadow: (theme) => `0 0 0 2px ${theme.vars.palette.text.primary}`,
         }),
       }}
       {...other}

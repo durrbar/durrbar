@@ -1,9 +1,8 @@
-// @mui
+import type { IProductReview } from 'src/types/product';
+
 import Pagination, { paginationClasses } from '@mui/material/Pagination';
-// types
-import { IProductReview } from 'src/types/product';
-//
-import ProductReviewItem from './product-review-item';
+
+import { ProductReviewItem } from './product-review-item';
 
 // ----------------------------------------------------------------------
 
@@ -11,13 +10,11 @@ type Props = {
   reviews: IProductReview[];
 };
 
-export default function ProductReviewList({ reviews }: Props) {
+export function ProductReviewList({ reviews }: Props) {
   return (
     <>
-    {!reviews && "No review found"}
-      {!!reviews && reviews.map((review) => (
-        <ProductReviewItem key={review.id} review={review} />
-      ))}
+      {!reviews && 'No review found'}
+      {!!reviews && reviews.map((review) => <ProductReviewItem key={review.id} review={review} />)}
 
       <Pagination
         count={10}

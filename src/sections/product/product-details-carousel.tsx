@@ -1,18 +1,21 @@
-import { useEffect, useState } from 'react';
-// @mui
-import { alpha, useTheme, styled } from '@mui/material/styles';
+import type { IProductItem } from 'src/types/product';
+
+import { useEffect } from 'react';
+
 import Box from '@mui/material/Box';
-import Avatar from '@mui/material/Avatar';
-// theme
-import { bgGradient } from 'src/theme/css';
-// components
-import Image from 'src/components/image';
-import Lightbox, { useLightBox } from 'src/components/lightbox';
-import Carousel, { CarouselArrowIndex, useCarousel } from 'src/components/carousel';
-// types
-import { IProductItem } from 'src/types/product';
-import { Storage } from 'aws-amplify';
-import { useImage } from 'src/api/product';
+import { styled, useTheme } from '@mui/material/styles';
+
+import { varAlpha, bgGradient } from 'src/theme/styles';
+
+import { Image } from 'src/components/image';
+import { Lightbox, useLightBox } from 'src/components/lightbox';
+import {
+  Carousel,
+  useCarousel,
+  CarouselThumb,
+  CarouselThumbs,
+  CarouselArrowNumberButtons,
+} from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
@@ -44,9 +47,7 @@ const StyledThumbnailsContainer = styled('div')<{ length: number }>(({ length, t
   ...(length > 3 && {
     '&:before, &:after': {
       ...bgGradient({
-        direction: 'to left',
-        startColor: `${alpha(theme.palette.background.default, 0)} 0%`,
-        endColor: `${theme.palette.background.default} 100%`,
+        color: `to left, ${varAlpha(theme.vars.palette.background.defaultChannel, 0)} 0%, ${theme.vars.palette.background.defaultChannel} 100%`,
       }),
       top: 0,
       zIndex: 9,
@@ -68,110 +69,22 @@ type Props = {
   product: IProductItem;
 };
 
-export default function ProductDetailsCarousel({ product }: Props) {
+export function ProductDetailsCarousel({ product }: Props) {
   const theme = useTheme();
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const  img  = product.images.map((image) => useImage(image)) as unknown as string[]
-
-  const slides = img.map((image) => ({
-    src: image,
+  const slides = product.images.map((img) => ({
+    src: img,
   }));
 
   const lightbox = useLightBox(slides);
 
-  const carouselLarge = useCarousel({
-    rtl: false,
-    draggable: false,
-    adaptiveHeight: true,
-  });
-
-  const carouselThumb = useCarousel({
-    rtl: false,
-    centerMode: true,
-    swipeToSlide: true,
-    focusOnSelect: true,
-    variableWidth: true,
-    centerPadding: '0px',
-    slidesToShow: slides.length > 3 ? 3 : slides.length,
-  });
-
-  useEffect(() => {
-    carouselLarge.onSetNav();
-    carouselThumb.onSetNav();
-  }, [carouselLarge, carouselThumb]);
+  const carousel = useCarousel({});
 
   useEffect(() => {
     if (lightbox.open) {
-      carouselLarge.onTogo(lightbox.selected);
+      // carouselLarge.onTogo(lightbox.selected);
     }
-  }, [carouselLarge, lightbox.open, lightbox.selected]);
-
-  const renderLargeImg = (
-    <Box
-      sx={{
-        mb: 3,
-        borderRadius: 2,
-        overflow: 'hidden',
-        position: 'relative',
-      }}
-    >
-      <Carousel
-        {...carouselLarge.carouselSettings}
-        asNavFor={carouselThumb.nav}
-        ref={carouselLarge.carouselRef}
-      >
-        {slides.map((slide) => (
-          <Image
-            key={slide.src}
-            alt={slide.src}
-            src={slide.src}
-            ratio="1/1"
-            onClick={() => lightbox.onOpen(slide.src)}
-            sx={{ cursor: 'zoom-in' }}
-          />
-        ))}
-      </Carousel>
-
-      <CarouselArrowIndex
-        index={carouselLarge.currentIndex}
-        total={slides.length}
-        onNext={carouselThumb.onNext}
-        onPrev={carouselThumb.onPrev}
-      />
-    </Box>
-  );
-
-  const renderThumbnails = (
-    <StyledThumbnailsContainer length={slides.length}>
-      <Carousel
-        {...carouselThumb.carouselSettings}
-        asNavFor={carouselLarge.nav}
-        ref={carouselThumb.carouselRef}
-      >
-        {slides.map((item, index) => (
-          <Box key={item.src} sx={{ px: 0.5 }}>
-            <Avatar
-              key={item.src}
-              alt={item.src}
-              src={item.src}
-              variant="rounded"
-              sx={{
-                width: THUMB_SIZE,
-                height: THUMB_SIZE,
-                opacity: 0.48,
-                cursor: 'pointer',
-                ...(carouselLarge.currentIndex === index && {
-                  opacity: 1,
-                  border: `solid 2.5px ${theme.palette.primary.main}`,
-                }),
-              }}
-            />
-          </Box>
-        ))}
-      </Carousel>
-    </StyledThumbnailsContainer>
-  );
+  }, [lightbox.open, lightbox.selected]);
 
   return (
     <Box
@@ -181,9 +94,46 @@ export default function ProductDetailsCarousel({ product }: Props) {
         },
       }}
     >
-      {renderLargeImg}
+      <Box sx={{ mb: 2.5, position: 'relative' }}>
+        <Carousel carousel={carousel} sx={{ borderRadius: 2 }}>
+          {slides.map((slide) => (
+            <Box key={slide.src} sx={{ position: 'relative' }}>
+              <Image visibleByDefault alt={slide.src} src={slide.src} ratio="1/1" />
+            </Box>
+          ))}
+        </Carousel>
 
-      {renderThumbnails}
+        <CarouselArrowNumberButtons
+          {...carousel.arrows}
+          options={carousel.options}
+          totalSlides={carousel.dots.dotCount}
+          selectedIndex={carousel.dots.selectedIndex + 1}
+          sx={{ right: 16, bottom: 16, position: 'absolute' }}
+        />
+      </Box>
+      <StyledThumbnailsContainer length={slides.length}>
+        <CarouselThumbs
+          ref={carousel.thumbs.thumbsRef}
+          options={carousel.options?.thumbs}
+          sx={{
+            width: { xs: 1, sm: 360 },
+          }}
+        >
+          {slides.map((slide, index) => (
+            <CarouselThumb
+              key={slide.src}
+              index={index}
+              src={slide.src}
+              selected={index === carousel.thumbs.selectedIndex}
+              onClick={() => carousel.thumbs.onClickThumb(index)}
+              sx={{
+                width: { xs: 48, sm: 64 },
+                height: { xs: 48, sm: 64 },
+              }}
+            />
+          ))}
+        </CarouselThumbs>
+      </StyledThumbnailsContainer>
 
       <Lightbox
         index={lightbox.selected}

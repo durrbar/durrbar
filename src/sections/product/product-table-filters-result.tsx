@@ -1,13 +1,13 @@
-// @mui
+import type { StackProps } from '@mui/material/Stack';
+import type { IProductTableFilters, IProductTableFilterValue } from 'src/types/product';
+
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Stack, { StackProps } from '@mui/material/Stack';
-// components
-import Iconify from 'src/components/iconify';
-// types
-import { IProductTableFilters, IProductTableFilterValue } from 'src/types/product';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ type Props = StackProps & {
   results: number;
 };
 
-export default function ProductTableFiltersResult({
+export function ProductTableFiltersResult({
   filters,
   onFilters,
   //
