@@ -1,23 +1,22 @@
-// @mui
-import { alpha } from '@mui/material/styles';
+import type { IUserProfileFriend } from 'src/types/user';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
+import { alpha } from '@mui/material/styles';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
-// types
-import { IUserProfileFriend } from 'src/types/user';
-// _mock
+
 import { _socials } from 'src/_mock';
-// components
-import Iconify from 'src/components/iconify';
-import SearchNotFound from 'src/components/search-not-found';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+
+import { Iconify } from 'src/components/iconify';
+import { SearchNotFound } from 'src/components/search-not-found';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -151,7 +150,7 @@ function FriendCard({ friend }: FriendCardProps) {
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
-        arrow="right-top"
+        slotProps={{ arrow: { placement: 'right-top' } }}
         sx={{ width: 140 }}
       >
         <MenuItem onClick={handleDelete} sx={{ color: 'error.main' }}>

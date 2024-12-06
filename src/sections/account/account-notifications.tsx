@@ -1,15 +1,15 @@
 import { useForm, Controller } from 'react-hook-form';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
 import Grid from '@mui/material/Unstable_Grid2';
+import LoadingButton from '@mui/lab/LoadingButton';
 import ListItemText from '@mui/material/ListItemText';
 import FormControlLabel from '@mui/material/FormControlLabel';
-// components
-import FormProvider from 'src/components/hook-form';
-import { useSnackbar } from 'src/components/snackbar';
+
+import { Form } from 'src/components/hook-form';
+import { toast } from 'src/components/snackbar';
 
 // ----------------------------------------------------------------------
 
@@ -43,8 +43,6 @@ const NOTIFICATIONS = [
 // ----------------------------------------------------------------------
 
 export default function AccountNotifications() {
-  const { enqueueSnackbar } = useSnackbar();
-
   const methods = useForm({
     defaultValues: {
       selected: ['activity_comments', 'application_product'],
@@ -63,7 +61,7 @@ export default function AccountNotifications() {
   const onSubmit = handleSubmit(async (data) => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
-      enqueueSnackbar('Update success!');
+      toast('Update success!');
       console.info('DATA', data);
     } catch (error) {
       console.error(error);
@@ -76,7 +74,7 @@ export default function AccountNotifications() {
       : [...selectedItems, item];
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <Form methods={methods} onSubmit={onSubmit}>
       <Stack component={Card} spacing={3} sx={{ p: 3 }}>
         {NOTIFICATIONS.map((notification) => (
           <Grid key={notification.subheader} container spacing={3}>
@@ -122,6 +120,6 @@ export default function AccountNotifications() {
           Save Changes
         </LoadingButton>
       </Stack>
-    </FormProvider>
+    </Form>
   );
 }

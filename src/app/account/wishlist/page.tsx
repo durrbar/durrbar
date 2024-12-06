@@ -1,11 +1,11 @@
-import EcommerceAccountWishlistView from 'src/sections/zone/_ecommerce/view/ecommerce-account-wishlist-view';
+import { CONFIG } from 'src/config-global';
+
+import AccountWishlistView from 'src/sections/_account/view/account-wishlist-view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Account: Wishlist',
-};
+export const metadata = { title: `Wishlist | Account - ${CONFIG.site.name}` };
 
-export default function EcommerceAccountWishlistPage() {
-  return <EcommerceAccountWishlistView />;
+export default function AccountWishlistPage() {
+  return <AccountWishlistView />;
 }

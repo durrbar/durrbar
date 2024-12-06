@@ -1,23 +1,27 @@
-import sumBy from 'lodash/sumBy';
-// @mui
+import type { IProductReview } from 'src/types/product';
+
+// import { useState } from 'react';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
-import Button from '@mui/material/Button';
+// import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import LinearProgress from '@mui/material/LinearProgress';
-// utils
-import { fShortenNumber } from 'src/utils/format-number';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// components
-import Iconify from 'src/components/iconify';
-// types
-import { IProductReview } from 'src/types/product';
-//
-import ProductReviewList from './product-review-list';
-import ProductReviewNewForm from './product-review-new-form';
+
+import { fShortenNumber } from 'src/utils/format-number';
+
+// import Iconify from 'src/components/iconify';
+
+// import { useAuthContext } from 'src/auth/hooks';
+
+import { sumBy } from 'src/utils/helper';
+
+import { ProductReviewList } from './product-review-list';
+import { ProductReviewNewEditForm } from './product-review-new-edit-form';
 
 // ----------------------------------------------------------------------
 
@@ -26,34 +30,47 @@ type Props = {
   totalReviews: number;
   ratings: {
     name: string;
-    starCount: number;
-    reviewCount: number;
+    count: number;
   }[];
   reviews: IProductReview[];
+  productID: string;
 };
 
-export default function ProductDetailsReview({
+export function ProductDetailsReview({
   totalRatings,
   totalReviews,
   ratings,
   reviews,
+  productID,
 }: Props) {
   const review = useBoolean();
 
-  console.log('reviews', reviews)
+  const total = sumBy(ratings, (star) => star.count);
 
-  const total = sumBy(ratings, (star) => star.starCount);
+  // const { user } = useAuthContext();
+
+  // const [userHasReview, setUserHasReview] = useState<boolean>(false);
+
+  // useEffect(() => {
+  //   if (user) {
+  //     const userHasReview = reviews.some(review => review.userID === user.id)
+
+  //     if (userHasReview) {
+  //       setUserHasReview(true);
+  //     }
+  //   }
+  // }, [reviews, user])
 
   const renderSummary = (
     <Stack spacing={1} alignItems="center" justifyContent="center">
       <Typography variant="subtitle2">Average rating</Typography>
 
-      <Typography variant="h2">{totalRatings ? totalRatings : 0}/5</Typography>
+      <Typography variant="h2">{totalRatings || 0}/5</Typography>
 
-      <Rating readOnly value={totalRatings ? totalRatings : 0} precision={0.1} />
+      <Rating readOnly value={totalRatings || 0} precision={0.1} />
 
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-        ({fShortenNumber(totalReviews ? totalReviews : 0)} reviews)
+        ({totalReviews ? fShortenNumber(totalReviews) : 0} reviews)
       </Typography>
     </Stack>
   );
@@ -65,60 +82,61 @@ export default function ProductDetailsReview({
         py: 5,
         px: { xs: 3, md: 5 },
         borderLeft: (theme) => ({
-          md: `dashed 1px ${theme.palette.divider}`,
+          md: `dashed 1px ${theme.vars.palette.divider}`,
         }),
         borderRight: (theme) => ({
-          md: `dashed 1px ${theme.palette.divider}`,
+          md: `dashed 1px ${theme.vars.palette.divider}`,
         }),
       }}
     >
-      {!!ratings && ratings
-        .slice(0)
-        .reverse()
-        .map((rating) => (
-          <Stack key={rating.name} direction="row" alignItems="center">
-            <Typography variant="subtitle2" component="span" sx={{ width: 42 }}>
-              {rating.name}
-            </Typography>
+      {!!ratings &&
+        ratings
+          .slice(0)
+          .reverse()
+          .map((rating) => (
+            <Stack key={rating.name} direction="row" alignItems="center">
+              <Typography variant="subtitle2" component="span" sx={{ width: 42 }}>
+                {rating.name}
+              </Typography>
 
-            <LinearProgress
-              color="inherit"
-              variant="determinate"
-              value={(rating.starCount / total) * 100}
-              sx={{
-                mx: 2,
-                flexGrow: 1,
-              }}
-            />
+              <LinearProgress
+                color="inherit"
+                variant="determinate"
+                value={(rating.count / total) * 100}
+                sx={{
+                  mx: 2,
+                  flexGrow: 1,
+                }}
+              />
 
-            <Typography
-              variant="body2"
-              component="span"
-              sx={{
-                minWidth: 48,
-                color: 'text.secondary',
-              }}
-            >
-              {fShortenNumber(rating.reviewCount)}
-            </Typography>
-          </Stack>
-        ))}
+              <Typography
+                variant="body2"
+                component="span"
+                sx={{
+                  minWidth: 48,
+                  color: 'text.secondary',
+                }}
+              >
+                {fShortenNumber(rating.count)}
+              </Typography>
+            </Stack>
+          ))}
     </Stack>
   );
 
-  const renderReviewButton = (
-    <Stack alignItems="center" justifyContent="center">
-      <Button
-        size="large"
-        variant="soft"
-        color="inherit"
-        onClick={review.onTrue}
-        startIcon={<Iconify icon="solar:pen-bold" />}
-      >
-        Write your review
-      </Button>
-    </Stack>
-  );
+  // const renderReviewButton = (
+  //   <Stack alignItems="center" justifyContent="center">
+  //     <Button
+  //       size="large"
+  //       variant="soft"
+  //       color="inherit"
+  //       onClick={review.onTrue}
+  //       startIcon={<Iconify icon="solar:pen-bold" />}
+  //     >
+  //       Write your review
+  //     </Button>
+  //   </Stack>
+  // );
 
   return (
     <>
@@ -136,14 +154,18 @@ export default function ProductDetailsReview({
 
         {renderProgress}
 
-        {renderReviewButton}
+        {/* {!userHasReview ? renderReviewButton : ''} */}
       </Box>
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
       <ProductReviewList reviews={reviews} />
 
-      <ProductReviewNewForm open={review.value} onClose={review.onFalse} />
+      <ProductReviewNewEditForm
+        productID={productID}
+        open={review.value}
+        onClose={review.onFalse}
+      />
     </>
   );
 }

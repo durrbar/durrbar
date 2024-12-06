@@ -1,17 +1,18 @@
-// @mui
+import type { BoxProps } from '@mui/material/Box';
+
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Switch from '@mui/material/Switch';
 import Divider from '@mui/material/Divider';
-import Box, { BoxProps } from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-// components
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function PaymentSummary({ sx, ...other }: BoxProps) {
+export function PaymentSummary({ sx, ...other }: BoxProps) {
   const renderPrice = (
     <Stack direction="row" justifyContent="flex-end">
       <Typography variant="h4">$</Typography>

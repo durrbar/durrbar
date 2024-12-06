@@ -1,14 +1,16 @@
-import axios, { type AxiosRequestConfig } from 'axios';
-// config
-import { HOST_API } from 'src/config-global';
+import type { AxiosRequestConfig } from 'axios';
+
+import axios from 'axios';
+
+import { CONFIG } from 'src/config-global';
 
 // ----------------------------------------------------------------------
 
-const axiosInstance = axios.create({ baseURL: HOST_API });
+const axiosInstance = axios.create({ baseURL: CONFIG.site.serverUrl });
 
 axiosInstance.interceptors.response.use(
-  (res) => res,
-  (error) => Promise.reject((error.response && error.response.data) || 'Something went wrong')
+  (response) => response,
+  (error) => Promise.reject((error.response && error.response.data) || 'Something went wrong!')
 );
 
 export default axiosInstance;
@@ -16,11 +18,16 @@ export default axiosInstance;
 // ----------------------------------------------------------------------
 
 export const fetcher = async (args: string | [string, AxiosRequestConfig]) => {
-  const [url, config] = Array.isArray(args) ? args : [args];
+  try {
+    const [url, config] = Array.isArray(args) ? args : [args];
 
-  const res = await axiosInstance.get(url, { ...config });
+    const res = await axiosInstance.get(url, { ...config });
 
-  return res.data;
+    return res.data;
+  } catch (error) {
+    console.error('Failed to fetch:', error);
+    throw error;
+  }
 };
 
 // ----------------------------------------------------------------------
@@ -31,11 +38,8 @@ export const endpoints = {
   calendar: '/api/calendar',
   auth: {
     me: '/api/auth/me',
-    login: '/api/auth/login',
-    register: '/api/auth/register',
-  },
-  cloudinary: {
-    upload: '/api/cloudinary/upload'
+    signIn: '/api/auth/sign-in',
+    signUp: '/api/auth/sign-up',
   },
   mail: {
     list: '/api/mail/list',
@@ -49,7 +53,6 @@ export const endpoints = {
     search: '/api/post/search',
   },
   product: {
-    create: '/api/product',
     list: '/api/product/list',
     details: '/api/product/details',
     search: '/api/product/search',

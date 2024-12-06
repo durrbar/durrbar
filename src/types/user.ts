@@ -1,7 +1,5 @@
-import { IAuthDevice } from '@aws-amplify/auth/lib-esm/types';
-import { CustomFile } from 'src/components/upload';
-import { IErrorType } from './error';
-import { IAddressItem } from './address';
+import type { IErrorType } from './error';
+import type { IDateValue, ISocialLink } from './common';
 
 // ----------------------------------------------------------------------
 
@@ -39,7 +37,7 @@ export type IUserProfile = {
   company: string;
   totalFollowers: number;
   totalFollowing: number;
-  socialLinks: IUserSocialLink;
+  socialLinks: ISocialLink; // Using ISocialLink as in the second set
 };
 
 export type IUserProfileFollower = {
@@ -53,7 +51,7 @@ export type IUserProfileGallery = {
   id: string;
   title: string;
   imageUrl: string;
-  postedAt: Date;
+  postedAt: IDateValue; // Using IDateValue as in the second set
 };
 
 export type IUserProfileFriend = {
@@ -67,7 +65,7 @@ export type IUserProfilePost = {
   id: string;
   media: string;
   message: string;
-  createdAt: Date;
+  createdAt: IDateValue; // Using IDateValue as in the second set
   personLikes: {
     name: string;
     avatarUrl: string;
@@ -75,7 +73,7 @@ export type IUserProfilePost = {
   comments: {
     id: string;
     message: string;
-    createdAt: Date;
+    createdAt: IDateValue; // Using IDateValue as in the second set
     author: {
       id: string;
       name: string;
@@ -98,14 +96,11 @@ export type IUserCard = {
 export type IUserItem = {
   id: string;
   name: string;
-  city: string;
+  lastName: string;
+  firstName: string;
   role: string;
   email: string;
-  state: string;
   status: string;
-  address: string;
-  country: string;
-  zipCode: string;
   company: string;
   avatarUrl: string;
   phoneNumber: string;
@@ -123,14 +118,14 @@ export type IUserAccount = {
   address: string | null;
   zipCode: string | null;
   phoneNumber: string | null;
-  photoURL: CustomFile | string | null;
+  photoURL: File | string | null;
 };
 
 export type IUserAccountBillingHistory = {
   id: string;
   price: number;
-  createdAt: Date;
   invoiceNumber: string;
+  createdAt: IDateValue; // Using IDateValue as in the second set
 };
 
 export type IUserAccountChangePassword = {
@@ -139,14 +134,13 @@ export type IUserAccountChangePassword = {
   confirmNewPassword: string;
 };
 
-
 export type IUserAccountSecurityDevice = {
   id: string;
   name: string;
-}
+};
 
 export type IUserAccountData = {
-  devices: IAuthDevice[];
+  devices: IUserAccountSecurityDevice[];
   devicesStatus: {
     loading: boolean;
     empty: boolean;
@@ -157,15 +151,4 @@ export type IUserAccountData = {
     loading: boolean;
     error: IErrorType;
   };
-  userAddressBook: IAddressItem;
-  userAddressBookStatus: {
-    loading: boolean;
-    error: IErrorType;
-  };
-  userAddressBooks: IAddressItem[];
-  userAddressBooksStatus: {
-    loading: boolean;
-    empty: boolean;
-    error: IErrorType;
-  };
-}
+};

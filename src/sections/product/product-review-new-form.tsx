@@ -1,50 +1,43 @@
-import * as Yup from 'yup';
+import type { DialogProps } from '@mui/material/Dialog';
+
+import { z as zod } from 'zod';
 import { useCallback } from 'react';
 import { useForm, Controller } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Stack from '@mui/material/Stack';
 import Rating from '@mui/material/Rating';
 import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import FormHelperText from '@mui/material/FormHelperText';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
-// types
-// components
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
-//
-import { API } from "aws-amplify";
-import { createProductReview } from 'src/graphql/mutations';
-import { GRAPHQL_AUTH_MODE } from '@aws-amplify/auth';
-import { CreateProductReviewInput } from 'src/API';
+
+import { Form, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
 interface Props extends DialogProps {
   onClose: VoidFunction;
+  productID: string;
 }
 
-export default function ProductReviewNewForm({ onClose, ...other }: Props) {
-  const ReviewSchema = Yup.object().shape({
-    rating: Yup.number().min(1, 'Rating must be greater than or equal to 1'),
-    review: Yup.string().required('Review is required'),
-    name: Yup.string().required('Name is required'),
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
+export function ProductReviewNewForm({ onClose, productID, ...other }: Props) {
+  const ReviewSchema = zod.object({
+    rating: zod.number().min(1, 'Rating must be greater than or equal to 1'),
+    comment: zod.string().min(1, { message: 'Review is required!' }),
   });
 
   const defaultValues = {
     rating: 0,
     review: '',
-    name: '',
-    email: '',
   };
 
   const methods = useForm({
-    resolver: yupResolver(ReviewSchema),
+    resolver: zodResolver(ReviewSchema),
     defaultValues,
   });
 
@@ -57,29 +50,9 @@ export default function ProductReviewNewForm({ onClose, ...other }: Props) {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      const createInput: CreateProductReviewInput = {
-        "rating": 5,
-        "comment": "Lorem ipsum dolor sit amet",
-        "helpful": 1020,
-        "isPurchased": true,
-        "attachments": [],
-        "postedAt": 1023123,
-        "productID": "c391f566-71a1-4677-9143-6331540e0587",
-        "productReviewReviewUserId": "8230006c-2e79-440c-b5a7-bb86c7041a7c::8230006c-2e79-440c-b5a7-bb86c7041a7c"
-
-      }
-      const newProductReview = await API.graphql({
-        authMode: GRAPHQL_AUTH_MODE.AMAZON_COGNITO_USER_POOLS,
-        query: createProductReview,
-        variables: {
-            input: createInput
-        }
-    });
-    console.log('newProductReview', newProductReview);
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      console.log('onSubmit', data);
       reset();
       onClose();
-      console.info('DATA', data);
     } catch (error) {
       console.error(error);
     }
@@ -92,7 +65,7 @@ export default function ProductReviewNewForm({ onClose, ...other }: Props) {
 
   return (
     <Dialog onClose={onClose} {...other}>
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <DialogTitle> Add Review </DialogTitle>
 
         <DialogContent>
@@ -118,10 +91,6 @@ export default function ProductReviewNewForm({ onClose, ...other }: Props) {
           {!!errors.rating && <FormHelperText error> {errors.rating?.message}</FormHelperText>}
 
           <RHFTextField name="review" label="Review *" multiline rows={3} sx={{ mt: 3 }} />
-
-          <RHFTextField name="name" label="Name *" sx={{ mt: 3 }} />
-
-          <RHFTextField name="email" label="Email *" sx={{ mt: 3 }} />
         </DialogContent>
 
         <DialogActions>
@@ -133,7 +102,7 @@ export default function ProductReviewNewForm({ onClose, ...other }: Props) {
             Post
           </LoadingButton>
         </DialogActions>
-      </FormProvider>
+      </Form>
     </Dialog>
   );
 }

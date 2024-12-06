@@ -1,50 +1,35 @@
 'use client';
 
-// @mui
-import Container from '@mui/material/Container';
-// routes
+import type { IInvoice } from 'src/types/invoice';
+
 import { paths } from 'src/routes/paths';
-import { useParams } from 'src/routes/hooks';
-// _mock
-import { _invoices } from 'src/_mock';
-// components
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-//
-import InvoiceNewEditForm from '../invoice-new-edit-form';
+
+import { DashboardContent } from 'src/layouts/dashboard';
+
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
+
+import { InvoiceNewEditForm } from '../invoice-new-edit-form';
 
 // ----------------------------------------------------------------------
 
-export default function InvoiceEditView() {
-  const settings = useSettingsContext();
+type Props = {
+  invoice?: IInvoice;
+};
 
-  const params = useParams();
-
-  const { id } = params;
-
-  const currentInvoice = _invoices.find((invoice) => invoice.id === id);
-
+export function InvoiceEditView({ invoice }: Props) {
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="Edit"
         links={[
-          {
-            name: 'Dashboard',
-            href: paths.dashboard.root,
-          },
-          {
-            name: 'Invoice',
-            href: paths.dashboard.invoice.root,
-          },
-          { name: currentInvoice?.invoiceNumber },
+          { name: 'Dashboard', href: paths.dashboard.root },
+          { name: 'Invoice', href: paths.dashboard.invoice.root },
+          { name: invoice?.invoiceNumber },
         ]}
-        sx={{
-          mb: { xs: 3, md: 5 },
-        }}
+        sx={{ mb: { xs: 3, md: 5 } }}
       />
 
-      <InvoiceNewEditForm currentInvoice={currentInvoice} />
-    </Container>
+      <InvoiceNewEditForm currentInvoice={invoice} />
+    </DashboardContent>
   );
 }

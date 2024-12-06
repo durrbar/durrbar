@@ -1,83 +1,35 @@
 'use client';
 
-import isEqual from 'lodash/isEqual';
-import { useEffect, useMemo, useCallback, useState } from 'react';
-// hooks
+import { useMemo, useState, useCallback, createContext } from 'react';
+
+import { useCookies } from 'src/hooks/use-cookies';
 import { useLocalStorage } from 'src/hooks/use-local-storage';
-// utils
-import { localStorageGetItem } from 'src/utils/storage-available';
-//
-import { SettingsValueProps } from '../types';
-import { SettingsContext } from './settings-context';
-import { useMediaQuery } from '@mui/material';
+
+import { STORAGE_KEY, defaultSettings } from '../config-settings';
+
+import type { SettingsState, SettingsContextValue, SettingsProviderProps } from '../types';
 
 // ----------------------------------------------------------------------
 
-type SettingsProviderProps = {
-  children: React.ReactNode;
-  defaultSettings: SettingsValueProps;
-};
+export const SettingsContext = createContext<SettingsContextValue | undefined>(undefined);
 
-export function SettingsProvider({ children, defaultSettings }: SettingsProviderProps) {
+export const SettingsConsumer = SettingsContext.Consumer;
+
+// ----------------------------------------------------------------------
+
+export function SettingsProvider({
+  children,
+  settings,
+  caches = 'localStorage',
+}: SettingsProviderProps) {
+  const cookies = useCookies<SettingsState>(STORAGE_KEY, settings, defaultSettings);
+
+  const localStorage = useLocalStorage<SettingsState>(STORAGE_KEY, settings);
+
+  const values = caches === 'cookie' ? cookies : localStorage;
+
   const [openDrawer, setOpenDrawer] = useState(false);
 
-  const [settings, setSettings] = useLocalStorage('settings', defaultSettings);
-
-  const isArabic = localStorageGetItem('i18nextLng') === 'ar';
-
-  const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
-
-  const prefersLightMode = useMediaQuery('(prefers-color-scheme: light)');
-
-  useEffect(() => {
-    if (isArabic) {
-      onChangeDirectionByLang('ar');
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isArabic]);
-
-  useEffect(() => {
-    if (settings.themeModeType === 'system') {
-      const mode = prefersDarkMode ? 'dark' : 'light';
-      onChangeMode(mode);
-    } else {
-      onChangeMode(settings.themeModeType)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settings.themeModeType, prefersDarkMode, prefersLightMode]);
-
-  const onUpdate = useCallback(
-    (name: string, value: string | boolean) => {
-      setSettings((prevState: SettingsValueProps) => ({
-        ...prevState,
-        [name]: value,
-      }));
-    },
-    [setSettings]
-  );
-
-  // Direction by lang
-  const onChangeDirectionByLang = useCallback(
-    (lang: string) => {
-      onUpdate('themeDirection', lang === 'ar' ? 'rtl' : 'ltr');
-    },
-    [onUpdate]
-  );
-
-    // Direction by lang
-    const onChangeMode = useCallback(
-      (mode: string) => {
-        onUpdate('themeMode', mode);
-      },
-      [onUpdate]
-    );
-
-  // Reset
-  const onReset = useCallback(() => {
-    setSettings(defaultSettings);
-  }, [defaultSettings, setSettings]);
-
-  // Drawer
   const onToggleDrawer = useCallback(() => {
     setOpenDrawer((prev) => !prev);
   }, []);
@@ -86,31 +38,26 @@ export function SettingsProvider({ children, defaultSettings }: SettingsProvider
     setOpenDrawer(false);
   }, []);
 
-  const canReset = !isEqual(settings, defaultSettings);
-
   const memoizedValue = useMemo(
     () => ({
-      ...settings,
-      onUpdate,
-      // Direction
-      onChangeDirectionByLang,
-      // Reset
-      canReset,
-      onReset,
-      // Drawer
-      open: openDrawer,
-      onToggle: onToggleDrawer,
-      onClose: onCloseDrawer,
-    }),
-    [
-      onReset,
-      onUpdate,
-      settings,
-      canReset,
+      ...values.state,
+      canReset: values.canReset,
+      onReset: values.resetState,
+      onUpdate: values.setState,
+      onUpdateField: values.setField,
       openDrawer,
       onCloseDrawer,
       onToggleDrawer,
-      onChangeDirectionByLang,
+    }),
+    [
+      values.canReset,
+      values.resetState,
+      values.setField,
+      values.setState,
+      values.state,
+      openDrawer,
+      onCloseDrawer,
+      onToggleDrawer,
     ]
   );
 

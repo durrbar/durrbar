@@ -1,5 +1,7 @@
+import type { IAddressItem } from 'src/types/address';
+
 import { useState, useCallback } from 'react';
-// @mui
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Dialog from '@mui/material/Dialog';
@@ -7,12 +9,10 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 import ListItemButton, { listItemButtonClasses } from '@mui/material/ListItemButton';
-// types
-import { IAddressItem } from 'src/types/address';
-// components
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
-import SearchNotFound from 'src/components/search-not-found';
+
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
+import { SearchNotFound } from 'src/components/search-not-found';
 
 // ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ type Props = {
   onSelect: (address: IAddressItem | null) => void;
 };
 
-export default function AddressListDialog({
+export function AddressListDialog({
   title = 'Address Book',
   list,
   action,
@@ -46,7 +46,7 @@ export default function AddressListDialog({
     query: searchAddress,
   });
 
-  const notFound = !dataFiltered.length && !!searchAddress;
+  const notFound = !dataFiltered?.length && !!searchAddress;
 
   const handleSearchAddress = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchAddress(event.target.value);
@@ -70,7 +70,7 @@ export default function AddressListDialog({
         overflowX: 'hidden',
       }}
     >
-      {dataFiltered.map((address) => (
+      {dataFiltered?.map((address) => (
         <Stack
           key={address.id}
           spacing={0.5}
@@ -97,18 +97,24 @@ export default function AddressListDialog({
             {address.primary && <Label color="info">Default</Label>}
           </Stack>
 
-          {address.company && (
-            <Box sx={{ color: 'primary.main', typography: 'caption' }}>{address.company}</Box>
+          {address?.company && (
+            <Box sx={{ color: 'primary.main', typography: 'caption' }}>{address?.company}</Box>
           )}
 
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {address?.address}, {address?.city}{address?.state && `, ${address?.state}`}&nbsp;-&nbsp;{address?.zipCode}
-              <br />{address?.country}
+            {address?.email}
           </Typography>
 
-          {address.phoneNumber && (
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {address?.address}, {address?.city}
+            {address?.state && `, ${address?.state}`}&nbsp;-&nbsp;{address?.zipCode}
+            <br />
+            {address?.country}
+          </Typography>
+
+          {address?.phone && (
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {address.phoneNumber}
+              {address?.phone}
             </Typography>
           )}
         </Stack>
@@ -169,6 +175,7 @@ function applyFilter({ inputData, query }: { inputData: IAddressItem[]; query: s
 }
 
 function getFullAddress(address: IAddressItem) {
-  return `${address?.address}, ${address?.city}${address?.state && `, ${address?.state}`} - ${address?.zipCode}
-  <br />${address?.country}`
+  return `${address?.address}, ${address?.city}${address?.state && `, ${address?.state}`
+    } - ${address?.zipCode}
+  <br />${address?.country}`;
 }

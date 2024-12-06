@@ -1,49 +1,50 @@
 'use client';
 
-import isEqual from 'lodash/isEqual';
+import type {
+  IProductItem,
+  IProductTableFilters,
+  IProductTableFilterValue,
+} from 'src/types/product';
+
 import { useState, useEffect, useCallback } from 'react';
-// @mui
+
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
-import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
-// routes
+
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// _mock
+
 import { PRODUCT_STOCK_OPTIONS } from 'src/_mock';
-// api
-import { useGetProducts } from 'src/api/product';
-// components
-import { useSettingsContext } from 'src/components/settings';
+import { useGetProducts } from 'src/actions/product';
+import { DashboardContent } from 'src/layouts/dashboard';
+
+import { Iconify } from 'src/components/iconify';
+import { Scrollbar } from 'src/components/scrollbar';
+import { ConfirmDialog } from 'src/components/custom-dialog';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import {
   useTable,
-  getComparator,
   emptyRows,
   TableNoData,
+  getComparator,
   TableSkeleton,
   TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
   TablePaginationCustom,
 } from 'src/components/table';
-import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
-import { ConfirmDialog } from 'src/components/custom-dialog';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-// types
-import { IProductItem, IProductTableFilters, IProductTableFilterValue } from 'src/types/product';
-//
-import ProductTableRow from '../product-table-row';
-import ProductTableToolbar from '../product-table-toolbar';
-import ProductTableFiltersResult from '../product-table-filters-result';
+
+import { ProductTableRow } from '../product-table-row';
+import { ProductTableToolbar } from '../product-table-toolbar';
+import { ProductTableFiltersResult } from '../product-table-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -69,20 +70,16 @@ const defaultFilters: IProductTableFilters = {
 
 // ----------------------------------------------------------------------
 
-export default function ProductListView() {
+export function ProductListView() {
   const router = useRouter();
 
   const table = useTable();
-
-  const settings = useSettingsContext();
 
   const [tableData, setTableData] = useState<IProductItem[]>([]);
 
   const [filters, setFilters] = useState(defaultFilters);
 
   const { products, productsLoading, productsEmpty } = useGetProducts();
-
-  console.log('products', products)
 
   const confirm = useBoolean();
 
@@ -105,7 +102,7 @@ export default function ProductListView() {
 
   const denseHeight = table.dense ? 60 : 80;
 
-  const canReset = !isEqual(defaultFilters, filters);
+  const canReset = filters.publish.length > 0 || filters.stock.length > 0;
 
   const notFound = (!dataFiltered.length && canReset) || productsEmpty;
 
@@ -135,7 +132,6 @@ export default function ProductListView() {
     setTableData(deleteRows);
 
     table.onUpdatePageDeleteRows({
-      totalRows: tableData.length,
       totalRowsInPage: dataInPage.length,
       totalRowsFiltered: dataFiltered.length,
     });
@@ -161,7 +157,7 @@ export default function ProductListView() {
 
   return (
     <>
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <DashboardContent>
         <CustomBreadcrumbs
           heading="List"
           links={[
@@ -291,7 +287,7 @@ export default function ProductListView() {
             onChangeDense={table.onChangeDense}
           />
         </Card>
-      </Container>
+      </DashboardContent>
 
       <ConfirmDialog
         open={confirm.value}

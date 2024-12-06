@@ -1,0 +1,61 @@
+'use client';
+
+import type { IPostItem } from 'src/types/blog';
+import type { ICaseStudy } from 'src/types/case-study';
+import type { ITestimonial } from 'src/types/testimonial';
+
+import Stack from '@mui/material/Stack';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
+import { MinimalLatestPosts } from 'src/sections/blog/minimal';
+
+import { MarketingNewsletter } from '../marketing-newsletter';
+import { MarketingTestimonial } from '../marketing-testimonial';
+import { MarketingCaseStudyList } from '../list/marketing-case-study-list';
+import { MarketingLandingFreeSEO } from '../landing/marketing-landing-free-seo';
+
+// ----------------------------------------------------------------------
+
+type Props = {
+  caseStudies: ICaseStudy[];
+  testimonials: ITestimonial[];
+  latestPosts: IPostItem[];
+};
+
+export default function MarketingCaseStudiesView({
+  caseStudies,
+  latestPosts,
+  testimonials,
+}: Props) {
+  return (
+    <>
+      <Container>
+        <Stack
+          spacing={3}
+          sx={{
+            py: 5,
+            textAlign: { xs: 'center', md: 'left' },
+          }}
+        >
+          <Typography variant="h2">Our Case Studies</Typography>
+
+          <Typography sx={{ color: 'text.secondary' }}>
+            Nullam tincidunt adipiscing enim.
+            <br /> Mauris sollicitudin fermentum libero.
+          </Typography>
+        </Stack>
+
+        <MarketingCaseStudyList caseStudies={caseStudies} />
+      </Container>
+
+      <MarketingTestimonial testimonials={testimonials} />
+
+      {!!latestPosts && <MinimalLatestPosts posts={latestPosts} />}
+
+      <MarketingLandingFreeSEO />
+
+      <MarketingNewsletter />
+    </>
+  );
+}

@@ -1,9 +1,11 @@
 // @mui
-import Grid from '@mui/material/Unstable_Grid2';
+import type { IPaymentCard } from 'src/types/payment';
+import type { IAddressItem } from 'src/types/address';
 // types
-import { IUserAccountBillingHistory } from 'src/types/user';
-import { IPaymentCard } from 'src/types/payment';
-import { IAddressItem } from 'src/types/address';
+import type { IUserAccountBillingHistory } from 'src/types/user';
+
+import Grid from '@mui/material/Unstable_Grid2';
+
 //
 import AccountBillingPlan from './account-billing-plan';
 import AccountBillingPayment from './account-billing-payment';

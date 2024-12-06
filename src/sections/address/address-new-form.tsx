@@ -1,28 +1,30 @@
-import * as Yup from 'yup';
+import type { IAddressItem } from 'src/types/address';
+
+import { z as zod } from 'zod';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { isValidPhoneNumber } from 'react-phone-number-input/input';
+
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
+import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-// types
-import { IAddressItem } from 'src/types/address';
-// assets
+
 import { countries } from 'src/assets/data';
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, {
+
+import { Iconify } from 'src/components/iconify';
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
+import {
+  Form,
   RHFCheckbox,
   RHFTextField,
   RHFRadioGroup,
   RHFAutocomplete,
 } from 'src/components/hook-form';
-import { AddressBook } from 'src/API';
 
 // ----------------------------------------------------------------------
 
@@ -32,34 +34,41 @@ type Props = {
   onCreate: (address: IAddressItem) => void;
 };
 
-export default function AddressNewForm({ open, onClose, onCreate }: Props) {
-  const NewAddressSchema = Yup.object().shape({
-    name: Yup.string().required('Fullname is required'),
-    phoneNumber: Yup.string().required('Phone number is required'),
-    address: Yup.string().required('Address is required'),
-    city: Yup.string().required('City is required'),
-    state: Yup.string(),
-    country: Yup.string().required('Country is required'),
-    zipCode: Yup.string().required('Zip code is required'),
+export function AddressNewForm({ open, onClose, onCreate }: Props) {
+  const NewAddressSchema = zod.object({
+    name: zod.string().min(1, { message: 'Fullname is required' }),
+    email: zod
+      .string()
+      .min(1, { message: 'Email is required!' })
+      .email({ message: 'Email must be a valid email address!' }),
+    phone: schemaHelper.phoneNumber({ isValidPhoneNumber }),
+    address: zod.string().min(1, { message: 'Address is required!' }),
+    city: zod.string().min(1, { message: 'City is required!' }),
+    state: zod.string(),
+    country: schemaHelper.objectOrNull<string | null>({
+      message: { required_error: 'Country is required!' },
+    }),
+    zipCode: zod.string().min(1, { message: 'Zip code is required!' }),
     // not required
-    addressType: Yup.string(),
-    primary: Yup.boolean(),
+    addressType: zod.string(),
+    primary: zod.boolean(),
   });
 
   const defaultValues = {
     name: '',
+    email: '',
     city: '',
     state: '',
     address: '',
     zipCode: '',
     primary: true,
-    phoneNumber: '',
+    phone: '',
     addressType: 'Home',
     country: '',
   };
 
   const methods = useForm({
-    resolver: yupResolver(NewAddressSchema),
+    resolver: zodResolver(NewAddressSchema),
     defaultValues,
   });
 
@@ -69,17 +78,19 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    const { name, city, state, address, zipCode, country, addressType, phoneNumber, primary } = data;
+    const { name, email, city, state, address, zipCode, country, addressType, phone, primary } =
+      data;
     try {
       onCreate({
         name,
+        email,
         address,
         city,
         state,
         country,
         zipCode,
         addressType,
-        phoneNumber,
+        phone,
         primary,
       });
       onClose();
@@ -90,7 +101,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
 
   return (
     <Dialog fullWidth maxWidth="sm" open={open} onClose={onClose}>
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <DialogTitle>New address</DialogTitle>
 
         <DialogContent dividers>
@@ -115,7 +126,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
             >
               <RHFTextField name="name" label="Full Name" />
 
-              <RHFTextField name="phoneNumber" label="Phone Number" />
+              <RHFTextField name="phone" label="Phone Number" />
             </Box>
 
             <RHFTextField name="address" label="Address" />
@@ -177,7 +188,7 @@ export default function AddressNewForm({ open, onClose, onCreate }: Props) {
             Deliver to this Address
           </LoadingButton>
         </DialogActions>
-      </FormProvider>
+      </Form>
     </Dialog>
   );
 }

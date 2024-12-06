@@ -1,58 +1,51 @@
-import { useState, useRef, useCallback } from 'react';
-// @mui
+import type { IFile } from 'src/types/file';
+import type { TableProps } from 'src/components/table';
+
+import { useRef, useState, useCallback } from 'react';
+
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Collapse from '@mui/material/Collapse';
-// types
-import { IFile } from 'src/types/file';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// components
-import Iconify from 'src/components/iconify';
-import { TableProps } from 'src/components/table';
-//
-import FileManagerPanel from './file-manager-panel';
-import FileManagerFileItem from './file-manager-file-item';
-import FileManagerFolderItem from './file-manager-folder-item';
-import FileManagerActionSelected from './file-manager-action-selected';
-import FileManagerShareDialog from './file-manager-share-dialog';
-import FileManagerNewFolderDialog from './file-manager-new-folder-dialog';
+
+import { Iconify } from 'src/components/iconify';
+
+import { FileManagerPanel } from './file-manager-panel';
+import { FileManagerFileItem } from './file-manager-file-item';
+import { FileManagerFolderItem } from './file-manager-folder-item';
+import { FileManagerShareDialog } from './file-manager-share-dialog';
+import { FileManagerActionSelected } from './file-manager-action-selected';
+import { FileManagerNewFolderDialog } from './file-manager-new-folder-dialog';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   table: TableProps;
-  data: IFile[];
   dataFiltered: IFile[];
-  onOpenConfirm: VoidFunction;
+  onOpenConfirm: () => void;
   onDeleteItem: (id: string) => void;
 };
 
-export default function FileManagerGridView({
-  table,
-  data,
-  dataFiltered,
-  onDeleteItem,
-  onOpenConfirm,
-}: Props) {
+export function FileManagerGridView({ table, dataFiltered, onDeleteItem, onOpenConfirm }: Props) {
   const { selected, onSelectRow: onSelectItem, onSelectAllRows: onSelectAllItems } = table;
+
+  const share = useBoolean();
+
+  const files = useBoolean();
+
+  const upload = useBoolean();
+
+  const folders = useBoolean();
+
+  const newFolder = useBoolean();
 
   const containerRef = useRef(null);
 
   const [folderName, setFolderName] = useState('');
 
   const [inviteEmail, setInviteEmail] = useState('');
-
-  const share = useBoolean();
-
-  const newFolder = useBoolean();
-
-  const upload = useBoolean();
-
-  const files = useBoolean();
-
-  const folders = useBoolean();
 
   const handleChangeInvite = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     setInviteEmail(event.target.value);
@@ -67,7 +60,7 @@ export default function FileManagerGridView({
       <Box ref={containerRef}>
         <FileManagerPanel
           title="Folders"
-          subTitle={`${data.filter((item) => item.type === 'folder').length} folders`}
+          subtitle={`${dataFiltered.filter((item) => item.type === 'folder').length} folders`}
           onOpen={newFolder.onTrue}
           collapse={folders.value}
           onCollapse={folders.onToggle}
@@ -103,7 +96,7 @@ export default function FileManagerGridView({
 
         <FileManagerPanel
           title="Files"
-          subTitle={`${data.filter((item) => item.type !== 'folder').length} files`}
+          subtitle={`${dataFiltered.filter((item) => item.type !== 'folder').length} files`}
           onOpen={upload.onTrue}
           collapse={files.value}
           onCollapse={files.onToggle}
@@ -138,12 +131,12 @@ export default function FileManagerGridView({
         {!!selected?.length && (
           <FileManagerActionSelected
             numSelected={selected.length}
-            rowCount={data.length}
+            rowCount={dataFiltered.length}
             selected={selected}
             onSelectAllItems={(checked) =>
               onSelectAllItems(
                 checked,
-                data.map((row) => row.id)
+                dataFiltered.map((row) => row.id)
               )
             }
             action={

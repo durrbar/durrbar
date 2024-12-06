@@ -1,15 +1,17 @@
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import type { StackProps } from '@mui/material/Stack';
+
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
-import Stack, { StackProps } from '@mui/material/Stack';
-// components
-import Iconify from 'src/components/iconify';
+import LoadingButton from '@mui/lab/LoadingButton';
+
 import { RouterLink } from 'src/routes/components';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+
+import { Iconify } from 'src/components/iconify';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -25,7 +27,7 @@ type Props = StackProps & {
   }[];
 };
 
-export default function ProductDetailsToolbar({
+export function ProductDetailsToolbar({
   publish,
   backLink,
   editLink,
@@ -88,7 +90,7 @@ export default function ProductDetailsToolbar({
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
-        arrow="top-right"
+        slotProps={{ arrow: { placement: 'top-right' } }}
         sx={{ width: 140 }}
       >
         {publishOptions.map((option) => (

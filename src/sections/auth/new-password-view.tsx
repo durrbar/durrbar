@@ -1,35 +1,37 @@
 'use client';
 
-import * as Yup from 'yup';
+import { z as zod } from 'zod';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
-// routes
+
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-import { useRouter, useSearchParams } from 'src/routes/hooks';
-// hooks
+import { useParams, useRouter, useSearchParams } from 'src/routes/hooks';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useCountdownSeconds } from 'src/hooks/use-countdown';
-// auth
-import { useAuthContext } from 'src/auth/hooks';
-// assets
+
 import { SentIcon } from 'src/assets/icons';
-// components
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField, RHFCode } from 'src/components/hook-form';
+
+import { toast } from 'src/components/snackbar';
+import { Iconify } from 'src/components/iconify';
+import { Form, RHFTextField } from 'src/components/hook-form';
+
+import { useAuthContext } from 'src/auth/hooks';
+import { forgotPassword, updatePassword } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
 export default function NewPasswordView() {
-  const { newPassword, forgotPassword } = useAuthContext();
+  const { checkUserSession } = useAuthContext();
 
   const router = useRouter();
 
@@ -37,31 +39,40 @@ export default function NewPasswordView() {
 
   const email = searchParams.get('email');
 
+  const params = useParams();
+
+  const { token } = params;
+
   const password = useBoolean();
 
   const { countdown, counting, startCountdown } = useCountdownSeconds(60);
 
-  const VerifySchema = Yup.object().shape({
-    code: Yup.string().min(6, 'Code must be at least 6 characters').required('Code is required'),
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-    password: Yup.string()
-      .min(6, 'Password must be at least 6 characters')
-      .required('Password is required'),
-    confirmPassword: Yup.string()
-      .required('Confirm password is required')
-      .oneOf([Yup.ref('password')], 'Passwords must match'),
-  });
+  const VerifySchema = zod
+    .object({
+      email: zod
+        .string()
+        .min(1, { message: 'Email is required!' })
+        .email({ message: 'Email must be a valid email address!' }),
+      password: zod
+        .string()
+        .min(1, { message: 'Password is required!' })
+        .min(6, { message: 'Password must be at least 6 characters!' }),
+      password_confirmation: zod.string().min(1, { message: 'Confirm password is required!' }),
+    })
+    .refine((data) => data.password === data.password_confirmation, {
+      message: 'Passwords do not match!',
+      path: ['confirmPassword'],
+    });
 
   const defaultValues = {
-    code: '',
     email: email || '',
     password: '',
-    confirmPassword: '',
+    password_confirmation: '',
   };
 
   const methods = useForm({
     mode: 'onChange',
-    resolver: yupResolver(VerifySchema),
+    resolver: zodResolver(VerifySchema),
     defaultValues,
   });
 
@@ -75,11 +86,12 @@ export default function NewPasswordView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await newPassword?.(data.email, data.code, data.password);
+      await updatePassword?.(data.email, token as string, data.password, data.password_confirmation);
+      await checkUserSession?.();
 
       router.push(paths.auth.login);
     } catch (error) {
-      console.error(error);
+      toast.error(typeof error === 'string' ? error : error.message);
     }
   });
 
@@ -87,10 +99,11 @@ export default function NewPasswordView() {
     try {
       startCountdown();
       await forgotPassword?.(values.email);
+      await checkUserSession?.();
     } catch (error) {
-      console.error(error);
+      toast.error(typeof error === 'string' ? error : error.message);
     }
-  }, [forgotPassword, startCountdown, values.email]);
+  }, [checkUserSession, startCountdown, values.email]);
 
   const renderForm = (
     <Stack spacing={3} alignItems="center">
@@ -100,8 +113,6 @@ export default function NewPasswordView() {
         placeholder="example@gmail.com"
         InputLabelProps={{ shrink: true }}
       />
-
-      <RHFCode name="code" />
 
       <RHFTextField
         name="password"
@@ -119,7 +130,7 @@ export default function NewPasswordView() {
       />
 
       <RHFTextField
-        name="confirmPassword"
+        name="password_confirmation"
         label="Confirm New Password"
         type={password.value ? 'text' : 'password'}
         InputProps={{
@@ -178,25 +189,26 @@ export default function NewPasswordView() {
 
   const renderHead = (
     <>
-      <SentIcon sx={{ height: 96 }} />
+      <SentIcon sx={{ mx: 'auto' }} />
 
-      <Stack spacing={1} sx={{ my: 5 }}>
-        <Typography variant="h3">Request sent successfully!</Typography>
+      <Stack spacing={1} sx={{ mt: 3, mb: 5, textAlign: 'center', whiteSpace: 'pre-line' }}>
+        <Typography variant="h5">Request sent successfully!</Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          We&apos;ve sent a 6-digit confirmation email to your email.
-          <br />
-          Please enter the code in below box to verify your email.
+          {`We've sent a 6-digit confirmation email to your email. \nPlease enter the code in below box to verify your email.`}
         </Typography>
       </Stack>
     </>
   );
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
+    <>
       {renderHead}
 
-      {renderForm}
-    </FormProvider>
+      <Form methods={methods} onSubmit={onSubmit}>
+
+        {renderForm}
+      </Form>
+    </>
   );
 }

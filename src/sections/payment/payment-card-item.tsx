@@ -1,15 +1,15 @@
-// @mui
+import type { StackProps } from '@mui/material/Stack';
+import type { IPaymentCard } from 'src/types/payment';
+
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import Stack, { StackProps } from '@mui/material/Stack';
-// types
-import { IPaymentCard } from 'src/types/payment';
-// components
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+
+import { Label } from 'src/components/label';
+import { Iconify } from 'src/components/iconify';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ type PaymentItemProps = StackProps & {
   card: IPaymentCard;
 };
 
-export default function PaymentCardItem({ card, sx, ...other }: PaymentItemProps) {
+export function PaymentCardItem({ card, sx, ...other }: PaymentItemProps) {
   const popover = usePopover();
 
   return (

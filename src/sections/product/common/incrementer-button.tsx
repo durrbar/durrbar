@@ -1,10 +1,13 @@
+import type { StackProps } from '@mui/material/Stack';
+
 import { forwardRef } from 'react';
-// @mui
-import { alpha } from '@mui/material/styles';
+
+import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
-import Stack, { StackProps } from '@mui/material/Stack';
-// components
-import Iconify from 'src/components/iconify';
+
+import { varAlpha } from 'src/theme/styles';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -30,7 +33,7 @@ const IncrementerButton = forwardRef<HTMLDivElement, Props>(
         width: 88,
         borderRadius: 1,
         typography: 'subtitle2',
-        border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.2)}`,
+        border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.2)}`,
         ...sx,
       }}
       {...other}
@@ -58,4 +61,4 @@ const IncrementerButton = forwardRef<HTMLDivElement, Props>(
   )
 );
 
-export default IncrementerButton;
+export { IncrementerButton };

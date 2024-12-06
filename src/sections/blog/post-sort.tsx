@@ -1,23 +1,25 @@
-// @mui
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
-// components
-import Iconify from 'src/components/iconify';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+
+import { Iconify } from 'src/components/iconify';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
 type Props = {
-  sort: string;
-  onSort: (newValue: string) => void;
+  sort: {
+    value: string;
+    label: string;
+  };
+  onSort: (newValue: string, label: string) => void;
   sortOptions: {
     value: string;
     label: string;
   }[];
 };
 
-export default function PostSort({ sort, sortOptions, onSort }: Props) {
+export function PostSort({ sort, sortOptions, onSort }: Props) {
   const popover = usePopover();
 
   return (
@@ -35,18 +37,23 @@ export default function PostSort({ sort, sortOptions, onSort }: Props) {
       >
         Sort By:
         <Box component="span" sx={{ ml: 0.5, fontWeight: 'fontWeightBold' }}>
-          {sort}
+          {sort.label}
         </Box>
       </Button>
 
-      <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width: 140 }}>
+      <CustomPopover
+        open={popover.open}
+        anchorEl={popover.anchorEl}
+        onClose={popover.onClose}
+        sx={{ width: 140 }}
+      >
         {sortOptions.map((option) => (
           <MenuItem
             key={option.value}
-            selected={sort === option.value}
+            selected={sort.value === option.value}
             onClick={() => {
               popover.onClose();
-              onSort(option.value);
+              onSort(option.value, option.label);
             }}
           >
             {option.label}

@@ -1,37 +1,58 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import dayjs from 'dayjs';
 import { useCallback } from 'react';
-// utils
-import { localStorageGetItem } from 'src/utils/storage-available';
-// components
-import { useSettingsContext } from 'src/components/settings';
-//
-import { allLangs, defaultLang } from './config-lang';
+import { useTranslation } from 'react-i18next';
+
+import { useRouter } from 'src/routes/hooks';
+
+import { toast } from 'src/components/snackbar';
+
+import { allLangs } from './all-langs';
+import { fallbackLng, changeLangMessages as messages } from './config-locales';
+
+import type { LanguageValue } from './config-locales';
 
 // ----------------------------------------------------------------------
 
-export default function useLocales() {
-  const { i18n, t } = useTranslation();
+export function useTranslate(ns?: string) {
+  const router = useRouter();
 
-  const settings = useSettingsContext();
+  const { t, i18n } = useTranslation(ns);
 
-  const langStorage = localStorageGetItem('i18nextLng');
+  const fallback = allLangs.filter((lang) => lang.value === fallbackLng)[0];
 
-  const currentLang = allLangs.find((lang) => lang.value === langStorage) || defaultLang;
+  const currentLang = allLangs.find((lang) => lang.value === i18n.resolvedLanguage);
 
   const onChangeLang = useCallback(
-    (newlang: string) => {
-      i18n.changeLanguage(newlang);
-      settings.onChangeDirectionByLang(newlang);
+    async (newLang: LanguageValue) => {
+      try {
+        const langChangePromise = i18n.changeLanguage(newLang);
+
+        const currentMessages = messages[newLang] || messages.en;
+
+        toast.promise(langChangePromise, {
+          loading: currentMessages.loading,
+          success: () => currentMessages.success,
+          error: currentMessages.error,
+        });
+
+        if (currentLang) {
+          dayjs.locale(currentLang.adapterLocale);
+        }
+
+        router.refresh();
+      } catch (error) {
+        console.error(error);
+      }
     },
-    [i18n, settings]
+    [currentLang, i18n, router]
   );
 
   return {
-    allLangs,
     t,
-    currentLang,
+    i18n,
     onChangeLang,
+    currentLang: currentLang ?? fallback,
   };
 }

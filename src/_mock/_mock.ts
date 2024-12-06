@@ -1,7 +1,7 @@
-import { sub } from 'date-fns';
-// config
-import { ASSETS_API } from 'src/config-global';
-//
+import { fSub } from 'src/utils/format-time';
+
+import { CONFIG } from 'src/config-global';
+
 import {
   _id,
   _ages,
@@ -23,27 +23,34 @@ import {
   _postTitles,
   _firstNames,
   _fullAddress,
+  _courseNames,
+  _courseTitle,
   _companyNames,
   _productNames,
   _descriptions,
   _phoneNumbers,
+  _testimonialReviews,
 } from './assets';
 
 // ----------------------------------------------------------------------
+const { assetURL } = CONFIG.site;
 
 export const _mock = {
   id: (index: number) => _id[index],
-  time: (index: number) => sub(new Date(), { days: index, hours: index }),
+  time: (index: number) => fSub({ days: index, hours: index }),
   boolean: (index: number) => _booleans[index],
   role: (index: number) => _roles[index],
   // Text
+  courseNames: (index: number) => _courseNames[index],
   taskNames: (index: number) => _taskNames[index],
   postTitle: (index: number) => _postTitles[index],
   jobTitle: (index: number) => _jobTitles[index],
   tourName: (index: number) => _tourNames[index],
   productName: (index: number) => _productNames[index],
   sentence: (index: number) => _sentences[index],
+  courseTitle: (index: number) => _courseTitle[index],
   description: (index: number) => _descriptions[index],
+  testimonialReviews: (index: number) => _testimonialReviews[index],
   // Contact
   email: (index: number) => _emails[index],
   phoneNumber: (index: number) => _phoneNumbers[index],
@@ -65,11 +72,19 @@ export const _mock = {
   },
   // Image
   image: {
-    cover: (index: number) => `${ASSETS_API}/assets/images/cover/cover_${index + 1}.jpg`,
-    avatar: (index: number) => `${ASSETS_API}/assets/images/avatar/avatar_${index + 1}.jpg`,
-    travel: (index: number) => `${ASSETS_API}/assets/images/travel/travel_${index + 1}.jpg`,
-    company: (index: number) => `${ASSETS_API}/assets/images/company/company_${index + 1}.png`,
-    product: (index: number) => `${ASSETS_API}/assets/images/m_product/product_${index + 1}.jpg`,
-    portrait: (index: number) => `${ASSETS_API}/assets/images/portrait/portrait_${index + 1}.jpg`,
+    cover: (index: number) => `${assetURL}/assets/images/cover/cover-${index + 1}.webp`,
+    avatar: (index: number) => `${assetURL}/assets/images/avatar/avatar-${index + 1}.webp`,
+    travel: (index: number) => `${assetURL}/assets/images/travel/travel-${index + 1}.webp`,
+    course: (index: number) => `${assetURL}/assets/images/course/course-${index + 1}.webp`,
+    company: (index: number) => `${assetURL}/assets/images/company/company-${index + 1}.webp`,
+    product: (index: number) => `${assetURL}/assets/images/m-product/product-${index + 1}.webp`,
+    portrait: (index: number) => `${assetURL}/assets/images/portrait/portrait-${index + 1}.webp`,
+    career: (index: number) => `${assetURL}/assets/images/career/career-${index + 1}.webp`,
+    marketing: (index: number) => `${assetURL}/assets/images/marketing/marketing-${index + 1}.webp`,
   },
+  video: (index: number) =>
+    [
+      `${assetURL}/assets/video/video-1.mp4`,
+      `${assetURL}/assets/video/video-2.mp4`,
+    ][index],
 };

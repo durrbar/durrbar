@@ -1,10 +1,10 @@
 import { useState, useCallback } from 'react';
-//
-import { TableProps } from './types';
+
+import type { TableProps } from './types';
 
 // ----------------------------------------------------------------------
 
-type ReturnType = TableProps;
+type UseTableReturn = TableProps;
 
 export type UseTableProps = {
   defaultDense?: boolean;
@@ -15,7 +15,7 @@ export type UseTableProps = {
   defaultCurrentPage?: number;
 };
 
-export default function useTable(props?: UseTableProps): ReturnType {
+export function useTable(props?: UseTableProps): UseTableReturn {
   const [dense, setDense] = useState(!!props?.defaultDense);
 
   const [page, setPage] = useState(props?.defaultCurrentPage || 0);
@@ -89,11 +89,9 @@ export default function useTable(props?: UseTableProps): ReturnType {
 
   const onUpdatePageDeleteRows = useCallback(
     ({
-      totalRows,
       totalRowsInPage,
       totalRowsFiltered,
     }: {
-      totalRows: number;
       totalRowsInPage: number;
       totalRowsFiltered: number;
     }) => {
@@ -107,7 +105,8 @@ export default function useTable(props?: UseTableProps): ReturnType {
         } else if (totalSelected === totalRowsFiltered) {
           setPage(0);
         } else if (totalSelected > totalRowsInPage) {
-          const newPage = Math.ceil((totalRows - totalSelected) / rowsPerPage) - 1;
+          const newPage = Math.ceil((totalRowsFiltered - totalSelected) / rowsPerPage) - 1;
+
           setPage(newPage);
         }
       }

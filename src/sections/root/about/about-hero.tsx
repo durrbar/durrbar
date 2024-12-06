@@ -1,0 +1,144 @@
+import type { ColorType } from 'src/theme/core/palette';
+
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import { styled } from '@mui/material/styles';
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Unstable_Grid2';
+import Typography from '@mui/material/Typography';
+
+import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
+import { useResponsive } from 'src/hooks/use-responsive';
+
+import { varAlpha } from 'src/theme/styles';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
+import { AnimateCountUp } from 'src/components/animate';
+
+// ----------------------------------------------------------------------
+
+const COLORS = ['primary', 'secondary', 'warning', 'success'] as const;
+
+const SUMMARY = [
+  { title: 'Years of experience', total: 3, icon: 'carbon:increase-level' },
+  { title: 'Awards', total: 20, icon: 'carbon:trophy' },
+  { title: 'Projects', total: 150, icon: 'carbon:data-vis-4' },
+  { title: 'Happy clients', total: 32000, icon: 'carbon:user-certification' },
+];
+
+// ----------------------------------------------------------------------
+
+const IconWrap = styled('div', {
+  shouldForwardProp: (prop) => prop !== 'deg' && prop !== 'color',
+})<{ color: ColorType; deg?: number }>(({ color, deg, theme }) => ({
+  width: 160,
+  height: 160,
+  margin: 'auto',
+  display: 'flex',
+  borderRadius: '50%',
+  alignItems: 'center',
+  position: 'relative',
+  justifyContent: 'center',
+  color: theme.vars.palette[color].darker,
+  border: `dashed 2px ${varAlpha(theme.vars.palette[color].mainChannel, 0.24)}`,
+  '&:before': {
+    zIndex: 8,
+    content: '""',
+    borderRadius: '50%',
+    position: 'absolute',
+    width: 'calc(100% - 48px)',
+    height: 'calc(100% - 48px)',
+    background: `conic-gradient(from ${deg}deg at 50% 50%, ${theme.vars.palette[color].main} 0deg, ${theme.vars.palette[color].light} 360deg)`,
+  },
+  '& svg': {
+    zIndex: 9,
+  },
+}));
+
+// ----------------------------------------------------------------------
+
+export function AboutHero() {
+  const mdUp = useResponsive('up', 'md');
+
+  return (
+    <Container
+      sx={{
+        pt: { xs: 5, md: 10 },
+        pb: 10,
+      }}
+    >
+      <Grid container spacing={3} justifyContent="space-between" alignItems="center">
+        {mdUp && (
+          <Grid xs={12} md={6} lg={5}>
+            <Image alt="teams" src="/logo/logo-icon.svg" />
+          </Grid>
+        )}
+
+        <Grid
+          xs={12}
+          md={6}
+          lg={6}
+          sx={{
+            textAlign: { xs: 'center', md: 'left' },
+          }}
+        >
+          <Typography variant="h2">Who We Are?</Typography>
+
+          <Typography sx={{ mt: 3, mb: 5, color: 'text.secondary' }}>
+            The Company of Solution. To provide you the best experiance in life. The best home
+            delivery service in town.
+            <br />
+            <br />
+            We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.
+            varius.
+          </Typography>
+
+          <Button
+            variant="outlined"
+            color="inherit"
+            size="large"
+            href={paths.auth.register}
+            LinkComponent={RouterLink}
+            endIcon={<Iconify icon="carbon:chevron-right" />}
+          >
+            Join Now
+          </Button>
+        </Grid>
+      </Grid>
+
+      <Box
+        sx={{
+          mt: 10,
+          textAlign: 'center',
+          display: 'grid',
+          gap: { xs: 5, md: 8 },
+          gridTemplateColumns: {
+            xs: 'repeat(1, 1fr)',
+            sm: 'repeat(2, 1fr)',
+            md: 'repeat(4, 1fr)',
+          },
+        }}
+      >
+        {SUMMARY.map((value, index) => (
+          <div key={value.title}>
+            <IconWrap
+              color={COLORS[index]}
+              deg={
+                (index === 1 && 45 * 2) || (index === 2 && 45 * 4) || (index === 3 && 45 * 6) || 0
+              }
+            >
+              <Iconify icon={value.icon} width={48} />
+            </IconWrap>
+
+            <AnimateCountUp variant="h2" to={value.total} sx={{ mt: 2, mb: 1 }} />
+
+            <Typography sx={{ color: 'text.secondary' }}>{value.title}</Typography>
+          </div>
+        ))}
+      </Box>
+    </Container>
+  );
+}

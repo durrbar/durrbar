@@ -1,3 +1,5 @@
+import type { IDateValue } from "./common";
+
 // ----------------------------------------------------------------------
 
 export type IMailLabel = {
@@ -21,8 +23,8 @@ export type IMailAttachment = {
   type: string;
   path: string;
   preview: string;
-  createdAt: Date;
-  modifiedAt: Date;
+  createdAt: IDateValue;
+  modifiedAt: IDateValue;
 };
 
 export type IMail = {
@@ -34,7 +36,7 @@ export type IMail = {
   isUnread: boolean;
   subject: string;
   message: string;
-  createdAt: Date;
+  createdAt: IDateValue;
   attachments: IMailAttachment[];
   from: IMailSender;
   to: IMailSender[];

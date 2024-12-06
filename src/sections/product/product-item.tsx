@@ -1,24 +1,23 @@
-// @mui
+import type { IProductItem } from 'src/types/product';
+
 import Fab from '@mui/material/Fab';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
-// routes
+
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-// utils
+
 import { fCurrency } from 'src/utils/format-number';
-// components
-import Label from 'src/components/label';
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+
+import { Label } from 'src/components/label';
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 import { ColorPreview } from 'src/components/color-utils';
-// types
-import { IProductItem } from 'src/types/product';
-//
-import { useCheckoutContext } from '../checkout/context';
+
+import { useCheckoutContext } from '../root/checkout/context';
 
 // ----------------------------------------------------------------------
 
@@ -26,13 +25,13 @@ type Props = {
   product: IProductItem;
 };
 
-export default function ProductItem({ product }: Props) {
+export function ProductItem({ product }: Props) {
   const { onAddToCart } = useCheckoutContext();
 
-  const { id, name, coverUrl, price, colors, available, sizes, priceSale, newLabel, saleLabel } =
+  const { id, name, coverUrl, price, colors, available, sizes, priceSale, saleLabel, newLabel } =
     product;
 
-  const linkTo = paths.product.details(id);
+  const linkTo = paths.eCommerce.product.details(id);
 
   const handleAddCart = async () => {
     const newProduct = {
@@ -44,6 +43,7 @@ export default function ProductItem({ product }: Props) {
       colors: [colors[0]],
       size: sizes[0],
       quantity: 1,
+      subTotal: price * 1,
     };
     try {
       onAddToCart(newProduct);
@@ -52,21 +52,21 @@ export default function ProductItem({ product }: Props) {
     }
   };
 
-  const renderLabels = (newLabel.enabled || saleLabel.enabled) && (
+  const renderLabels = (newLabel?.enabled || saleLabel?.enabled) && (
     <Stack
       direction="row"
       alignItems="center"
       spacing={1}
       sx={{ position: 'absolute', zIndex: 9, top: 16, right: 16 }}
     >
-      {newLabel.enabled && (
+      {newLabel?.enabled && (
         <Label variant="filled" color="info">
-          {newLabel.content}
+          {newLabel?.content}
         </Label>
       )}
-      {saleLabel.enabled && (
+      {saleLabel?.enabled && (
         <Label variant="filled" color="error">
-          {saleLabel.content}
+          {saleLabel?.content}
         </Label>
       )}
     </Stack>

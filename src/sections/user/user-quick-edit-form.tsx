@@ -1,27 +1,27 @@
-import * as Yup from 'yup';
+/* eslint-disable import/no-extraneous-dependencies */
+import type { IUserItem } from 'src/types/user';
+
+import { z as zod } from 'zod';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
-import LoadingButton from '@mui/lab/LoadingButton';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { isValidPhoneNumber } from 'react-phone-number-input/input';
+
 import Box from '@mui/material/Box';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import MenuItem from '@mui/material/MenuItem';
+import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-// _mock
+
 import { USER_STATUS_OPTIONS } from 'src/_mock';
-// types
-import { IUserItem } from 'src/types/user';
-// assets
-import { countries } from 'src/assets/data';
-// components
-import Iconify from 'src/components/iconify';
-import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, { RHFSelect, RHFTextField, RHFAutocomplete } from 'src/components/hook-form';
+
+import { toast } from 'src/components/snackbar';
+import { schemaHelper } from 'src/components/hook-form/schema-helper';
+import { Form, RHFSelect, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -32,18 +32,17 @@ type Props = {
 };
 
 export default function UserQuickEditForm({ currentUser, open, onClose }: Props) {
-  const { enqueueSnackbar } = useSnackbar();
-
-  const NewUserSchema = Yup.object().shape({
-    name: Yup.string().required('Name is required'),
-    email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-    phoneNumber: Yup.string().required('Phone number is required'),
-    address: Yup.string().required('Address is required'),
-    country: Yup.string().required('Country is required'),
-    company: Yup.string().required('Company is required'),
-    state: Yup.string().required('State is required'),
-    city: Yup.string().required('City is required'),
-    role: Yup.string().required('Role is required'),
+  const NewUserSchema = zod.object({
+    name: zod.string().min(1, { message: 'Name is required!' }),
+    email: zod
+      .string()
+      .min(1, { message: 'Email is required!' })
+      .email({ message: 'Email must be a valid email' }),
+    phoneNumber: schemaHelper.phoneNumber({ isValidPhoneNumber }),
+    company: zod.string().min(1, { message: 'Company is required!' }),
+    role: zod.string().min(1, { message: 'Role is required!' }),
+    // Not required
+    status: zod.string(),
   });
 
   const defaultValues = useMemo(
@@ -51,11 +50,6 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
       name: currentUser?.name || '',
       email: currentUser?.email || '',
       phoneNumber: currentUser?.phoneNumber || '',
-      address: currentUser?.address || '',
-      country: currentUser?.country || '',
-      state: currentUser?.state || '',
-      city: currentUser?.city || '',
-      zipCode: currentUser?.zipCode || '',
       status: currentUser?.status,
       company: currentUser?.company || '',
       role: currentUser?.role || '',
@@ -64,7 +58,7 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewUserSchema),
+    resolver: zodResolver(NewUserSchema),
     defaultValues,
   });
 
@@ -79,7 +73,7 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
       await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
       onClose();
-      enqueueSnackbar('Update success!');
+      toast('Update success!');
       console.info('DATA', data);
     } catch (error) {
       console.error(error);
@@ -96,7 +90,7 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
         sx: { maxWidth: 720 },
       }}
     >
-      <FormProvider methods={methods} onSubmit={onSubmit}>
+      <Form methods={methods} onSubmit={onSubmit}>
         <DialogTitle>Quick Update</DialogTitle>
 
         <DialogContent>
@@ -127,38 +121,7 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
             <RHFTextField name="email" label="Email Address" />
             <RHFTextField name="phoneNumber" label="Phone Number" />
 
-            <RHFAutocomplete
-              name="country"
-              label="Country"
-              options={countries.map((country) => country.label)}
-              getOptionLabel={(option) => option}
-              renderOption={(props, option) => {
-                const { code, label, phone } = countries.filter(
-                  (country) => country.label === option
-                )[0];
 
-                if (!label) {
-                  return null;
-                }
-
-                return (
-                  <li {...props} key={label}>
-                    <Iconify
-                      key={label}
-                      icon={`circle-flags:${code.toLowerCase()}`}
-                      width={28}
-                      sx={{ mr: 1 }}
-                    />
-                    {label} ({code}) +{phone}
-                  </li>
-                );
-              }}
-            />
-
-            <RHFTextField name="state" label="State/Region" />
-            <RHFTextField name="city" label="City" />
-            <RHFTextField name="address" label="Address" />
-            <RHFTextField name="zipCode" label="Zip/Code" />
             <RHFTextField name="company" label="Company" />
             <RHFTextField name="role" label="Role" />
           </Box>
@@ -173,7 +136,7 @@ export default function UserQuickEditForm({ currentUser, open, onClose }: Props)
             Update
           </LoadingButton>
         </DialogActions>
-      </FormProvider>
+      </Form>
     </Dialog>
   );
 }

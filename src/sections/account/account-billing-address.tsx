@@ -1,5 +1,7 @@
-import { useCallback, useState } from 'react';
-// @mui
+import type { IAddressItem } from 'src/types/address';
+
+import { useState, useCallback } from 'react';
+
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -7,23 +9,16 @@ import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
-// hooks
+
 import { useBoolean } from 'src/hooks/use-boolean';
-// types
-import { IAddressItem } from 'src/types/address';
-// components
-import Iconify from 'src/components/iconify';
+
+import { createAddress, deleteAddress, updateAddress } from 'src/actions/user/address';
+
+import { Iconify } from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
-//
-import { AddressNewForm, AddressItem, AddressEditForm } from '../address';
-// AWS
-import { updateAddressBook } from 'src/graphql/mutations';
-import { UpdateAddressBookMutation, UpdateAddressBookInput } from 'src/API';
-import { API } from 'aws-amplify';
-import { GRAPHQL_AUTH_MODE } from '@aws-amplify/auth';
-//
-import { useUser } from './hooks';
+import { usePopover, CustomPopover } from 'src/components/custom-popover';
+
+import { AddressItem, AddressNewForm, AddressEditForm } from '../address';
 
 // ----------------------------------------------------------------------
 
@@ -31,11 +26,10 @@ type Props = {
   addressBook: IAddressItem[];
 };
 
-
 export default function AccountBillingAddress({ addressBook }: Props) {
-  const [addressId, setAddressId] = useState<null | string>();
+  const [addressToEdit, setAddressToEdit] = useState<IAddressItem>();
 
-  const emptyAddress = !addressBook.length
+  const emptyAddress = !addressBook?.length;
 
   const popover = usePopover();
 
@@ -45,32 +39,30 @@ export default function AccountBillingAddress({ addressBook }: Props) {
 
   const confirm = useBoolean();
 
-  const { onDeleteUserAddressBook, onCreateAddressBook, onUpdateAddressBook } = useUser();
-
   const handleAddNewAddress = useCallback(async (addressData: IAddressItem) => {
-    onCreateAddressBook(addressData);
-  }, [onCreateAddressBook]);
+    await createAddress(addressData);
+  }, []);
 
   const handleUpdateAddress = useCallback(async (addressData: IAddressItem) => {
-    onUpdateAddressBook(addressData);
-  }, [onUpdateAddressBook]);
+    await updateAddress(addressData);
+  }, []);
 
   const handleDeleteAddress = useCallback(async (id: string) => {
-    onDeleteUserAddressBook(id);
-  }, [onDeleteUserAddressBook]);
+    await deleteAddress(id);
+  }, []);
 
   const handleSelectedId = useCallback(
-    (event: React.MouseEvent<HTMLElement>, id: string) => {
+    (event: React.MouseEvent<HTMLElement>, id: IAddressItem) => {
       popover.onOpen(event);
-      setAddressId(id);
+      setAddressToEdit(id);
     },
     [popover]
   );
 
-  const handleClose = useCallback(() => {
-    popover.onClose();
-    // setAddressId(null);
-  }, [popover]);
+  // const handleClose = useCallback(() => {
+  //   popover.onClose();
+  //   // setAddressId(null);
+  // }, [popover]);
 
   return (
     <>
@@ -90,29 +82,30 @@ export default function AccountBillingAddress({ addressBook }: Props) {
         />
 
         <Stack spacing={2.5} sx={{ p: 3 }}>
-          {emptyAddress && (<Typography align="center">No address saved yet.</Typography>)}
+          {emptyAddress && <Typography align="center">No address saved yet.</Typography>}
 
-          {!emptyAddress && addressBook.map((address) => (
-            <AddressItem
-              variant="outlined"
-              key={address.id}
-              addressData={address}
-              action={
-                <IconButton
-                  onClick={(event: React.MouseEvent<HTMLElement>) => {
-                    handleSelectedId(event, `${address.id}`);
-                  }}
-                  sx={{ position: "absolute", top: 8, right: 8 }}
-                >
-                  <Iconify icon="eva:more-vertical-fill" />
-                </IconButton>
-              }
-              sx={{
-                p: 2.5,
-                borderRadius: 1,
-              }}
-            />
-          ))}
+          {!emptyAddress &&
+            addressBook.map((address) => (
+              <AddressItem
+                variant="outlined"
+                key={address.id}
+                addressData={address}
+                action={
+                  <IconButton
+                    onClick={(event: React.MouseEvent<HTMLElement>) => {
+                      handleSelectedId(event, address);
+                    }}
+                    sx={{ position: 'absolute', top: 8, right: 8 }}
+                  >
+                    <Iconify icon="eva:more-vertical-fill" />
+                  </IconButton>
+                }
+                sx={{
+                  p: 2.5,
+                  borderRadius: 1,
+                }}
+              />
+            ))}
         </Stack>
       </Card>
 
@@ -120,8 +113,8 @@ export default function AccountBillingAddress({ addressBook }: Props) {
         <MenuItem
           onClick={() => {
             popover.onClose();
-            console.info('SET AS PRIMARY', addressId);
-            setAddressId('');
+            console.info('SET AS PRIMARY', addressToEdit);
+            setAddressToEdit(undefined);
           }}
         >
           <Iconify icon="eva:star-fill" />
@@ -160,32 +153,28 @@ export default function AccountBillingAddress({ addressBook }: Props) {
         open={addressUpdateForm.value}
         onClose={() => {
           addressUpdateForm.onFalse();
-          setAddressId('')
+          setAddressToEdit(undefined);
         }}
         onUpdate={handleUpdateAddress}
-        addressId={addressId as string}
+        address={addressToEdit as IAddressItem}
       />
 
       <ConfirmDialog
         open={confirm.value}
         onClose={() => {
-          confirm.onFalse;
-          setAddressId('')
+          confirm.onFalse();
+          setAddressToEdit(undefined);
         }}
         title="Delete"
-        content={
-          <>
-            Are you sure want to delete?
-          </>
-        }
+        content={<>Are you sure want to delete?</>}
         action={
           <Button
             variant="contained"
             color="error"
             onClick={() => {
               confirm.onFalse();
-              handleDeleteAddress(addressId as string);
-              setAddressId('');
+              handleDeleteAddress(addressToEdit?.id as string);
+              setAddressToEdit(undefined);
             }}
           >
             Delete

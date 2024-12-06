@@ -1,13 +1,12 @@
-// @mui
+import type { IAddressItem } from 'src/types/address';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import CardHeader from '@mui/material/CardHeader';
-// types
-import { IAddressItem } from 'src/types/address';
-// components
-import Iconify from 'src/components/iconify';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -16,7 +15,7 @@ type Props = {
   onBackStep: VoidFunction;
 };
 
-export default function CheckoutBillingInfo({ billing, onBackStep }: Props) {
+export function CheckoutBillingInfo({ billing, onBackStep }: Props) {
   return (
     <Card sx={{ mb: 3 }}>
       <CardHeader
@@ -36,11 +35,13 @@ export default function CheckoutBillingInfo({ billing, onBackStep }: Props) {
         </Box>
 
         <Box sx={{ color: 'text.secondary', typography: 'body2' }}>
-          {billing?.address}, {billing?.city}{billing?.state && `, ${billing?.state}`}&nbsp;-&nbsp;{billing?.zipCode}
-          <br />{billing?.country}
+          {billing?.address}, {billing?.city}
+          {billing?.state && `, ${billing?.state}`}&nbsp;-&nbsp;{billing?.zipCode}
+          <br />
+          {billing?.country}
         </Box>
 
-        <Box sx={{ color: 'text.secondary', typography: 'body2' }}>{billing?.phoneNumber}</Box>
+        <Box sx={{ color: 'text.secondary', typography: 'body2' }}>{billing?.phone}</Box>
       </Stack>
     </Card>
   );

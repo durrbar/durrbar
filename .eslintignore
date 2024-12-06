@@ -1,20 +1,36 @@
-// .eslintignore
+# Build directories
 build/*
 dist/*
 public/*
-src/reportWebVitals.js
-src/service-worker.js
-src/serviceWorkerRegistration.js
-src/setupTests.js
- 
-**/node_modules/*
 **/out/*
 **/.next/*
-next.config.js
+**/node_modules/*
 
-vite.config.js
-vite.config.ts
+# src/
+**/reportWebVitals.*
+**/service-worker.*
+**/serviceWorkerRegistration.*
+**/setupTests.*
 
-src\models
+# eslintrc
+**/.eslintrc.*
 
-amplify-codegen-temp\models
+# prettier
+**/.prettier.*
+**/prettier.config.*
+
+# next
+**/next.config.*
+
+# vite
+**/vite.config.*
+
+# tailwind
+**/postcss.config.*
+**/tailwind.config.*
+
+# craco
+**/craco.config.*
+
+# misc
+**/jsconfig.json

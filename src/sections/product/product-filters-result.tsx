@@ -1,14 +1,15 @@
-// @mui
-import { alpha } from '@mui/material/styles';
+import type { StackProps } from '@mui/material/Stack';
+import type { IProductFilters, IProductFilterValue } from 'src/types/product';
+
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Stack, { StackProps } from '@mui/material/Stack';
-// components
-import Iconify from 'src/components/iconify';
-// types
-import { IProductFilters, IProductFilterValue } from 'src/types/product';
+
+import { varAlpha } from 'src/theme/styles';
+
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -22,7 +23,7 @@ type Props = StackProps & {
   results: number;
 };
 
-export default function ProductFiltersResult({
+export function ProductFiltersResult({
   filters,
   onFilters,
   //
@@ -97,7 +98,7 @@ export default function ProductFiltersResult({
                       height: 18,
                       bgcolor: item,
                       borderRadius: '50%',
-                      border: (theme) => `solid 1px ${alpha(theme.palette.common.white, 0.24)}`,
+                      border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.common.whiteChannel, 0.24)}`,
                     }}
                   />
                 }

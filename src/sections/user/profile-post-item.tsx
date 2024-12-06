@@ -1,6 +1,7 @@
-import { useState, useRef, useCallback } from 'react';
-// @mui
-import { alpha } from '@mui/material/styles';
+import type { IUserProfilePost } from 'src/types/user';
+
+import { useRef, useState, useCallback } from 'react';
+
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
@@ -15,16 +16,16 @@ import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
-// types
-import { IUserProfilePost } from 'src/types/user';
-// hooks
+
 import { useMockedUser } from 'src/hooks/use-mocked-user';
-// utils
+
 import { fDate } from 'src/utils/format-time';
 import { fShortenNumber } from 'src/utils/format-number';
-// components
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+
+import { varAlpha } from 'src/theme/styles';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -144,7 +145,7 @@ export default function ProfilePostItem({ post }: Props) {
           pl: 1.5,
           height: 40,
           borderRadius: 1,
-          border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.32)}`,
+          border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.32)}`,
         }}
       />
 

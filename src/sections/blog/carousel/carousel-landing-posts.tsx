@@ -1,0 +1,104 @@
+import type { IPostItemsPagination } from 'src/types/blog';
+
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+
+import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
+import { useResponsive } from 'src/hooks/use-responsive';
+
+import { Iconify } from 'src/components/iconify';
+import {
+  Carousel,
+  useCarousel,
+  CarouselDotButtons,
+  CarouselArrowBasicButtons,
+} from 'src/components/carousel';
+
+import { SimpleLandingPostItem } from './simple-landing-post-item';
+import { CarouselLandingPostItem } from './carousel-landing-post-item';
+
+// ----------------------------------------------------------------------
+
+type Props = {
+  posts: IPostItemsPagination;
+};
+
+export function CarouselLandingPosts({ posts }: Props) {
+  const mdUp = useResponsive('up', 'md');
+
+  const carousel = useCarousel({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+  });
+
+  return (
+    <Box sx={{ bgcolor: 'grey.900' }}>
+      {!mdUp && (
+        <Typography variant="h2" sx={{ pt: 10, pb: 8, color: 'common.white', textAlign: 'center' }}>
+          Latest Posts
+        </Typography>
+      )}
+
+      <Box
+        gap={{ xs: 8, md: 0 }}
+        display="grid"
+        gridTemplateColumns={{
+          xs: 'repeat(1, 1fr)',
+          md: 'repeat(2, 1fr)',
+        }}
+      >
+        <Box sx={{ overflow: 'hidden', position: 'relative' }}>
+          <CarouselArrowBasicButtons {...carousel.arrows} options={carousel.options} />
+          <Carousel carousel={carousel}>
+            {posts?.data?.map((post) => <CarouselLandingPostItem key={post.id} post={post} />)}
+          </Carousel>
+        </Box>
+
+        <CarouselDotButtons
+          scrollSnaps={carousel.dots.scrollSnaps}
+          selectedIndex={carousel.dots.selectedIndex}
+          onClickDot={carousel.dots.onClickDot}
+        />
+
+        <Box
+          sx={{
+            px: { xs: 2.5, sm: 5, md: 8, lg: 15 },
+          }}
+        >
+          {mdUp && (
+            <Typography variant="h2" sx={{ color: 'common.white', py: 10 }}>
+              Latest Posts
+            </Typography>
+          )}
+
+          <Stack spacing={3}>
+            {posts.data.map((post) => (
+              <SimpleLandingPostItem key={post.id} post={post} />
+            ))}
+          </Stack>
+
+          <Box
+            sx={{
+              mt: { xs: 8, md: 5 },
+              mb: 10,
+              textAlign: { xs: 'center', md: 'right' },
+            }}
+          >
+            <Button
+              color="primary"
+              component={RouterLink}
+              href={paths.posts.root}
+              endIcon={<Iconify icon="carbon:chevron-right" />}
+            >
+              View All
+            </Button>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  );
+}

@@ -1,6 +1,7 @@
+import type { IProductFilters, IProductFilterValue } from 'src/types/product';
+
 import { useCallback } from 'react';
-// @mui
-import { alpha } from '@mui/material/styles';
+
 import Radio from '@mui/material/Radio';
 import Stack from '@mui/material/Stack';
 import Badge from '@mui/material/Badge';
@@ -15,11 +16,11 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
-// types
-import { IProductFilters, IProductFilterValue } from 'src/types/product';
-// components
-import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
+
+import { varAlpha } from 'src/theme/styles';
+
+import { Iconify } from 'src/components/iconify';
+import { Scrollbar } from 'src/components/scrollbar';
 import { ColorPicker } from 'src/components/color-utils';
 
 // ----------------------------------------------------------------------
@@ -44,7 +45,7 @@ type Props = {
   colorOptions: string[];
 };
 
-export default function ProductFilters({
+export function ProductFilters({
   open,
   onOpen,
   onClose,
@@ -358,7 +359,7 @@ function InputRange({ type, value, onFilters }: InputRangeProps) {
         sx={{
           maxWidth: 48,
           borderRadius: 0.75,
-          bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+          bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
           [`& .${inputBaseClasses.input}`]: {
             pr: 1,
             py: 0.75,

@@ -1,64 +1,45 @@
-// i18n
-import 'src/locales/i18n';
-
-// scroll bar
-import 'simplebar-react/dist/simplebar.min.css';
-
-// lightbox
-import 'yet-another-react-lightbox/styles.css';
-import 'yet-another-react-lightbox/plugins/captions.css';
-import 'yet-another-react-lightbox/plugins/thumbnails.css';
-
-// map
-import 'mapbox-gl/dist/mapbox-gl.css';
-
-// editor
-import 'react-quill/dist/quill.snow.css';
-
-// slick-carousel
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
-
-// lazy image
-import 'react-lazy-load-image-component/src/effects/blur.css';
+import 'src/global.css';
 
 // ----------------------------------------------------------------------
 
-// redux
-import ReduxProvider from 'src/redux/redux-provider';
-// locales
+import type { Metadata, Viewport } from 'next';
+
+import { CONFIG } from 'src/config-global';
+import { primary } from 'src/theme/core/palette';
 import { LocalizationProvider } from 'src/locales';
-// theme
-import ThemeProvider from 'src/theme';
-import { primaryFont } from 'src/theme/typography';
-// components
-import ProgressBar from 'src/components/progress-bar';
-import MotionLazy from 'src/components/animate/motion-lazy';
-import SnackbarProvider from 'src/components/snackbar/snackbar-provider';
-import { SettingsProvider, SettingsDrawer } from 'src/components/settings';
-// sections
-import { CheckoutProvider } from 'src/sections/checkout/context';
-// auth
-import { AuthProvider, AuthConsumer } from 'src/auth/context';
-import Amplify from 'src/utils/amplify'
+import { detectLanguage } from 'src/locales/server';
+import { I18nProvider } from 'src/locales/i18n-provider';
+import { ThemeProvider } from 'src/theme/theme-provider';
+import { getInitColorSchemeScript } from 'src/theme/color-scheme-script';
+
+import { Snackbar } from 'src/components/snackbar';
+import { ProgressBar } from 'src/components/progress-bar';
+import { MotionLazy } from 'src/components/animate/motion-lazy';
+import { detectSettings } from 'src/components/settings/server';
+import { SettingsDrawer, defaultSettings, SettingsProvider } from 'src/components/settings';
+
+import { CheckoutProvider } from 'src/sections/root/checkout/context';
+
+import { AuthProvider } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
-Amplify;
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: primary.main,
+};
 
-// ----------------------------------------------------------------------
-
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Durrbar - The Company of Solution',
   description:
     'Durrbar, the best home delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.',
   keywords: 'durrbar,home,delivery,food,dashboard,admin,template',
-  themeColor: '#000000',
   manifest: '/manifest.json',
   icons: [
     {
       rel: 'icon',
-      url: '/favicon/favicon.ico',
+      url: '/favicon.ico',
     },
     {
       rel: 'icon',
@@ -84,39 +65,36 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function RootLayout({ children }: Props) {
+export default async function RootLayout({ children }: Props) {
+  const lang = CONFIG.isStaticExport ? 'en' : await detectLanguage();
+
+  const settings = CONFIG.isStaticExport ? defaultSettings : await detectSettings();
   return (
-    <html lang="en" className={primaryFont.className}>
+    <html lang={lang ?? 'en'} suppressHydrationWarning>
       <body>
-        <AuthProvider>
-          <ReduxProvider>
-            <LocalizationProvider>
+        {getInitColorSchemeScript}
+
+        <I18nProvider lang={CONFIG.isStaticExport ? undefined : lang}>
+          <LocalizationProvider>
+            <AuthProvider>
               <SettingsProvider
-                defaultSettings={{
-                  themeModeType: 'system', // 'system' | 'light' | 'dark'
-                  themeMode: 'light', // 'light' | 'dark'
-                  themeDirection: 'ltr', //  'rtl' | 'ltr'
-                  themeContrast: 'default', // 'default' | 'bold'
-                  themeLayout: 'vertical', // 'vertical' | 'horizontal' | 'mini'
-                  themeColorPresets: 'blue', // 'default' | 'cyan' | 'purple' | 'blue' | 'orange' | 'red'
-                  themeStretch: false,
-                }}
+                settings={settings}
+                caches={CONFIG.isStaticExport ? 'localStorage' : 'cookie'}
               >
                 <ThemeProvider>
                   <MotionLazy>
-                    <SnackbarProvider>
-                      <CheckoutProvider>
-                        <SettingsDrawer />
-                        <ProgressBar />
-                        <AuthConsumer>{children}</AuthConsumer>
-                      </CheckoutProvider>
-                    </SnackbarProvider>
+                    <CheckoutProvider>
+                      <Snackbar />
+                      <ProgressBar />
+                      <SettingsDrawer />
+                      {children}
+                    </CheckoutProvider>
                   </MotionLazy>
                 </ThemeProvider>
               </SettingsProvider>
-            </LocalizationProvider>
-          </ReduxProvider>
-        </AuthProvider>
+            </AuthProvider>
+          </LocalizationProvider>
+        </I18nProvider>
       </body>
     </html>
   );

@@ -1,2 +1,3 @@
-export { useSettingsContext } from './settings-context';
-export { SettingsProvider } from './settings-provider';
+export * from './settings-provider';
+
+export * from './use-settings-context';

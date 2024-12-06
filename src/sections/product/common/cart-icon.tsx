@@ -1,23 +1,22 @@
-// @mui
 import Box from '@mui/material/Box';
 import Badge from '@mui/material/Badge';
-// routes
+
 import { paths } from 'src/routes/paths';
-// components
-import Iconify from 'src/components/iconify';
 import { RouterLink } from 'src/routes/components';
+
+import { Iconify } from 'src/components/iconify';
+
+import { useCheckoutContext } from 'src/sections/root/checkout/context';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  totalItems: number;
-};
+export function CartIcon() {
+  const { totalItems } = useCheckoutContext();
 
-export default function CartIcon({ totalItems }: Props) {
   return (
     <Box
       component={RouterLink}
-      href={paths.product.checkout}
+      href={paths.checkout}
       sx={{
         right: 0,
         top: 112,

@@ -1,24 +1,23 @@
-// @mui
-import { alpha, useTheme } from '@mui/material/styles';
+import type { IUserCard } from 'src/types/user';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
+import { alpha } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
-// utils
+
 import { fShortenNumber } from 'src/utils/format-number';
-// types
-import { IUserCard } from 'src/types/user';
-// _mock
+
 import { _socials } from 'src/_mock';
-// assets
+import { varAlpha } from 'src/theme/styles';
 import { AvatarShape } from 'src/assets/illustrations';
-// components
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
+
+import { Image } from 'src/components/image';
+import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -27,8 +26,6 @@ type Props = {
 };
 
 export default function UserCard({ user }: Props) {
-  const theme = useTheme();
-
   const { name, coverUrl, role, totalFollowers, totalPosts, avatarUrl, totalFollowing } = user;
 
   return (
@@ -64,7 +61,11 @@ export default function UserCard({ user }: Props) {
           src={coverUrl}
           alt={coverUrl}
           ratio="16/9"
-          overlay={alpha(theme.palette.grey[900], 0.48)}
+          slotProps={{
+            overlay: {
+              background: (theme) => varAlpha(theme.vars.palette.grey['900Channel'], 0.48),
+            },
+          }}
         />
       </Box>
 

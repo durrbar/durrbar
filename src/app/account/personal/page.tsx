@@ -1,11 +1,11 @@
-import EcommerceAccountPersonalView from 'src/sections/zone/_ecommerce/view/ecommerce-account-personal-view';
+import { CONFIG } from 'src/config-global';
+
+import AccountPersonalView from 'src/sections/_account/view/account-personal-view';
 
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: 'Account: Personal',
-};
+export const metadata = { title: `Personal | Account - ${CONFIG.site.name}` };
 
-export default function EcommerceAccountPersonalPage() {
-  return <EcommerceAccountPersonalView />;
+export default function AccountPersonalPage() {
+  return <AccountPersonalView />;
 }

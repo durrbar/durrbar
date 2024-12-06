@@ -1,22 +1,21 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-// @mui
+
 import Tab from '@mui/material/Tab';
 import Card from '@mui/material/Card';
-import Container from '@mui/material/Container';
 import Tabs, { tabsClasses } from '@mui/material/Tabs';
-// routes
+
 import { paths } from 'src/routes/paths';
-// hooks
-import { useMockedUser } from 'src/hooks/use-mocked-user';
-// _mock
+
+import { DashboardContent } from 'src/layouts/dashboard';
 import { _userAbout, _userFeeds, _userFriends, _userGallery, _userFollowers } from 'src/_mock';
-// components
-import Iconify from 'src/components/iconify';
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-//
+
+import { Iconify } from 'src/components/iconify';
+import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
+
+import { useAuthContext } from 'src/auth/hooks';
+
 import ProfileHome from '../profile-home';
 import ProfileCover from '../profile-cover';
 import ProfileFriends from '../profile-friends';
@@ -51,9 +50,7 @@ const TABS = [
 // ----------------------------------------------------------------------
 
 export default function UserProfileView() {
-  const settings = useSettingsContext();
-
-  const { user } = useMockedUser();
+  const { user } = useAuthContext();
 
   const [searchFriends, setSearchFriends] = useState('');
 
@@ -68,13 +65,13 @@ export default function UserProfileView() {
   }, []);
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <DashboardContent>
       <CustomBreadcrumbs
         heading="Profile"
         links={[
           { name: 'Dashboard', href: paths.dashboard.root },
           { name: 'User', href: paths.dashboard.user.root },
-          { name: user?.displayName },
+          { name: user?.name },
         ]}
         sx={{
           mb: { xs: 3, md: 5 },
@@ -90,7 +87,7 @@ export default function UserProfileView() {
         <ProfileCover
           role={_userAbout.role}
           name={user?.displayName}
-          avatarUrl={user?.photoURL}
+          avatarUrl={user?.avatarUrl}
           coverUrl={_userAbout.coverUrl}
         />
 
@@ -131,6 +128,6 @@ export default function UserProfileView() {
       )}
 
       {currentTab === 'gallery' && <ProfileGallery gallery={_userGallery} />}
-    </Container>
+    </DashboardContent>
   );
 }

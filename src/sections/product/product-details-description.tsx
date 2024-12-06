@@ -1,5 +1,4 @@
-// components
-import Markdown from 'src/components/markdown';
+import { Markdown } from 'src/components/markdown';
 
 // ----------------------------------------------------------------------
 
@@ -7,7 +6,7 @@ type Props = {
   description: string;
 };
 
-export default function ProductDetailsDescription({ description }: Props) {
+export function ProductDetailsDescription({ description }: Props) {
   return (
     <Markdown
       children={description}

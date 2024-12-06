@@ -1,9 +1,12 @@
+import type { ICommentPagination } from "./comment";
+import type { IAuthor, IDateValue, IPagination, ISocialLink } from "./common";
+
 // ----------------------------------------------------------------------
 
 export type IPostFilterValue = string;
 
 export type IPostFilters = {
-  publish: string;
+  'filter[publish]': string;
 };
 
 // ----------------------------------------------------------------------
@@ -11,56 +14,54 @@ export type IPostFilters = {
 export type IPostHero = {
   title: string;
   coverUrl: string;
-  createdAt?: Date;
+  createdAt?: IDateValue;
   author?: {
     name: string;
     avatarUrl: string;
   };
 };
 
-export type IPostComment = {
-  id: string;
-  name: string;
-  avatarUrl: string;
-  message: string;
-  postedAt: Date;
-  users: {
-    id: string;
-    name: string;
-    avatarUrl: string;
-  }[];
-  replyComment: {
-    id: string;
-    userId: string;
-    message: string;
-    postedAt: Date;
-    tagUser?: string;
-  }[];
-};
+// ----------------------------------------------------------------------
 
 export type IPostItem = {
   id: string;
   title: string;
+  slug: string;
   tags: string[];
   publish: string;
   content: string;
+  duration: string;
   coverUrl: string;
   metaTitle: string;
   totalViews: number;
   totalShares: number;
   description: string;
-  totalComments: number;
   totalFavorites: number;
-  metaKeywords: string[];
+  metaKeywords: string;
   metaDescription: string;
-  comments: IPostComment[];
-  createdAt: Date;
-  favoritePerson: {
+  totalComments: number;
+  comments: ICommentPagination;
+  createdAt: IDateValue;
+  favoritePerson?: {
     name: string;
     avatarUrl: string;
   }[];
-  author: {
-    name: string;
-    avatarUrl: string;
-  };
+  author: IAuthor;
+  category: string;
+  favorited: boolean;
+  shareLinks?: ISocialLink;
+};
+
+// ----------------------------------------------------------------------
+
+export type IPostItemsPagination = {
+  data: IPostItem[];
+  meta: IPagination;
+};
+
+// ----------------------------------------------------------------------
+
+export type IBlogCategory = {
+  label: string;
+  path: string;
 };
