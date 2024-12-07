@@ -37,7 +37,7 @@ export type IPostItem = {
   totalShares: number;
   description: string;
   totalFavorites: number;
-  metaKeywords: string;
+  metaKeywords: string[];
   metaDescription: string;
   totalComments: number;
   comments: ICommentPagination;

@@ -1,27 +1,27 @@
+import type { BoxProps } from '@mui/material/Box';
 
+import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+type PostTagsProps = BoxProps & {
   tags: string[];
 };
 
-export function PostTags({ tags }: Props) {
-  console.log('tags', tags)
+export function PostTags({ tags, sx, ...other }: PostTagsProps) {
   return (
-    <Stack direction="row" alignItems="center" flexWrap="wrap">
+    <Box display="flex" alignItems="center" flexWrap="wrap" sx={{ mt: 5, ...sx }} {...other}>
       <Typography variant="subtitle2" sx={{ mr: 1 }}>
         Tags:
       </Typography>
 
-      <Stack direction="row" flexWrap="wrap" spacing={1}>
-        {tags?.map((tag) => (
-          <Chip key={tag} size="small" variant="soft" label={tag} onClick={() => { }} />
+      <Box gap={1} display="flex" flexWrap="wrap">
+        {tags.map((tag) => (
+          <Chip key={tag} size="small" variant="soft" label={tag} onClick={() => {}} />
         ))}
-      </Stack>
-    </Stack>
+      </Box>
+    </Box>
   );
 }

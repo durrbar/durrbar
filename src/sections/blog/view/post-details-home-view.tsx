@@ -57,10 +57,10 @@ export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
       <Divider sx={{ mb: { xs: 6, md: 10 } }} />
 
       <Container>
-        <Grid container spacing={{ md: 8 }}>
+        <Grid disableEqualOverflow container spacing={{ md: 8 }}>
           <Grid xs={12} md={8}>
-            <Stack spacing={5}>
-              <Typography variant="h5">{post?.description}</Typography>
+            {/* <Stack spacing={1}> */}
+              <Typography variant="h5" sx={{ mb: 5 }}>{post?.description}</Typography>
 
               <Markdown children={post?.content} />
 
@@ -68,29 +68,30 @@ export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
 
               <PostSocialsShare />
 
-              <Divider />
+              <Divider sx={{ mt: 10 }}  />
 
               <PostAuthor author={post?.author} />
 
-              {post?.totalComments && (
-                <Stack sx={{ mx: 'auto' }} width={1}>
-                  <Divider />
-                  <Stack direction="row" sx={{ mb: 3, mt: 5 }}>
-                    <Typography variant="h4">Comments</Typography>
+              <Stack sx={{ mx: 'auto' }} width={1}>
+                <Divider />
+                <Stack direction="row" sx={{ mb: 3, mt: 5 }}>
+                  <Typography variant="h4">Comments</Typography>
 
-                    <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
-                      ({comments?.meta?.total})
-                    </Typography>
-                  </Stack>
-                  <Stack spacing={5}>
-                    <CommentForm />
-
-                    <Divider />
-                    {!!comments && <CommentList comments={comments} />}
-                  </Stack>
+                  <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
+                    ({comments?.meta?.total})
+                  </Typography>
                 </Stack>
-              )}
-            </Stack>
+                <Stack spacing={5}>
+                  <CommentForm />
+
+                  <Divider sx={{ opacity: post?.totalComments > 0 ? 1 : 0 }} />
+
+                  {post?.totalComments > 0 && (
+                    <>{comments && <CommentList comments={comments} />}</>
+                  )}
+                </Stack>
+              </Stack>
+            {/* </Stack> */}
           </Grid>
 
           <Grid xs={12} md={4}>

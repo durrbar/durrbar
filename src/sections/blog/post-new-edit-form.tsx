@@ -42,9 +42,7 @@ type Props = {
 export function PostNewEditForm({ currentPost }: Props) {
   const router = useRouter();
 
-  const { tags: newTags } = useGetTags(`${endpoints.tag.dashboard}`);
-
-  const tags = newTags.map((option) => option.name.en);
+  const { tags } = useGetTags(`${endpoints.tag.dashboard}`);
 
   const mdUp = useResponsive('up', 'md');
 
@@ -71,7 +69,7 @@ export function PostNewEditForm({ currentPost }: Props) {
       coverUrl: null,
       tags: (currentPost && currentPost?.tags?.map((option) => option)) || [],
       metaKeywords:
-        (currentPost && (JSON.parse(currentPost?.metaKeywords as string) as string[])) || [],
+        (currentPost && currentPost?.metaKeywords?.map((option) => option)) || [],
       metaTitle: currentPost?.metaTitle || '',
       publish: currentPost?.publish || '',
       metaDescription: currentPost?.metaDescription || '',

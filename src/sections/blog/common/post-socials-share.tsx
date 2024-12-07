@@ -30,7 +30,7 @@ export function PostSocialsShare() {
   const socialsShare = [
     {
       value: 'facebook',
-      label: 'FaceBook',
+      label: 'Facebook',
       icon: 'carbon:logo-facebook',
       color: '#1877F2',
       path: 'https://www.facebook.com/Durrbar',
@@ -70,6 +70,7 @@ export function PostSocialsShare() {
             key={social.value}
             size="small"
             variant="outlined"
+            onClick={social.onShare}
             startIcon={
               (social.value === 'twitter' && (
                 <SvgColor

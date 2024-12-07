@@ -1,5 +1,7 @@
 import type { IAuthor } from 'src/types/common';
+import type { BoxProps } from '@mui/material/Box';
 
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
@@ -8,23 +10,49 @@ import IconButton from '@mui/material/IconButton';
 import { fDate } from 'src/utils/format-time';
 
 import { _socials } from 'src/_mock';
+import { CONFIG } from 'src/config-global';
 
-import { Iconify } from 'src/components/iconify';
+import { SvgColor } from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  author: IAuthor;
+type PostAuthorProps = BoxProps & {
+  author?: IAuthor;
 };
 
-export function PostAuthor({ author }: Props) {
+export function PostAuthor({ author, sx, ...other }: PostAuthorProps) {
+  const renderSocials = (
+    <Box display="flex">
+      {_socials.map((social) => (
+        <IconButton key={social.value} color="inherit">
+          {(social.value === 'twitter' && (
+            <SvgColor
+              width={20}
+              src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+            />
+          )) || (
+              <Box
+                component="img"
+                loading="lazy"
+                alt={social.name}
+                src={`${CONFIG.site.assetURL}/assets/icons/socials/ic-${social.value}.svg`}
+                sx={{ width: 20, height: 20 }}
+              />
+            )}
+        </IconButton>
+      ))}
+    </Box>
+  );
+
   return (
-    <Stack
-      direction="row"
-      spacing={{ xs: 3, md: 4 }}
+    <Box
+      display="flex"
+      gap={{ xs: 3, md: 4 }}
       sx={{
-        py: { xs: 5, md: 4 },
+        py: { xs: 5, md: 10 },
+        ...sx,
       }}
+      {...other}
     >
       <Avatar src={author?.avatarUrl} sx={{ width: 96, height: 96 }} />
 
@@ -43,13 +71,7 @@ export function PostAuthor({ author }: Props) {
             </Typography>
           </Stack>
 
-          <Stack direction="row">
-            {_socials.map((social) => (
-              <IconButton key={social.value}>
-                <Iconify icon={social.icon} sx={{ color: social.color }} />
-              </IconButton>
-            ))}
-          </Stack>
+          {renderSocials}
         </Stack>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -61,6 +83,6 @@ export function PostAuthor({ author }: Props) {
           Member since {fDate(author?.createdAt)}
         </Typography>
       </Stack>
-    </Stack>
+    </Box>
   );
 }
