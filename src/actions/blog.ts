@@ -12,7 +12,6 @@ type PostsData = {
 };
 
 export function useGetPosts(URL: string) {
-
   const { data, isLoading, error, isValidating } = useSWR<PostsData>(URL, fetcher);
 
   const memoizedValue = useMemo(
@@ -36,7 +35,6 @@ type PostData = {
 };
 
 export function useGetPost(URL: string) {
-
   const { data, isLoading, error, isValidating } = useSWR<PostData>(URL, fetcher);
 
   const memoizedValue = useMemo(
@@ -59,9 +57,9 @@ type LatestPostsData = {
 };
 
 export function useGetLatestPosts(title: string) {
-  const url = title ? [endpoints.post.latest, { params: { title } }] : '';
+  const URL = title ? [endpoints.post.latest, { params: { title } }] : '';
 
-  const { data, isLoading, error, isValidating } = useSWR<LatestPostsData>(url, fetcher);
+  const { data, isLoading, error, isValidating } = useSWR<LatestPostsData>(URL, fetcher);
 
   const memoizedValue = useMemo(
     () => ({
@@ -92,7 +90,7 @@ export function useSearchPosts(query: string) {
 
   const memoizedValue = useMemo(
     () => ({
-      searchResults: (data?.results) || [],
+      searchResults: data?.results || [],
       searchLoading: isLoading,
       searchError: error,
       searchValidating: isValidating,
@@ -129,14 +127,15 @@ export async function createPost(postData: IPostItem) {
   );
 }
 
-export async function updatePost(postData: Partial<IPostItem>, id: string) {
+export async function updatePost(postData: Partial<IPostItem> & { _method?: string }, id: string) {
   const URL = endpoints.post.dashboard.details(id);
+  postData._method = 'patch';
 
   /**
    * Work on server
    */
-  // const response = 
-  await axios.patchForm(URL, postData);
+  // const response =
+  await axios.postForm(URL, postData);
   /**
    * Work in local
    */
@@ -173,9 +172,7 @@ export async function deletePost(postId: string) {
   mutate(
     URL,
     (currentData: any) => {
-      const posts: IPostItem[] = currentData.posts.filter(
-        (post: IPostItem) => post.id !== postId
-      );
+      const posts: IPostItem[] = currentData.posts.filter((post: IPostItem) => post.id !== postId);
 
       return {
         ...currentData,
