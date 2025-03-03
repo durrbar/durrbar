@@ -39,19 +39,10 @@ export function AuthProvider({ children }: Props) {
       const { user: resUser } = res.data;
 
       const user = {
-        id: resUser?.id,
         displayName: resUser?.name,
-        email: resUser?.email,
         photoURL: resUser?.avatarUrl,
         phoneNumber: resUser?.phone,
-        about: resUser?.about,
-        role: resUser?.role,
-        isPublic: resUser?.isPublic,
-        birthday: resUser?.birthday,
-        gender: resUser?.gender,
-        has2FA: resUser?.has2FA,
-        firstName: resUser?.firstName,
-        lastName: resUser?.lastName,
+        ...resUser
       };
 
       setState({ user: { ...user }, loading: false });

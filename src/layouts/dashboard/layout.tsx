@@ -12,9 +12,10 @@ import { iconButtonClasses } from '@mui/material/IconButton';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import { _contacts } from 'src/_mock';
 import { allLangs } from 'src/locales';
-import { _contacts, _notifications } from 'src/_mock';
 import { varAlpha, stylesMode } from 'src/theme/styles';
+import { useGetNotifications } from 'src/actions/user/notifications';
 
 import { bulletColor } from 'src/components/nav-section';
 import { useSettingsContext } from 'src/components/settings';
@@ -48,6 +49,8 @@ export function DashboardLayout({ sx, children, data }: DashboardLayoutProps) {
   const settings = useSettingsContext();
 
   const navColorVars = useNavColorVars(theme, settings);
+
+  const { notifications } = useGetNotifications();
 
   const layoutQuery: Breakpoint = 'lg';
 
@@ -83,7 +86,7 @@ export function DashboardLayout({ sx, children, data }: DashboardLayoutProps) {
               account: _account,
               contacts: _contacts,
               workspaces: _workspaces,
-              notifications: _notifications,
+              notifications,
             }}
             slotsDisplay={{
               signIn: false,

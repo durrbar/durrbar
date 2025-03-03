@@ -1,6 +1,5 @@
 import { CONFIG } from 'src/config-global';
-import { getLatestPosts } from 'src/actions/blog-ssr';
-import { getFeaturedProducts } from 'src/actions/product-ssr';
+import { getLandingIndex } from 'src/actions/landing-ssr';
 
 import { HomeView } from 'src/sections/root/view';
 
@@ -11,8 +10,7 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  const { featureds } = await getFeaturedProducts();
-  const { latest } = await getLatestPosts();
+  const { latest, featureds } = await getLandingIndex();
 
   return <HomeView latestPosts={latest.slice(0, 4)} products={featureds} />;
 }

@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import type { MapRef, MapProps } from 'react-map-gl';
 
 import MapGL from 'react-map-gl';

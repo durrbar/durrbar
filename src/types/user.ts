@@ -1,5 +1,7 @@
+import type { NotificationsDrawerProps } from 'src/layouts/components/notifications-drawer';
+
 import type { IErrorType } from './error';
-import type { IDateValue, ISocialLink } from './common';
+import type { IDateValue, IPagination, ISocialLink } from './common';
 
 // ----------------------------------------------------------------------
 
@@ -152,3 +154,5 @@ export type IUserAccountData = {
     error: IErrorType;
   };
 };
+
+export type IUserNotification =  { data: NotificationsDrawerProps['data'], meta: IPagination }

@@ -18,8 +18,8 @@ import { HeaderBase } from '../core/header-base';
 import { _account } from '../config-nav-account';
 import { LayoutSection } from '../core/layout-section';
 import { NavDesktopBorder } from './nav/desktop-border';
-import { NavDesktopFull } from './nav/desktop-full/nav-desktop';
 import { navConfig as mainNavData } from '../config-nav-main';
+import { NavDesktopFull } from './nav/desktop-full/nav-desktop';
 
 import type { NavMainProps } from './nav/types';
 

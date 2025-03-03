@@ -66,6 +66,9 @@ export const endpoints = {
   user: {
     me: '/api/v1/user/me',
     address: '/api/v1/user/address',
+    notifications: '/api/v1/user/notifications',
+    markAllNotificationsAsRead: '/api/v1/user/notifications/mark-all-as-read',
+    markNotificationAsRead: (id: string) => `/api/v1/user/notifications/notifications/${id}/mark-as-read`,
 
     changePassword: '/api/v1/user/password',
     confirmPasswordStatus: '/api/v1/user/confirm-password-status',
@@ -99,16 +102,25 @@ export const endpoints = {
   },
   product: {
     root: '/api/v1/products',
-    create: '/api/product',
-    list: '/api/product/list',
-    details: (id: string) => `/api/v1/products/${paramCase(id)}`,
-    search: '/api/product/search',
+    latest: '/api/v1/products/latest',
+    search: '/api/v1/product/search',
     featureds: '/api/v1/products/featureds',
+    details: (id: string) => `/api/v1/products/${paramCase(id)}`,
+    dashboard: {
+      root: `/api/v1/dashboard/products`,
+      details: (id: string) => `/api/v1/dashboard/products/${paramCase(id)}`,
+    },
   },
   tag: {
     list: '/api/v1/tag/list',
     dashboard: '/api/v1/dashboard/tag',
     search: '/api/v1/tag/search'
+  },
+  comment: {
+    root: (type: string, id: string) => `/api/v1/${type}/${id}`
+  },
+  landing: {
+    root: '/api/v1/landing'
   }
 };
 

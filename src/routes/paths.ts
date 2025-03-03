@@ -37,7 +37,7 @@ export const paths = {
   // AUTH
   auth: {
     login: `${ROOTS.AUTH}/login`,
-    verify: `${ROOTS.AUTH}/verify`,
+    verify: `${ROOTS.AUTH}/verify-email`,
     register: `${ROOTS.AUTH}/register`,
     newPassword: `${ROOTS.AUTH}/new-password`,
     forgotPassword: `${ROOTS.AUTH}/forgot-password`,

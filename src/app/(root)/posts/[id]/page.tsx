@@ -46,7 +46,7 @@ export default async function PostPage({ params: { id }, searchParams }: Props) 
 
   const { latest }: { latest: IPostItem[] } = await getLatestPosts();
 
-  const { comments }: { comments: ICommentPagination } = await getComments(post.id, queryString);
+  const { comments }: { comments: ICommentPagination } = await getComments('post', post.id, queryString);
 
   return <PostDetailsHomeView post={post} latestPosts={latest} comments={comments} />;
 }

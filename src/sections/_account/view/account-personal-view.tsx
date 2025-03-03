@@ -140,11 +140,11 @@ export default function AccountPersonalView() {
 
           <Field.DatePicker label="Birthday" name="birthday" />
 
-          <Field.Select native name="gender" label="Gender">
+          <Field.Select name="gender" label="Gender">
             {GENDER_OPTIONS.map((option) => (
-              <option key={option} value={option}>
+              <MenuItem key={option} value={option}>
                 {option}
-              </option>
+              </MenuItem>
             ))}
           </Field.Select>
 

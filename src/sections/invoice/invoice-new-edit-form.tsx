@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import type { IInvoice } from 'src/types/invoice';
 
 import { z as zod } from 'zod';

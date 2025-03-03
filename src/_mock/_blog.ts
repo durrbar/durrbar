@@ -89,7 +89,7 @@ const base = (index: number) => ({
   totalViews: 756,
   totalShares: 4657,
   totalFavorites: 4657,
-  metaKeywords: 'string',
+  metaKeywords: ['string'],
   metaDescription: _mock.description(index),
   tags: ['string'],
   author: {

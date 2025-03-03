@@ -1,9 +1,9 @@
 import type { IProductItem } from 'src/types/product';
 
-import useSWR from 'swr';
 import { useMemo } from 'react';
+import useSWR, { mutate } from 'swr';
 
-import { fetcher, endpoints } from 'src/utils/axios';
+import axios, { fetcher, endpoints } from 'src/utils/axios-old';
 
 // ----------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ type ProductsData = {
 };
 
 export function useGetProducts() {
-  const url = endpoints.product.list;
+  const url = endpoints.product.root;
 
   const { data, isLoading, error, isValidating } = useSWR<ProductsData>(url, fetcher);
 
@@ -37,7 +37,7 @@ type ProductData = {
 };
 
 export function useGetProduct(productId: string) {
-  const url = productId ? [endpoints.product.details, { params: { productId } }] : '';
+  const url = endpoints.product.details(productId);
 
   const { data, isLoading, error, isValidating } = useSWR<ProductData>(url, fetcher);
 
@@ -79,4 +79,87 @@ export function useSearchProducts(query: string) {
   );
 
   return memoizedValue;
+}
+
+// ----------------------------------------------------------------------
+
+export async function createProduct(postData: IProductItem) {
+  const URL = endpoints.product.dashboard.root;
+
+  /**
+   * Work on server
+   */
+  const response = await axios.post(URL, postData);
+
+  /**
+   * Work in local
+   */
+  mutate(
+    URL,
+    (currentData: any) => {
+      const posts: IProductItem[] = [...currentData.posts, response?.data?.post];
+
+      return {
+        ...currentData,
+        posts,
+      };
+    },
+    false
+  );
+}
+
+export async function updateProduct(postData: Partial<IProductItem> & { _method?: string }, id: string) {
+  const URL = endpoints.product.dashboard.details(id);
+  postData._method = 'patch';
+
+  /**
+   * Work on server
+   */
+  // const response =
+  await axios.postForm(URL, postData);
+  /**
+   * Work in local
+   */
+  mutate(URL);
+  // mutate(
+  //   URL,
+  //   (currentData: any) => {
+  //     const posts: IProductItem[] = currentData.posts.map((post: IProductItem) => {
+
+  //       // Update the post if it matches the updatedProduct
+  //       return post.id === updatedProduct.id ? { ...updatedProduct } : post;
+  //     });
+
+  //     return {
+  //       ...currentData,
+  //       posts,
+  //     };
+  //   },
+  //   false
+  // );
+}
+
+export async function deleteProduct(postId: string) {
+  const URL = endpoints.product.dashboard.details(postId);
+
+  /**
+   * Work on server
+   */
+  await axios.delete(URL);
+
+  /**
+   * Work in local
+   */
+  mutate(
+    URL,
+    (currentData: any) => {
+      const posts: IProductItem[] = currentData.posts.filter((post: IProductItem) => post.id !== postId);
+
+      return {
+        ...currentData,
+        posts,
+      };
+    },
+    false
+  );
 }
