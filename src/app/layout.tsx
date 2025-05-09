@@ -5,11 +5,11 @@ import 'src/global.css';
 import type { Metadata, Viewport } from 'next';
 
 import { CONFIG } from 'src/config-global';
-import { primary } from 'src/theme/core/palette';
 import { LocalizationProvider } from 'src/locales';
 import { detectLanguage } from 'src/locales/server';
 import { I18nProvider } from 'src/locales/i18n-provider';
 import { ThemeProvider } from 'src/theme/theme-provider';
+import COLORS from 'src/theme/with-settings/primary-color.json';
 import { getInitColorSchemeScript } from 'src/theme/color-scheme-script';
 
 import { Snackbar } from 'src/components/snackbar';
@@ -27,7 +27,7 @@ import { AuthProvider } from 'src/auth/context';
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: primary.main,
+  themeColor: COLORS.blue.main,
 };
 
 export const metadata: Metadata = {
