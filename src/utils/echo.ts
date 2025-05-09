@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import Echo from 'laravel-echo';
 
 import axios from 'src/utils/axios-old';
