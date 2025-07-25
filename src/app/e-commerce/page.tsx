@@ -37,3 +37,7 @@ export default async function EcommerceLandingPage() {
 
   return <EcommerceLandingView products={products?.data} categories={CATEGORIES} brand={brand} />;
 }
+
+const dynamic = CONFIG.isStaticExport ? 'auto' : 'force-dynamic';
+
+export { dynamic };
