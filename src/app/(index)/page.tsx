@@ -12,7 +12,7 @@ export const metadata = {
 export default async function HomePage() {
   const { latest, featureds } = await getLandingIndex();
 
-  return <HomeView latestPosts={latest.slice(0, 4)} products={featureds} />;
+  return <HomeView latestPosts={latest.slice(0, 4) ?? []} products={featureds ?? []} />;
 }
 
 const dynamic = CONFIG.isStaticExport ? 'auto' : 'force-dynamic';
