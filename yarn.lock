@@ -1299,6 +1299,7 @@ __metadata:
     "@hello-pangea/dnd": "npm:^16.3.0"
     "@hookform/resolvers": "npm:^3.3.2"
     "@iconify/react": "npm:^4.1.1"
+    "@laravel/echo-react": "npm:^2.2.0"
     "@mui/icons-material": "npm:^5.15.20"
     "@mui/lab": "npm:^5.0.0-alpha.170"
     "@mui/material": "npm:^5.15.20"
@@ -1875,6 +1876,17 @@ __metadata:
     "@jridgewell/resolve-uri": "npm:^3.1.0"
     "@jridgewell/sourcemap-codec": "npm:^1.4.14"
   checksum: 10c0/3d1ce6ebc69df9682a5a8896b414c6537e428a1d68b02fcc8363b04284a8ca0df04d0ee3013132252ab14f2527bc13bea6526a912ecb5658f0e39fd2860b4df4
+  languageName: node
+  linkType: hard
+
+"@laravel/echo-react@npm:^2.2.0":
+  version: 2.2.0
+  resolution: "@laravel/echo-react@npm:2.2.0"
+  peerDependencies:
+    pusher-js: "*"
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    socket.io-client: "*"
+  checksum: 10c0/72f0949b3ba6fe1218956f175b735d684634425706dc84c96012c0f5891fa4e62eda0c3b7b89ff100ac09bead5cb68772114a28274f164a8052f11c45800deb3
   languageName: node
   linkType: hard
 

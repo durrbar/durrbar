@@ -1,35 +1,37 @@
-'use client'
+'use client';
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
-import useEcho from "src/hooks/use-echo";
+import { useEcho } from 'src/hooks/use-echo';
 
-import { useAuthContext } from "src/auth/hooks";
+import { useAuthContext } from 'src/auth/hooks';
 // import inside root layout
 export default function OrderCreated() {
     const router = useRouter();
 
     const { user } = useAuthContext();
-    const echo = useEcho();
+
+    const listener = (data: any) => {
+        console.log('Real-time event received:', data);
+
+        if (data?.redirect_url) {
+            router.push(data.redirect_url);
+        }
+    };
+
+    const echo = useEcho(`OrderCreated.${user?.id}`, 'OrderCreated', listener);
 
     useEffect(() => {
         if (!echo || !user) return;
 
-        const channel = echo.private(`OrderCreated.${user.id}`);
-
-        const listener = (data: any) => {
-            router.push(data.redirect_url);
-            console.log('Real-time event received:', data);
-        };
-
-        channel.listen('OrderCreated', listener);
+        echo.listen();
 
         // eslint-disable-next-line consistent-return
         return () => {
-            channel.stopListening('OrderCreated', listener);
+            echo.leave();
         };
-    }, [echo, router, user]);
+    }, [echo, user]);
 
     return null;
 }

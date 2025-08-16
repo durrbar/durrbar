@@ -18,7 +18,7 @@ import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 
-import useEcho from 'src/hooks/use-echo';
+import { useEcho } from 'src/hooks/use-echo';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import axios, { endpoints } from 'src/utils/axios-old';
@@ -77,48 +77,51 @@ export function NotificationsDrawer({
   const drawer = useBoolean();
   const [currentTab, setCurrentTab] = useState('all');
   const { user } = useAuthContext();
-  const echo = useEcho();
 
-  // Local state for dynamic updates
   const [notifications, setNotifications] = useState<NotificationItemProps[]>(notificationsProp);
+
+  const sound = new Howl({
+    src: ['assets/audio/bell.mp3'],
+  });
+
+  const listener = (newNotification: NotificationItemProps) => {
+    console.log('Real-time event received:', newNotification);
+
+    setNotifications((prevNotifications) => {
+      // Avoid duplicates by checking if the notification already exists
+      if (prevNotifications.some((n) => n.id === newNotification.id)) {
+        return prevNotifications;
+      }
+      return [newNotification, ...prevNotifications];
+    });
+
+    mutate(
+      endpoints.user.notifications,
+      (prevData: { notifications: NotificationItemProps[] } | undefined) => {
+        if (!prevData) return { notifications: [newNotification] };
+        return {
+          ...prevData,
+          notifications: [newNotification, ...prevData.notifications],
+        };
+      },
+      false
+    );
+
+    sound.play();
+  };
+
+  const echo = useEcho<NotificationItemProps>(
+    `notifications.${user?.id}`,
+    '.new-notification',
+    listener
+  );
 
   useEffect(() => {
     if (!echo || !user) return;
-
-    const sound = new Howl({
-      src: ['assets/audio/bell.mp3'],
-    });
-
-    const channel = echo.private(`notifications.${user.id}`);
-
-    const listener = (newNotification: NotificationItemProps) => {
-      sound.play();
-      console.log('Real-time event received:', newNotification);
-      setNotifications((prevNotifications) => {
-        // Avoid duplicates by checking if the notification already exists
-        if (prevNotifications.some((n) => n.id === newNotification.id)) {
-          return prevNotifications;
-        }
-        return [newNotification, ...prevNotifications];
-      });
-      mutate(
-        endpoints.user.notifications,
-        (prevData: { notifications: NotificationItemProps[] } | undefined) => {
-          if (!prevData) return { notifications: [newNotification] };
-          return {
-            ...prevData,
-            notifications: [newNotification, ...prevData.notifications],
-          };
-        },
-        false
-      );
-    };
-
-    channel.listen('.new-notification', listener);
-
+    echo.listen();
     // eslint-disable-next-line consistent-return
     return () => {
-      channel.stopListening('.new-notification', listener);
+      echo.leave();
     };
   }, [echo, user]);
 
