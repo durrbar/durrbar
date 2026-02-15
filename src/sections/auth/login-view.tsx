@@ -78,7 +78,7 @@ export default function LoginView() {
         remember: data.remember,
       });
 
-      if (res?.two_factor) router.push(paths.auth.twoFactorChallenge);
+      if (res?.requiresTwoFactor) router.push(paths.auth.twoFactorChallenge);
 
       await checkUserSession?.();
 

@@ -3,6 +3,8 @@
 import { useRouter } from 'next/navigation';
 import { useMemo, useEffect, useCallback } from 'react';
 
+import { paths } from 'src/routes/paths';
+
 import { useSetState } from 'src/hooks/use-set-state';
 
 import axios, { endpoints } from 'src/utils/axios-old';
@@ -34,9 +36,14 @@ export function AuthProvider({ children }: Props) {
 
   const checkUserSession = useCallback(async () => {
     try {
-      const res = await axios.get(endpoints.user.me);
+      const { data } = await axios.get(endpoints.user.me);
 
-      const { user: resUser } = res.data;
+      const { user: resUser } = data;
+
+      if (!resUser.emailVerifiedAt) {
+        router.push(paths.auth.verify);
+        return;
+      }
 
       const user = {
         displayName: resUser?.name,
@@ -47,9 +54,12 @@ export function AuthProvider({ children }: Props) {
 
       setState({ user: { ...user }, loading: false });
     } catch (error) {
-      if (error?.data?.message === 'Your email address is not verified.' && error?.status === 403) {
-        router.push('/auth/verify-email');
-      } setState({ user: null, loading: false });
+      if (error.response?.status === 401) {
+        setState({ user: null, loading: false });
+        return;
+      }
+
+      setState({ user: null, loading: false });
     }
   }, [router, setState]);
 

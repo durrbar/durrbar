@@ -146,7 +146,7 @@ export default function VerifyEmailView() {
     <>
       <EmailInboxIcon sx={{ height: 96 }} />
 
-      <Stack spacing={1} sx={{ my: 5 }}>
+      <Stack spacing={1} sx={{ my: 5, alignItems: 'center' }}>
         <Typography variant="h3">Check Your Email</Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>

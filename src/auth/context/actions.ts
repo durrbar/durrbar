@@ -62,6 +62,10 @@ export async function credentialLogin({ email, password, remember }: SignInParam
 
         const res = await axios.post(endpoints.auth.login, params);
 
+        if (res.data.two_factor) {
+            return { requiresTwoFactor: true };
+        }
+
         return res.data
     } catch (error) {
         throw new Error(error.message || error);
