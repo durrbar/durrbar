@@ -28,6 +28,8 @@ import { Form, Field } from 'src/components/hook-form';
 import { useAuthContext } from 'src/auth/hooks';
 import { credentialLogin, loginWithGoogle, loginWithFacebook } from 'src/auth/context';
 
+import PasskeyVerify from '../_account/security/passkey/passkey-verify';
+
 // ----------------------------------------------------------------------
 
 export default function LoginView() {
@@ -179,6 +181,15 @@ export default function LoginView() {
     </Stack>
   );
 
+  const renderPasskey = (
+    <div>
+      <PasskeyVerify routes={{
+        options: { url: '//api.durrbar.test/passkeys/login/options' },
+        submit: { url: '//api.durrbar.test/passkeys/login' }
+      }} />
+    </div>
+  );
+
   const renderOption = (
     <div>
       <Divider
@@ -217,6 +228,8 @@ export default function LoginView() {
   return (
     <>
       {renderHead}
+
+      {renderPasskey}
 
       <Form methods={methods} onSubmit={onSubmit}>
         {renderForm}

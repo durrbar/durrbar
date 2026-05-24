@@ -23,6 +23,8 @@ import { Form, RHFTextField } from 'src/components/hook-form';
 import { useAuthContext } from 'src/auth/hooks';
 import { confirmPassword } from 'src/auth/context';
 
+import PasskeyVerify from '../_account/security/passkey/passkey-verify';
+
 // ----------------------------------------------------------------------
 
 export default function ConfirmPasswordView() {
@@ -129,11 +131,28 @@ export default function ConfirmPasswordView() {
     </>
   );
 
-  return (
-    <Form methods={methods} onSubmit={onSubmit}>
-      {renderHead}
+  const renderPasskey = (
+    <div>
+      <PasskeyVerify routes={{
+        options: { url: '//api.durrbar.test/passkeys/confirm/options' },
+        submit: { url: '//api.durrbar.test/passkeys/confirm' }
+      }}
+        label="Confirm with passkey"
+        loadingLabel="Confirming..."
+        separator="Or confirm with password"
+      />
+    </div>
+  );
 
-      {renderForm}
-    </Form>
+  return (
+    <>
+      {renderPasskey}
+
+      <Form methods={methods} onSubmit={onSubmit}>
+        {renderHead}
+
+        {renderForm}
+      </Form>
+    </>
   );
 }
