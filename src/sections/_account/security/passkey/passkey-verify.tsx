@@ -29,7 +29,7 @@ export default function PasskeyVerify({
     const router = useRouter();
 
     const { verify, isLoading, error, isSupported } = usePasskeyVerify({
-        autofill: true,
+        // autofill: true,
         ...(routes && {
             routes: {
                 options: routes.options.url,
