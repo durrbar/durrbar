@@ -184,8 +184,8 @@ export default function LoginView() {
   const renderPasskey = (
     <div>
       <PasskeyVerify routes={{
-        options: { url: '//api.durrbar.test/passkeys/login/options' },
-        submit: { url: '//api.durrbar.test/passkeys/login' }
+        options: { url: '//api.durrbar.test/api/v1/passkeys/login/options' },
+        submit: { url: '//api.durrbar.test/api/v1/passkeys/login' }
       }} />
     </div>
   );
