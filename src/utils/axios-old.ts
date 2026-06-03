@@ -45,6 +45,8 @@ export const fetcher = async (args: string | [string, AxiosRequestConfig]) => {
 
 // ----------------------------------------------------------------------
 
+export const buildApiUrl = (path: string) => `${CONFIG.site.backendUrl}${path}`;
+
 export const endpoints = {
   chat: '/api/chat',
   kanban: '/api/kanban',
@@ -62,6 +64,11 @@ export const endpoints = {
     resendCodeEmailVerification: '/api/v1/email/verification-notification',
 
     twoFactorChallenge: '/api/v1/two-factor-challenge',
+
+    passkeys: {
+      login: '/api/v1/passkeys/login',
+      confirm: '/api/v1/passkeys/confirm'
+    },
   },
   user: {
     me: '/api/v1/user/me',
@@ -72,6 +79,8 @@ export const endpoints = {
 
     changePassword: '/api/v1/user/password',
     confirmPasswordStatus: '/api/v1/user/confirm-password-status',
+
+    passkeys: '/api/v1/user/passkeys',
 
     updatePhoto: '/api/v1/user/profile-photo',
     removePhoto: '/api/v1/user/remove-photo',

@@ -13,6 +13,8 @@ import { useRouter, useSearchParams } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import { endpoints, buildApiUrl } from 'src/utils/axios-old';
+
 import { useTranslate } from 'src/locales';
 import { PasswordIcon } from 'src/assets/icons';
 
@@ -72,6 +74,10 @@ export default function ConfirmPasswordView() {
       toast.error(typeof error === 'string' ? error : error.message);
     }
   });
+
+  const passkeyConfirmUrl = buildApiUrl(
+    endpoints.auth.passkeys.confirm
+  );
 
   const renderForm = (
     <Stack spacing={3} alignItems="center">
@@ -134,8 +140,8 @@ export default function ConfirmPasswordView() {
   const renderPasskey = (
     <div>
       <PasskeyVerify routes={{
-        options: { url: '//api.durrbar.test/passkeys/confirm/options' },
-        submit: { url: '//api.durrbar.test/passkeys/confirm' }
+        options: { url: `${passkeyConfirmUrl}/options` },
+        submit: { url: passkeyConfirmUrl }
       }}
         label="Confirm with passkey"
         loadingLabel="Confirming..."

@@ -158,8 +158,8 @@ export type IUserAccountData = {
 export type IUserNotification = { data: NotificationsDrawerProps['data'], meta: IPagination }
 
 /* @chisel-passkeys */
-export type Passkey = {
-  id: number;
+export type IPasskey = {
+  id: string;
   name: string;
   authenticator: string | null;
   created_at_diff: string;

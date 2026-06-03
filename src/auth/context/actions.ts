@@ -122,19 +122,19 @@ export async function logoutUser() {
 
 // CHANGE PASSWORD
 export async function changePassword(
-    oldPassword: string,
-    newPassword: string,
+    current_password: string,
+    password: string,
     password_confirmation: string
 ) {
     const data = {
-        oldPassword,
-        newPassword,
+        current_password,
+        password,
         password_confirmation,
     };
 
     // await csrf();
     try {
-        const res = await axios.post(endpoints.user.changePassword, data);
+        const res = await axios.put(endpoints.user.changePassword, data);
 
         return res.data;
     } catch (error) {

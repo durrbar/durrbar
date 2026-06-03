@@ -2,7 +2,7 @@
 
 import { Stack, Divider, Typography } from '@mui/material';
 
-import { ComponentBlock } from 'src/sections/_components/component-block';
+import { ComponentBlock, ComponentContainer } from 'src/sections/_components/component-block';
 
 import AccountPasskey from '../security/account-passkey';
 import AccountChangePassword from '../security/account-change-password';
@@ -16,19 +16,25 @@ export default function AccountSecurityView() {
       <Typography variant="h5"> Security </Typography>
 
       <ComponentBlock title="Change Password">
-        <AccountChangePassword />
+        <ComponentContainer sx={{ my: 1 }}>
+          <AccountChangePassword />
+        </ComponentContainer>
       </ComponentBlock>
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
       <ComponentBlock title="Two Factor Authentication">
-        <AccountTwoFactorAuthentication />
+        <ComponentContainer sx={{ my: 1 }}>
+          <AccountTwoFactorAuthentication />
+        </ComponentContainer>
       </ComponentBlock>
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
       <ComponentBlock title="Passkeys">
-        <AccountPasskey canManagePasskeys />
+        <ComponentContainer sx={{ my: 1 }}>
+          <AccountPasskey canManagePasskeys />
+        </ComponentContainer>
       </ComponentBlock>
     </Stack>
   );

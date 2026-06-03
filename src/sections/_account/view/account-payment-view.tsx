@@ -69,8 +69,8 @@ export default function EcommerceAccountPaymentView() {
 
         <AccountNewCardForm />
 
-        <Button color="inherit" size="large" variant="contained" sx={{ alignSelf: 'flex-end' }}>
-          Save
+        <Button color="inherit" variant="contained" sx={{ alignSelf: 'flex-end' }}>
+          Save changes
         </Button>
       </Stack>
     </Stack>

@@ -20,6 +20,8 @@ import { RouterLink } from 'src/routes/components';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import { endpoints, buildApiUrl } from 'src/utils/axios-old';
+
 import { useTranslate } from 'src/locales';
 
 import { Iconify } from 'src/components/iconify';
@@ -115,6 +117,10 @@ export default function LoginView() {
     }
   };
 
+  const passkeyLoginUrl = buildApiUrl(
+    endpoints.auth.passkeys.login
+  );
+
   const renderHead = (
     <Stack spacing={2} sx={{ mb: 5 }}>
       <Typography variant="h4">{t('auth.SignInToDurrbar')}</Typography>
@@ -184,8 +190,8 @@ export default function LoginView() {
   const renderPasskey = (
     <div>
       <PasskeyVerify routes={{
-        options: { url: '//api.durrbar.test/api/v1/passkeys/login/options' },
-        submit: { url: '//api.durrbar.test/api/v1/passkeys/login' }
+        options: { url: `${passkeyLoginUrl}/options` },
+        submit: { url: passkeyLoginUrl }
       }} />
     </div>
   );

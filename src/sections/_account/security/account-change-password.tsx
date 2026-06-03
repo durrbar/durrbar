@@ -118,15 +118,18 @@ export default function AccountChangePassword() {
         </Stack>
       </Stack>
 
-      <LoadingButton
-        color="inherit"
-        size="large"
-        type="submit"
-        variant="contained"
-        loading={isSubmitting}
-      >
-        Save Changes
-      </LoadingButton>
+      <Stack sx={{ textAlign: 'right' }}>
+        <LoadingButton
+          color="inherit"
+          type="submit"
+          variant="contained"
+          loading={isSubmitting}
+          sx={{ ml: 'auto' }}
+          startIcon={<Iconify icon="mdi:password" />}
+        >
+          Save Changes
+        </LoadingButton>
+      </Stack>
     </Form>
   );
 }

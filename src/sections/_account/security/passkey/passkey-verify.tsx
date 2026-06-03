@@ -1,14 +1,23 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { usePasskeyVerify } from '@laravel/passkeys/react';
+import { useCallback } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 import Alert from '@mui/material/Alert';
+import Badge from '@mui/material/Badge';
 import Stack from '@mui/material/Stack';
+import { useTheme } from '@mui/material';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import KeyRoundedIcon from '@mui/icons-material/KeyRounded';
 import CircularProgress from '@mui/material/CircularProgress';
+import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
+
+import { usePasskeyVerify } from 'src/hooks/use-passkey';
+
+import { Iconify } from 'src/components/iconify';
+
+import { csrf } from 'src/auth/context';
+import { useAuthContext } from 'src/auth/hooks';
 
 type Props = {
     routes?: {
@@ -26,7 +35,15 @@ export default function PasskeyVerify({
     loadingLabel,
     separator,
 }: Props = {}) {
+    const { checkUserSession } = useAuthContext();
+
     const router = useRouter();
+
+    const theme = useTheme();
+
+    const searchParams = useSearchParams();
+
+    const returnTo = searchParams.get('returnTo');
 
     const { verify, isLoading, error, isSupported } = usePasskeyVerify({
         // autofill: true,
@@ -36,10 +53,17 @@ export default function PasskeyVerify({
                 submit: routes.submit.url,
             },
         }),
-        onSuccess: (response) => {
-            router.push(response.redirect ?? '/dashboard');
+        onSuccess: async (response) => {
+            await checkUserSession?.();
+
+            router.push(returnTo ?? response.redirect ?? '/dashboard');
         },
     });
+
+    const onVerify = useCallback(async () => {
+        await csrf();
+        await verify();
+    }, [verify])
 
     if (!isSupported) {
         return null;
@@ -48,23 +72,26 @@ export default function PasskeyVerify({
     return (
         <>
             <Stack spacing={1}>
+                <Badge badgeContent="Recommended" color="secondary" overlap='circular' sx={{ mb: -1, ml: -12 }} />
                 <Button
                     type="button"
                     variant="outlined"
                     fullWidth
-                    onClick={verify}
+                    size='large'
+                    onClick={onVerify}
                     disabled={isLoading}
                     startIcon={
                         isLoading ? (
                             <CircularProgress size={16} color="inherit" />
                         ) : (
-                            <KeyRoundedIcon fontSize="small" />
+                            <Iconify icon="material-symbols:passkey-rounded" color={theme.vars.palette.primary.main} />
                         )
                     }
+                    endIcon={<KeyboardArrowRightIcon />}
                 >
                     {isLoading
                         ? (loadingLabel ?? 'Authenticating...')
-                        : (label ?? 'Sign in with a passkey')}
+                        : (label ?? 'Continue with passkey')}
                 </Button>
                 {!!error && <Alert severity="error">{error}</Alert>}
             </Stack>

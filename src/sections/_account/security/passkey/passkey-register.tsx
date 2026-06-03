@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { useState } from 'react';
 
@@ -11,7 +11,11 @@ import Typography from '@mui/material/Typography';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { usePasskeyRegister } from 'src/hooks/use-passkey';
 
+import { endpoints, buildApiUrl } from 'src/utils/axios-old';
+
 import { varAlpha } from 'src/theme/styles';
+
+import { Iconify } from 'src/components/iconify';
 
 type Props = {
     onSuccess: () => void;
@@ -23,33 +27,28 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
     const [name, setName] = useState(() => {
         const ua = navigator.userAgent;
 
-        const browser = ['Chrome', 'Firefox', 'Safari', 'Edge', 'Opera'].find(
-            (browserName) => new RegExp(browserName).test(ua),
+        const browser = ['Chrome', 'Firefox', 'Safari', 'Edge', 'Opera'].find((browserName) =>
+            new RegExp(browserName).test(ua)
         );
 
         const os = ['iPhone', 'iPad', 'Android', 'Mac', 'Windows'].find((osName) =>
-            new RegExp(osName).test(ua),
+            new RegExp(osName).test(ua)
         );
 
         return [browser, os].filter(Boolean).join(' on ') || '';
     });
 
+    const passkeyRegisterUrl = buildApiUrl(endpoints.user.passkeys);
+
     const { register, isLoading, error, errorInstance, isSupported } = usePasskeyRegister({
         routes: {
-            options: "//api.durrbar.test/api/v1/user/passkeys/options",
-            submit: "//api.durrbar.test/api/v1/user/passkeys",
+            options: `${passkeyRegisterUrl}/options`,
+            submit: passkeyRegisterUrl,
         },
         onSuccess: () => {
             setName('');
             showForm.onFalse();
             onSuccess();
-        },
-        onError: (err) => {
-            console.group('Passkey register error');
-            console.error('name:', err.name);
-            console.error('message:', err.message);
-            console.error('error object:', err);
-            console.groupEnd();
         },
     });
 
@@ -59,37 +58,6 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
         if (!name.trim()) {
             return;
         }
-
-        await fetch('//api.durrbar.test/sanctum/csrf-cookie', {
-            credentials: 'include',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                Accept: 'application/json',
-            },
-        });
-
-        // Temporary diagnostics: verify server-side registration options/session state.
-        const optionsRes = await fetch('//api.durrbar.test/api/v1/user/passkeys/options', {
-            credentials: 'include',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                Accept: 'application/json',
-            },
-        });
-
-        let optionsJson: unknown = null;
-        try {
-            optionsJson = await optionsRes.json();
-        } catch {
-            optionsJson = null;
-        }
-
-        console.group('Passkey register preflight');
-        console.log('options status:', optionsRes.status);
-        console.log('options ok:', optionsRes.ok);
-        console.log('options payload:', optionsJson);
-        console.log('current origin:', window.location.origin);
-        console.groupEnd();
 
         await register(name);
     };
@@ -109,9 +77,17 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
 
     if (!showForm.value) {
         return (
-            <Button variant="outlined" onClick={showForm.onTrue}>
-                Add passkey
-            </Button>
+            <Stack sx={{ textAlign: 'right' }}>
+                <Button
+                    color="inherit"
+                    variant="contained"
+                    sx={{ ml: 'auto' }}
+                    onClick={showForm.onTrue}
+                    startIcon={<Iconify icon="material-symbols:passkey-rounded" />}
+                >
+                    Add passkey
+                </Button>
+            </Stack>
         );
     }
 
@@ -123,9 +99,8 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
             sx={{
                 p: 3,
                 borderRadius: 1,
-                border: (theme) =>
-                    `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
-                bgcolor: 'background.neutral',
+                border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.24)}`,
+                bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.04),
             }}
         >
             <Stack spacing={1}>
