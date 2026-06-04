@@ -15,8 +15,8 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
+import { useRouter, useSearchParams } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
@@ -44,6 +44,10 @@ export default function LoginView() {
   const [errorMsg, setErrorMsg] = useState('');
 
   const password = useBoolean();
+
+  const searchParams = useSearchParams();
+  const returnTo = searchParams.get('returnTo');
+  const searchParamsString = returnTo ? new URLSearchParams({ returnTo }).toString() : '';
 
   const LoginSchema = zod.object({
     email: zod
@@ -82,7 +86,7 @@ export default function LoginView() {
         remember: data.remember,
       });
 
-      if (res?.requiresTwoFactor) router.push(paths.auth.twoFactorChallenge);
+      if (res?.requiresTwoFactor) router.push(`${paths.auth.twoFactorChallenge}?${searchParamsString}`);
 
       await checkUserSession?.();
 
