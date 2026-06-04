@@ -25,7 +25,7 @@ import { Form, RHFTextField } from 'src/components/hook-form';
 import { useAuthContext } from 'src/auth/hooks';
 import { confirmPassword } from 'src/auth/context';
 
-import PasskeyVerify from '../_account/security/passkey/passkey-verify';
+import PasskeyVerify from '../_account/security/passkey/account-security-passkey-verify';
 
 // ----------------------------------------------------------------------
 

@@ -20,7 +20,7 @@ import { changePassword } from 'src/auth/context';
 
 // ----------------------------------------------------------------------
 
-export default function AccountChangePassword() {
+export default function AccountSecurityChangePassword() {
   const passwordShow = useBoolean();
 
   const { user, checkUserSession } = useAuthContext();

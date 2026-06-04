@@ -9,10 +9,10 @@ import KeyRoundedIcon from '@mui/icons-material/KeyRounded';
 
 import { endpoints } from 'src/utils/axios-old';
 
-import { deletePasskey, useGetPasskeys } from 'src/actions/user/passkeys';
+import { deletePasskey, useGetPasskeys } from 'src/auth/context/actions';
 
-import PasskeyRegister from './passkey/passkey-register';
-import PasskeyItem, { PasskeyItemSkeleton } from './passkey/passkey-item';
+import AccountSecurityPasskeyRegister from './passkey/account-security-passkey-register';
+import AccountSecurityPasskeyItem, { AccountSecurityPasskeyItemSkeleton } from './passkey/account-security-passkey-item';
 
 export type Props = {
     canManagePasskeys?: boolean;
@@ -43,12 +43,12 @@ export default function AccountPasskey({ canManagePasskeys = false, }: Props) {
             <Box sx={{ border: (theme) => `1px solid ${theme.vars.palette.divider}`, borderRadius: 1, overflow: 'hidden' }}>
                 {
                     passkeysLoading ? (
-                        [...Array(4)].map((_, index) => (<PasskeyItemSkeleton key={index} />))
+                        [...Array(4)].map((_, index) => (<AccountSecurityPasskeyItemSkeleton key={index} />))
                     ) : passkeysEmpty || passkeys.length === 0 ? (
                         <EmptyState />
                     ) : (
                         passkeys.map((passkey) => (
-                            <PasskeyItem
+                            <AccountSecurityPasskeyItem
                                 key={passkey.id}
                                 passkey={passkey}
                                 onDelete={handleDelete}
@@ -58,7 +58,7 @@ export default function AccountPasskey({ canManagePasskeys = false, }: Props) {
                 }
             </Box>
 
-            <PasskeyRegister onSuccess={handleRegisterSuccess} />
+            <AccountSecurityPasskeyRegister onSuccess={handleRegisterSuccess} />
         </Stack>
     );
 }

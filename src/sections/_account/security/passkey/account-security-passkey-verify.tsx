@@ -29,7 +29,7 @@ type Props = {
     separator?: string;
 };
 
-export default function PasskeyVerify({
+export default function AccountSecurityPasskeyVerify({
     routes,
     label,
     loadingLabel,

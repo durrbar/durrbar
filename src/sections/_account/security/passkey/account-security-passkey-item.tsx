@@ -14,17 +14,18 @@ import IconButton from '@mui/material/IconButton';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
-import KeyRoundedIcon from '@mui/icons-material/KeyRounded';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { Iconify } from 'src/components/iconify';
 
 type Props = {
     passkey: IPasskey;
     onDelete: (id: string, onError: () => void) => void;
 };
 
-export default function PasskeyItem({ passkey, onDelete }: Props) {
+export default function AccountSecurityPasskeyItem({ passkey, onDelete }: Props) {
     const isDeleting = useBoolean();
     const openConfirm = useBoolean();
 
@@ -52,10 +53,10 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            color: 'text.secondary',
+                            color: 'primary.main',
                         }}
                     >
-                        <KeyRoundedIcon fontSize="small" />
+                        <Iconify icon="material-symbols:passkey-rounded" />
                     </Box>
 
                     <Stack spacing={0.5}>
@@ -67,13 +68,13 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
                         </Stack>
 
                         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                            Added {passkey.created_at_diff}
-                            {passkey.last_used_at_diff && (
+                            Added {passkey.createdAt}
+                            {passkey.lastUsedAt && (
                                 <>
                                     <Box component="span" sx={{ mx: 1, color: 'text.disabled' }}>
                                         /
                                     </Box>
-                                    Last used {passkey.last_used_at_diff}
+                                    Last used {passkey.lastUsedAt}
                                 </>
                             )}
                         </Typography>
@@ -118,7 +119,7 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
     );
 }
 
-export function PasskeyItemSkeleton() {
+export function AccountSecurityPasskeyItemSkeleton() {
     return (
         <>
             <Stack

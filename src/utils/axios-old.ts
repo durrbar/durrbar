@@ -88,6 +88,7 @@ export const endpoints = {
     updatePassword: '/api/v1/user/update-password',
     confirmPassword: '/api/v1/user/confirm-password',
 
+    twoFactorSecretKey: '/api/v1/user/two-factor-secret-key',
     twoFactorQrCode: '/api/v1/user/two-factor-qr-code',
     twoFactorAuthentication: '/api/v1/user/two-factor-authentication',
     twoFactorRecoveryCodes: '/api/v1/user/two-factor-recovery-codes',

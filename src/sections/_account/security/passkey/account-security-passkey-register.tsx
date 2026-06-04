@@ -21,7 +21,7 @@ type Props = {
     onSuccess: () => void;
 };
 
-export default function PasskeyRegistration({ onSuccess }: Props) {
+export default function AccountSecurityPasskeyRegistration({ onSuccess }: Props) {
     const showForm = useBoolean();
 
     const [name, setName] = useState(() => {
