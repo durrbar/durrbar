@@ -24,12 +24,14 @@ export function isPasswordConfirmation(error: unknown) {
     return false;
 }
 
+export function toPasswordConfirmation(router: AppRouterInstance) {
+    const searchParams = new URLSearchParams({ returnTo: window.location.pathname }).toString();
+
+    const href = `${paths.auth.confirmPassword}?${searchParams}`;
+
+    router.push(href);
+}
+
 export function handlePasswordConfirmation(error: unknown, router: AppRouterInstance) {
-    if (isPasswordConfirmation(error)) {
-        const searchParams = new URLSearchParams({ returnTo: window.location.pathname }).toString();
-
-        const href = `${paths.auth.confirmPassword}?${searchParams}`;
-
-        router.push(href);
-    }
+    if (isPasswordConfirmation(error)) { toPasswordConfirmation(router) };
 }

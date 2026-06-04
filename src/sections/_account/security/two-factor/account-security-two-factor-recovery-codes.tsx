@@ -17,6 +17,8 @@ import { useRouter } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import { isPasswordConfirmation, handlePasswordConfirmation } from 'src/utils/handle-password-confirmation';
+
 import { useTranslate } from 'src/locales';
 import { varAlpha } from 'src/theme/styles';
 
@@ -25,8 +27,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { useAuthContext } from 'src/auth/hooks';
 import { regenerateRecoveryCodes } from 'src/auth/context';
-
-import { isPasswordConfirmation, handlePasswordConfirmation } from '../../../../utils/handle-password-confirmation';
 
 type Props = {
     recoveryCodesList: string[];
@@ -69,13 +69,15 @@ export default function AccountSecurityTwoFactorRecoveryCodes({
     }, [checkUserSession, router]);
 
     const toggleCodesVisibility = useCallback(async () => {
-        if (!codesAreVisible && !recoveryCodesList.length) {
+        const willOpen = !codesAreVisible.value;
+
+        if (willOpen && !recoveryCodesList.length) {
             await fetchRecoveryCodes();
         }
 
         codesAreVisible.onToggle();
 
-        if (!codesAreVisible) {
+        if (willOpen) {
             setTimeout(() => {
                 codesSectionRef.current?.scrollIntoView({
                     behavior: 'smooth',

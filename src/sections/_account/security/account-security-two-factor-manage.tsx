@@ -12,17 +12,18 @@ import SecurityRoundedIcon from '@mui/icons-material/SecurityRounded';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import { isPasswordConfirmation, handlePasswordConfirmation } from 'src/utils/handle-password-confirmation';
+
 import { useTranslate } from 'src/locales';
 import { varAlpha } from 'src/theme/styles';
 
 import { toast } from 'src/components/snackbar';
 
 import { useAuthContext } from 'src/auth/hooks';
+import { useTwoFactorAuth } from 'src/auth/hooks/use-two-factor-auth';
 
-import { useTwoFactorAuth } from '../../../auth/hooks/use-two-factor-auth';
 import AccountSecurityTwoFactorSetupModal from './two-factor/account-security-two-factor-setup-modal';
 import AccountSecurityTwoFactorRecoveryCodes from './two-factor/account-security-two-factor-recovery-codes';
-import { isPasswordConfirmation, handlePasswordConfirmation } from '../../../utils/handle-password-confirmation';
 
 export type Props = {
     canManageTwoFactor?: boolean;
@@ -75,7 +76,6 @@ export default function TwoFactorManage({
         try {
             await disable();
             checkUserSession?.();
-            router.refresh();
             toast.success('2FA disabled successfully!');
         } catch (err) {
 
@@ -83,7 +83,7 @@ export default function TwoFactorManage({
                 toast.error(err?.message);
             }
         }
-    }, [checkUserSession, disable, router]);
+    }, [checkUserSession, disable]);
 
     useEffect(() => {
         errors.forEach((error) => {
@@ -161,15 +161,24 @@ export default function TwoFactorManage({
                         {t('auth.2fa.twoFactorSetupDescription')}
                     </Typography>
 
-                    <Button
-                        variant="contained"
-                        startIcon={<SecurityRoundedIcon />}
-                        disabled={isEnabling}
-                        onClick={enableMFA}
-                        sx={{ width: { xs: 1, sm: 'fit-content', alignSelf: 'flex-end' } }}
-                    >
-                        {hasSetupData ? 'Continue setup' : t('auth.2fa.Enable')}
-                    </Button>
+                    {hasSetupData ? (
+                        <Button
+                            variant="contained"
+                            onClick={showSetupModal.onTrue}
+                            sx={{ width: { xs: 1, sm: 'fit-content', alignSelf: 'flex-end' } }}
+                        >
+                            Continue setup
+                        </Button>
+                    ) : (
+                        <Button
+                            variant="contained"
+                            startIcon={<SecurityRoundedIcon />}
+                            disabled={isEnabling}
+                            onClick={enableMFA}
+                            sx={{ width: { xs: 1, sm: 'fit-content', alignSelf: 'flex-end' } }}
+                        >
+                            {t('auth.2fa.Enable')}
+                        </Button>)}
                 </Stack>
             )}
 

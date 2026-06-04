@@ -2,7 +2,11 @@
 
 import { useState, useCallback } from 'react';
 
+import { useRouter } from 'src/routes/hooks';
+
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { isPasswordConfirmation, toPasswordConfirmation } from 'src/utils/handle-password-confirmation';
 
 import {
     enableMFA,
@@ -53,6 +57,7 @@ export function useTwoFactorAuth(): UseTwoFactorReturn {
     const [qrCodeSvg, setQrCodeSvg] = useState<string | null>(null);
     const [manualSetupKey, setManualSetupKey] = useState<string | null>(null);
     const [recoveryCodesList, setRecoveryCodesList] = useState<string[]>([]);
+    const router = useRouter();
 
     const [errors, setErrors] = useState<string[]>([]);
 
@@ -119,11 +124,12 @@ export function useTwoFactorAuth(): UseTwoFactorReturn {
             setRecoveryCodesList(codes ?? []);
         } catch (err) {
             setErrors((prev) => [...prev, 'Failed to fetch recovery codes']);
+            if (isPasswordConfirmation(err)) { toPasswordConfirmation(router); return };
             setRecoveryCodesList([]);
         } finally {
             isLoadingRecoveryCodes.onFalse();
         }
-    }, [isLoadingRecoveryCodes]);
+    }, [isLoadingRecoveryCodes, router]);
 
     const fetchSetupData = useCallback(async () => {
         setErrors([]);
@@ -131,10 +137,11 @@ export function useTwoFactorAuth(): UseTwoFactorReturn {
         try {
             await Promise.all([fetchQrCode(), fetchSetupKey()]);
         } catch (err) {
+            if (isPasswordConfirmation(err)) { toPasswordConfirmation(router); return };
             setQrCodeSvg(null);
             setManualSetupKey(null);
         }
-    }, [fetchQrCode, fetchSetupKey]);
+    }, [fetchQrCode, fetchSetupKey, router]);
 
     const enable = useCallback(async () => {
         setErrors([]);
@@ -146,11 +153,13 @@ export function useTwoFactorAuth(): UseTwoFactorReturn {
             await fetchSetupData();
         } catch (err) {
             setErrors((prev) => [...prev, 'Failed to enable 2FA']);
+            if (isPasswordConfirmation(err)) { toPasswordConfirmation(router); return };
             throw err;
         } finally {
             isEnabling.onFalse();
         }
-    }, [fetchSetupData, isEnabling]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isEnabling, router]);
 
     const confirm = useCallback(async (code: string) => {
         setErrors([]);
@@ -158,10 +167,12 @@ export function useTwoFactorAuth(): UseTwoFactorReturn {
         try {
             await confirmMFA(code);
         } catch (err) {
+
             setErrors((prev) => [...prev, 'Failed to confirm 2FA']);
+            if (isPasswordConfirmation(err)) { toPasswordConfirmation(router); return };
             throw err;
         }
-    }, [])
+    }, [router])
 
     const disable = useCallback(async () => {
         setErrors([]);
@@ -175,11 +186,12 @@ export function useTwoFactorAuth(): UseTwoFactorReturn {
         } catch (err) {
 
             setErrors((prev) => [...prev, 'Failed to disable 2FA']);
+            if (isPasswordConfirmation(err)) { toPasswordConfirmation(router); return };
             throw err;
         } finally {
             isDisabling.onFalse();
         }
-    }, [clearTwoFactorAuthData, isDisabling]);
+    }, [clearTwoFactorAuthData, isDisabling, router]);
 
     const regenerateCodes = useCallback(async () => {
         setErrors([]);
@@ -189,9 +201,10 @@ export function useTwoFactorAuth(): UseTwoFactorReturn {
             await fetchRecoveryCodes();
         } catch (err) {
             setErrors((prev) => [...prev, 'Failed to regenerate 2FA codes']);
+            if (isPasswordConfirmation(err)) { toPasswordConfirmation(router); return };
             throw err;
         }
-    }, [fetchRecoveryCodes]);
+    }, [fetchRecoveryCodes, router]);
 
     return {
         qrCodeSvg,
