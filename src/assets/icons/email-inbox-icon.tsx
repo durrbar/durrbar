@@ -3,12 +3,11 @@ import type { BoxProps } from '@mui/material/Box';
 import { memo } from 'react';
 
 import Box from '@mui/material/Box';
-// @mui
 import { useTheme } from '@mui/material/styles';
 
 // ----------------------------------------------------------------------
 
-function EmailInboxIcon({ ...other }: BoxProps) {
+function EmailInboxIcon({ sx, ...other }: BoxProps) {
   const theme = useTheme();
 
   const PRIMARY_MAIN = theme.vars.palette.primary.main;
@@ -23,8 +22,9 @@ function EmailInboxIcon({ ...other }: BoxProps) {
       width="100%"
       height="100%"
       fill="none"
-      viewBox="0 0 96 97"
+      viewBox="0 0 96 96"
       xmlns="http://www.w3.org/2000/svg"
+      sx={{ width: 96, flexShrink: 0, height: 'auto', ...sx }}
       {...other}
     >
       <g filter="url(#filter0_di_1870_133886)">

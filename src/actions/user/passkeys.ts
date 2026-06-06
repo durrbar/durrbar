@@ -18,8 +18,7 @@ export function useGetPasskeys() {
             passkeysLoading: isLoading,
             passkeysError: error,
             passkeysValidating: isValidating,
-            passkeysEmpty: !isLoading && !data?.passkeys?.length,
-            mutate
+            passkeysEmpty: !isLoading && !data?.passkeys?.length
         }),
         [data?.passkeys, isLoading, error, isValidating]
     );

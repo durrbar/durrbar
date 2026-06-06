@@ -13,30 +13,36 @@ import AccountSecurityTwoFactorManage from '../security/account-security-two-fac
 // ----------------------------------------------------------------------
 
 export default function AccountSecurityView() {
-
   const { user } = useAuthContext();
 
   return (
     <Stack spacing={6} sx={{ mb: 2.5 }}>
       <Typography variant="h5"> Security </Typography>
 
-      <ComponentBlock title="Change Password">
+      <ComponentBlock sx={{ px: { xs: 1, md: 3 }, py: { xs: 2, md: 6 } }} title="Change Password">
         <ComponentContainer sx={{ my: 1 }}>
           <AccountChangePassword />
         </ComponentContainer>
       </ComponentBlock>
 
-      <Divider sx={{ borderStyle: 'dashed', my: 5 }} />
+      <Divider sx={{ borderStyle: 'dashed', my: { xs: 1, md: 5 } }} />
 
-      <ComponentBlock title="Two Factor Authentication">
+      <ComponentBlock
+        sx={{ px: { xs: 1, md: 3 }, py: { xs: 2, md: 6 } }}
+        title="Two Factor Authentication"
+      >
         <ComponentContainer sx={{ my: 1 }}>
-          <AccountSecurityTwoFactorManage canManageTwoFactor twoFactorEnabled={user?.twoFactorEnabled} requiresConfirmation />
+          <AccountSecurityTwoFactorManage
+            canManageTwoFactor
+            twoFactorEnabled={user?.twoFactorEnabled}
+            requiresConfirmation
+          />
         </ComponentContainer>
       </ComponentBlock>
 
-      <Divider sx={{ borderStyle: 'dashed', my: 5 }} />
+      <Divider sx={{ borderStyle: 'dashed', my: { xs: 1, md: 5 } }} />
 
-      <ComponentBlock title="Passkeys">
+      <ComponentBlock sx={{ px: { xs: 1, md: 3 }, py: { xs: 2, md: 6 } }} title="Passkeys">
         <ComponentContainer sx={{ my: 1 }}>
           <AccountPasskey canManagePasskeys />
         </ComponentContainer>

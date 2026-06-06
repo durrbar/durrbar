@@ -53,10 +53,7 @@ export default function TwoFactorManage({
         clearSetupData,
         isDisabling,
         isEnabling,
-        isLoadingRecoveryCodes,
         fetchSetupData,
-        recoveryCodesList,
-        fetchRecoveryCodes,
         errors,
     } = useTwoFactorAuth();
 
@@ -135,18 +132,13 @@ export default function TwoFactorManage({
                             variant="contained"
                             loading={isDisabling}
                             onClick={handleDisable}
-                            sx={{ width: { xs: 1, sm: 'fit-content', alignSelf: 'flex-end' } }}
+                            sx={{ width: { xs: 1, sm: 'fit-content' }, alignSelf: 'flex-end' }}
                         >
                             {t('auth.2fa.Disable')}
                         </LoadingButton>
                     </Stack>
 
-                    <AccountSecurityTwoFactorRecoveryCodes
-                        recoveryCodesList={recoveryCodesList}
-                        fetchRecoveryCodes={fetchRecoveryCodes}
-                        isLoadingRecoveryCodes={isLoadingRecoveryCodes}
-                        errors={errors}
-                    />
+                    <AccountSecurityTwoFactorRecoveryCodes />
                 </Stack>
             ) : (
                 <Stack

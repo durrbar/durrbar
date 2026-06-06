@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
@@ -8,21 +8,26 @@ import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
+import { useRouter } from 'src/routes/hooks';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import { usePasskeyRegister } from 'src/hooks/use-passkey';
 
 import { endpoints, buildApiUrl } from 'src/utils/axios-old';
+import { isPasswordConfirmation, toPasswordConfirmation } from 'src/utils/handle-password-confirmation';
 
 import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
 type Props = {
-    onSuccess: () => void;
+    onSuccess: VoidFunction;
 };
 
-export default function AccountSecurityPasskeyRegistration({ onSuccess }: Props) {
+export default function AccountSecurityPasskeyRegister({ onSuccess }: Props) {
     const showForm = useBoolean();
+
+    const router = useRouter();
 
     const [name, setName] = useState(() => {
         const ua = navigator.userAgent;
@@ -49,7 +54,7 @@ export default function AccountSecurityPasskeyRegistration({ onSuccess }: Props)
             setName('');
             showForm.onFalse();
             onSuccess();
-        },
+        }
     });
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -61,6 +66,12 @@ export default function AccountSecurityPasskeyRegistration({ onSuccess }: Props)
 
         await register(name);
     };
+
+    useEffect(() => {
+        if (isPasswordConfirmation(error)) {
+            toPasswordConfirmation(router)
+        }
+    }, [error, router])
 
     const handleCancel = () => {
         showForm.onFalse();

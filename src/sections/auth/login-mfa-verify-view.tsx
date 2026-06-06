@@ -90,7 +90,7 @@ export default function LoginMFAVerifyView() {
   });
 
   const renderForm = (
-    <Stack spacing={3} alignItems="center" minWidth="380px">
+    <Stack spacing={3}>
       {!!errorMsg && <Alert severity="error">{errorMsg}</Alert>}
 
       {isCode.value ? (
@@ -105,11 +105,12 @@ export default function LoginMFAVerifyView() {
         type="submit"
         variant="contained"
         loading={isSubmitting}
+        loadingIndicator="Verify..."
       >
         Verify
       </LoadingButton>
 
-      <Typography variant="body2">
+      <Typography variant="body2" sx={{ textAlign: 'center' }}>
         <Checkbox checked={isCode.value} onChange={isCode.onToggle} />{' '}
         {isCode.value ? 'Use Authenticator Code' : 'Use Recovery Code'}
       </Typography>
@@ -118,14 +119,13 @@ export default function LoginMFAVerifyView() {
 
   const renderSMSHead = (
     <>
-      <EmailInboxIcon sx={{ height: 96 }} />
+      <EmailInboxIcon sx={{ mx: 'auto' }} />
 
-      <Stack spacing={1} sx={{ my: 5 }}>
-        <Typography variant="h3">Please check your Saved Codes!</Typography>
+      <Stack spacing={1} sx={{ mt: 3, mb: 5, textAlign: 'center', whiteSpace: 'pre-line' }}>
+        <Typography variant="h5">Check Saved Codes!</Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          You may saved recovery codes, please enter one of the code in below box to verify your
-          login.
+          If you saved your recovery codes, enter one below to verify your login.
         </Typography>
       </Stack>
     </>
@@ -133,23 +133,25 @@ export default function LoginMFAVerifyView() {
 
   const renderAuthenticatorHead = (
     <>
-      <EmailInboxIcon sx={{ height: 96 }} />
+      <EmailInboxIcon sx={{ mx: 'auto' }} />
 
-      <Stack spacing={1} sx={{ my: 5 }}>
-        <Typography variant="h3">Please check your Authenticator app!</Typography>
+      <Stack spacing={1} sx={{ mt: 3, mb: 5, textAlign: 'center', whiteSpace: 'pre-line' }}>
+        <Typography variant="h5">Check Authenticator app!</Typography>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Every minute a new 6-digit confirmation code is generating, please enter the code in below
-          box to verify your login.
+          {`Enter the 6-digit code from your authenticator app. \nA new code is generated every minute.`}
         </Typography>
       </Stack>
     </>
   );
 
   return (
-    <Form methods={methods} onSubmit={onSubmit}>
+    <>
       {isCode.value ? renderAuthenticatorHead : renderSMSHead}
-      {renderForm}
-    </Form>
+
+      <Form methods={methods} onSubmit={onSubmit}>
+        {renderForm}
+      </Form>
+    </>
   );
 }

@@ -22,7 +22,7 @@ import { Iconify } from 'src/components/iconify';
 
 type Props = {
     passkey: IPasskey;
-    onDelete: (id: string, onError: () => void) => void;
+    onDelete: VoidFunction;
 };
 
 export default function AccountSecurityPasskeyItem({ passkey, onDelete }: Props) {
@@ -31,66 +31,119 @@ export default function AccountSecurityPasskeyItem({ passkey, onDelete }: Props)
 
     const handleDelete = () => {
         isDeleting.onTrue();
-        onDelete(passkey.id, () => isDeleting.onFalse());
+        try {
+            onDelete();
+        } catch (error) {
+            isDeleting.onFalse();
+        } finally {
+            isDeleting.onFalse();
+        }
     };
 
     return (
         <>
             <Stack
                 direction="row"
-                alignItems="center"
-                justifyContent="space-between"
                 spacing={2}
-                sx={{ py: 2, px: 3 }}
+                alignItems="flex-start"
+                sx={{
+                    py: 2,
+                    px: 3,
+                    border: (theme) => `1px solid ${theme.vars.palette.divider}`, borderRadius: 1, overflow: 'hidden'
+                }}
             >
-                <Stack direction="row" spacing={2} alignItems="center">
-                    <Box
-                        sx={{
-                            width: 40,
-                            height: 40,
-                            borderRadius: 1.5,
-                            bgcolor: 'background.neutral',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            color: 'primary.main',
-                        }}
-                    >
-                        <Iconify icon="material-symbols:passkey-rounded" />
-                    </Box>
+                <Box
+                    sx={{
+                        width: 40,
+                        height: 40,
+                        borderRadius: 1.5,
+                        bgcolor: 'background.neutral',
+                        display: { xs: 'none', sm: 'flex' },
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                        color: 'primary.main',
+                        my: 'auto'
+                    }}
+                >
+                    <Iconify icon="material-symbols:passkey-rounded" />
+                </Box>
 
-                    <Stack spacing={0.5}>
-                        <Stack direction="row" spacing={1} alignItems="center">
-                            <Typography variant="subtitle2">{passkey.name}</Typography>
+                <Box
+                    sx={{
+                        flex: 1,
+                        minWidth: 0,
+                    }}
+                >
+                    <Stack spacing={1}>
+                        <Stack
+                            direction={{ xs: 'column', sm: 'row' }}
+                            spacing={1}
+                            alignItems={{ xs: 'flex-start', sm: 'center' }}
+                        >
+                            <Typography variant="subtitle2">
+                                {passkey.name}
+                            </Typography>
+
                             {!!passkey.authenticator && (
-                                <Chip label={passkey.authenticator} size="small" variant="outlined" />
+                                <Chip
+                                    label={passkey.authenticator}
+                                    size="small"
+                                    variant="outlined"
+                                    sx={{
+                                        maxWidth: '100%',
+                                    }}
+                                />
                             )}
                         </Stack>
 
-                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                        <Typography
+                            variant="body2"
+                            color="text.secondary"
+                        >
                             Added {passkey.createdAt}
+
                             {passkey.lastUsedAt && (
                                 <>
-                                    <Box component="span" sx={{ mx: 1, color: 'text.disabled' }}>
-                                        /
+                                    <Box
+                                        component="span"
+                                        sx={{
+                                            mx: 1,
+                                            display: { xs: 'none', sm: 'inline' },
+                                        }}
+                                    >
+                                        •
                                     </Box>
-                                    Last used {passkey.lastUsedAt}
+
+                                    <Box
+                                        component="span"
+                                        sx={{
+                                            display: { xs: 'block', sm: 'inline' },
+                                        }}
+                                    >
+                                        Last used {passkey.lastUsedAt}
+                                    </Box>
                                 </>
                             )}
                         </Typography>
                     </Stack>
-                </Stack>
+                </Box>
 
-                <IconButton color="error" onClick={() => openConfirm.onTrue()} aria-label="Remove passkey">
-                    <DeleteOutlineRoundedIcon fontSize="small" />
+                <IconButton
+                    color="error"
+                    onClick={openConfirm.onTrue}
+                    sx={{
+                        flexShrink: 0,
+                        my: 'auto'
+                    }}
+                >
+                    <DeleteOutlineRoundedIcon />
                 </IconButton>
             </Stack>
 
-            <Divider />
-
             <Dialog
                 open={openConfirm.value}
-                onClose={() => !isDeleting && openConfirm.onFalse()}
+                onClose={() => !isDeleting.value && openConfirm.onFalse()}
                 maxWidth="xs"
                 fullWidth
             >

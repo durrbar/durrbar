@@ -225,4 +225,3 @@ export async function updateProfileInfo(data: Record<string, any>) {
 }
 
 export * from './actions-mfa';
-export * from './actions-passkeys';

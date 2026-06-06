@@ -27,23 +27,20 @@ import { Iconify } from 'src/components/iconify';
 
 import { useAuthContext } from 'src/auth/hooks';
 import { regenerateRecoveryCodes } from 'src/auth/context';
+import { useTwoFactorAuth } from 'src/auth/hooks/use-two-factor-auth';
 
-type Props = {
-    recoveryCodesList: string[];
-    fetchRecoveryCodes: () => Promise<void>;
-    isLoadingRecoveryCodes: boolean;
-    errors: string[];
-};
 
-export default function AccountSecurityTwoFactorRecoveryCodes({
-    recoveryCodesList,
-    fetchRecoveryCodes,
-    isLoadingRecoveryCodes,
-    errors,
-}: Props) {
+export default function AccountSecurityTwoFactorRecoveryCodes() {
     const router = useRouter();
 
     const { checkUserSession } = useAuthContext();
+
+    const {
+        isLoadingRecoveryCodes,
+        recoveryCodesList,
+        fetchRecoveryCodes,
+        errors,
+    } = useTwoFactorAuth();
 
     const codesAreVisible = useBoolean();
 
@@ -86,16 +83,6 @@ export default function AccountSecurityTwoFactorRecoveryCodes({
             });
         }
     }, [codesAreVisible, recoveryCodesList.length, fetchRecoveryCodes]);
-
-    useEffect(() => {
-        if (
-            codesAreVisible.value &&
-            Boolean(!recoveryCodesList.length)
-        ) {
-            fetchRecoveryCodes();
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [codesAreVisible, recoveryCodesList.length]);
 
     useEffect(() => {
         errors.forEach((error) => {
@@ -145,13 +132,12 @@ export default function AccountSecurityTwoFactorRecoveryCodes({
                 onClick={toggleCodesVisibility}
                 aria-expanded={codesAreVisible.value}
                 aria-controls="recovery-codes-section"
-                sx={{ width: { xs: 1, sm: 'fit-content', alignSelf: 'flex-end' } }}
+                sx={{ width: { xs: 1, sm: 'fit-content' }, alignSelf: 'flex-end' }}
             >
                 {codesAreVisible.value ? 'Hide' : 'View'} recovery codes
             </Button>
 
             <Box
-                id="recovery-codes-section"
                 aria-hidden={!codesAreVisible.value}
                 sx={{
                     overflow: 'hidden',
@@ -186,15 +172,15 @@ export default function AccountSecurityTwoFactorRecoveryCodes({
                                 }}
                             >
                                 <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} justifyContent="space-between">
-                                    <Stack >
+                                    <Stack spacing={0.5}>
                                         {recoveryCodesList.length
                                             ? recoveryCodesList.map((code) => (
                                                 <Typography
                                                     key={code}
                                                     component="div"
                                                     role="listitem"
-                                                    variant="body2"
-                                                    sx={{ fontFamily: 'monospace', userSelect: 'text' }}
+                                                    variant="body1"
+                                                    sx={{ fontFamily: 'monospace', userSelect: 'text', textAlign: 'justify', textAlignLast: 'justify', textJustify: 'inter-character', wordBreak: 'break-all' }}
                                                 >
                                                     {code}
                                                 </Typography>
@@ -208,10 +194,9 @@ export default function AccountSecurityTwoFactorRecoveryCodes({
                                                 startIcon={<RefreshRoundedIcon />}
                                                 loading={isLoadingRecoveryCodes}
                                                 onClick={handleRegenerateCodes}
-                                                aria-describedby="regenerate-warning"
                                                 sx={{ width: { xs: 1, sm: 'fit-content' } }}
                                             >
-                                                {t('auth.2fa.Regenerete Recovery Codes')}
+                                                {t('auth.2fa.Regenerete')}
                                             </LoadingButton>
                                         )}
                                     </Stack>
@@ -219,7 +204,6 @@ export default function AccountSecurityTwoFactorRecoveryCodes({
                             </Stack>
 
                             <Typography
-                                id="regenerate-warning"
                                 variant="caption"
                                 sx={{ color: 'text.secondary' }}
                             >
