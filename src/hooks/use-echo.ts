@@ -1,8 +1,8 @@
+import type { ChannelAuthorizationCallback } from 'pusher-js';
+
 import { configureEcho } from '@laravel/echo-react';
 
 import axios from 'src/utils/axios-old';
-
-type AuthorizerCallback = (error: boolean, response?: any) => void;
 
 if (typeof window !== 'undefined') {
   configureEcho({
@@ -15,17 +15,17 @@ if (typeof window !== 'undefined') {
     enabledTransports: ['ws', 'wss'],
     authEndpoint: process.env.NEXT_PUBLIC_REVERB_AUTH_ENDPOINT,
     authorizer: (channel: { name: string }) => ({
-      authorize: (socketId: string, callback: AuthorizerCallback) => {
+      authorize: (socketId: string, callback: ChannelAuthorizationCallback) => {
         axios
           .post(process.env.NEXT_PUBLIC_REVERB_AUTH_ENDPOINT || '/broadcasting/auth', {
             socket_id: socketId,
             channel_name: channel.name,
           })
           .then((response) => {
-            callback(false, response.data);
+            callback(null, response.data);
           })
-          .catch((error) => {
-            callback(true, error);
+          .catch((error: Error) => {
+            callback(error, null);
           });
       },
     }),
