@@ -8,7 +8,7 @@ import { PostSearchMobile } from 'src/sections/blog/common';
 import {
   ZoomPostSkeleton,
   ZoomTrendingTopics,
-  ZoomFeaturedPostSkeleton,
+  ZoomFeaturedPostsSkeleton,
 } from 'src/sections/blog/zoom';
 
 // ----------------------------------------------------------------------
@@ -48,40 +48,7 @@ export default function PostsLoading() {
 
       <ZoomTrendingTopics />
 
-      <Container
-        sx={{
-          pt: { xs: 0, md: 5 },
-          pb: 10,
-        }}
-      >
-        <Box
-          sx={{
-            gap: 3,
-            display: 'grid',
-            gridTemplateColumns: {
-              xs: 'repeat(1, 1fr)',
-              md: 'repeat(2, 1fr)',
-            },
-          }}
-        >
-          <ZoomFeaturedPostSkeleton largePost />
-
-          <Box
-            sx={{
-              gap: 3,
-              display: 'grid',
-              gridTemplateColumns: {
-                xs: 'repeat(1, 1fr)',
-                sm: 'repeat(2, 1fr)',
-              },
-            }}
-          >
-            {[...Array(4)].map((_, index) => (
-              <ZoomFeaturedPostSkeleton key={index} />
-            ))}
-          </Box>
-        </Box>
-      </Container>
+      <ZoomFeaturedPostsSkeleton />
     </>
   );
 }

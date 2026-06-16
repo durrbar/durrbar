@@ -55,7 +55,6 @@ export function PostNewEditForm({ currentPost }: Props) {
     coverUrl: schemaHelper.file({ message: { required_error: 'Cover is required!' } }),
     tags: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
     metaKeywords: zod.string().array().nonempty({ message: 'Meta keywords is required!' }),
-    duration: zod.string().min(1, { message: 'Duration is required' }),
     publish: zod.string().min(1),
     metaTitle: zod.string().min(1),
     metaDescription: zod.string(),
@@ -67,13 +66,12 @@ export function PostNewEditForm({ currentPost }: Props) {
       description: currentPost?.description || '',
       content: currentPost?.content || '',
       coverUrl: null,
-      tags: (currentPost && currentPost?.tags?.map((option) => option)) || [],
+      tags: (currentPost && currentPost?.tags) || [],
       metaKeywords:
-        (currentPost && currentPost?.metaKeywords?.map((option) => option)) || [],
+        (currentPost && currentPost?.metaKeywords) || [],
       metaTitle: currentPost?.metaTitle || '',
       publish: currentPost?.publish || '',
       metaDescription: currentPost?.metaDescription || '',
-      duration: currentPost?.duration || '',
     }),
 
     [currentPost]
@@ -221,7 +219,6 @@ export function PostNewEditForm({ currentPost }: Props) {
           {!mdUp && <CardHeader title="Properties" />}
 
           <Stack spacing={3} sx={{ p: 3 }}>
-            <RHFTextField name="duration" label="Duration" />
 
             <RHFAutocomplete
               name="tags"

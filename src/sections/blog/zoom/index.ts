@@ -8,4 +8,4 @@ export { ZoomLatestPostItem } from './zoom-latest-post-item';
 export { ZoomFeaturedPostItem } from './zoom-featured-post-item';
 export { ZoomTrendingTopicItem } from './zoom-trending-topic-item';
 export { ZoomLatestPostsSkeleton } from './zoom-latest-posts-skeleton'
-export { ZoomFeaturedPostSkeleton } from './zoom-featured-post-skeleton';
+export { ZoomFeaturedPostsSkeleton } from './zoom-featured-posts-skeleton';

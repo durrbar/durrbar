@@ -1,5 +1,8 @@
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Skeleton from '@mui/material/Skeleton';
+import Container from '@mui/material/Container';
+
 
 // ----------------------------------------------------------------------
 
@@ -7,7 +10,7 @@ type Props = {
   largePost?: boolean;
 };
 
-export function ZoomFeaturedPostSkeleton({ largePost }: Props) {
+export function ZoomFeaturedPostItemSkeleton({ largePost }: Props) {
   return (
     <Stack sx={{ borderRadius: 2, overflow: 'hidden', position: 'relative' }}>
       <Skeleton variant="rounded" width="100%" height={largePost ? 520 : 250} />
@@ -62,5 +65,44 @@ export function ZoomFeaturedPostSkeleton({ largePost }: Props) {
         </Stack>
       </Stack>
     </Stack>
+  );
+}
+
+export function ZoomFeaturedPostsSkeleton() {
+  return (
+    <Container
+      sx={{
+        pt: { xs: 5, md: 5 },
+        pb: 10,
+      }}
+    >
+      <Box
+        sx={{
+          gap: 3,
+          display: 'grid',
+          gridTemplateColumns: {
+            xs: 'repeat(1, 1fr)',
+            md: 'repeat(2, 1fr)',
+          },
+        }}
+      >
+        <ZoomFeaturedPostItemSkeleton largePost />
+
+        <Box
+          sx={{
+            gap: 3,
+            display: 'grid',
+            gridTemplateColumns: {
+              xs: 'repeat(1, 1fr)',
+              sm: 'repeat(2, 1fr)',
+            },
+          }}
+        >
+          {[...Array(6)].map((_, index) => (
+            <ZoomFeaturedPostItemSkeleton key={index} />
+          ))}
+        </Box>
+      </Box>
+    </Container>
   );
 }

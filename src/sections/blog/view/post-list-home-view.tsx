@@ -1,28 +1,40 @@
 'use client';
 
-import type { IPostItem, IPostItemsPagination } from 'src/types/blog';
+import type { IPostItemsPagination } from 'src/types/blog';
 
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 
+import { useSearchParams } from 'src/routes/hooks';
+
+import { endpoints } from 'src/utils/axios-old';
+
 import { _tags, _mock, _categories } from 'src/_mock';
+import { useGetPosts, useGetLatestPosts, useGetFeaturedPosts } from 'src/actions/blog';
 
 import { Advertisement } from 'src/sections/advertisement';
 
 import { PostSidebar, PostSearchMobile } from '../common';
 import { TravelNewsletter } from '../../_travel/travel-newsletter';
-import { ZoomPosts, ZoomFeaturedPosts, ZoomTrendingTopics } from '../zoom';
+import { ZoomPosts, ZoomPostSkeleton, ZoomFeaturedPosts, ZoomTrendingTopics, ZoomFeaturedPostsSkeleton } from '../zoom';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  posts: IPostItemsPagination;
-  latestPosts: IPostItem[];
-  featuredPosts: IPostItem[];
-};
+export function PostListHomeView() {
+  const searchParams = useSearchParams();
 
-export function PostListHomeView({ featuredPosts, latestPosts, posts }: Props) {
+  const queryString = new URLSearchParams(searchParams).toString();
+
+  const URL = `${endpoints.post.root}?${queryString}`;
+
+  const { posts, postsLoading } = useGetPosts(URL);
+
+  const { latestPosts } = useGetLatestPosts();
+
+  const { featuredPosts, featuredPostsLoading } = useGetFeaturedPosts();
+
   return (
     <>
       <PostSearchMobile />
@@ -30,12 +42,31 @@ export function PostListHomeView({ featuredPosts, latestPosts, posts }: Props) {
       <Container
         sx={{
           mt: { xs: 4, md: 5 },
-          mb: { md: 5 }
+          mb: { md: 5 },
         }}
       >
         <Grid container spacing={{ md: 8 }}>
           <Grid xs={12} md={8}>
-            <ZoomPosts posts={posts} />
+            {postsLoading ? (
+              <Box
+                sx={{
+                  columnGap: 4,
+                  display: 'grid',
+                  rowGap: { xs: 4, md: 5 },
+                  gridTemplateColumns: {
+                    xs: 'repeat(1, 1fr)',
+                    sm: 'repeat(2, 1fr)',
+                  },
+                  mb: 10,
+                }}
+              >
+                {[...Array(6)].map((_, index) => (
+                  <ZoomPostSkeleton key={index} />
+                ))}
+              </Box>
+            ) : (
+              <ZoomPosts posts={posts as IPostItemsPagination} />
+            )}
           </Grid>
 
           <Grid xs={12} md={4}>
@@ -64,7 +95,11 @@ export function PostListHomeView({ featuredPosts, latestPosts, posts }: Props) {
 
       <ZoomTrendingTopics />
 
-      <ZoomFeaturedPosts posts={featuredPosts} />
+      {featuredPostsLoading ? (
+        <ZoomFeaturedPostsSkeleton />
+      ) : (
+        <ZoomFeaturedPosts posts={featuredPosts} />
+      )}
 
       <TravelNewsletter />
     </>

@@ -6,21 +6,23 @@ import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 
-import { useParams } from 'src/routes/hooks';
-
 import { endpoints } from 'src/utils/axios-old';
 
 import { createComment } from 'src/actions/comment';
 
+import { toast } from 'src/components/snackbar';
 import { Iconify } from 'src/components/iconify';
 import { Form, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
-export function CommentForm() {
-  const params = useParams();
+type Props = {
+  type: string;
+  id: string;
+};
 
-  const { id } = params;
+export function CommentForm({ type, id }: Props) {
+  const commentEndpoint = endpoints.comment(type, id);
 
   const CommentSchema = zod.object({
     content: zod.string().min(1, { message: 'Comment is required' }),
@@ -41,11 +43,15 @@ export function CommentForm() {
     formState: { isSubmitting },
   } = methods;
 
-  const url = endpoints.post.details(id as string).concat('/comments');
-
   const onSubmit = handleSubmit(async (data) => {
     try {
-      createComment(url, url, data);
+      toast.promise(createComment(commentEndpoint, commentEndpoint, data), {
+        loading: 'Loading...',
+        success: () => `Loading success!`,
+        error: (err) => err?.message || 'Something went wrong',
+        closeButton: false,
+      });
+
       reset();
     } catch (error) {
       console.error(error);

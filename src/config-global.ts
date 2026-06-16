@@ -45,7 +45,7 @@ export const CONFIG: ConfigValue = {
      */
     auth: {
         skip: false,
-        redirectPath: paths.dashboard.root,
+        redirectPath: paths.account.root,
         token: process.env.NEXT_AUTH_TOKEN ?? '',
     },
     /**

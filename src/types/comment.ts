@@ -10,11 +10,12 @@ export type IUser = {
 
 export type ICommentItem = {
     id: string;
+    parentId?: string;
     content: string;
     createdAt: IDateValue;
-    user: IUser;
-    userId: string;
-    replies?: (ICommentItem & { tagUser?: string })[];
+    author: IUser;
+    authorId: string;
+    comments?: (ICommentItem & { tagUser?: string })[];
 };
 
 export type ICommentPagination = {

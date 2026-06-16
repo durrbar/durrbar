@@ -3,7 +3,7 @@ import type { ICommentItem, ICommentPagination } from 'src/types/comment';
 import { useMemo } from 'react';
 import useSWR, { mutate } from 'swr';
 
-import axios, { fetcher } from 'src/utils/axios-old';
+import axios, { fetcher, endpoints } from 'src/utils/axios-old';
 
 const options = {
     revalidateIfStale: false,
@@ -12,8 +12,11 @@ const options = {
 
 // ----------------------------------------------------------------------
 
-export function useGetComments(URL: string) {
-    const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, options);
+export function useGetComments(type: string, id: string, queryString: string) {
+    const shouldFetch = type && id;
+
+    const URL = `${endpoints.comment(type, id)}?${queryString}`;
+    const { data, isLoading, error, isValidating } = useSWR(shouldFetch ? URL : null, fetcher, options);
 
     const memoizedValue = useMemo(
         () => ({

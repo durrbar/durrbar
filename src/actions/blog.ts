@@ -39,7 +39,7 @@ export function useGetPost(URL: string) {
 
   const memoizedValue = useMemo(
     () => ({
-      post: data?.post,
+      post: data?.post as IPostItem,
       postLoading: isLoading,
       postError: error,
       postValidating: isValidating,
@@ -53,23 +53,48 @@ export function useGetPost(URL: string) {
 // ----------------------------------------------------------------------
 
 type LatestPostsData = {
-  latestPosts: IPostItem[];
+  latest: IPostItem[];
 };
 
-export function useGetLatestPosts(title: string) {
-  const URL = title ? [endpoints.post.latest, { params: { title } }] : '';
+export function useGetLatestPosts() {
+  const URL = endpoints.post.latest;
 
   const { data, isLoading, error, isValidating } = useSWR<LatestPostsData>(URL, fetcher);
 
   const memoizedValue = useMemo(
     () => ({
-      latestPosts: data?.latestPosts || [],
+      latestPosts: data?.latest || [],
       latestPostsLoading: isLoading,
       latestPostsError: error,
       latestPostsValidating: isValidating,
-      latestPostsEmpty: !isLoading && !data?.latestPosts.length,
+      latestPostsEmpty: !isLoading && !data?.latest?.length,
     }),
-    [data?.latestPosts, error, isLoading, isValidating]
+    [data?.latest, error, isLoading, isValidating]
+  );
+
+  return memoizedValue;
+}
+
+// ----------------------------------------------------------------------
+
+type FeaturedPostsData = {
+  featureds: IPostItem[];
+};
+
+export function useGetFeaturedPosts() {
+  const URL = endpoints.post.featureds;
+
+  const { data, isLoading, error, isValidating } = useSWR<FeaturedPostsData>(URL, fetcher);
+
+  const memoizedValue = useMemo(
+    () => ({
+      featuredPosts: data?.featureds || [],
+      featuredPostsLoading: isLoading,
+      featuredPostsError: error,
+      featuredPostsValidating: isValidating,
+      featuredPostsEmpty: !isLoading && !data?.featureds?.length,
+    }),
+    [data?.featureds, error, isLoading, isValidating]
   );
 
   return memoizedValue;

@@ -1,18 +1,21 @@
 'use client';
 
-import type { IPostItem } from 'src/types/blog';
-import type { ICommentPagination } from 'src/types/comment';
-
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
+import Skeleton from '@mui/material/Skeleton';
 import Grid from '@mui/material/Unstable_Grid2';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
+import { useParams, useSearchParams } from 'src/routes/hooks';
 
+import { endpoints } from 'src/utils/axios-old';
+
+import { useGetComments } from 'src/actions/comment';
 import { _tags, _mock, _categories } from 'src/_mock';
+import { useGetPost, useGetLatestPosts } from 'src/actions/blog';
 
 import { Markdown } from 'src/components/markdown';
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
@@ -20,20 +23,71 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { Advertisement } from 'src/sections/advertisement';
 import { CommentForm, CommentList } from 'src/sections/comment';
 
-import { ZoomLatestPosts } from '../zoom';
-import { MinimalPostHero } from '../minimal';
 import { TravelNewsletter } from '../../_travel/travel-newsletter';
-import { PostTags, PostAuthor, PostSidebar, PostSocialsShare } from '../common';
+import { ZoomLatestPosts, ZoomLatestPostsSkeleton } from '../zoom';
+import { MinimalPostHero, MinimalPostHeroSkeleton } from '../minimal';
+import {
+  PostTags,
+  PostAuthor,
+  PostSidebar,
+  PostSocialsShare,
+  PostAuthorSkeleton,
+  PostDetailsSkeleton,
+} from '../common';
 
 // ----------------------------------------------------------------------
 
-type Props = {
-  post: IPostItem;
-  latestPosts: IPostItem[];
-  comments: ICommentPagination;
-};
+export function PostDetailsHomeView() {
+  const searchParams = useSearchParams();
 
-export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
+  const { id }: { id: string } = useParams();
+
+  const queryString = new URLSearchParams(searchParams).toString();
+
+  const URL = endpoints.post.details(id);
+
+  const { post, postLoading } = useGetPost(URL);
+
+  const postId = post?.id;
+
+  const { comments, commentsLoading } = useGetComments('post', postId, queryString);
+
+  const { latestPosts } = useGetLatestPosts();
+
+  if (postLoading) {
+    return (
+      <>
+        <MinimalPostHeroSkeleton />
+
+        <Container>
+          <Skeleton variant="text" width={100} sx={{ my: 3 }} />
+        </Container>
+
+        <Divider sx={{ mb: { xs: 6, md: 10 } }} />
+
+        <Container>
+          <Grid container spacing={{ md: 8 }}>
+            <Grid xs={12} md={8}>
+              <Stack spacing={5}>
+                <Typography variant="h5">
+                  <Skeleton variant="text" width={100} />
+                </Typography>
+
+                <PostDetailsSkeleton />
+
+                <Divider />
+
+                <PostAuthorSkeleton />
+              </Stack>
+            </Grid>
+          </Grid>
+        </Container>
+
+        <ZoomLatestPostsSkeleton />
+      </>
+    );
+  }
+
   return (
     <>
       <MinimalPostHero
@@ -60,37 +114,39 @@ export function PostDetailsHomeView({ post, comments, latestPosts }: Props) {
         <Grid disableEqualOverflow container spacing={{ md: 8 }}>
           <Grid xs={12} md={8}>
             {/* <Stack spacing={1}> */}
-              <Typography variant="h5" sx={{ mb: 5 }}>{post?.description}</Typography>
+            <Typography variant="h5" sx={{ mb: 5 }}>
+              {post?.description}
+            </Typography>
 
-              <Markdown children={post?.content} />
+            <Markdown children={post?.content} />
 
-              {!!post?.tags?.length && <PostTags tags={post.tags} />}
+            {!!post?.tags?.length && <PostTags tags={post.tags} />}
 
-              <PostSocialsShare />
+            <PostSocialsShare />
 
-              <Divider sx={{ mt: 10 }}  />
+            <Divider sx={{ mt: 10 }} />
 
-              <PostAuthor author={post?.author} />
+            <PostAuthor author={post?.author} />
 
-              <Stack sx={{ mx: 'auto' }} width={1}>
-                <Divider />
-                <Stack direction="row" sx={{ mb: 3, mt: 5 }}>
-                  <Typography variant="h4">Comments</Typography>
+            <Stack sx={{ mx: 'auto' }} width={1}>
+              <Divider />
+              <Stack direction="row" sx={{ mb: 3, mt: 5 }}>
+                <Typography variant="h4">Comments</Typography>
 
-                  <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
-                    ({comments?.meta?.total})
-                  </Typography>
-                </Stack>
-                <Stack spacing={5}>
-                  <CommentForm />
-
-                  <Divider sx={{ opacity: post?.totalComments > 0 ? 1 : 0 }} />
-
-                  {post?.totalComments > 0 && (
-                    <>{comments && <CommentList comments={comments} />}</>
-                  )}
-                </Stack>
+                <Typography variant="subtitle2" sx={{ color: 'text.disabled' }}>
+                  ({comments?.meta?.total})
+                </Typography>
               </Stack>
+              <Stack spacing={5}>
+                <CommentForm type="post" id={post?.id} />
+
+                <Divider sx={{ opacity: post?.totalComments > 0 ? 1 : 0 }} />
+
+                {post?.totalComments > 0 && (
+                  <>{!commentsLoading && comments && <CommentList comments={comments} type="post" id={post?.id} />}</>
+                )}
+              </Stack>
+            </Stack>
             {/* </Stack> */}
           </Grid>
 

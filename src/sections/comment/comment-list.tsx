@@ -5,8 +5,6 @@ import { useCallback } from 'react';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 
-import { useParams } from 'src/routes/hooks';
-
 import { endpoints } from 'src/utils/axios-old';
 
 import { createComment, deleteComment } from 'src/actions/comment';
@@ -18,33 +16,28 @@ import { PagePagination } from '../_components';
 
 type Props = {
   comments: ICommentPagination;
+  type: string;
+  id: string;
 };
 
-export function CommentList({ comments }: Props) {
-  const params = useParams();
-
-  const { id } = params;
-
-  const URL = endpoints.post.details(id as string);
-
-  const CURL = URL.concat('/comments');
+export function CommentList({ comments, type, id }: Props) {
+  const commentEndpoint = endpoints.comment(type, id);
 
   const { currentPage, lastPage } = comments.meta;
 
   const handleCreateComment = useCallback(
     (data: Partial<ICommentItem>, commentId?: string) => {
-      const url = commentId ? `${CURL}/${commentId}/replies` : CURL;
-      createComment(url, CURL, data);
+      createComment(commentEndpoint, commentEndpoint, commentId ? { ...data, parentId: commentId } : data);
     },
-    [CURL]
+    [commentEndpoint]
   );
 
   const handleDeleteComment = useCallback(
     (commentId: string) => {
-      const url = `/api/v1/comments/${commentId}`;
-      deleteComment(url, CURL);
+      const url = `${commentEndpoint}/${commentId}`;
+      deleteComment(url, commentEndpoint);
     },
-    [CURL]
+    [commentEndpoint]
   );
 
   return (
@@ -54,24 +47,24 @@ export function CommentList({ comments }: Props) {
           <Box key={comment?.id}>
             <CommentItem
               id={comment?.id}
-              name={comment?.user?.name}
+              name={comment?.author?.name}
               message={comment?.content}
               createdAt={comment?.createdAt}
-              avatarUrl={comment?.user?.avatarUrl}
-              userId={comment?.userId}
+              avatarUrl={comment?.author?.avatarUrl}
+              userId={comment?.authorId}
               onCreate={handleCreateComment}
               onDelete={handleDeleteComment}
             />
-            {!!comment?.replies?.length &&
-              comment?.replies.map((reply) => (
+            {!!comment?.comments?.length &&
+              comment?.comments.map((reply) => (
                 <CommentItem
                   key={reply.id}
                   id={reply?.id}
-                  name={reply?.user?.name}
+                  name={reply?.author?.name}
                   message={reply?.content}
                   createdAt={reply?.createdAt}
-                  avatarUrl={reply?.user?.avatarUrl}
-                  userId={reply?.userId}
+                  avatarUrl={reply?.author?.avatarUrl}
+                  userId={reply?.authorId}
                   onCreate={handleCreateComment}
                   onDelete={handleDeleteComment}
                   tagUser={reply?.tagUser}

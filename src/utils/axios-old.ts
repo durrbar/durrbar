@@ -126,9 +126,7 @@ export const endpoints = {
     dashboard: '/api/v1/dashboard/tag',
     search: '/api/v1/tag/search'
   },
-  comment: {
-    root: (type: string, id: string) => `/api/v1/${type}/${id}`
-  },
+  comment: (type: string, id: string) => `/api/v1/${type}/${id}/comments`,
   landing: {
     root: '/api/v1/landing'
   }

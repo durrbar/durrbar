@@ -121,12 +121,12 @@ export const _posts: IPostItem[] = [...Array(12)].map((_, index) => {
           id: _mock.id(index),
           content: 'string',
           createdAt: _mock.time(index),
-          user: {
+          author: {
             id: _mock.id(index),
             name: _mock.fullName(index),
             avatarUrl: _mock.image.avatar(index),
           },
-          userId: _mock.id(index),
+          authorId: _mock.id(index),
           // replies: (ICommentItem & { tagUser?: string })[];
         },
       ],
