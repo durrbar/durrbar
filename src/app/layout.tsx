@@ -35,6 +35,36 @@ export const metadata: Metadata = {
   description:
     'Durrbar, the best home delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.',
   keywords: 'durrbar,home,delivery,food,dashboard,admin,template',
+  openGraph: {
+    title: 'Durrbar - The Company of Solution',
+    description: 'Durrbar, the best home delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.',
+    url: 'https://www.durrbar.com',
+    siteName: 'Durrbar',
+    images: [
+      {
+        url: 'https://www.durrbar.com/logo/logo-full.png', // Must be an absolute URL
+        width: 800,
+        height: 600,
+      },
+      {
+        url: 'https://www.durrbar.com/logo/logo-full.png', // Must be an absolute URL
+        width: 1800,
+        height: 1600,
+        alt: 'Durrbar logo',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Durrbar - The Company of Solution',
+    description: 'Durrbar, the best home delivery service in town. We provide delivery service for Clothes, Grocery, Cosmetics, Foods, Pastry Cake etc.',
+    siteId: '1382301359421026308',
+    creator: '@OfficialDurrbar',
+    creatorId: '1382301359421026308',
+    images: ['https://www.durrbar.com/logo/logo-full.png'], // Must be an absolute URL
+  },
   manifest: '/manifest.json',
   icons: [
     {
