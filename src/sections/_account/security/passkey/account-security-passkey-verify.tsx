@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
 
 import Alert from '@mui/material/Alert';
 import Badge from '@mui/material/Badge';
@@ -11,6 +10,8 @@ import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import CircularProgress from '@mui/material/CircularProgress';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
+
+import { useRouter, useSearchParams } from 'src/routes/hooks';
 
 import { usePasskeyVerify } from 'src/hooks/use-passkey';
 

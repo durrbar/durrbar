@@ -23,7 +23,7 @@ type Props = {
 export function CommentList({ comments, type, id }: Props) {
   const commentEndpoint = endpoints.comment(type, id);
 
-  const { currentPage, lastPage } = comments.meta;
+  const { currentPage = 1, lastPage = 1 } = comments?.meta || {};
 
   const handleCreateComment = useCallback(
     (data: Partial<ICommentItem>, commentId?: string) => {

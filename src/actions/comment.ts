@@ -6,9 +6,9 @@ import useSWR, { mutate } from 'swr';
 import axios, { fetcher, endpoints } from 'src/utils/axios-old';
 
 const options = {
-    revalidateIfStale: false,
-    revalidateOnFocus: false
-}
+    revalidateIfStale: true,
+    revalidateOnFocus: false,
+};
 
 // ----------------------------------------------------------------------
 
@@ -16,11 +16,19 @@ export function useGetComments(type: string, id: string, queryString: string) {
     const shouldFetch = type && id;
 
     const URL = `${endpoints.comment(type, id)}?${queryString}`;
-    const { data, isLoading, error, isValidating } = useSWR(shouldFetch ? URL : null, fetcher, options);
+
+    const { data, isLoading, error, isValidating } = useSWR(
+        shouldFetch ? URL : null,
+        fetcher,
+        {
+            keepPreviousData: true,
+            ...options,
+        }
+    );
 
     const memoizedValue = useMemo(
         () => ({
-            comments: (data?.comments as ICommentPagination) || [],
+            comments: (data?.comments as ICommentPagination) || null,
             commentsLoading: isLoading,
             commentsError: error,
             commentsValidating: isValidating,
@@ -35,7 +43,6 @@ export function useGetComments(type: string, id: string, queryString: string) {
 // ----------------------------------------------------------------------
 
 export function useGetComment(URL: string) {
-
     const { data, isLoading, error, isValidating } = useSWR(URL, fetcher, options);
 
     const memoizedValue = useMemo(
@@ -53,12 +60,15 @@ export function useGetComment(URL: string) {
 
 // ----------------------------------------------------------------------
 
-export async function createComment(URL: string, mutateURL: string, commentData: Partial<ICommentItem>) {
-
+export async function createComment(
+    URL: string,
+    mutateURL: string,
+    commentData: Partial<ICommentItem>
+) {
     /**
      * Work on server
      */
-    // const response = 
+    // const response =
     await axios.post(URL, commentData);
 
     /**
@@ -81,12 +91,15 @@ export async function createComment(URL: string, mutateURL: string, commentData:
     );
 }
 
-export async function updateComment(URL: string, mutateURL: string, commentData: Partial<ICommentItem>) {
-
+export async function updateComment(
+    URL: string,
+    mutateURL: string,
+    commentData: Partial<ICommentItem>
+) {
     /**
      * Work on server
      */
-    // const response = 
+    // const response =
     await axios.put(URL, commentData);
     /**
      * Work in local
@@ -111,7 +124,6 @@ export async function updateComment(URL: string, mutateURL: string, commentData:
 }
 
 export async function deleteComment(URL: string, mutateURL: string) {
-
     /**
      * Work on server
      */
