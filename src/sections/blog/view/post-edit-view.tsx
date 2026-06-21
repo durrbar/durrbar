@@ -1,6 +1,7 @@
 'use client';
 
-import type { ReadonlyURLSearchParams } from 'src/routes/hooks';
+
+import type { ReadonlyURLSearchParams } from 'next/navigation';
 
 import { paths } from 'src/routes/paths';
 

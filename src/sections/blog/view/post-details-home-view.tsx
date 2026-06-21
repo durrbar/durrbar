@@ -1,5 +1,7 @@
 'use client';
 
+import { notFound } from 'next/navigation';
+
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -88,6 +90,10 @@ export function PostDetailsHomeView() {
     );
   }
 
+  if (!postLoading && !post) {
+    notFound();
+  }
+
   return (
     <>
       <MinimalPostHero
@@ -143,7 +149,11 @@ export function PostDetailsHomeView() {
                 <Divider sx={{ opacity: post?.totalComments > 0 ? 1 : 0 }} />
 
                 {post?.totalComments > 0 && (
-                  <>{!commentsLoading && comments && <CommentList comments={comments} type="post" id={post?.id} />}</>
+                  <>
+                    {!commentsLoading && comments && (
+                      <CommentList comments={comments} type="post" id={post?.id} />
+                    )}
+                  </>
                 )}
               </Stack>
             </Stack>
