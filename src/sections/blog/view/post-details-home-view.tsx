@@ -42,11 +42,11 @@ import {
 export function PostDetailsHomeView() {
   const searchParams = useSearchParams();
 
-  const { id }: { id: string } = useParams();
+  const { slug }: { slug: string } = useParams();
 
   const queryString = new URLSearchParams(searchParams).toString();
 
-  const URL = endpoints.post.details(id);
+  const URL = endpoints.post.details(slug);
 
   const { post, postLoading } = useGetPost(URL);
 

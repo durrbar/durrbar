@@ -10,7 +10,3 @@ export default async function PostPage() {
 
   return <PostDetailsHomeView />;
 }
-
-const dynamic = CONFIG.isStaticExport ? 'auto' : 'force-dynamic';
-
-export { dynamic };

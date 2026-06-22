@@ -5,6 +5,9 @@ import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 
+import { paths } from 'src/routes/paths';
+import { RouterLink } from 'src/routes/components';
+
 import { fDate } from 'src/utils/format-time';
 
 import { maxLine } from 'src/theme/styles';
@@ -38,6 +41,8 @@ export function PostItemMobile({ post, onSiderbar, sx, ...other }: Props) {
 
       <Stack spacing={onSiderbar ? 0.5 : 1}>
         <Link
+          component={RouterLink}
+          href={paths.posts.details(post.slug)}
           color="inherit"
           variant={onSiderbar ? 'subtitle2' : 'subtitle1'}
           sx={(theme) => ({

@@ -1,8 +1,5 @@
 'use client';
 
-
-import type { ReadonlyURLSearchParams } from 'next/navigation';
-
 import { paths } from 'src/routes/paths';
 
 import { endpoints } from 'src/utils/axios-old';
@@ -17,13 +14,12 @@ import { PostNewEditForm } from '../post-new-edit-form';
 // ----------------------------------------------------------------------
 
 type Props = {
-  params: { title: string };
-  searchParams: ReadonlyURLSearchParams;
+  params: { id: string };
 };
 
-export function PostEditView({ params: { title }, searchParams }: Props) {
+export function PostEditView({ params: { id } }: Props) {
 
-  const { post: currentPost, postLoading } = useGetPost(endpoints.post.dashboard.details(title))
+  const { post: currentPost, postLoading } = useGetPost(endpoints.post.dashboard.details(id))
 
   return (
     <DashboardContent>
